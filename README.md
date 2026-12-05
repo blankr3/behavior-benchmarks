@@ -31,7 +31,9 @@ Each dataset also keeps a richer native file (`decision_points.jsonl`, `days.jso
 
 `python3 -I scripts/cross.py` reads only `events.jsonl` and writes [CROSS.md](CROSS.md), `cross.json` and the chart below.
 
-![Answering when asked, by week, in three datasets; what helpers do, in four sources](cross.svg)
+![Answering when asked, by week, in three datasets; what helpers do, in four sources](cross.png)
+
+With hover details on a desktop browser: [cross.svg](cross.svg).
 
 | Finding, across domains | Number |
 |---|---|
@@ -80,6 +82,7 @@ python3 -I scripts/standardize.py       # -> data/<dataset>/*.jsonl
 python3 -I scripts/measures.py          # -> results.json (per dataset)
 python3 -I scripts/common.py            # -> data/<dataset>/events.jsonl (the one format)
 python3 -I scripts/cross.py             # -> CROSS.md, cross.json, cross.svg (across datasets)
+uv run --with playwright python scripts/render_png.py   # -> cross.png, the chart as a picture for phones
 python3 -I tests/test_format.py         # every events.jsonl keeps to the format
 ```
 

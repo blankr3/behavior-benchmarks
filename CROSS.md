@@ -2,7 +2,9 @@
 
 Built from `data/*/events.jsonl` only (`scripts/cross.py`). 95% intervals: bootstrap over people or conversations.
 
-![](cross.svg)
+![Cross-domain chart](cross.png)
+
+Hover details: [cross.svg](cross.svg) (desktop browser).
 
 ## 1. Answering when asked
 

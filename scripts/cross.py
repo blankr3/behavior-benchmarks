@@ -134,7 +134,7 @@ def svg(res):
             f'<rect width="100%" height="100%" fill="#fff"/>{left}{"".join(r)}</svg>')
 
 def md(res):
-    L = ['# Cross-domain analytics', '', 'Built from `data/*/events.jsonl` only (`scripts/cross.py`). 95% intervals: bootstrap over people or conversations.', '', '![](cross.svg)', '',
+    L = ['# Cross-domain analytics', '', 'Built from `data/*/events.jsonl` only (`scripts/cross.py`). 95% intervals: bootstrap over people or conversations.', '', '![Cross-domain chart](cross.png)', '', 'Hover details: [cross.svg](cross.svg) (desktop browser).', '',
          '## 1. Answering when asked', '', '| Dataset | Domain | Asked by | Counted as answered | People | Answered | Week 4 ÷ week 1 | Answering as a trait (split-half) | Week 1 predicts weeks 2–4 (rho, 95%) | Weeks 2–4 if week 1 under half / half or more |', '|---|---|---|---|---|---|---|---|---|---|']
     for ds, a in res['answering'].items():
         L.append(f'| {ds} | {a["domain"]} | {a["asked_by"]} | {a["answer_window"]} | {a["people"]} | {round(100 * a["answered"])}% ({round(100 * a["answered_95"][0])}–{round(100 * a["answered_95"][1])}) | {a["week1_to_week4"]} | {a["trait_reliability"]} ({a["people_in_split_half"]} people) | {a["week1_predicts_weeks_2_4_rho"]} ({a["week1_95"][0]} to {a["week1_95"][1]}), {a["people_in_week1_test"]} people | {round(100 * a["weeks_2_4_if_week1_below_half"]) if a["weeks_2_4_if_week1_below_half"] is not None else "-"}% ({a["people_below_half_in_week1"]} people) / {round(100 * a["weeks_2_4_if_week1_half_or_more"])}% |')
@@ -155,5 +155,6 @@ if __name__ == '__main__':
     E = events()
     res = {'answering': answering(E), 'acts': acts(E), 'listening': listening(E)}
     json.dump(res, open(os.path.join(R, 'cross.json'), 'w'), indent=1)
-    open(os.path.join(R, 'cross.svg'), 'w').write(svg(res)); open(os.path.join(R, 'CROSS.md'), 'w').write(md(res))
+    open(os.path.join(R, 'cross.svg'), 'w').write(svg(res).replace('><', '>\n<'))  # one element per line, so text viewers can open it
+    open(os.path.join(R, 'CROSS.md'), 'w').write(md(res))
     print(md(res))
