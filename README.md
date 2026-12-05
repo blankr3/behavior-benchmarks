@@ -27,7 +27,7 @@ Planned: UIC health-coaching SMS (CC BY-NC 4.0, fetch only), StudentLife (EMA fa
 | How many prompts get an answer, and does it fade? | 52% (46-58%), flat from week 1 (55%) to week 6 (51%) | HeartSteps |
 | Does a prompt change behavior right after it? | +16% steps in the next 30 minutes (95% +2% to +34%) | HeartSteps |
 | Does that wear off? | +40% in weeks 1-3; none in weeks 4-6 (-7%, 95% -22% to +10%) | HeartSteps |
-| Power of a 20-person, 30-day trial, 1.5 points a day | 98% for a 30% rise in the behavior, 78% for 20% (simulated) | HeartSteps availability |
+| Power of a 30-day trial, 1.5 points a day, half of points reported | 20 people: 78% for a 30% rise in the behavior; 30 people: 92% (simulated) | HeartSteps availability and answer rate |
 | Do two LLM judges code helping turns like experts? | Kappa 0.77 (0.73-0.82) vs the expert label; experts vs each other 0.81 (0.64-0.86) | AnnoMI, 416 turns |
 | Can they tell good from poor motivational interviewing? | AUC 0.96 (0.91-1.00) on 46 conversations | AnnoMI |
 
