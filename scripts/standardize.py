@@ -40,5 +40,56 @@ def annomi():
         t['codes'][r['annotator_id']] = r['main_therapist_behaviour'] if r['interlocutor'] == 'therapist' else r['client_talk_type']
     write('annomi', 'turns.jsonl', [turns[k] for k in sorted(turns)])
 
+def esconv():
+    rows, convs = [], []
+    for c, x in enumerate(json.load(open(os.path.join(RAW, 'esconv', 'ESConv.json')))):
+        for t, u in enumerate(x['dialog']):
+            st = u.get('annotation', {}).get('strategy')
+            rows.append({'dataset': 'esconv', 'conversation': c, 'turn': t, 'speaker': 'helper' if u['speaker'] == 'supporter' else 'client',
+                         'text': u['content'].strip(), 'codes': {'crowd': st} if st else {},
+                         'client_feedback': u.get('annotation', {}).get('feedback')})
+        sv = x.get('survey_score', {}).get('seeker', {})
+        n = lambda k: int(sv[k]) if str(sv.get(k, '')).isdigit() else None
+        convs.append({'dataset': 'esconv', 'conversation': c, 'problem': x.get('problem_type'), 'emotion': x.get('emotion_type'),
+                      'distress_before': n('initial_emotion_intensity'), 'distress_after': n('final_emotion_intensity'),
+                      'rated_empathy': n('empathy'), 'rated_relevance': n('relevance')})
+    write('esconv', 'turns.jsonl', rows); write('esconv', 'conversations.jsonl', convs)
+
+def uic():
+    import glob, re
+    base = glob.glob(os.path.join(RAW, 'uic', 'virtualcoachdata-*', 'raw_with_predicted_labels'))[0]
+    rows = []
+    for path in sorted(glob.glob(os.path.join(base, 'patient*.csv')), key=lambda p: int(re.findall(r'\d+', os.path.basename(p))[0])):
+        pid = int(re.findall(r'\d+', os.path.basename(path))[0])
+        for t, r in enumerate(csv.DictReader(open(path, errors='replace'))):
+            rows.append({'dataset': 'uic', 'conversation': pid, 'turn': t, 'speaker': 'helper' if r['speaker'] == 'Coach' else 'client',
+                         'text': r['utterance'], 'time': r['time'],
+                         'codes': {k: v for k, v in (('human_stage', r['stage']), ('model_phase', r['phases']), ('model_act', r['act'])) if v}})
+    write('uic', 'turns.jsonl', rows)
+
+def lifesnaps():
+    """One row per person-day. Self-report = the day's short survey (mood, place) or the day's step goal."""
+    from datetime import date
+    src = os.path.join(RAW, 'lifesnaps', 'unz', 'rais_anonymized', 'csv_rais_anonymized', 'daily_fitbit_sema_df_unprocessed.csv')
+    MOOD = ['ALERT', 'HAPPY', 'NEUTRAL', 'RESTED/RELAXED', 'SAD', 'TENSE/ANXIOUS', 'TIRED']
+    PLACE = ['ENTERTAINMENT', 'GYM', 'HOME', 'HOME_OFFICE', 'OTHER', 'OUTDOORS', 'TRANSIT', 'WORK/SCHOOL']
+    R = list(csv.DictReader(open(src)))
+    ids = {i: n + 1 for n, i in enumerate(sorted({r['id'] for r in R}))}  # short person numbers instead of database ids
+    first = {}
+    for r in R: first[r['id']] = min(first.get(r['id'], r['date']), r['date'])
+    rows = []
+    for r in sorted(R, key=lambda r: (ids[r['id']], r['date'])):
+        mood = [m.lower() for m in MOOD if r[m] == '1.0']; place = [m.lower() for m in PLACE if r[m] == '1.0']
+        surveyed = any(r[m] != '' for m in MOOD + PLACE)
+        goal = None if r['step_goal'] in ('', 'NO_GOAL') else [f(r['min_goal']), f(r['max_goal'])]
+        steps = f(r['steps'])
+        rows.append({'dataset': 'lifesnaps', 'person': ids[r['id']], 'day': r['date'],
+                     'day_index': (date.fromisoformat(r['date']) - date.fromisoformat(first[r['id']])).days,
+                     'any_report': surveyed or r['step_goal'] != '', 'mood': mood if surveyed else None, 'place': place if surveyed else None,
+                     'step_goal': goal, 'no_goal_today': r['step_goal'] == 'NO_GOAL', 'steps': steps,
+                     'goal_met': None if goal is None or steps is None or not goal[0] else steps >= goal[0],
+                     'gender': r['gender'] or None, 'age': r['age'] or None})
+    write('lifesnaps', 'days.jsonl', rows)
+
 if __name__ == '__main__':
-    for n in sys.argv[1:] or ('heartsteps', 'annomi'): globals()[n]()
+    for n in sys.argv[1:] or ('heartsteps', 'annomi', 'esconv', 'uic', 'lifesnaps'): globals()[n]()

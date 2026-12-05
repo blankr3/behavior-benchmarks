@@ -1,49 +1,71 @@
 # Behavior benchmarks
 
-Public behavior-change data in one format, for testing the metrics and the AI judges of a coaching or prompting system **before it has users of its own**. Built for Carter Implement and the [System Design Copilot](https://github.com/blankr3/system-design-copilot).
+Five public behavior-change datasets in one format, for testing a coaching or prompting system's **metrics and AI judges before it has users of its own**. Built for Carter Implement and the [System Design Copilot](https://github.com/blankr3/system-design-copilot).
 
-Two shapes cover most of what such a system needs to check:
+Each dataset answers a question such a system has to settle before launch:
 
-| File | One row per | Use it to test |
+| Question | Dataset |
+|---|---|
+| How often can people be prompted, how many prompts get answered, and does a prompt change what they do (and for how long)? | HeartSteps V1 |
+| Do people meet the goals they set for themselves each day, and do they keep reporting? | LifeSnaps |
+| Do people keep answering a coach by text over weeks? | UIC health-coaching SMS |
+| Does an AI judge code helping talk the way experts do? | AnnoMI |
+| Which support strategies go with people feeling better? | ESConv |
+
+## Three shapes
+
+| File | One row per | Datasets |
 |---|---|---|
-| `decision_points.jsonl` | decision point in a prompt trial: was the person available, was a prompt sent (at random), did they answer, what happened next | report rates, how fast they fade, the causal effect of a prompt and whether it wears off, the power of a planned micro-randomized trial |
-| `turns.jsonl` | turn of a helping conversation, with expert codes (one per coder) and the conversation's quality | whether an AI judge codes turns the way experts do, and how far experts agree with each other (the ceiling) |
-| `people.jsonl` | person, with intake and exit measures | person-level outcomes |
+| `decision_points.jsonl` | moment in a prompt trial: available, prompt sent (at random), answered, outcome before and after | HeartSteps |
+| `days.jsonl` | person-day: self-report, mood and place, the day's self-set goal, measured steps, goal met | LifeSnaps |
+| `turns.jsonl` | turn of a helping conversation: speaker (`helper` or `client`), text, codes (one per coder or source) | AnnoMI, ESConv, UIC |
+| `conversations.jsonl`, `people.jsonl` | conversation or person, with outcomes and intake measures | ESConv, HeartSteps |
 
-## Datasets
+## The datasets
 
-| Dataset | What | Size | License | In this repo |
+| Dataset | What | Size | License | Data in this repo |
 |---|---|---|---|---|
-| **HeartSteps V1** (Klasnja et al. 2019, *Ann Behav Med* 53(6):573-582) | Micro-randomized trial: at each of 5 daily decision points, if available, a walking prompt was sent with probability 0.6; steps in the 30 minutes after | 37 adults, 42 days, 8,274 points | CC BY 4.0 | Yes, `data/heartsteps/` |
-| **AnnoMI** (Wu et al. 2022, ICASSP; 2023, *Future Internet*) | Transcribed demonstrations of high- and low-quality motivational interviewing; experts coded every turn; 7 conversations coded by 10 experts each | 133 conversations, 9,699 turns | Public domain per the paper; no license file in the source repo | No: run `scripts/fetch.sh` then `python3 -I scripts/standardize.py` |
+| **HeartSteps V1** ([source](https://github.com/klasnja/HeartStepsV1); Klasnja et al. 2019, *Ann Behav Med* 53:573) | Micro-randomized trial: at 5 moments a day, if available, a walking prompt with probability 0.6; steps in the next 30 minutes | 37 adults, 42 days, 8,274 moments | CC BY 4.0 | Yes |
+| **LifeSnaps** ([source](https://doi.org/10.5281/zenodo.7229547); Yfantidou et al. 2022, *Sci Data* 9:663) | Fitbit plus short daily surveys and a self-chosen daily step goal, in daily life | 71 adults, about 4 months, 7,410 person-days | CC BY 4.0 | Yes (daily table only) |
+| **UIC health-coaching SMS** ([source](https://github.com/uic-nlp-lab/virtualcoachdata); Gupta et al. 2020) | A human coach and a patient text about a weekly walking goal; goal-setting stages marked by hand | 26 people, 8 weeks, 3,665 messages | CC BY-NC 4.0 | No: fetch (research use) |
+| **AnnoMI** ([source](https://github.com/uccollab/AnnoMI); Wu et al. 2022, 2023) | Demonstrations of high- and low-quality motivational interviewing, expert-coded turn by turn; 7 coded by 10 experts each | 133 conversations, 9,699 turns | Public domain per the paper; no license file | No: fetch |
+| **ESConv** ([source](https://github.com/thu-coai/Emotional-Support-Conversation); Liu et al. 2021, ACL) | Emotional-support chats; the helper marks each turn's strategy; the seeker rates distress before and after | 1,300 conversations, 38,365 turns | CC BY-NC 4.0 | No: fetch (research use) |
 
-Planned: UIC health-coaching SMS (CC BY-NC 4.0, fetch only), StudentLife (EMA fading), HBCP behavior change technique annotations.
+## What the data says (Dec 5, 2026)
 
-## What we measured on them (Dec 5, 2026)
+95% intervals by resampling people or conversations. `python3 -I scripts/measures.py` writes these to `results.json`.
 
-| Question | Answer | Data |
+| Finding | Number | Data |
 |---|---|---|
-| How often is a person available for a prompt? | 80% of decision points (95% 76-82%) | HeartSteps |
-| How many prompts get an answer, and does it fade? | 52% (46-58%), flat from week 1 (55%) to week 6 (51%) | HeartSteps |
-| Does a prompt change behavior right after it? | +16% steps in the next 30 minutes (95% +2% to +34%) | HeartSteps |
-| Does that wear off? | +40% in weeks 1-3; none in weeks 4-6 (-7%, 95% -22% to +10%) | HeartSteps |
-| Power of a 30-day trial, 1.5 points a day, half of points reported | 20 people: 78% for a 30% rise in the behavior; 30 people: 92% (simulated) | HeartSteps availability and answer rate |
-| Do two LLM judges code helping turns like experts? | Kappa 0.77 (0.73-0.82) vs the expert label; experts vs each other 0.81 (0.64-0.86) | AnnoMI, 416 turns |
-| Can they tell good from poor motivational interviewing? | AUC 0.96 (0.91-1.00) on 46 conversations | AnnoMI |
+| People can be prompted at most moments | 80% of moments available (76-82%) | HeartSteps |
+| About half of prompts get an answer, and that does not fade | 52% (46-58%); week 1: 55%, week 6: 51% | HeartSteps |
+| A prompt changes behavior right after it, but only at first | +16% steps in 30 min (+2% to +34%); +40% in weeks 1-3, none in weeks 4-6 | HeartSteps |
+| A 30-day trial needs about 30 people to see a 30% rise | 20 people: 78% power; 30 people: 92% (half of moments reported) | HeartSteps, simulated |
+| People mostly meet the step goal they set that day | 77% of days with a goal (71-83%) | LifeSnaps |
+| Daily self-reports fall off over months | Days with a report: 46% in month 1, 44% in month 2, 17% in month 3, 7% in month 4 | LifeSnaps |
+| Replies to a coach hold up over two months | 59% of coach texts answered within 24 hours (54-64%); weeks 1-2: 64%, weeks 7-8: 58% | UIC |
+| Two LLM judges code helping turns nearly as experts do | Kappa 0.77 (0.73-0.82) vs the expert label; experts with each other 0.81 | AnnoMI |
+| They tell good from poor motivational interviewing | AUC 0.96 (0.91-1.00), 46 conversations | AnnoMI |
+| Support chats lower distress, whatever the mix of strategies | Drop of 2.0 points on 1-5 (1.9-2.0); share of advice vs drop: rho -0.03 (-0.08 to 0.03); share of questions and reflections: 0.03 (-0.03 to 0.09) | ESConv |
 
-The code that produced these is in the copilot repo: `bench/behavior/heartsteps.py`, `bench/behavior/annomi.py`.
+Read with care: HeartSteps and LifeSnaps are walking, not chosen work behaviors; LifeSnaps' report drop in months 3-4 may partly reflect the study's own survey schedule; AnnoMI conversations are staged demonstrations; ESConv is observational (helpers choose strategies in response to the seeker) and its distress ratings are the seeker's own, right after the chat; both AnnoMI judges are Claude models. The causal effect, trial power and judge runs are in the copilot repo: `bench/behavior/heartsteps.py`, `bench/behavior/annomi.py`.
 
 ## Rebuild
 
 ```bash
-./scripts/fetch.sh                      # raw files into raw/<dataset>/
+./scripts/fetch.sh                      # raw files into raw/<dataset>/ (LifeSnaps is 615 MB zipped)
 python3 -I scripts/standardize.py       # -> data/<dataset>/*.jsonl
+python3 -I scripts/measures.py          # -> results.json
 ```
+
+Standard library only. Run Python with `-I` on downloaded data, so files in the data folders can't shadow modules.
 
 ## Add a dataset
 
-Add its download to `fetch.sh` and a function to `standardize.py` that writes the same fields. Keep the license in the table above; commit the data only when the license allows redistribution.
+Add its download to `fetch.sh`, a function to `standardize.py` that writes one of the shapes above, and its measures to `measures.py`. Record the license in the table; commit the data only when the license allows redistribution.
 
 ## Credit
 
-Please cite the original papers when you use the data. HeartSteps data: Klasnja, Smith, Seewald, Lee, Hall, Luers, Hekler & Murphy, github.com/klasnja/HeartStepsV1, CC BY 4.0; reformatted here (columns renamed and reduced; no values changed). AnnoMI: Wu, Balloccu, Kumar, Helaoui, Reiter, Reforgiato Recupero & Riboni, github.com/uccollab/AnnoMI.
+Cite the original papers when you use the data. HeartSteps (Klasnja, Smith, Seewald, Lee, Hall, Luers, Hekler & Murphy) and LifeSnaps (Yfantidou, Karagianni, Efstathiou, Vakali, Palotti, Giakatos, Marchioro, Kazlouski, Ferrari & Girdzijauskas) are redistributed here under CC BY 4.0, reformatted (columns renamed and reduced, LifeSnaps database ids replaced by person numbers; no values changed). The other three are fetched from their sources and keep their own licenses.
+
+This repo's code: MIT.

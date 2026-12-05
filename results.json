@@ -1,0 +1,125 @@
+{
+ "heartsteps": {
+  "people": 37,
+  "decision_points": 8274,
+  "available": 0.796,
+  "available_95": [
+   0.765,
+   0.824
+  ],
+  "prompts_answered": 0.518,
+  "prompts_answered_95": [
+   0.461,
+   0.575
+  ],
+  "answered_by_week": {
+   "1": 0.55,
+   "2": 0.504,
+   "3": 0.537,
+   "4": 0.472,
+   "5": 0.547,
+   "6": 0.508
+  },
+  "note": "Causal effect of the prompt and trial power: bench/behavior/heartsteps.py in the System Design Copilot repo."
+ },
+ "annomi": {
+  "conversations": 133,
+  "low_quality": 23,
+  "turns": 9699,
+  "helper_turns_coded_by_several": 216,
+  "expert_pair_agreement": 0.804,
+  "note": "LLM judge vs experts (kappa 0.77; experts with each other 0.81): bench/behavior/annomi.py in the copilot repo."
+ },
+ "esconv": {
+  "conversations": 1300,
+  "with_outcome": 1150,
+  "helper_strategy_counts": {
+   "Question": 3801,
+   "Affirmation and Reassurance": 2827,
+   "Others": 3341,
+   "Information": 1215,
+   "Self-disclosure": 1713,
+   "Providing Suggestions": 2954,
+   "Restatement or Paraphrasing": 1089,
+   "Reflection of feelings": 1436
+  },
+  "distress_drop_1_to_5_scale": 1.991,
+  "distress_drop_95": [
+   1.94,
+   2.045
+  ],
+  "strategy_share_vs_distress_drop_spearman": {
+   "Question": 0.007,
+   "Restatement or Paraphrasing": 0.016,
+   "Reflection of feelings": 0.054,
+   "Self-disclosure": -0.005,
+   "Affirmation and Reassurance": 0.087,
+   "Providing Suggestions": -0.029,
+   "Information": -0.012,
+   "Others": -0.069
+  },
+  "advice_and_information_share_vs_drop": -0.026,
+  "advice_95": [
+   -0.079,
+   0.033
+  ],
+  "questions_and_reflections_share_vs_drop": 0.03,
+  "listening_95": [
+   -0.032,
+   0.088
+  ],
+  "note": "Observational: strategies were not randomized, and the helper picks them in response to the seeker."
+ },
+ "uic": {
+  "people": 26,
+  "messages": 3665,
+  "coach_messages_answered_within_24h": 0.592,
+  "answered_95": [
+   0.541,
+   0.643
+  ],
+  "answered_by_week": {
+   "1": 0.682,
+   "2": 0.59,
+   "3": 0.583,
+   "4": 0.54,
+   "5": 0.582,
+   "6": 0.534,
+   "7": 0.588,
+   "8": 0.591
+  },
+  "weeks_1_2": 0.643,
+  "weeks_7_8": 0.582
+ },
+ "lifesnaps": {
+  "people": 71,
+  "person_days": 7410,
+  "days_with_a_self_report": 0.316,
+  "report_95": [
+   0.248,
+   0.391
+  ],
+  "report_by_month": {
+   "1": 0.462,
+   "2": 0.437,
+   "3": 0.174,
+   "4": 0.071
+  },
+  "days_with_steps_recorded": 0.633,
+  "days_with_a_self_set_step_goal": 1439,
+  "self_set_step_goal_met": 0.769,
+  "goal_met_95": [
+   0.711,
+   0.83
+  ],
+  "goal_met_by_month": {
+   "1": 0.764,
+   "2": 0.769,
+   "3": 0.816,
+   "4": 0.667
+  },
+  "steps_on_reported_vs_unreported_days": 0.071,
+  "people_in_that_comparison": 40,
+  "note": "Goal met = Fitbit steps reached the bottom of the range the person chose that day."
+ }
+}
