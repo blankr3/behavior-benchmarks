@@ -94,16 +94,18 @@
  "lifesnaps": {
   "people": 71,
   "person_days": 7410,
-  "days_with_a_self_report": 0.316,
+  "days_with_a_self_report": 0.472,
   "report_95": [
-   0.248,
-   0.391
+   0.38,
+   0.564
   ],
-  "report_by_month": {
-   "1": 0.462,
-   "2": 0.437,
-   "3": 0.174,
-   "4": 0.071
+  "survey_days": 167,
+  "study_days": 283,
+  "report_by_30_days_asked": {
+   "1": 0.538,
+   "2": 0.424,
+   "3": 0.428,
+   "4": 0.374
   },
   "days_with_steps_recorded": 0.633,
   "days_with_a_self_set_step_goal": 1439,

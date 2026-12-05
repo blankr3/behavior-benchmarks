@@ -1,0 +1,465 @@
+{
+ "answering": {
+  "heartsteps": {
+   "domain": "physical activity",
+   "asked_by": "app",
+   "answer_window": "until the next prompt",
+   "people": 37,
+   "asks": 3915,
+   "answered": 0.518,
+   "answered_95": [
+    0.452,
+    0.57
+   ],
+   "by_week": {
+    "1": {
+     "rate": 0.55,
+     "ci95": [
+      0.484,
+      0.609
+     ],
+     "people": 37
+    },
+    "2": {
+     "rate": 0.504,
+     "ci95": [
+      0.429,
+      0.577
+     ],
+     "people": 37
+    },
+    "3": {
+     "rate": 0.537,
+     "ci95": [
+      0.463,
+      0.607
+     ],
+     "people": 37
+    },
+    "4": {
+     "rate": 0.472,
+     "ci95": [
+      0.397,
+      0.542
+     ],
+     "people": 37
+    },
+    "5": {
+     "rate": 0.547,
+     "ci95": [
+      0.469,
+      0.624
+     ],
+     "people": 37
+    },
+    "6": {
+     "rate": 0.508,
+     "ci95": [
+      0.427,
+      0.585
+     ],
+     "people": 36
+    },
+    "7": {
+     "rate": 0.528,
+     "ci95": [
+      0.433,
+      0.633
+     ],
+     "people": 27
+    }
+   },
+   "week1_to_week4": 0.858,
+   "split_half_rho": 0.878,
+   "week1_predicts_weeks_2_4_rho": 0.626,
+   "week1_95": [
+    0.343,
+    0.814
+   ],
+   "weeks_2_4_if_week1_below_half": 0.324,
+   "weeks_2_4_if_week1_half_or_more": 0.572,
+   "people_below_half_in_week1": 12,
+   "people_in_week1_test": 37,
+   "trait_reliability": 0.935,
+   "people_in_split_half": 37
+  },
+  "lifesnaps": {
+   "domain": "physical activity",
+   "asked_by": "app",
+   "answer_window": "the same day",
+   "people": 71,
+   "asks": 4964,
+   "answered": 0.472,
+   "answered_95": [
+    0.388,
+    0.566
+   ],
+   "by_week": {
+    "1": {
+     "rate": 0.487,
+     "ci95": [
+      0.4,
+      0.584
+     ],
+     "people": 71
+    },
+    "2": {
+     "rate": 0.588,
+     "ci95": [
+      0.487,
+      0.682
+     ],
+     "people": 71
+    },
+    "3": {
+     "rate": 0.584,
+     "ci95": [
+      0.481,
+      0.678
+     ],
+     "people": 71
+    },
+    "4": {
+     "rate": 0.507,
+     "ci95": [
+      0.41,
+      0.606
+     ],
+     "people": 71
+    },
+    "5": {
+     "rate": 0.477,
+     "ci95": [
+      0.374,
+      0.588
+     ],
+     "people": 71
+    },
+    "6": {
+     "rate": 0.41,
+     "ci95": [
+      0.314,
+      0.513
+     ],
+     "people": 71
+    },
+    "7": {
+     "rate": 0.419,
+     "ci95": [
+      0.32,
+      0.521
+     ],
+     "people": 71
+    },
+    "8": {
+     "rate": 0.41,
+     "ci95": [
+      0.318,
+      0.523
+     ],
+     "people": 71
+    },
+    "9": {
+     "rate": 0.397,
+     "ci95": [
+      0.291,
+      0.505
+     ],
+     "people": 71
+    },
+    "10": {
+     "rate": 0.328,
+     "ci95": [
+      0.157,
+      0.5
+     ],
+     "people": 68
+    }
+   },
+   "week1_to_week4": 1.041,
+   "split_half_rho": 0.981,
+   "week1_predicts_weeks_2_4_rho": 0.707,
+   "week1_95": [
+    0.555,
+    0.832
+   ],
+   "weeks_2_4_if_week1_below_half": 0.251,
+   "weeks_2_4_if_week1_half_or_more": 0.843,
+   "people_below_half_in_week1": 34,
+   "people_in_week1_test": 71,
+   "trait_reliability": 0.99,
+   "people_in_split_half": 71
+  },
+  "uic": {
+   "domain": "health coaching",
+   "asked_by": "person",
+   "answer_window": "24 hours",
+   "people": 26,
+   "asks": 2131,
+   "answered": 0.592,
+   "answered_95": [
+    0.544,
+    0.642
+   ],
+   "by_week": {
+    "1": {
+     "rate": 0.682,
+     "ci95": [
+      0.632,
+      0.74
+     ],
+     "people": 26
+    },
+    "2": {
+     "rate": 0.59,
+     "ci95": [
+      0.505,
+      0.672
+     ],
+     "people": 26
+    },
+    "3": {
+     "rate": 0.583,
+     "ci95": [
+      0.483,
+      0.686
+     ],
+     "people": 25
+    },
+    "4": {
+     "rate": 0.54,
+     "ci95": [
+      0.466,
+      0.634
+     ],
+     "people": 26
+    },
+    "5": {
+     "rate": 0.582,
+     "ci95": [
+      0.524,
+      0.661
+     ],
+     "people": 25
+    },
+    "6": {
+     "rate": 0.534,
+     "ci95": [
+      0.458,
+      0.608
+     ],
+     "people": 25
+    },
+    "7": {
+     "rate": 0.588,
+     "ci95": [
+      0.513,
+      0.651
+     ],
+     "people": 23
+    },
+    "8": {
+     "rate": 0.591,
+     "ci95": [
+      0.512,
+      0.665
+     ],
+     "people": 22
+    },
+    "9": {
+     "rate": 0.5,
+     "ci95": [
+      0.227,
+      0.655
+     ],
+     "people": 10
+    }
+   },
+   "week1_to_week4": 0.792,
+   "split_half_rho": 0.639,
+   "week1_predicts_weeks_2_4_rho": 0.097,
+   "week1_95": [
+    -0.307,
+    0.578
+   ],
+   "weeks_2_4_if_week1_below_half": 0.625,
+   "weeks_2_4_if_week1_half_or_more": 0.577,
+   "people_below_half_in_week1": 1,
+   "people_in_week1_test": 26,
+   "trait_reliability": 0.78,
+   "people_in_split_half": 26
+  }
+ },
+ "acts": {
+  "annomi, high-quality MI": {
+   "domain": "counselling",
+   "coded_by": "experts",
+   "conversations": 110,
+   "helper_turns": 4441,
+   "share": {
+    "question": 0.28,
+    "reflection": 0.285,
+    "advice_or_information": 0.106,
+    "affirmation": 0.0,
+    "other": 0.329
+   },
+   "share_95": {
+    "question": [
+     0.238,
+     0.318
+    ],
+    "reflection": [
+     0.256,
+     0.312
+    ],
+    "advice_or_information": [
+     0.086,
+     0.125
+    ],
+    "affirmation": [
+     0.0,
+     0.0
+    ],
+    "other": [
+     0.297,
+     0.365
+    ]
+   }
+  },
+  "annomi, low-quality MI": {
+   "domain": "counselling",
+   "coded_by": "experts",
+   "conversations": 23,
+   "helper_turns": 441,
+   "share": {
+    "question": 0.32,
+    "reflection": 0.07,
+    "advice_or_information": 0.329,
+    "affirmation": 0.0,
+    "other": 0.281
+   },
+   "share_95": {
+    "question": [
+     0.219,
+     0.379
+    ],
+    "reflection": [
+     0.029,
+     0.112
+    ],
+    "advice_or_information": [
+     0.229,
+     0.482
+    ],
+    "affirmation": [
+     0.0,
+     0.0
+    ],
+    "other": [
+     0.193,
+     0.374
+    ]
+   }
+  },
+  "esconv": {
+   "domain": "emotional support",
+   "coded_by": "crowd",
+   "conversations": 1300,
+   "helper_turns": 18376,
+   "share": {
+    "question": 0.207,
+    "reflection": 0.137,
+    "advice_or_information": 0.227,
+    "affirmation": 0.154,
+    "other": 0.275
+   },
+   "share_95": {
+    "question": [
+     0.201,
+     0.213
+    ],
+    "reflection": [
+     0.132,
+     0.143
+    ],
+    "advice_or_information": [
+     0.219,
+     0.234
+    ],
+    "affirmation": [
+     0.148,
+     0.159
+    ],
+    "other": [
+     0.266,
+     0.283
+    ]
+   }
+  },
+  "uic": {
+   "domain": "health coaching",
+   "coded_by": "model",
+   "conversations": 26,
+   "helper_turns": 2131,
+   "share": {
+    "question": 0.322,
+    "reflection": 0.0,
+    "advice_or_information": 0.52,
+    "affirmation": 0.069,
+    "other": 0.089
+   },
+   "share_95": {
+    "question": [
+     0.29,
+     0.357
+    ],
+    "reflection": [
+     0.0,
+     0.0
+    ],
+    "advice_or_information": [
+     0.48,
+     0.56
+    ],
+    "affirmation": [
+     0.052,
+     0.085
+    ],
+    "other": [
+     0.067,
+     0.116
+    ]
+   }
+  }
+ },
+ "listening": {
+  "annomi": {
+   "outcome": "high-quality MI (1) vs low (0)",
+   "conversations": 133,
+   "listening_vs_outcome_rho": 0.491,
+   "listening_95": [
+    0.347,
+    0.614
+   ],
+   "advice_vs_outcome_rho": -0.552,
+   "advice_95": [
+    -0.653,
+    -0.432
+   ]
+  },
+  "esconv": {
+   "outcome": "drop in distress, 1-5 scale",
+   "conversations": 1150,
+   "listening_vs_outcome_rho": 0.03,
+   "listening_95": [
+    -0.031,
+    0.089
+   ],
+   "advice_vs_outcome_rho": -0.025,
+   "advice_95": [
+    -0.079,
+    0.029
+   ]
+  }
+ }
+}

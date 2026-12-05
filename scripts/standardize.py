@@ -55,6 +55,14 @@ def esconv():
                       'rated_empathy': n('empathy'), 'rated_relevance': n('relevance')})
     write('esconv', 'turns.jsonl', rows); write('esconv', 'conversations.jsonl', convs)
 
+def iso(t):
+    """The source mixes '2019-06-03 10:16:29' and '2019/8/1 11:43'; return one form, or None."""
+    from datetime import datetime
+    for fmt in ('%Y-%m-%d %H:%M:%S', '%Y/%m/%d %H:%M'):
+        try: return datetime.strptime(t.strip(), fmt).strftime('%Y-%m-%d %H:%M:%S')
+        except ValueError: pass
+    return None
+
 def uic():
     import glob, re
     base = glob.glob(os.path.join(RAW, 'uic', 'virtualcoachdata-*', 'raw_with_predicted_labels'))[0]
@@ -63,7 +71,7 @@ def uic():
         pid = int(re.findall(r'\d+', os.path.basename(path))[0])
         for t, r in enumerate(csv.DictReader(open(path, errors='replace'))):
             rows.append({'dataset': 'uic', 'conversation': pid, 'turn': t, 'speaker': 'helper' if r['speaker'] == 'Coach' else 'client',
-                         'text': r['utterance'], 'time': r['time'],
+                         'text': r['utterance'], 'time': iso(r['time']),
                          'codes': {k: v for k, v in (('human_stage', r['stage']), ('model_phase', r['phases']), ('model_act', r['act'])) if v}})
     write('uic', 'turns.jsonl', rows)
 

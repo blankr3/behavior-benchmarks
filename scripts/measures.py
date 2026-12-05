@@ -114,11 +114,20 @@ def lifesnaps():
     if not P: return None
     by = collections.defaultdict(list)
     for p in P: by[p['person']].append(p)
+    # surveys ran in two rounds with a ~3-month pause: count reporting only on days the survey was running (>= 10% of people reported),
+    # and time as days of being asked, so the pause is not read as people dropping off
+    on = collections.defaultdict(list)
+    for p in P: on[p['day']].append(p['any_report'])
+    running = {d for d, v in on.items() if sum(v) / len(v) >= 0.10}
+    for u in by.values():
+        n = 0
+        for x in sorted(u, key=lambda x: x['day']):
+            x['asked_index'] = n if x['day'] in running else None; n += x['day'] in running
     units = list(by.values())
-    def share(us, key, cond=lambda x: True, lo=0, hi=10 ** 6):
-        d = [x for u in us for x in u if lo <= x['day_index'] < hi and cond(x)]
+    def share(us, key, cond=lambda x: True, lo=0, hi=10 ** 6, idx='day_index'):
+        d = [x for u in us for x in u if x[idx] is not None and lo <= x[idx] < hi and cond(x)]
         return sum(bool(x[key]) for x in d) / len(d) if d else None
-    rep = lambda us: share(us, 'any_report')
+    rep = lambda us: share(us, 'any_report', idx='asked_index')
     met = lambda us: share(us, 'goal_met', lambda x: x['goal_met'] is not None)
     # does reporting depend on how the day went? steps on days with vs without a report, within person
     diff = []
@@ -127,7 +136,8 @@ def lifesnaps():
         if len(a) > 5 and len(b) > 5: diff.append(st.mean(a) / st.mean(b) - 1)
     return {'people': len(units), 'person_days': len(P),
             'days_with_a_self_report': r3(rep(units)), 'report_95': boot(units, rep),
-            'report_by_month': {m: r3(share(units, 'any_report', lo=30 * (m - 1), hi=30 * m)) for m in range(1, 5)},
+            'survey_days': len(running), 'study_days': len(on),
+            'report_by_30_days_asked': {m: r3(share(units, 'any_report', lo=30 * (m - 1), hi=30 * m, idx='asked_index')) for m in range(1, 5)},
             'days_with_steps_recorded': r3(share(units, 'steps')),
             'days_with_a_self_set_step_goal': sum(x['goal_met'] is not None for x in P),
             'self_set_step_goal_met': r3(met(units)), 'goal_met_95': boot(units, met),
