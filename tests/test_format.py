@@ -1,7 +1,7 @@
 """Every events.jsonl keeps to the one format. python3 -I tests/test_format.py"""
 import glob, json, os, sys, unittest
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'scripts'))
-from taxonomy import ACTS, CROSSWALK, all_behaviors, all_constructs, domain_of
+from taxonomy import ACTS, all_crosswalks, all_behaviors, all_constructs, domain_of
 BEHAVIORS, CONSTRUCTS = all_behaviors(), all_constructs()
 CORE = {'dataset', 'domain', 'unit', 't', 'seq', 'kind'}
 KIND = {'intention': {'behavior', 'target', 'unit_of_measure', 'horizon', 'set_by'}, 'opportunity': {'available', 'planned'},
@@ -25,7 +25,7 @@ class Format(unittest.TestCase):
                 if r['kind'] == 'measure': self.assertIn(r['construct'], CONSTRUCTS)
 
     def test_crosswalk_maps_only_to_shared_acts(self):
-        for ds, m in CROSSWALK.items(): self.assertTrue(set(m.values()) <= set(ACTS), ds)
+        for ds, m in all_crosswalks().items(): self.assertTrue(set(m.values()) <= set(ACTS), ds)
 
 if __name__ == '__main__':
     unittest.main()

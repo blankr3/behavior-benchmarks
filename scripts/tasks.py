@@ -12,7 +12,7 @@ from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_
 from sklearn.feature_extraction.text import TfidfVectorizer
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import derive as dv
-from taxonomy import ACTS, CANNOT_CODE
+from taxonomy import ACTS, cannot_code
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 rng = np.random.default_rng(0)
 fold = lambda u: int(hashlib.sha256(u.encode()).hexdigest()[:8], 16) % 5
@@ -153,10 +153,12 @@ def t4(E):
         v = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True); X = v.fit_transform([e['text'] for e in tr])
         return v, LogisticRegression(max_iter=2000, C=4).fit(X, [e['act'] for e in tr])
     for ds, t in data.items():
-        can = [a for a in ACTS if a not in CANNOT_CODE.get(ds, set())]
+        can = [a for a in ACTS if a not in cannot_code(ds)]
+        if len(can) < 2: continue
         fix = lambda p: [x if x in can else 'other' for x in p]  # an act this scheme cannot code counts as its 'other'
         tr = [e for e in t if dv.split_of(e['unit']) != 'test']; te = [e for e in t if dv.split_of(e['unit']) == 'test']
         gold = [e['act'] for e in te]
+        if len(te) < 100 or len({e['unit'] for e in te}) < 3: continue  # too few coded test turns to score
         maj = collections.Counter(e['act'] for e in tr).most_common(1)[0][0]
         res = {'test_turns': len(te), 'coded_by': te[0]['act_source'], 'acts_this_scheme_can_code': can,
                'majority class': {'macro_f1': r3(f1_score(gold, [maj] * len(gold), average='macro', labels=can)), 'kappa': 0.0}}

@@ -139,7 +139,9 @@ def md(res):
     L = ['# Cross-domain analytics', '', 'Built from `data/*/events.jsonl` only (`scripts/cross.py`). 95% intervals: bootstrap over people or conversations.', '', '![Cross-domain chart](cross.png)', '', 'Hover details: [cross.svg](cross.svg) (desktop browser).', '',
          '## 1. Answering when asked', '', '| Dataset | Domain | Asked by | Counted as answered | People | Answered | Week 4 ÷ week 1 | Answering as a trait (split-half) | Week 1 predicts weeks 2–4 (rho, 95%) | Weeks 2–4 if week 1 under half / half or more |', '|---|---|---|---|---|---|---|---|---|---|']
     for ds, a in res['answering'].items():
-        L.append(f'| {ds} | {a["domain"]} | {a["asked_by"]} | {a["answer_window"]} | {a["people"]} | {round(100 * a["answered"])}% ({round(100 * a["answered_95"][0])}–{round(100 * a["answered_95"][1])}) | {a["week1_to_week4"]} | {a["trait_reliability"]} ({a["people_in_split_half"]} people) | {a["week1_predicts_weeks_2_4_rho"]} ({a["week1_95"][0]} to {a["week1_95"][1]}), {a["people_in_week1_test"]} people | {round(100 * a["weeks_2_4_if_week1_below_half"]) if a["weeks_2_4_if_week1_below_half"] is not None else "-"}% ({a["people_below_half_in_week1"]} people) / {round(100 * a["weeks_2_4_if_week1_half_or_more"])}% |')
+        pct = lambda x: f'{round(100 * x)}%' if x is not None else '-'
+        ci = lambda c, f=lambda v: v: f' ({f(c[0])} to {f(c[1])})' if c else ''
+        L.append(f'| {ds} | {a["domain"]} | {a["asked_by"]} | {a["answer_window"]} | {a["people"]} | {pct(a["answered"])}{ci(a["answered_95"], lambda v: round(100 * v))} | {a["week1_to_week4"]} | {a["trait_reliability"]} ({a["people_in_split_half"]} people) | {a["week1_predicts_weeks_2_4_rho"]}{ci(a["week1_95"])}, {a["people_in_week1_test"]} people | {pct(a["weeks_2_4_if_week1_below_half"])} ({a["people_below_half_in_week1"]} people) / {pct(a["weeks_2_4_if_week1_half_or_more"])} |')
     L += ['', '## 2. What helpers do', '', '| Source | Domain | Coded by | Conversations | ' + ' | '.join(ACTS) + ' |', '|---|---|---|---|' + '---|' * len(ACTS)]
     for g, v in res['acts'].items():
         L.append(f'| {g} | {v["domain"]} | {v["coded_by"]} | {v["conversations"]} | ' + ' | '.join(f'{round(100 * v["share"][a])}%' for a in ACTS) + ' |')
@@ -148,7 +150,7 @@ def md(res):
         L.append(f'| {ds} | {v["outcome"]} | {v["conversations"]} | {v["listening_vs_outcome_rho"]} ({v["listening_95"][0]} to {v["listening_95"][1]}) | {v["advice_vs_outcome_rho"]} ({v["advice_95"][0]} to {v["advice_95"][1]}) |')
     L += ['', '## Read with care', '',
           '- "Answered" means different things: a thumbs up or down before the next prompt (HeartSteps), a reply within 24 hours (UIC), any check-in that day (LifeSnaps). Compare shapes over time more than levels.',
-          '- Helper acts come from experts (AnnoMI), the helpers themselves (ESConv) and a model (UIC). The map from each dataset\'s codes to the five shared acts is `CROSSWALK` in `scripts/common.py`. AnnoMI has no affirmation code: its affirmations sit in "other".',
+          '- Helper acts come from experts (AnnoMI), the helpers themselves (ESConv) and a model (UIC). The map from each dataset\'s codes to the five shared acts is `CROSSWALK` in `scripts/taxonomy.py` (adapters add their own). AnnoMI has no affirmation code: its affirmations sit in "other".',
           '- LifeSnaps ran its daily surveys in two rounds with a pause of about three months; only days when the survey was running count as asks.',
           '- AnnoMI is staged demonstrations, chosen to contrast good and poor practice; ESConv is observational. Neither shows cause.',
           '- The AnnoMI listening result is partly circular: experts rate MI quality largely by reflections and absence of unasked advice. It shows the scheme is consistent, not that listening works.',

@@ -25,7 +25,73 @@
 <text x="415.45454545454544" y="288" text-anchor="middle" class="ax">11</text>
 <text x="450.0" y="288" text-anchor="middle" class="ax">12</text>
 <text x="260.0" y="306" text-anchor="middle" class="ax">week of being asked (study pauses left out)</text>
-<polygon points="70.0,136.02 104.54545454545455,145.48000000000002 139.0909090909091,134.26 173.63636363636363,150.32 208.1818181818182,133.6 242.72727272727272,139.1 277.27272727272725,128.98 277.27272727272725,176.28 242.72727272727272,176.28 208.1818181818182,169.45999999999998 173.63636363636363,184.42000000000002 139.0909090909091,166.38 104.54545454545455,174.96 70.0,162.2" fill="#257de0" opacity="0.12"/>
+<polygon points="70.0,86.08000000000001 242.72727272727272,73.97999999999999 415.45454545454544,64.07999999999998 415.45454545454544,68.03999999999999 242.72727272727272,79.03999999999999 70.0,92.45999999999998" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,89.16 242.72727272727272,76.4 415.45454545454544,66.06" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="89.16" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>college_goals, week 1: 82% (2825 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="76.4" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>college_goals, week 6: 88% (2825 people)</title>
+</circle>
+<circle cx="415.45454545454544" cy="66.06" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>college_goals, week 11: 93% (2825 people)</title>
+</circle>
+<polygon points="70.0,220.28 104.54545454545455,233.92000000000002 139.0909090909091,239.86 173.63636363636363,247.56 208.1818181818182,247.56 208.1818181818182,258.56 173.63636363636363,255.7 139.0909090909091,249.1 104.54545454545455,245.14 70.0,232.16" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,226.44 104.54545454545455,239.64 139.0909090909091,244.7 173.63636363636363,251.3 208.1818181818182,253.5" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="226.44" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>drink_less_mrt, week 1: 20% (348 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="239.64" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>drink_less_mrt, week 2: 14% (349 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="244.7" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>drink_less_mrt, week 3: 12% (348 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="251.3" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>drink_less_mrt, week 4: 8% (349 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="253.5" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>drink_less_mrt, week 5: 8% (331 people)</title>
+</circle>
+<polygon points="70.0,56.379999999999995 104.54545454545455,95.75999999999999 139.0909090909091,121.06 173.63636363636363,130.74 208.1818181818182,137.12 242.72727272727272,132.5 277.27272727272725,143.5 311.8181818181818,150.54 346.3636363636364,150.76 380.90909090909093,150.54 415.45454545454544,161.32 450.0,166.38 450.0,209.5 415.45454545454544,206.86 380.90909090909093,196.07999999999998 346.3636363636364,199.82 311.8181818181818,196.95999999999998 277.27272727272725,192.12 242.72727272727272,181.78 208.1818181818182,182.88 173.63636363636363,171.22 139.0909090909091,158.9 104.54545454545455,130.07999999999998 70.0,96.63999999999999" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,71.34 104.54545454545455,113.58000000000001 139.0909090909091,139.76000000000002 173.63636363636363,147.68 208.1818181818182,159.56 242.72727272727272,156.48 277.27272727272725,166.16000000000003 311.8181818181818,174.74 346.3636363636364,176.5 380.90909090909093,173.64 415.45454545454544,182.44 450.0,189.26" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="71.34" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 1: 90% (21 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="113.58000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 2: 71% (39 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="139.76000000000002" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 3: 59% (40 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="147.68" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 4: 56% (40 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="159.56" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 5: 50% (40 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="156.48" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 6: 52% (40 people)</title>
+</circle>
+<circle cx="277.27272727272725" cy="166.16000000000003" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 7: 47% (40 people)</title>
+</circle>
+<circle cx="311.8181818181818" cy="174.74" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 8: 43% (40 people)</title>
+</circle>
+<circle cx="346.3636363636364" cy="176.5" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 9: 42% (40 people)</title>
+</circle>
+<circle cx="380.90909090909093" cy="173.64" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 10: 44% (40 people)</title>
+</circle>
+<circle cx="415.45454545454544" cy="182.44" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 11: 40% (40 people)</title>
+</circle>
+<circle cx="450.0" cy="189.26" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>habitwalk, week 12: 37% (40 people)</title>
+</circle>
+<polygon points="70.0,135.36 104.54545454545455,143.06 139.0909090909091,135.36 173.63636363636363,149.66 208.1818181818182,132.5 242.72727272727272,140.86 277.27272727272725,130.52 277.27272727272725,176.06 242.72727272727272,175.62 208.1818181818182,168.14 173.63636363636363,182.0 139.0909090909091,168.8 104.54545454545455,174.07999999999998 70.0,163.3" fill="#257de0" opacity="0.12"/>
 <polyline points="70.0,149.0 104.54545454545455,159.12 139.0909090909091,151.86 173.63636363636363,166.16000000000003 208.1818181818182,149.66 242.72727272727272,158.24 277.27272727272725,153.83999999999997" fill="none" stroke="#257de0" stroke-width="2"/>
 <circle cx="70.0" cy="149.0" r="4" fill="#257de0" stroke="#fff" stroke-width="2">
 <title>heartsteps, week 1: 55% (37 people)</title>
@@ -48,7 +114,36 @@
 <circle cx="277.27272727272725" cy="153.83999999999997" r="4" fill="#257de0" stroke="#fff" stroke-width="2">
 <title>heartsteps, week 7: 53% (27 people)</title>
 </circle>
-<polygon points="70.0,140.20000000000002 104.54545454545455,120.84 139.0909090909091,121.72 173.63636363636363,134.04 208.1818181818182,144.38 242.72727272727272,154.06 277.27272727272725,154.06 311.8181818181818,157.57999999999998 346.3636363636364,160.88 380.90909090909093,163.3 380.90909090909093,235.24 346.3636363636364,204.0 311.8181818181818,201.36 277.27272727272725,202.24 242.72727272727272,200.48000000000002 208.1818181818182,189.92000000000002 173.63636363636363,182.0 139.0909090909091,165.06 104.54545454545455,161.98000000000002 70.0,185.95999999999998" fill="#00b894" opacity="0.12"/>
+<polygon points="70.0,83.66 104.54545454545455,79.25999999999999 139.0909090909091,71.34 173.63636363636363,78.16 208.1818181818182,99.28 242.72727272727272,100.6 277.27272727272725,108.74000000000001 311.8181818181818,108.30000000000001 346.3636363636364,173.2 346.3636363636364,243.6 311.8181818181818,174.51999999999998 277.27272727272725,174.96 242.72727272727272,167.04 208.1818181818182,157.57999999999998 173.63636363636363,127.44 139.0909090909091,108.30000000000001 104.54545454545455,116.22 70.0,124.13999999999999" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,104.78 104.54545454545455,97.07999999999998 139.0909090909091,90.48000000000002 173.63636363636363,100.6 208.1818181818182,127.88 242.72727272727272,132.94 277.27272727272725,142.62 311.8181818181818,138.44 346.3636363636364,208.39999999999998" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="104.78" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>leichter_leben, week 1: 75% (28 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="97.07999999999998" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>leichter_leben, week 2: 79% (28 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="90.48000000000002" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>leichter_leben, week 3: 82% (28 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="100.6" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>leichter_leben, week 4: 77% (28 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="127.88" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>leichter_leben, week 5: 65% (28 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="132.94" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>leichter_leben, week 6: 62% (28 people)</title>
+</circle>
+<circle cx="277.27272727272725" cy="142.62" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>leichter_leben, week 7: 58% (28 people)</title>
+</circle>
+<circle cx="311.8181818181818" cy="138.44" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>leichter_leben, week 8: 60% (27 people)</title>
+</circle>
+<circle cx="346.3636363636364" cy="208.39999999999998" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>leichter_leben, week 9: 28% (25 people)</title>
+</circle>
+<polygon points="70.0,141.52 104.54545454545455,118.64000000000001 139.0909090909091,119.07999999999998 173.63636363636363,137.12 208.1818181818182,142.62 242.72727272727272,156.7 277.27272727272725,155.38 311.8181818181818,156.7 346.3636363636364,159.34 380.90909090909093,158.68 380.90909090909093,233.7 346.3636363636364,206.86 311.8181818181818,200.48000000000002 277.27272727272725,201.8 242.72727272727272,205.76 208.1818181818182,189.92000000000002 173.63636363636363,181.56 139.0909090909091,164.62 104.54545454545455,161.1 70.0,183.76" fill="#00b894" opacity="0.12"/>
 <polyline points="70.0,162.86 104.54545454545455,140.64000000000001 139.0909090909091,141.52 173.63636363636363,158.45999999999998 208.1818181818182,165.06 242.72727272727272,179.8 277.27272727272725,177.82 311.8181818181818,179.8 346.3636363636364,182.66 380.90909090909093,197.84" fill="none" stroke="#00b894" stroke-width="2"/>
 <circle cx="70.0" cy="162.86" r="4" fill="#00b894" stroke="#fff" stroke-width="2">
 <title>lifesnaps, week 1: 49% (71 people)</title>
@@ -80,7 +175,251 @@
 <circle cx="380.90909090909093" cy="197.84" r="4" fill="#00b894" stroke="#fff" stroke-width="2">
 <title>lifesnaps, week 10: 33% (68 people)</title>
 </circle>
-<polygon points="70.0,108.30000000000001 104.54545454545455,122.16 139.0909090909091,120.17999999999998 173.63636363636363,132.94 208.1818181818182,127.22 242.72727272727272,135.58 277.27272727272725,127.66 311.8181818181818,122.6 346.3636363636364,121.72 346.3636363636364,217.64 311.8181818181818,160.0 277.27272727272725,157.57999999999998 242.72727272727272,170.78 208.1818181818182,154.5 173.63636363636363,168.36 139.0909090909091,165.28 104.54545454545455,158.01999999999998 70.0,130.3" fill="#f47230" opacity="0.12"/>
+<polygon points="70.0,97.29999999999998 104.54545454545455,106.32 139.0909090909091,123.03999999999999 173.63636363636363,97.95999999999998 208.1818181818182,104.78 242.72727272727272,106.53999999999999 242.72727272727272,119.73999999999998 208.1818181818182,116.88000000000002 173.63636363636363,108.96000000000001 139.0909090909091,134.92000000000002 104.54545454545455,111.16 70.0,99.94" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,98.62 104.54545454545455,108.74000000000001 139.0909090909091,128.54 173.63636363636363,103.46000000000001 208.1818181818182,110.28 242.72727272727272,113.14000000000001" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="98.62" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>openesm, week 1: 78% (5037 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="108.74000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>openesm, week 2: 73% (2727 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="128.54" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>openesm, week 3: 64% (740 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="103.46000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>openesm, week 4: 76% (237 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="110.28" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>openesm, week 5: 73% (234 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="113.14000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>openesm, week 6: 71% (143 people)</title>
+</circle>
+<polygon points="70.0,88.28 104.54545454545455,95.53999999999999 139.0909090909091,100.38 173.63636363636363,100.6 208.1818181818182,103.9 242.72727272727272,93.56 242.72727272727272,105.88 208.1818181818182,117.10000000000002 173.63636363636363,113.58000000000001 139.0909090909091,111.6 104.54545454545455,107.42000000000002 70.0,99.28" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,94.0 104.54545454545455,101.03999999999999 139.0909090909091,105.66 173.63636363636363,107.19999999999999 208.1818181818182,110.72 242.72727272727272,99.06" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="94.0" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>planning_studying, week 1: 80% (357 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="101.03999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>planning_studying, week 2: 77% (347 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="105.66" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>planning_studying, week 3: 75% (341 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="107.19999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>planning_studying, week 4: 74% (327 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="110.72" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>planning_studying, week 5: 72% (312 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="99.06" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>planning_studying, week 6: 78% (292 people)</title>
+</circle>
+<polygon points="70.0,51.97999999999999 104.54545454545455,61.880000000000024 139.0909090909091,55.94 173.63636363636363,67.6 208.1818181818182,61.880000000000024 242.72727272727272,79.47999999999999 277.27272727272725,95.1 311.8181818181818,91.35999999999999 346.3636363636364,65.61999999999998 380.90909090909093,77.5 415.45454545454544,83.44 450.0,75.52000000000001 450.0,118.64000000000001 415.45454545454544,132.5 380.90909090909093,118.64000000000001 346.3636363636364,106.97999999999999 311.8181818181818,132.5 277.27272727272725,148.12 242.72727272727272,120.61999999999998 208.1818181818182,116.88000000000002 173.63636363636363,105.0 139.0909090909091,87.4 104.54545454545455,87.4 70.0,71.56" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,59.900000000000006 104.54545454545455,75.52000000000001 139.0909090909091,69.57999999999998 173.63636363636363,83.44 208.1818181818182,87.4 242.72727272727272,99.06 277.27272727272725,122.6 311.8181818181818,110.94 346.3636363636364,85.42000000000002 380.90909090909093,95.1 415.45454545454544,106.97999999999999 450.0,97.07999999999998" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="59.900000000000006" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 1: 96% (16 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="75.52000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 2: 88% (16 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="69.57999999999998" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 3: 91% (16 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="83.44" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 4: 85% (16 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="87.4" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 5: 83% (16 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="99.06" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 6: 78% (16 people)</title>
+</circle>
+<circle cx="277.27272727272725" cy="122.6" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 7: 67% (16 people)</title>
+</circle>
+<circle cx="311.8181818181818" cy="110.94" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 8: 72% (16 people)</title>
+</circle>
+<circle cx="346.3636363636364" cy="85.42000000000002" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 9: 84% (16 people)</title>
+</circle>
+<circle cx="380.90909090909093" cy="95.1" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 10: 80% (16 people)</title>
+</circle>
+<circle cx="415.45454545454544" cy="106.97999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 11: 74% (16 people)</title>
+</circle>
+<circle cx="450.0" cy="97.07999999999998" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>pmdata, week 12: 79% (16 people)</title>
+</circle>
+<polygon points="70.0,68.47999999999999 104.54545454545455,69.35999999999999 139.0909090909091,68.47999999999999 173.63636363636363,70.68 208.1818181818182,73.53999999999999 242.72727272727272,69.35999999999999 277.27272727272725,75.07999999999998 311.8181818181818,78.16 346.3636363636364,76.4 380.90909090909093,76.18 415.45454545454544,74.41999999999999 450.0,78.6 450.0,94.66 415.45454545454544,90.04000000000002 380.90909090909093,93.56 346.3636363636364,91.14000000000001 311.8181818181818,94.66 277.27272727272725,91.35999999999999 242.72727272727272,79.25999999999999 208.1818181818182,82.56 173.63636363636363,79.25999999999999 139.0909090909091,75.74000000000001 104.54545454545455,77.28 70.0,75.74000000000001" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,72.22 104.54545454545455,73.1 139.0909090909091,72.44 173.63636363636363,74.85999999999999 208.1818181818182,77.72 242.72727272727272,73.97999999999999 277.27272727272725,83.0 311.8181818181818,85.86000000000001 346.3636363636364,83.88 380.90909090909093,84.32 415.45454545454544,81.24000000000001 450.0,86.30000000000001" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="72.22" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 1: 90% (789 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="73.1" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 2: 90% (771 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="72.44" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 3: 90% (763 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="74.85999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 4: 89% (760 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="77.72" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 5: 87% (754 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="73.97999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 6: 89% (612 people)</title>
+</circle>
+<circle cx="277.27272727272725" cy="83.0" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 7: 85% (318 people)</title>
+</circle>
+<circle cx="311.8181818181818" cy="85.86000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 8: 84% (303 people)</title>
+</circle>
+<circle cx="346.3636363636364" cy="83.88" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 9: 85% (303 people)</title>
+</circle>
+<circle cx="380.90909090909093" cy="84.32" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 10: 84% (303 people)</title>
+</circle>
+<circle cx="415.45454545454544" cy="81.24000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 11: 86% (303 people)</title>
+</circle>
+<circle cx="450.0" cy="86.30000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_diaries, week 12: 84% (303 people)</title>
+</circle>
+<polygon points="70.0,78.16 104.54545454545455,84.1 139.0909090909091,86.52000000000001 173.63636363636363,86.96000000000001 208.1818181818182,87.18 242.72727272727272,50.0 277.27272727272725,51.53999999999999 311.8181818181818,50.0 311.8181818181818,50.0 277.27272727272725,59.900000000000006 242.72727272727272,50.0 208.1818181818182,100.16 173.63636363636363,97.29999999999998 139.0909090909091,95.75999999999999 104.54545454545455,93.11999999999998 70.0,85.86000000000001" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,81.46000000000001 104.54545454545455,88.5 139.0909090909091,91.14000000000001 173.63636363636363,92.01999999999998 208.1818181818182,93.56 242.72727272727272,50.0 277.27272727272725,55.06 311.8181818181818,50.0" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="81.46000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_phone, week 1: 86% (251 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="88.5" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_phone, week 2: 82% (217 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="91.14000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_phone, week 3: 81% (208 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="92.01999999999998" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_phone, week 4: 81% (196 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="93.56" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_phone, week 5: 80% (189 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="50.0" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_phone, week 6: 100% (34 people)</title>
+</circle>
+<circle cx="277.27272727272725" cy="55.06" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_phone, week 7: 98% (40 people)</title>
+</circle>
+<circle cx="311.8181818181818" cy="50.0" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>procrastination_phone, week 8: 100% (17 people)</title>
+</circle>
+<polygon points="70.0,64.95999999999998 70.0,69.13999999999999" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,66.94" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="66.94" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>sam_smoking, week 1: 92% (717 people)</title>
+</circle>
+<polygon points="70.0,92.23999999999998 104.54545454545455,103.9 139.0909090909091,114.46000000000001 139.0909090909091,152.07999999999998 104.54545454545455,143.06 70.0,123.47999999999999" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,107.64000000000001 104.54545454545455,123.25999999999999 139.0909090909091,132.72" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="107.64000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>smartpa, week 1: 74% (52 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="123.25999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>smartpa, week 2: 67% (52 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="132.72" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>smartpa, week 3: 62% (52 people)</title>
+</circle>
+<polygon points="70.0,90.70000000000002 104.54545454545455,98.84 104.54545454545455,120.61999999999998 70.0,103.02000000000001" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,96.85999999999999 104.54545454545455,109.62" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="96.85999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>smoking_lapse_ema, week 1: 79% (38 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="109.62" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>smoking_lapse_ema, week 2: 73% (38 people)</title>
+</circle>
+<polygon points="70.0,118.64000000000001 104.54545454545455,123.69999999999999 139.0909090909091,130.52 173.63636363636363,143.5 208.1818181818182,134.04 242.72727272727272,138.66 277.27272727272725,138.66 311.8181818181818,140.86 346.3636363636364,164.84 380.90909090909093,175.18 415.45454545454544,185.3 415.45454545454544,252.18 380.90909090909093,195.42000000000002 346.3636363636364,176.5 311.8181818181818,154.06 277.27272727272725,152.3 242.72727272727272,152.07999999999998 208.1818181818182,146.57999999999998 173.63636363636363,154.94 139.0909090909091,141.96 104.54545454545455,134.92000000000002 70.0,128.54" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,123.47999999999999 104.54545454545455,128.98 139.0909090909091,135.8 173.63636363636363,149.44 208.1818181818182,139.76000000000002 242.72727272727272,145.26 277.27272727272725,145.26 311.8181818181818,147.45999999999998 346.3636363636364,170.34 380.90909090909093,184.86 415.45454545454544,222.26" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="123.47999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 1: 67% (949 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="128.98" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 2: 64% (827 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="135.8" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 3: 61% (813 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="149.44" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 4: 55% (808 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="139.76000000000002" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 5: 59% (801 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="145.26" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 6: 57% (795 people)</title>
+</circle>
+<circle cx="277.27272727272725" cy="145.26" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 7: 57% (788 people)</title>
+</circle>
+<circle cx="311.8181818181818" cy="147.45999999999998" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 8: 56% (780 people)</title>
+</circle>
+<circle cx="346.3636363636364" cy="170.34" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 9: 45% (773 people)</title>
+</circle>
+<circle cx="380.90909090909093" cy="184.86" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 10: 39% (264 people)</title>
+</circle>
+<circle cx="415.45454545454544" cy="222.26" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>staywell_mrt, week 11: 22% (25 people)</title>
+</circle>
+<polygon points="104.54545454545455,65.39999999999998 104.54545454545455,76.84" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="104.54545454545455,70.9" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="104.54545454545455" cy="70.9" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>steph_coach, week 2: 90% (117 people)</title>
+</circle>
+<polygon points="70.0,83.66 104.54545454545455,88.5 139.0909090909091,93.34 173.63636363636363,97.95999999999998 208.1818181818182,104.12 242.72727272727272,108.30000000000001 277.27272727272725,111.38 311.8181818181818,107.42000000000002 346.3636363636364,110.06 380.90909090909093,110.72 415.45454545454544,114.24000000000001 450.0,112.04000000000002 450.0,131.4 415.45454545454544,135.14000000000001 380.90909090909093,134.48 346.3636363636364,131.62 311.8181818181818,129.85999999999999 277.27272727272725,134.26 242.72727272727272,129.2 208.1818181818182,121.72 173.63636363636363,116.22 139.0909090909091,108.74000000000001 104.54545454545455,102.13999999999999 70.0,96.63999999999999" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,89.82000000000002 104.54545454545455,95.32 139.0909090909091,100.38 173.63636363636363,106.97999999999999 208.1818181818182,113.14000000000001 242.72727272727272,118.42000000000002 277.27272727272725,122.16 311.8181818181818,118.20000000000002 346.3636363636364,121.5 380.90909090909093,123.03999999999999 415.45454545454544,123.91999999999999 450.0,121.06" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="89.82000000000002" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 1: 82% (77 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="95.32" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 2: 79% (78 people)</title>
+</circle>
+<circle cx="139.0909090909091" cy="100.38" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 3: 77% (79 people)</title>
+</circle>
+<circle cx="173.63636363636363" cy="106.97999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 4: 74% (78 people)</title>
+</circle>
+<circle cx="208.1818181818182" cy="113.14000000000001" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 5: 71% (79 people)</title>
+</circle>
+<circle cx="242.72727272727272" cy="118.42000000000002" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 6: 69% (79 people)</title>
+</circle>
+<circle cx="277.27272727272725" cy="122.16" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 7: 67% (79 people)</title>
+</circle>
+<circle cx="311.8181818181818" cy="118.20000000000002" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 8: 69% (77 people)</title>
+</circle>
+<circle cx="346.3636363636364" cy="121.5" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 9: 68% (77 people)</title>
+</circle>
+<circle cx="380.90909090909093" cy="123.03999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 10: 67% (78 people)</title>
+</circle>
+<circle cx="415.45454545454544" cy="123.91999999999999" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 11: 66% (77 people)</title>
+</circle>
+<circle cx="450.0" cy="121.06" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>stress_r01, week 12: 68% (75 people)</title>
+</circle>
+<polygon points="70.0,107.86000000000001 104.54545454545455,123.25999999999999 139.0909090909091,120.17999999999998 173.63636363636363,132.94 208.1818181818182,126.56 242.72727272727272,135.36 277.27272727272725,125.9 311.8181818181818,123.25999999999999 346.3636363636364,126.56 346.3636363636364,215.0 311.8181818181818,156.04 277.27272727272725,154.72 242.72727272727272,170.34 208.1818181818182,153.39999999999998 173.63636363636363,169.68 139.0909090909091,165.28 104.54545454545455,158.24 70.0,131.18" fill="#f47230" opacity="0.12"/>
 <polyline points="70.0,119.95999999999998 104.54545454545455,140.20000000000002 139.0909090909091,141.74 173.63636363636363,151.2 208.1818181818182,141.96 242.72727272727272,152.51999999999998 277.27272727272725,140.64000000000001 311.8181818181818,139.98000000000002 346.3636363636364,160.0" fill="none" stroke="#f47230" stroke-width="2"/>
 <circle cx="70.0" cy="119.95999999999998" r="4" fill="#f47230" stroke="#fff" stroke-width="2">
 <title>uic, week 1: 68% (26 people)</title>
@@ -109,12 +448,52 @@
 <circle cx="346.3636363636364" cy="160.0" r="4" fill="#f47230" stroke="#fff" stroke-width="2">
 <title>uic, week 9: 50% (10 people)</title>
 </circle>
-<rect x="70" y="322" width="11" height="11" rx="3" fill="#257de0"/>
-<text x="88" y="332" class="lab">HeartSteps: app prompt (activity)</text>
-<rect x="70" y="340" width="11" height="11" rx="3" fill="#00b894"/>
-<text x="88" y="350" class="lab">LifeSnaps: daily check-in (activity)</text>
-<rect x="70" y="358" width="11" height="11" rx="3" fill="#f47230"/>
-<text x="88" y="368" class="lab">UIC: text from a coach (health coaching)</text>
+<polygon points="70.0,127.0 104.54545454545455,107.64000000000001 104.54545454545455,124.13999999999999 70.0,134.04" fill="#6a4ce2" opacity="0.12"/>
+<polyline points="70.0,130.52 104.54545454545455,116.44" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="70.0" cy="130.52" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>wealth_ema, week 1: 63% (626 people)</title>
+</circle>
+<circle cx="104.54545454545455" cy="116.44" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2">
+<title>wealth_ema, week 2: 70% (143 people)</title>
+</circle>
+<rect x="70" y="322" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="332" class="lab">college_goals</text>
+<rect x="70" y="340" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="350" class="lab">drink_less_mrt</text>
+<rect x="70" y="358" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="368" class="lab">habitwalk</text>
+<rect x="70" y="376" width="11" height="11" rx="3" fill="#257de0"/>
+<text x="88" y="386" class="lab">HeartSteps: app prompt (activity)</text>
+<rect x="70" y="394" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="404" class="lab">leichter_leben</text>
+<rect x="70" y="412" width="11" height="11" rx="3" fill="#00b894"/>
+<text x="88" y="422" class="lab">LifeSnaps: daily check-in (activity)</text>
+<rect x="70" y="430" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="440" class="lab">openesm</text>
+<rect x="70" y="448" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="458" class="lab">planning_studying</text>
+<rect x="70" y="466" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="476" class="lab">pmdata</text>
+<rect x="70" y="484" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="494" class="lab">procrastination_diaries</text>
+<rect x="70" y="502" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="512" class="lab">procrastination_phone</text>
+<rect x="70" y="520" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="530" class="lab">sam_smoking</text>
+<rect x="70" y="538" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="548" class="lab">smartpa</text>
+<rect x="70" y="556" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="566" class="lab">smoking_lapse_ema</text>
+<rect x="70" y="574" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="584" class="lab">staywell_mrt</text>
+<rect x="70" y="592" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="602" class="lab">steph_coach</text>
+<rect x="70" y="610" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="620" class="lab">stress_r01</text>
+<rect x="70" y="628" width="11" height="11" rx="3" fill="#f47230"/>
+<text x="88" y="638" class="lab">UIC: text from a coach (health coaching)</text>
+<rect x="70" y="646" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="88" y="656" class="lab">wealth_ema</text>
 <text x="490" y="24" class="h">What helpers do (share of turns)</text>
 <text x="632" y="61" text-anchor="end" class="lab">AnnoMI, high-quality MI</text>
 <text x="632" y="75" text-anchor="end" class="ax">counselling, coded by experts</text>
@@ -173,31 +552,141 @@
 <title>other: 28%</title>
 </rect>
 <text x="906.375" y="179" text-anchor="middle" class="in" fill="#191919">28</text>
-<text x="632" y="229" text-anchor="end" class="lab">UIC coach</text>
-<text x="632" y="243" text-anchor="end" class="ax">health coaching, coded by model</text>
-<rect x="640" y="218" width="97.82000000000001" height="26" rx="3" fill="#6a4ce2">
+<text x="632" y="229" text-anchor="end" class="lab">hlqc</text>
+<text x="632" y="243" text-anchor="end" class="ax">counselling, coded by experts</text>
+<rect x="640" y="218" width="63.41" height="26" rx="3" fill="#6a4ce2">
+<title>question: 21%</title>
+</rect>
+<text x="671.705" y="235" text-anchor="middle" class="in" fill="#fff">21</text>
+<rect x="705.41" y="218" width="65.27" height="26" rx="3" fill="#008a17">
+<title>reflection: 22%</title>
+</rect>
+<text x="738.045" y="235" text-anchor="middle" class="in" fill="#fff">22</text>
+<rect x="772.68" y="218" width="55.97" height="26" rx="3" fill="#ee7fac">
+<title>advice_or_information: 19%</title>
+</rect>
+<text x="800.665" y="235" text-anchor="middle" class="in" fill="#191919">19</text>
+<rect x="830.65" y="218" width="7.92" height="26" rx="3" fill="#f2a600">
+<title>affirmation: 3%</title>
+</rect>
+<rect x="840.5699999999999" y="218" width="107.42999999999999" height="26" rx="3" fill="#a8a8a8">
+<title>other: 35%</title>
+</rect>
+<text x="894.285" y="235" text-anchor="middle" class="in" fill="#191919">35</text>
+<text x="632" y="285" text-anchor="end" class="lab">kmi</text>
+<text x="632" y="299" text-anchor="end" class="ax">counselling, coded by synthetic</text>
+<rect x="640" y="274" width="108.67" height="26" rx="3" fill="#6a4ce2">
+<title>question: 36%</title>
+</rect>
+<text x="694.335" y="291" text-anchor="middle" class="in" fill="#fff">36</text>
+<rect x="750.67" y="274" width="138.12" height="26" rx="3" fill="#008a17">
+<title>reflection: 45%</title>
+</rect>
+<text x="819.73" y="291" text-anchor="middle" class="in" fill="#fff">45</text>
+<rect x="890.79" y="274" width="2.34" height="26" rx="3" fill="#ee7fac">
+<title>advice_or_information: 1%</title>
+</rect>
+<rect x="895.13" y="274" width="27.76" height="26" rx="3" fill="#f2a600">
+<title>affirmation: 10%</title>
+</rect>
+<text x="909.01" y="291" text-anchor="middle" class="in" fill="#191919">10</text>
+<rect x="924.89" y="274" width="23.11" height="26" rx="3" fill="#a8a8a8">
+<title>other: 8%</title>
+</rect>
+<text x="632" y="341" text-anchor="end" class="lab">mi_welivita</text>
+<text x="632" y="355" text-anchor="end" class="ax">counselling, coded by experts</text>
+<rect x="640" y="330" width="23.42" height="26" rx="3" fill="#6a4ce2">
+<title>question: 8%</title>
+</rect>
+<rect x="665.42" y="330" width="32.1" height="26" rx="3" fill="#008a17">
+<title>reflection: 11%</title>
+</rect>
+<text x="681.4699999999999" y="347" text-anchor="middle" class="in" fill="#fff">11</text>
+<rect x="699.52" y="330" width="157.34" height="26" rx="3" fill="#ee7fac">
+<title>advice_or_information: 51%</title>
+</rect>
+<text x="778.1899999999999" y="347" text-anchor="middle" class="in" fill="#191919">51</text>
+<rect x="858.86" y="330" width="38.300000000000004" height="26" rx="3" fill="#f2a600">
+<title>affirmation: 13%</title>
+</rect>
+<text x="878.01" y="347" text-anchor="middle" class="in" fill="#191919">13</text>
+<rect x="899.16" y="330" width="49.150000000000006" height="26" rx="3" fill="#a8a8a8">
+<title>other: 16%</title>
+</rect>
+<text x="923.735" y="347" text-anchor="middle" class="in" fill="#191919">16</text>
+<text x="632" y="397" text-anchor="end" class="lab">mibot</text>
+<text x="632" y="411" text-anchor="end" class="ax">smoking cessation, coded by model</text>
+<rect x="640" y="386" width="82.94000000000001" height="26" rx="3" fill="#6a4ce2">
+<title>question: 27%</title>
+</rect>
+<text x="681.47" y="403" text-anchor="middle" class="in" fill="#fff">27</text>
+<rect x="724.94" y="386" width="104.33000000000001" height="26" rx="3" fill="#008a17">
+<title>reflection: 34%</title>
+</rect>
+<text x="777.105" y="403" text-anchor="middle" class="in" fill="#fff">34</text>
+<rect x="831.2700000000001" y="386" width="4.510000000000001" height="26" rx="3" fill="#ee7fac">
+<title>advice_or_information: 2%</title>
+</rect>
+<rect x="837.7800000000001" y="386" width="110.22" height="26" rx="3" fill="#a8a8a8">
+<title>other: 36%</title>
+</rect>
+<text x="892.8900000000001" y="403" text-anchor="middle" class="in" fill="#191919">36</text>
+<text x="632" y="453" text-anchor="end" class="lab">midas</text>
+<text x="632" y="467" text-anchor="end" class="ax">counselling, coded by experts</text>
+<rect x="640" y="442" width="146.48999999999998" height="26" rx="3" fill="#6a4ce2">
+<title>question: 48%</title>
+</rect>
+<text x="713.245" y="459" text-anchor="middle" class="in" fill="#fff">48</text>
+<rect x="788.49" y="442" width="67.13" height="26" rx="3" fill="#008a17">
+<title>reflection: 22%</title>
+</rect>
+<text x="822.0550000000001" y="459" text-anchor="middle" class="in" fill="#fff">22</text>
+<rect x="857.62" y="442" width="90.07" height="26" rx="3" fill="#a8a8a8">
+<title>other: 30%</title>
+</rect>
+<text x="902.655" y="459" text-anchor="middle" class="in" fill="#191919">30</text>
+<text x="632" y="509" text-anchor="end" class="lab">persuasion_for_good</text>
+<text x="632" y="523" text-anchor="end" class="ax">charitable giving, coded by experts</text>
+<rect x="640" y="498" width="50.7" height="26" rx="3" fill="#6a4ce2">
+<title>question: 17%</title>
+</rect>
+<text x="665.35" y="515" text-anchor="middle" class="in" fill="#fff">17</text>
+<rect x="692.7" y="498" width="112.7" height="26" rx="3" fill="#ee7fac">
+<title>advice_or_information: 37%</title>
+</rect>
+<text x="749.0500000000001" y="515" text-anchor="middle" class="in" fill="#191919">37</text>
+<rect x="807.4000000000001" y="498" width="8.850000000000001" height="26" rx="3" fill="#f2a600">
+<title>affirmation: 4%</title>
+</rect>
+<rect x="818.2500000000001" y="498" width="129.75" height="26" rx="3" fill="#a8a8a8">
+<title>other: 42%</title>
+</rect>
+<text x="883.1250000000001" y="515" text-anchor="middle" class="in" fill="#191919">42</text>
+<text x="632" y="565" text-anchor="end" class="lab">UIC coach</text>
+<text x="632" y="579" text-anchor="end" class="ax">health coaching, coded by model</text>
+<rect x="640" y="554" width="97.82000000000001" height="26" rx="3" fill="#6a4ce2">
 <title>question: 32%</title>
 </rect>
-<text x="688.91" y="235" text-anchor="middle" class="in" fill="#fff">32</text>
-<rect x="739.82" y="218" width="159.20000000000002" height="26" rx="3" fill="#ee7fac">
+<text x="688.91" y="571" text-anchor="middle" class="in" fill="#fff">32</text>
+<rect x="739.82" y="554" width="159.20000000000002" height="26" rx="3" fill="#ee7fac">
 <title>advice_or_information: 52%</title>
 </rect>
-<text x="819.4200000000001" y="235" text-anchor="middle" class="in" fill="#191919">52</text>
-<rect x="901.0200000000001" y="218" width="19.39" height="26" rx="3" fill="#f2a600">
+<text x="819.4200000000001" y="571" text-anchor="middle" class="in" fill="#191919">52</text>
+<rect x="901.0200000000001" y="554" width="19.39" height="26" rx="3" fill="#f2a600">
 <title>affirmation: 7%</title>
 </rect>
-<rect x="922.4100000000001" y="218" width="25.59" height="26" rx="3" fill="#a8a8a8">
+<rect x="922.4100000000001" y="554" width="25.59" height="26" rx="3" fill="#a8a8a8">
 <title>other: 9%</title>
 </rect>
-<text x="935.205" y="235" text-anchor="middle" class="in" fill="#191919">9</text>
-<rect x="490" y="274" width="11" height="11" rx="3" fill="#6a4ce2"/>
-<text x="508" y="284" class="lab">question</text>
-<rect x="610" y="274" width="11" height="11" rx="3" fill="#008a17"/>
-<text x="628" y="284" class="lab">reflection</text>
-<rect x="730" y="274" width="11" height="11" rx="3" fill="#ee7fac"/>
-<text x="748" y="284" class="lab">advice or information</text>
-<rect x="490" y="292" width="11" height="11" rx="3" fill="#f2a600"/>
-<text x="508" y="302" class="lab">affirmation</text>
-<rect x="610" y="292" width="11" height="11" rx="3" fill="#a8a8a8"/>
-<text x="628" y="302" class="lab">other</text>
+<text x="935.205" y="571" text-anchor="middle" class="in" fill="#191919">9</text>
+<rect x="490" y="610" width="11" height="11" rx="3" fill="#6a4ce2"/>
+<text x="508" y="620" class="lab">question</text>
+<rect x="610" y="610" width="11" height="11" rx="3" fill="#008a17"/>
+<text x="628" y="620" class="lab">reflection</text>
+<rect x="730" y="610" width="11" height="11" rx="3" fill="#ee7fac"/>
+<text x="748" y="620" class="lab">advice or information</text>
+<rect x="490" y="628" width="11" height="11" rx="3" fill="#f2a600"/>
+<text x="508" y="638" class="lab">affirmation</text>
+<rect x="610" y="628" width="11" height="11" rx="3" fill="#a8a8a8"/>
+<text x="628" y="638" class="lab">other</text>
 </svg>

@@ -12,27 +12,31 @@ Intention-behavior data across domains, treated the way machine learning treats 
 | Tasks with baselines, in-domain and cross-domain | GLUE, WILDS, GLOBEM | [TASKS.md](TASKS.md) |
 | Signal-to-noise of each metric, and what predicts behavior | label-noise checks | [CARDS.md](CARDS.md) |
 | Cross-domain descriptives | | [CROSS.md](CROSS.md) |
+| The catalog: 49 datasets, 17 domains, about 687k people or conversations, 9.7M events | ImageNet / LOTSA card | [DATASETS.md](DATASETS.md) |
 
-## First results
+## First results (49 datasets, Dec 5, 2026)
 
-| Task | Best so far | Read |
+| Task | What we see | Read |
 |---|---|---|
-| T1 Will today's self-set goal be met? (LifeSnaps, 1,439 goals) | AUROC 0.71 (0.64-0.75), the person's own past rate | Models trained on 9 features do no better: past behavior is the signal |
-| T2 From week 1, will this person go quiet? | AUROC 0.89 (LifeSnaps), 0.74 (HeartSteps) from week-1 answering alone; 0.83 and 0.71 when trained only on other datasets | Transfers across domains when an app asks; nothing predicts it when a coach asks (UIC, 26 people) |
-| T3 What does a prompt change? (HeartSteps, randomized) | +16% steps in 30 min (+2% to +35%); +40% in weeks 1-3, -6% in weeks 4-6 | The effect wears off |
-| T4 What does a helper turn do? (expert-coded counselling) | Bag of words: kappa 0.62 in-domain, 0.38 trained on other domains; LLM panel 0.77; experts with each other 0.81 | The domain gap is large for simple models; LLMs approach the expert ceiling |
-| T5 Tomorrow's steps (LifeSnaps) | MASE 0.80 (7-day mean or ridge), vs 1.0 for "same as yesterday" | Behavior is noisy day to day |
+| T1 Will this intention be carried out? (13 datasets with intentions and measured behavior) | AUROC 0.58-0.93; the person's own past rate alone gets most of it (Columbia stress 0.70, study planning 0.80, procrastination diaries 0.77, OULAD 0.84). Trained only on other datasets: within 0.05 of the best in-domain model in 7 of 13 | Past behavior is the signal, and it transfers. Rated intention strength alone: 0.59-0.61 |
+| T2 From week 1, will this person go quiet? (14 datasets) | Week-1 answer rate alone: AUROC 0.86-0.97 in 9 of 14 (openESM, 2,659 people: 0.94). Trained on other datasets only: about the same | Transfers across domains whenever an app asks. Fails for a human coach's texts (UIC, 0.49) |
+| T3 What does a prompt change? (3 micro-randomized trials) | Drink Less: +9.0 points app opens (base 3.6%), +10.4 then +5.9. HeartSteps: +40% steps in weeks 1-3, -6% in 4-6 | Prompts work, and wear off |
+| T4 What does a helper turn do? (8 coded corpora) | Bag of words in-domain kappa 0.36-0.77; trained on other corpora 0.24-0.55; LLM panel 0.77; experts 0.81 | Big domain gap for simple models |
+| T5 Tomorrow's behavior (21 datasets) | Best MASE 0.78-0.98 in 19 of 21 vs "same as yesterday" (1.0); nothing beats it in 2 | Day-to-day behavior is mostly noise |
 
 | Metric | Reliability (signal share) | Read |
 |---|---|---|
-| Report rate | 0.94, 0.99, 0.78 in three datasets | A stable trait of the person |
-| Enactment rate (1 - intention-behavior gap) | 0.84; weeks 1-2 vs 3-4: 0.60 | Usable for groups |
-| Lapse recovery | 0.74, but early vs late -0.27 | Not stable over time; avoid as a person-level outcome |
-| Questionnaires (motivation, stage of change, conscientiousness, self-efficacy, affect) predicting enactment or reporting | rho up to 0.31, every 95% interval crosses 0 (33-53 people) | Past behavior predicts; questionnaires don't, at this size. More people needed |
+| Report rate (EMA compliance) | 0.78-0.99 in 16 datasets | A stable trait of the person |
+| Enactment rate (1 - intention-behavior gap) | 0.56-0.96 in 10 datasets; first vs second two weeks 0.43-0.75 | Usable for groups; drifts over time |
+| Rated intention vs doing it | Across people rho 0.28-0.33 (Columbia, study planning); within a person about 0 to 0.18 | Weaker than the textbook 0.5; strong intentions still fail 18-38% of the time |
+
+Full tables: [TASKS.md](TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](CROSS.md). All datasets: [DATASETS.md](DATASETS.md).
 
 ![Answering when asked, by week; what helpers do](cross.png)
 
-## The datasets
+## The first five datasets
+
+The other 44 come in through adapters (`scripts/adapters/`, one file each, contract in its README); see [DATASETS.md](DATASETS.md).
 
 | Dataset | What | Size | License | Data in this repo |
 |---|---|---|---|---|
@@ -67,7 +71,9 @@ Read with care: HeartSteps and LifeSnaps are walking, not chosen work behaviors;
 ./scripts/fetch.sh                      # raw files into raw/<dataset>/ (LifeSnaps is 615 MB zipped)
 python3 -I scripts/standardize.py       # -> data/<dataset>/*.jsonl
 python3 -I scripts/measures.py          # -> results.json (per dataset)
-python3 -I scripts/common.py            # -> data/<dataset>/events.jsonl (the one schema)
+python3 -I scripts/build.py --all        # adapters: fetch + build data/<dataset>/events.jsonl, datasets.json
+python3 -I scripts/common.py            # -> data/<dataset>/events.jsonl for the first five
+python3 -I scripts/catalog.py           # -> DATASETS.md
 python3 -I scripts/derive.py            # -> splits.json (by person, hash-based)
 uv run --with numpy --with scikit-learn python -I scripts/tasks.py   # -> TASKS.md, tasks.json
 python3 -I scripts/cards.py             # -> CARDS.md, cards.json
@@ -80,7 +86,7 @@ Standard library only, except tasks.py (numpy, scikit-learn) and render_png.py (
 
 ## Add a dataset
 
-Add its download to `fetch.sh`, a function to `standardize.py` for its native file, and a function to `common.py` that writes `events.jsonl` in the schema, and map its codes in `taxonomy.py`; tasks, cards and cross-domain analytics then include it with no change. `tests/test_format.py` checks the schema. Record the license in the table; commit the data only when the license allows redistribution.
+Write one file, `scripts/adapters/<name>.py`: META (source, citation, license, design), TAXONOMY (new behaviors, scales, act crosswalk), `fetch(raw)` and `build(raw)`. Contract: [scripts/adapters/README.md](scripts/adapters/README.md). Then `python3 -I scripts/build.py <name>`: it checks every row against the schema and vocabulary, and tasks, cards and cross-domain analytics include the dataset with no other change.
 
 ## Credit
 

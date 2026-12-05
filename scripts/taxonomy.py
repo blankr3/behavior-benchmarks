@@ -53,3 +53,21 @@ def all_constructs(): return {**CONSTRUCTS, **_adapter_terms('constructs')}
 def domain_of(ds):
     if ds in DOMAIN: return DOMAIN[ds]
     import importlib; return importlib.import_module('adapters.' + ds).META['domain']
+
+def cannot_code(ds):
+    """Acts a dataset's coding scheme cannot produce (central list, else the adapter's META['cannot_code'])."""
+    if ds in CANNOT_CODE: return set(CANNOT_CODE[ds])
+    import importlib
+    try: return set(importlib.import_module('adapters.' + ds).META.get('cannot_code', []))
+    except ModuleNotFoundError: return set()
+
+def all_crosswalks(): return {**CROSSWALK, **{k: v for k, v in _adapter_crosswalks().items()}}
+
+def _adapter_crosswalks():
+    import importlib, os
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'adapters'); out = {}
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.endswith('.py') and not f.startswith('_'):
+            cw = getattr(importlib.import_module('adapters.' + f[:-3]), 'TAXONOMY', {}).get('crosswalk', {})
+            if cw: out[f[:-3]] = cw
+    return out

@@ -4,7 +4,7 @@ CORE = {'dataset', 'domain', 'unit', 't', 'seq', 'kind'}
 REQUIRED = {'intention': {'behavior', 'target', 'unit_of_measure', 'horizon', 'set_by'},   # optional: strength, strength_range, cue, target_range
             'opportunity': {'available', 'planned'},
             'prompt': {'prompted', 'p_prompt'},                                             # optional: content, arm
-            'report': {'asked_by', 'answered', 'within'},                                   # optional: latency (hours), value, asked_index (running count), exposure_day (days of being asked)
+            'report': {'asked_by', 'answered', 'within'},                                   # optional: latency (hours), value, asked_index (running count), exposure_day (days of being asked), inferred (ask reconstructed from the protocol, not logged)
             'behavior': {'behavior', 'value', 'unit_of_measure', 'source', 'window'},       # optional: before
             'measure': {'construct', 'instrument', 'value'},                                # optional: range, before, when
             'turn': {'role', 'act', 'act_source', 'native', 'text'},
