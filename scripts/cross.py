@@ -10,6 +10,7 @@ Four questions asked the same way in every dataset that can answer them:
 import collections, json, math, os, random, statistics as st, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ACTS
+import derive as dv
 from measures import spearman, boot, r3
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); D = os.path.join(R, 'data')
 rnd = random.Random(0)
@@ -29,7 +30,8 @@ def events():
 def answering(E, weeks=12):
     out = {}
     for ds, ev in E.items():
-        asks = [dict(e, day=e['exposure_day']) for e in ev if e['kind'] == 'ask' and e.get('exposure_day') is not None]
+        asks = dv.asks(ev)
+        reps = [e for e in ev if e['kind'] == 'report']
         if not asks: continue
         by = collections.defaultdict(list)
         for e in asks: by[e['unit']].append(e)
@@ -53,7 +55,7 @@ def answering(E, weeks=12):
         pairs = list(zip(w1, later))
         early = spearman(w1, later) if len(w1) > 5 else None
         low = [l for f, l in pairs if f < 0.5]; high = [l for f, l in pairs if f >= 0.5]
-        out[ds] = {'domain': ev[0]['domain'], 'asked_by': asks[0]['asked_by'], 'answer_window': asks[0]['within'], 'people': len(units), 'asks': len(asks),
+        out[ds] = {'domain': ev[0]['domain'], 'asked_by': reps[0]['asked_by'], 'answer_window': reps[0]['within'], 'people': len(units), 'asks': len(asks),
                    'answered': r3(rate(units)), 'answered_95': boot(units, rate, 400), 'by_week': wk,
                    'week1_to_week4': r3(wk[4]['rate'] / wk[1]['rate']) if 1 in wk and 4 in wk else None,
                    'split_half_rho': r3(rho),
@@ -68,7 +70,7 @@ def acts(E):
         t = [e for e in ev if e['kind'] == 'turn' and e['role'] == 'helper' and e['act']]
         if not t: continue
         if ds == 'annomi':
-            q = {e['unit']: e['value'] for e in ev if e['kind'] == 'outcome' and e['name'] == 'mi_quality_high'}
+            q = {e['unit']: e['value'] for e in ev if e['kind'] == 'outcome' and e['name'] == 'mi_quality_high'}  # noqa
             groups['annomi, high-quality MI'] = [e for e in t if q.get(e['unit']) == 1]
             groups['annomi, low-quality MI'] = [e for e in t if q.get(e['unit']) == 0]
         else: groups[ds] = t
@@ -85,10 +87,10 @@ def acts(E):
 def listening(E):
     """Per conversation: share of helper turns that are questions or reflections, against the dataset's outcome."""
     out = {}
-    for ds, name, good in (('annomi', 'mi_quality_high', lambda e: e['value']), ('esconv', 'distress_1_to_5', lambda e: e['before'] - e['value'])):
+    for ds, name, good in (('annomi', 'mi_quality_high', lambda e: e['value']), ('esconv', 'distress', lambda e: e['before'] - e['value'])):
         ev = E.get(ds)
         if not ev: continue
-        oc = {e['unit']: good(e) for e in ev if e['kind'] == 'outcome' and e['name'] == name}
+        oc = {e['unit']: good(e) for e in ev if (e['kind'] == 'outcome' and e.get('name') == name) or (e['kind'] == 'measure' and e.get('construct') == name)}
         by = collections.defaultdict(list)
         for e in ev:
             if e['kind'] == 'turn' and e['role'] == 'helper' and e['act']: by[e['unit']].append(e['act'])
@@ -148,7 +150,9 @@ def md(res):
           '- "Answered" means different things: a thumbs up or down before the next prompt (HeartSteps), a reply within 24 hours (UIC), any check-in that day (LifeSnaps). Compare shapes over time more than levels.',
           '- Helper acts come from experts (AnnoMI), the helpers themselves (ESConv) and a model (UIC). The map from each dataset\'s codes to the five shared acts is `CROSSWALK` in `scripts/common.py`. AnnoMI has no affirmation code: its affirmations sit in "other".',
           '- LifeSnaps ran its daily surveys in two rounds with a pause of about three months; only days when the survey was running count as asks.',
-          '- AnnoMI is staged demonstrations, chosen to contrast good and poor practice; ESConv is observational. Neither shows cause.']
+          '- AnnoMI is staged demonstrations, chosen to contrast good and poor practice; ESConv is observational. Neither shows cause.',
+          '- The AnnoMI listening result is partly circular: experts rate MI quality largely by reflections and absence of unasked advice. It shows the scheme is consistent, not that listening works.',
+          '- UIC\'s labels come from a model whose scheme has no reflection label, so its 0% reflection is guaranteed, not a finding (`CANNOT_CODE` in `taxonomy.py`).']
     return '\n'.join(L) + '\n'
 
 if __name__ == '__main__':

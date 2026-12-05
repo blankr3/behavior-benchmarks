@@ -1,49 +1,36 @@
 # Behavior benchmarks
 
-Behavioral data across domains, in one format: five public datasets from physical activity, health coaching, counselling and emotional support, read the same way, so one analysis runs on all of them. Built for testing a coaching or prompting system's **metrics and AI judges before it has users of its own**. Built for Carter Implement and the [System Design Copilot](https://github.com/blankr3/system-design-copilot).
+Intention-behavior data across domains, treated the way machine learning treats images and text: **one schema, one vocabulary, fixed person-wise splits, defined tasks with baselines, and a measured signal-to-noise for every metric.** Five public datasets so far: physical activity, health coaching, counselling, emotional support. How and why: [DESIGN.md](DESIGN.md).
 
-Each dataset answers a question such a system has to settle before launch:
+## What is here
 
-| Question | Dataset |
-|---|---|
-| How often can people be prompted, how many prompts get answered, and does a prompt change what they do (and for how long)? | HeartSteps V1 |
-| Do people meet the goals they set for themselves each day, and do they keep reporting? | LifeSnaps |
-| Do people keep answering a coach by text over weeks? | UIC health-coaching SMS |
-| Does an AI judge code helping talk the way experts do? | AnnoMI |
-| Which support strategies go with people feeling better? | ESConv |
+| Layer | ML counterpart | File |
+|---|---|---|
+| One schema: intention, opportunity, prompt, report, behavior, measure, turn, outcome | COCO, LOTSA | `data/<dataset>/events.jsonl`, built by `scripts/common.py` |
+| One vocabulary for behaviors, scales and helper acts | MSeg taxonomy | `scripts/taxonomy.py` |
+| Fixed splits by person (hash-based) | subject-wise splits | `splits.json` |
+| Tasks with baselines, in-domain and cross-domain | GLUE, WILDS, GLOBEM | [TASKS.md](TASKS.md) |
+| Signal-to-noise of each metric, and what predicts behavior | label-noise checks | [CARDS.md](CARDS.md) |
+| Cross-domain descriptives | | [CROSS.md](CROSS.md) |
 
-## One format
+## First results
 
-Every dataset becomes `data/<dataset>/events.jsonl` (`scripts/common.py`). Every row has the same core: `dataset`, `domain`, `unit` (the person, or the conversation where people are unknown), `day` (days since the unit's first event), `seq`, and `kind`:
+| Task | Best so far | Read |
+|---|---|---|
+| T1 Will today's self-set goal be met? (LifeSnaps, 1,439 goals) | AUROC 0.71 (0.64-0.75), the person's own past rate | Models trained on 9 features do no better: past behavior is the signal |
+| T2 From week 1, will this person go quiet? | AUROC 0.89 (LifeSnaps), 0.74 (HeartSteps) from week-1 answering alone; 0.83 and 0.71 when trained only on other datasets | Transfers across domains when an app asks; nothing predicts it when a coach asks (UIC, 26 people) |
+| T3 What does a prompt change? (HeartSteps, randomized) | +16% steps in 30 min (+2% to +35%); +40% in weeks 1-3, -6% in weeks 4-6 | The effect wears off |
+| T4 What does a helper turn do? (expert-coded counselling) | Bag of words: kappa 0.62 in-domain, 0.38 trained on other domains; LLM panel 0.77; experts with each other 0.81 | The domain gap is large for simple models; LLMs approach the expert ceiling |
+| T5 Tomorrow's steps (LifeSnaps) | MASE 0.80 (7-day mean or ridge), vs 1.0 for "same as yesterday" | Behavior is noisy day to day |
 
-| kind | What | Fields | Datasets |
-|---|---|---|---|
-| `ask` | the person was asked to respond: an app prompt, a coach's text, a daily check-in | `asked_by` (app or person), `answered`, `within`, `exposure_day` (days of being asked, so study pauses don't count as time) | HeartSteps, LifeSnaps, UIC |
-| `goal` | a goal the person set for the day | `goal_met`, `goal`, `measured` | LifeSnaps |
-| `outcome` | a measured result | `name`, `value`, `before` | all five |
-| `turn` | a turn in a helping conversation | `role` (helper or client), `act` (shared code), `act_source` (experts, crowd or model), `native` (the dataset's own code), `text` | AnnoMI, ESConv, UIC |
+| Metric | Reliability (signal share) | Read |
+|---|---|---|
+| Report rate | 0.94, 0.99, 0.78 in three datasets | A stable trait of the person |
+| Enactment rate (1 - intention-behavior gap) | 0.84; weeks 1-2 vs 3-4: 0.60 | Usable for groups |
+| Lapse recovery | 0.74, but early vs late -0.27 | Not stable over time; avoid as a person-level outcome |
+| Questionnaires (motivation, stage of change, conscientiousness, self-efficacy, affect) predicting enactment or reporting | rho up to 0.31, every 95% interval crosses 0 (33-53 people) | Past behavior predicts; questionnaires don't, at this size. More people needed |
 
-Helper turns map to five shared acts: question, reflection, advice or information, affirmation, other. The map (`CROSSWALK` in `scripts/common.py`) is the place to argue with.
-
-Each dataset also keeps a richer native file (`decision_points.jsonl`, `days.jsonl`, `turns.jsonl`) for questions only it can answer.
-
-## Cross-domain analytics
-
-`python3 -I scripts/cross.py` reads only `events.jsonl` and writes [CROSS.md](CROSS.md), `cross.json` and the chart below.
-
-![Answering when asked, by week, in three datasets; what helpers do, in four sources](cross.png)
-
-With hover details on a desktop browser: [cross.svg](cross.svg).
-
-| Finding, across domains | Number |
-|---|---|
-| About half of asks get an answer, whoever asks | 52% app prompts (HeartSteps), 47% daily check-ins (LifeSnaps), 59% a coach's texts (UIC) |
-| Answering fades slowly, not off a cliff | Week 4 vs week 1: 0.86, 1.04, 0.79 |
-| Answering is a stable trait of the person | Split-half reliability 0.94, 0.99, 0.78 |
-| When an app asks, week 1 predicts the next three weeks | rho 0.63 (HeartSteps), 0.71 (LifeSnaps). People under half in week 1 answered 32% and 25% later, against 57% and 84% |
-| When a coach asks, it may not | rho 0.10 (−0.31 to 0.58), UIC; only 26 people and one under half in week 1, so a lead to test, not a result |
-| Good counselling listens more and advises less | High- vs low-quality MI: reflections 28% vs 7% of turns, advice 11% vs 33% (AnnoMI, expert-coded) |
-| But the mix barely moves how people feel after a support chat | Questions and reflections vs drop in distress: rho 0.03 (−0.03 to 0.09), 1,150 chats (ESConv) |
+![Answering when asked, by week; what helpers do](cross.png)
 
 ## The datasets
 
@@ -55,7 +42,7 @@ With hover details on a desktop browser: [cross.svg](cross.svg).
 | **AnnoMI** ([source](https://github.com/uccollab/AnnoMI); Wu et al. 2022, 2023) | Demonstrations of high- and low-quality motivational interviewing, expert-coded turn by turn; 7 coded by 10 experts each | 133 conversations, 9,699 turns | Public domain per the paper; no license file | No: fetch |
 | **ESConv** ([source](https://github.com/thu-coai/Emotional-Support-Conversation); Liu et al. 2021, ACL) | Emotional-support chats; the helper marks each turn's strategy; the seeker rates distress before and after | 1,300 conversations, 38,365 turns | CC BY-NC 4.0 | No: fetch (research use) |
 
-## What the data says (Dec 5, 2026)
+## Per-dataset descriptives (Dec 5, 2026)
 
 95% intervals by resampling people or conversations. `python3 -I scripts/measures.py` writes these to `results.json`.
 
@@ -80,17 +67,20 @@ Read with care: HeartSteps and LifeSnaps are walking, not chosen work behaviors;
 ./scripts/fetch.sh                      # raw files into raw/<dataset>/ (LifeSnaps is 615 MB zipped)
 python3 -I scripts/standardize.py       # -> data/<dataset>/*.jsonl
 python3 -I scripts/measures.py          # -> results.json (per dataset)
-python3 -I scripts/common.py            # -> data/<dataset>/events.jsonl (the one format)
+python3 -I scripts/common.py            # -> data/<dataset>/events.jsonl (the one schema)
+python3 -I scripts/derive.py            # -> splits.json (by person, hash-based)
+uv run --with numpy --with scikit-learn python -I scripts/tasks.py   # -> TASKS.md, tasks.json
+python3 -I scripts/cards.py             # -> CARDS.md, cards.json
 python3 -I scripts/cross.py             # -> CROSS.md, cross.json, cross.svg (across datasets)
 uv run --with playwright python scripts/render_png.py   # -> cross.png, the chart as a picture for phones
 python3 -I tests/test_format.py         # every events.jsonl keeps to the format
 ```
 
-Standard library only. Run Python with `-I` on downloaded data, so files in the data folders can't shadow modules.
+Standard library only, except tasks.py (numpy, scikit-learn) and render_png.py (Playwright). Run Python with `-I` on downloaded data, so files in the data folders can't shadow modules.
 
 ## Add a dataset
 
-Add its download to `fetch.sh`, a function to `standardize.py` for its native file, and a function to `common.py` that writes `events.jsonl`; `cross.py` then includes it with no change. Map any helper codes in `CROSSWALK`. Record the license in the table; commit the data only when the license allows redistribution.
+Add its download to `fetch.sh`, a function to `standardize.py` for its native file, and a function to `common.py` that writes `events.jsonl` in the schema, and map its codes in `taxonomy.py`; tasks, cards and cross-domain analytics then include it with no change. `tests/test_format.py` checks the schema. Record the license in the table; commit the data only when the license allows redistribution.
 
 ## Credit
 

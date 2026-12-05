@@ -1,0 +1,325 @@
+{
+ "cards": [
+  {
+   "metric": "report rate",
+   "definition": "answered asks / asks (EMA compliance)",
+   "dataset": "heartsteps",
+   "people": 37,
+   "mean": 0.508,
+   "sd": 0.193,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.935,
+   "people_in_reliability": 37,
+   "test_retest": 0.66,
+   "people_in_retest": 37
+  },
+  {
+   "metric": "retention",
+   "definition": "any answer on days 21-29 of being asked",
+   "dataset": "heartsteps",
+   "people": 37,
+   "mean": 1.0,
+   "sd": null,
+   "floor": null,
+   "ceiling": null,
+   "reliability": null,
+   "people_in_reliability": 0,
+   "test_retest": null,
+   "people_in_retest": 0
+  },
+  {
+   "metric": "prompt burden",
+   "definition": "prompts or helper messages per day",
+   "dataset": "heartsteps",
+   "people": 37,
+   "mean": 2.366,
+   "sd": 0.309,
+   "floor": null,
+   "ceiling": null,
+   "reliability": 0.594,
+   "people_in_reliability": 37,
+   "test_retest": 0.233,
+   "people_in_retest": 37
+  },
+  {
+   "metric": "report rate",
+   "definition": "answered asks / asks (EMA compliance)",
+   "dataset": "lifesnaps",
+   "people": 71,
+   "mean": 0.484,
+   "sd": 0.378,
+   "floor": 0.113,
+   "ceiling": 0.028,
+   "reliability": 0.99,
+   "people_in_reliability": 71,
+   "test_retest": 0.805,
+   "people_in_retest": 71
+  },
+  {
+   "metric": "retention",
+   "definition": "any answer on days 21-29 of being asked",
+   "dataset": "lifesnaps",
+   "people": 71,
+   "mean": 0.648,
+   "sd": null,
+   "floor": null,
+   "ceiling": null,
+   "reliability": null,
+   "people_in_reliability": 0,
+   "test_retest": null,
+   "people_in_retest": 0
+  },
+  {
+   "metric": "enactment rate",
+   "definition": "intentions met by the measured behavior / intentions (1 - intention-behavior gap)",
+   "dataset": "lifesnaps",
+   "people": 41,
+   "mean": 0.755,
+   "sd": 0.207,
+   "floor": 0.0,
+   "ceiling": 0.146,
+   "reliability": 0.842,
+   "people_in_reliability": 40,
+   "test_retest": 0.597,
+   "people_in_retest": 23
+  },
+  {
+   "metric": "lapse recovery",
+   "definition": "lapses followed by an enacted intention within the next 2 intentions / lapses",
+   "dataset": "lifesnaps",
+   "people": 28,
+   "mean": 0.876,
+   "sd": 0.171,
+   "floor": 0.0,
+   "ceiling": 0.5,
+   "reliability": 0.742,
+   "people_in_reliability": 24,
+   "test_retest": -0.269,
+   "people_in_retest": 11
+  },
+  {
+   "metric": "report rate",
+   "definition": "answered asks / asks (EMA compliance)",
+   "dataset": "uic",
+   "people": 26,
+   "mean": 0.603,
+   "sd": 0.128,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.78,
+   "people_in_reliability": 26,
+   "test_retest": 0.631,
+   "people_in_retest": 25
+  },
+  {
+   "metric": "retention",
+   "definition": "any answer on days 21-29 of being asked",
+   "dataset": "uic",
+   "people": 26,
+   "mean": 1.0,
+   "sd": null,
+   "floor": null,
+   "ceiling": null,
+   "reliability": null,
+   "people_in_reliability": 0,
+   "test_retest": null,
+   "people_in_retest": 0
+  },
+  {
+   "metric": "reply latency",
+   "definition": "median hours to reply",
+   "dataset": "uic",
+   "people": 26,
+   "mean": 0.137,
+   "sd": 0.141,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.615,
+   "people_in_reliability": 26,
+   "test_retest": 0.341,
+   "people_in_retest": 23
+  },
+  {
+   "metric": "prompt burden",
+   "definition": "prompts or helper messages per day",
+   "dataset": "uic",
+   "people": 26,
+   "mean": 1.527,
+   "sd": 0.541,
+   "floor": null,
+   "ceiling": null,
+   "reliability": 0.707,
+   "people_in_reliability": 26,
+   "test_retest": 0.542,
+   "people_in_retest": 26
+  }
+ ],
+ "predictors": [
+  {
+   "dataset": "heartsteps",
+   "predictor": "activity_level",
+   "target": "report rate",
+   "people": 37,
+   "rho": -0.126,
+   "ci95": [
+    -0.489,
+    0.219
+   ]
+  },
+  {
+   "dataset": "heartsteps",
+   "predictor": "conscientiousness",
+   "target": "report rate",
+   "people": 37,
+   "rho": 0.091,
+   "ci95": [
+    -0.232,
+    0.437
+   ]
+  },
+  {
+   "dataset": "heartsteps",
+   "predictor": "self_efficacy",
+   "target": "report rate",
+   "people": 37,
+   "rho": -0.206,
+   "ci95": [
+    -0.523,
+    0.166
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "anxiety",
+   "target": "enactment rate",
+   "people": 35,
+   "rho": -0.18,
+   "ci95": [
+    -0.457,
+    0.178
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "anxiety",
+   "target": "report rate",
+   "people": 53,
+   "rho": -0.273,
+   "ci95": [
+    -0.538,
+    0.005
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "conscientiousness",
+   "target": "enactment rate",
+   "people": 34,
+   "rho": 0.306,
+   "ci95": [
+    -0.039,
+    0.637
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "conscientiousness",
+   "target": "report rate",
+   "people": 50,
+   "rho": 0.17,
+   "ci95": [
+    -0.116,
+    0.45
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "motivation_autonomy",
+   "target": "enactment rate",
+   "people": 34,
+   "rho": 0.257,
+   "ci95": [
+    -0.104,
+    0.582
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "motivation_autonomy",
+   "target": "report rate",
+   "people": 52,
+   "rho": -0.016,
+   "ci95": [
+    -0.298,
+    0.274
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "negative_affect",
+   "target": "enactment rate",
+   "people": 33,
+   "rho": 0.017,
+   "ci95": [
+    -0.309,
+    0.377
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "negative_affect",
+   "target": "report rate",
+   "people": 51,
+   "rho": 0.032,
+   "ci95": [
+    -0.283,
+    0.306
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "positive_affect",
+   "target": "enactment rate",
+   "people": 33,
+   "rho": -0.0,
+   "ci95": [
+    -0.39,
+    0.365
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "positive_affect",
+   "target": "report rate",
+   "people": 51,
+   "rho": -0.144,
+   "ci95": [
+    -0.411,
+    0.098
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "stage_of_change",
+   "target": "enactment rate",
+   "people": 35,
+   "rho": 0.284,
+   "ci95": [
+    -0.039,
+    0.577
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "predictor": "stage_of_change",
+   "target": "report rate",
+   "people": 53,
+   "rho": -0.069,
+   "ci95": [
+    -0.372,
+    0.224
+   ]
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+"""Tasks T1-T5 with baselines (DESIGN.md). Needs numpy and scikit-learn:
+uv run --with numpy --with scikit-learn python -I scripts/tasks.py  -> tasks.json, TASKS.md
+
+Evaluation: 5-fold cross-validation grouped by person (fold = hash of the person id), so every person is tested once by a
+model that never saw them; 95% intervals by resampling people. Cross-domain: train on other datasets, test on all of this one.
+"""
+import collections, hashlib, json, math, os, sys
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss, f1_score, cohen_kappa_score
+from sklearn.feature_extraction.text import TfidfVectorizer
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import derive as dv
+from taxonomy import ACTS, CANNOT_CODE
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+rng = np.random.default_rng(0)
+fold = lambda u: int(hashlib.sha256(u.encode()).hexdigest()[:8], 16) % 5
+r3 = lambda x: None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), 3)
+
+def boot_people(units, y, s, f, B=1000):
+    """95% interval for metric f(y, s), resampling people."""
+    g = collections.defaultdict(list)
+    for i, u in enumerate(units): g[u].append(i)
+    keys = list(g); v = []
+    for _ in range(B):
+        idx = [i for k in rng.choice(keys, len(keys)) for i in g[k]]
+        yy, ss = y[idx], s[idx]
+        if len(set(yy)) > 1: v.append(f(yy, ss))
+    return [r3(np.percentile(v, 2.5)), r3(np.percentile(v, 97.5))] if v else None
+
+def score_bin(units, y, s):
+    return {'auroc': r3(roc_auc_score(y, s)), 'auroc_95': boot_people(units, y, s, roc_auc_score),
+            'auprc': r3(average_precision_score(y, s)), 'positives': r3(y.mean()), 'brier': r3(brier_score_loss(y, np.clip(s, 0, 1))) if s.min() >= 0 and s.max() <= 1 else None}
+
+def cv(units, X, y, make):
+    """Grouped 5-fold: out-of-fold scores for every row."""
+    f = np.array([fold(u) for u in units]); s = np.zeros(len(y))
+    for k in range(5):
+        tr, te = f != k, f == k
+        if te.sum() == 0: continue
+        if len(set(y[tr])) < 2: s[te] = y[tr].mean(); continue
+        m = make().fit(X[tr], y[tr]); s[te] = m.predict_proba(X[te])[:, 1]
+    return s
+
+LR = lambda: LogisticRegression(max_iter=1000)
+GB = lambda: HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=15)
+
+# ---------- T1 enactment: will today's self-set intention be carried out? ----------
+def t1(E):
+    out = {}
+    for ds, ev in E.items():
+        rows = dv.enactments(ev)
+        if len(rows) < 100: continue
+        beh = collections.defaultdict(dict)
+        for e in ev:
+            if e['kind'] == 'behavior' and e['t'] is not None: beh[e['unit']][int(e['t'])] = e['value']
+        U, X, y, persist = [], [], [], []
+        hist = collections.defaultdict(list)
+        for r in rows:
+            h = hist[r['unit']]; b = beh[r['unit']]
+            prev = [b.get(r['t'] - k) for k in range(1, 8)]; prev = [v for v in prev if v is not None]
+            past = np.mean([x['enacted'] for x in h]) if h else np.nan
+            X.append([past if h else 0.5, float(bool(h)), float(h[-1]['enacted']) if h else 0.5, len(h), math.log(r['target']),
+                      (np.mean(prev) / r['target']) if prev else 1.0, float(bool(prev)), r['t'] % 7, r['t']])
+            persist.append(past if h else np.nan); U.append(r['unit']); y.append(int(r['enacted'])); h.append(r)
+        X, y, persist = np.array(X), np.array(y), np.array(persist)
+        persist = np.where(np.isnan(persist), y.mean(), persist)  # no history yet: the overall rate (fit on all, a tiny leak noted below)
+        out[ds] = {'intentions': len(y), 'people': len(set(U)), 'enacted': r3(y.mean()),
+                   'baselines': {'base_rate': {'auroc': 0.5}, "person's own past rate": score_bin(U, y, persist),
+                                 'logistic regression': score_bin(U, y, cv(U, X, y, LR)), 'gradient boosting': score_bin(U, y, cv(U, X, y, GB))},
+                   'features': ['past enactment rate', 'has history', 'yesterday enacted', 'intentions so far', 'log target',
+                                'last-7-day steps / target', 'has steps history', 'weekday', 'day']}
+    return out
+
+# ---------- T2 disengagement: from week 1, will this person answer under half in weeks 2-4? ----------
+def week_features(E):
+    P = {}
+    for ds, ev in E.items():
+        g = dv.by_unit(dv.asks(ev))
+        for u, a in g.items():
+            w1 = [x for x in a if x['day'] < 7]; later = [x for x in a if 7 <= x['day'] < 28]
+            if len(w1) < 3 or len(later) < 5: continue
+            r1 = np.mean([x['answered'] for x in w1]); first3 = [x['answered'] for x in w1 if x['day'] < 3]
+            last = max([x['day'] for x in w1 if x['answered']], default=-1)
+            P[u] = (ds, [r1, np.mean(first3) if first3 else r1, last / 6, len(w1)], int(np.mean([x['answered'] for x in later]) < 0.5))
+    return P
+
+def t2(E):
+    P = week_features(E); out = {}
+    dss = sorted({v[0] for v in P.values()})
+    for ds in dss:
+        U = [u for u in P if P[u][0] == ds]; X = np.array([P[u][1] for u in U]); y = np.array([P[u][2] for u in U])
+        if len(set(y)) < 2: continue
+        row = {'people': len(U), 'quiet_later': r3(y.mean()), 'week-1 answer rate (no training)': score_bin(U, y, 1 - X[:, 0]),
+               'logistic regression, in-domain': score_bin(U, y, cv(U, X, y, LR))}
+        o = [u for u in P if P[u][0] != ds]; Xo = np.array([P[u][1] for u in o]); yo = np.array([P[u][2] for u in o])
+        if len(set(yo)) > 1:
+            m = LR().fit(Xo, yo); row['logistic regression, trained on the other datasets'] = score_bin(U, y, m.predict_proba(X)[:, 1])
+        out[ds] = row
+    return out
+
+# ---------- T3 prompt effect (micro-randomized data only) ----------
+def t3(E):
+    out = {}
+    for ds, ev in E.items():
+        pr = {(e['unit'], e['seq']): e for e in ev if e['kind'] == 'prompt'}
+        rows = [(e, pr[(e['unit'], e['seq'])]) for e in ev if e['kind'] == 'behavior' and (e['unit'], e['seq']) in pr and e.get('before') is not None]
+        if len(rows) < 200: continue
+        units = [e['unit'] for e, _ in rows]
+        y = np.log(np.array([e['value'] for e, _ in rows]) + .5); pre = np.log(np.array([e['before'] for e, _ in rows]) + .5)
+        a = np.array([p['prompted'] for _, p in rows], float); pp = np.array([p['p_prompt'] for _, p in rows]); wk = np.array([int(e['t']) // 7 + 1 for e, _ in rows])
+        def eff(idx):
+            X = np.column_stack([np.ones(len(idx)), pre[idx], a[idx] - pp[idx]]); return float(np.linalg.lstsq(X, y[idx], rcond=None)[0][2])
+        g = collections.defaultdict(list)
+        for i, u in enumerate(units): g[u].append(i)
+        def ci(sel):
+            keys = [k for k in g if any(sel[i] for i in g[k])]; v = []
+            for _ in range(500):
+                idx = [i for k in rng.choice(keys, len(keys)) for i in g[k] if sel[i]]
+                v.append(eff(np.array(idx)))
+            return [r3(math.exp(np.percentile(v, 2.5)) - 1), r3(math.exp(np.percentile(v, 97.5)) - 1)]
+        allx = np.ones(len(y), bool); early = wk <= 3; late = (wk >= 4) & (wk <= 6)
+        out[ds] = {'decision_points': len(y), 'effect_ratio_minus_1': r3(math.exp(eff(np.where(allx)[0])) - 1), 'ci95': ci(allx),
+                   'weeks_1_3': r3(math.exp(eff(np.where(early)[0])) - 1), 'weeks_1_3_ci95': ci(early),
+                   'weeks_4_6': r3(math.exp(eff(np.where(late)[0])) - 1), 'weeks_4_6_ci95': ci(late),
+                   'estimator': 'centered least squares on log behavior, controlling for the window before (Boruvka et al. 2018)'}
+    return out
+
+# ---------- T4 helper acts: what does this helper turn do? ----------
+def t4(E):
+    data = {}
+    for ds, ev in E.items():
+        t = [e for e in ev if e['kind'] == 'turn' and e['role'] == 'helper' and e['act']]
+        if t: data[ds] = t
+    out = {}
+    def fit(tr):
+        v = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True); X = v.fit_transform([e['text'] for e in tr])
+        return v, LogisticRegression(max_iter=2000, C=4).fit(X, [e['act'] for e in tr])
+    for ds, t in data.items():
+        can = [a for a in ACTS if a not in CANNOT_CODE.get(ds, set())]
+        fix = lambda p: [x if x in can else 'other' for x in p]  # an act this scheme cannot code counts as its 'other'
+        tr = [e for e in t if dv.split_of(e['unit']) != 'test']; te = [e for e in t if dv.split_of(e['unit']) == 'test']
+        gold = [e['act'] for e in te]
+        maj = collections.Counter(e['act'] for e in tr).most_common(1)[0][0]
+        res = {'test_turns': len(te), 'coded_by': te[0]['act_source'], 'acts_this_scheme_can_code': can,
+               'majority class': {'macro_f1': r3(f1_score(gold, [maj] * len(gold), average='macro', labels=can)), 'kappa': 0.0}}
+        v, m = fit(tr); p = fix(m.predict(v.transform([e['text'] for e in te])))
+        res['bag of words, in-domain'] = {'macro_f1': r3(f1_score(gold, p, average='macro', labels=can)), 'kappa': r3(cohen_kappa_score(gold, p))}
+        other = [e for o, x in data.items() if o != ds for e in x if dv.split_of(e['unit']) != 'test']
+        v, m = fit(other); p = fix(m.predict(v.transform([e['text'] for e in te])))
+        res['bag of words, trained on the other datasets'] = {'macro_f1': r3(f1_score(gold, p, average='macro', labels=can)), 'kappa': r3(cohen_kappa_score(gold, p))}
+        if ds == 'annomi':
+            res['reference: LLM panel (Claude Opus + Sonnet), 416 turns, copilot repo'] = {'kappa': 0.774}
+            res['ceiling: one expert vs the other experts (10 coders, 7 conversations)'] = {'kappa': 0.812}
+        out[ds] = res
+    return out
+
+# ---------- T5 forecast: tomorrow's behavior ----------
+def t5(E):
+    out = {}
+    for ds, ev in E.items():
+        s = collections.defaultdict(dict)
+        for e in ev:
+            if e['kind'] == 'behavior' and e.get('window') == 'day' and e['t'] is not None: s[e['unit']][int(e['t'])] = e['value']
+        if not s: continue
+        rows = []
+        for u, d in s.items():
+            for t in sorted(d):
+                lags = [d.get(t - k) for k in range(1, 8)]
+                if lags[0] is None or sum(v is not None for v in lags) < 4: continue
+                lv = [v for v in lags if v is not None]
+                rows.append((u, d[t], lags[0], float(np.mean(lv)), [lags[0], float(np.mean(lv)), float(np.std(lv)), t % 7]))
+        U = [r[0] for r in rows]; y = np.array([r[1] for r in rows]); yest = np.array([r[2] for r in rows]); m7 = np.array([r[3] for r in rows])
+        X = np.array([r[4] for r in rows]); f = np.array([fold(u) for u in U]); lin = np.zeros(len(y))
+        from sklearn.linear_model import Ridge
+        for k in range(5):
+            tr, te = f != k, f == k
+            if te.sum(): lin[te] = Ridge(alpha=1.0).fit(X[tr], y[tr]).predict(X[te])
+        scale = np.mean(np.abs(y - yest))
+        mase = lambda p: r3(np.mean(np.abs(y - p)) / scale)
+        out[ds] = {'person_days': len(y), 'people': len(set(U)), 'mase (1.0 = yesterday\'s value)': {'yesterday': mase(yest), '7-day mean': mase(m7), 'ridge on lags': mase(lin)}}
+    return out
+
+def md(T):
+    L = ['# Tasks', '', 'Grouped 5-fold cross-validation by person; 95% intervals by resampling people. Code: `scripts/tasks.py`. Design: [DESIGN.md](DESIGN.md).', '',
+         '## T1 Enactment: will today\'s self-set intention be carried out?', '', '| Dataset | Intentions | People | Enacted | Baseline | AUROC (95%) | AUPRC | Brier |', '|---|---|---|---|---|---|---|---|']
+    for ds, v in T['t1'].items():
+        for b, s in v['baselines'].items():
+            if b == 'base_rate': continue
+            L.append(f'| {ds} | {v["intentions"]} | {v["people"]} | {v["enacted"]} | {b} | {s["auroc"]} ({s["auroc_95"][0]}–{s["auroc_95"][1]}) | {s["auprc"]} | {s["brier"]} |')
+    L += ['', '## T2 Disengagement: from week 1, will this person answer under half in weeks 2–4?', '', '| Dataset | People | Quiet later | Method | AUROC (95%) |', '|---|---|---|---|---|']
+    for ds, v in T['t2'].items():
+        for k, s in v.items():
+            if isinstance(s, dict): L.append(f'| {ds} | {v["people"]} | {v["quiet_later"]} | {k} | {s["auroc"]} ({s["auroc_95"][0] if s["auroc_95"] else "-"}–{s["auroc_95"][1] if s["auroc_95"] else "-"}) |')
+    L += ['', '## T3 Prompt effect (micro-randomized data)', '', '| Dataset | Decision points | Effect on behavior (95%) | Weeks 1–3 | Weeks 4–6 |', '|---|---|---|---|---|']
+    for ds, v in T['t3'].items():
+        p = lambda x: f'{x:+.0%}'
+        L.append(f'| {ds} | {v["decision_points"]} | {p(v["effect_ratio_minus_1"])} ({p(v["ci95"][0])} to {p(v["ci95"][1])}) | {p(v["weeks_1_3"])} ({p(v["weeks_1_3_ci95"][0])} to {p(v["weeks_1_3_ci95"][1])}) | {p(v["weeks_4_6"])} ({p(v["weeks_4_6_ci95"][0])} to {p(v["weeks_4_6_ci95"][1])}) |')
+    L += ['', '## T4 Helper acts: what does this helper turn do?', '', '| Dataset | Coded by | Test turns | Method | Macro-F1 | Kappa |', '|---|---|---|---|---|---|']
+    for ds, v in T['t4'].items():
+        for k, s in v.items():
+            if isinstance(s, dict): L.append(f'| {ds} | {v["coded_by"]} | {v["test_turns"]} | {k} | {s.get("macro_f1", "-")} | {s.get("kappa", "-")} |')
+    L += ['', '## T5 Forecast: tomorrow\'s behavior', '', '| Dataset | Person-days | People | Yesterday | 7-day mean | Ridge on lags |', '|---|---|---|---|---|---|']
+    for ds, v in T['t5'].items():
+        m = list(v.values())[2]
+        L.append(f'| {ds} | {v["person_days"]} | {v["people"]} | {m["yesterday"]} | {m["7-day mean"]} | {m["ridge on lags"]} |')
+    L += ['', 'MASE: mean absolute error divided by that of "same as yesterday"; under 1 beats it.', '',
+          '## Notes', '', '- T1: for a person\'s first intention, the past-rate baseline falls back to the overall rate, computed on all data (a small leak; it affects only first days).',
+          '- T4: macro-F1 is over the acts the dataset\'s scheme can code; acts it cannot code count as its "other". The LLM row is a different sample of turns (copilot repo), shown for scale.',
+          '- Small datasets give wide intervals; read the intervals first.']
+    return '\n'.join(L) + '\n'
+
+if __name__ == '__main__':
+    E = dv.events()
+    T = {'t1': t1(E), 't2': t2(E), 't3': t3(E), 't4': t4(E), 't5': t5(E)}
+    json.dump(T, open(os.path.join(R, 'tasks.json'), 'w'), indent=1)
+    open(os.path.join(R, 'TASKS.md'), 'w').write(md(T)); print(md(T))

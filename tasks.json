@@ -1,0 +1,266 @@
+{
+ "t1": {
+  "lifesnaps": {
+   "intentions": 1439,
+   "people": 53,
+   "enacted": 0.769,
+   "baselines": {
+    "base_rate": {
+     "auroc": 0.5
+    },
+    "person's own past rate": {
+     "auroc": 0.706,
+     "auroc_95": [
+      0.64,
+      0.754
+     ],
+     "auprc": 0.871,
+     "positives": 0.769,
+     "brier": 0.168
+    },
+    "logistic regression": {
+     "auroc": 0.704,
+     "auroc_95": [
+      0.636,
+      0.758
+     ],
+     "auprc": 0.878,
+     "positives": 0.769,
+     "brier": 0.162
+    },
+    "gradient boosting": {
+     "auroc": 0.65,
+     "auroc_95": [
+      0.601,
+      0.691
+     ],
+     "auprc": 0.858,
+     "positives": 0.769,
+     "brier": 0.182
+    }
+   },
+   "features": [
+    "past enactment rate",
+    "has history",
+    "yesterday enacted",
+    "intentions so far",
+    "log target",
+    "last-7-day steps / target",
+    "has steps history",
+    "weekday",
+    "day"
+   ]
+  }
+ },
+ "t2": {
+  "heartsteps": {
+   "people": 37,
+   "quiet_later": 0.541,
+   "week-1 answer rate (no training)": {
+    "auroc": 0.737,
+    "auroc_95": [
+     0.568,
+     0.887
+    ],
+    "auprc": 0.707,
+    "positives": 0.541,
+    "brier": 0.226
+   },
+   "logistic regression, in-domain": {
+    "auroc": 0.524,
+    "auroc_95": [
+     0.327,
+     0.727
+    ],
+    "auprc": 0.549,
+    "positives": 0.541,
+    "brier": 0.264
+   },
+   "logistic regression, trained on the other datasets": {
+    "auroc": 0.706,
+    "auroc_95": [
+     0.506,
+     0.866
+    ],
+    "auprc": 0.689,
+    "positives": 0.541,
+    "brier": 0.285
+   }
+  },
+  "lifesnaps": {
+   "people": 71,
+   "quiet_later": 0.408,
+   "week-1 answer rate (no training)": {
+    "auroc": 0.892,
+    "auroc_95": [
+     0.805,
+     0.958
+    ],
+    "auprc": 0.798,
+    "positives": 0.408,
+    "brier": 0.135
+   },
+   "logistic regression, in-domain": {
+    "auroc": 0.879,
+    "auroc_95": [
+     0.764,
+     0.959
+    ],
+    "auprc": 0.76,
+    "positives": 0.408,
+    "brier": 0.111
+   },
+   "logistic regression, trained on the other datasets": {
+    "auroc": 0.828,
+    "auroc_95": [
+     0.714,
+     0.918
+    ],
+    "auprc": 0.69,
+    "positives": 0.408,
+    "brier": 0.207
+   }
+  },
+  "uic": {
+   "people": 26,
+   "quiet_later": 0.308,
+   "week-1 answer rate (no training)": {
+    "auroc": 0.486,
+    "auroc_95": [
+     0.181,
+     0.746
+    ],
+    "auprc": 0.348,
+    "positives": 0.308,
+    "brier": 0.227
+   },
+   "logistic regression, in-domain": {
+    "auroc": 0.479,
+    "auroc_95": [
+     0.237,
+     0.729
+    ],
+    "auprc": 0.322,
+    "positives": 0.308,
+    "brier": 0.296
+   },
+   "logistic regression, trained on the other datasets": {
+    "auroc": 0.438,
+    "auroc_95": [
+     0.21,
+     0.702
+    ],
+    "auprc": 0.297,
+    "positives": 0.308,
+    "brier": 0.285
+   }
+  }
+ },
+ "t3": {
+  "heartsteps": {
+   "decision_points": 5599,
+   "effect_ratio_minus_1": 0.163,
+   "ci95": [
+    0.015,
+    0.347
+   ],
+   "weeks_1_3": 0.404,
+   "weeks_1_3_ci95": [
+    0.125,
+    0.723
+   ],
+   "weeks_4_6": -0.065,
+   "weeks_4_6_ci95": [
+    -0.218,
+    0.105
+   ],
+   "estimator": "centered least squares on log behavior, controlling for the window before (Boruvka et al. 2018)"
+  }
+ },
+ "t4": {
+  "annomi": {
+   "test_turns": 1124,
+   "coded_by": "experts",
+   "acts_this_scheme_can_code": [
+    "question",
+    "reflection",
+    "advice_or_information",
+    "other"
+   ],
+   "majority class": {
+    "macro_f1": 0.114,
+    "kappa": 0.0
+   },
+   "bag of words, in-domain": {
+    "macro_f1": 0.684,
+    "kappa": 0.62
+   },
+   "bag of words, trained on the other datasets": {
+    "macro_f1": 0.495,
+    "kappa": 0.384
+   },
+   "reference: LLM panel (Claude Opus + Sonnet), 416 turns, copilot repo": {
+    "kappa": 0.774
+   },
+   "ceiling: one expert vs the other experts (10 coders, 7 conversations)": {
+    "kappa": 0.812
+   }
+  },
+  "esconv": {
+   "test_turns": 3608,
+   "coded_by": "crowd",
+   "acts_this_scheme_can_code": [
+    "question",
+    "reflection",
+    "advice_or_information",
+    "affirmation",
+    "other"
+   ],
+   "majority class": {
+    "macro_f1": 0.089,
+    "kappa": 0.0
+   },
+   "bag of words, in-domain": {
+    "macro_f1": 0.573,
+    "kappa": 0.481
+   },
+   "bag of words, trained on the other datasets": {
+    "macro_f1": 0.323,
+    "kappa": 0.231
+   }
+  },
+  "uic": {
+   "test_turns": 476,
+   "coded_by": "model",
+   "acts_this_scheme_can_code": [
+    "question",
+    "advice_or_information",
+    "affirmation",
+    "other"
+   ],
+   "majority class": {
+    "macro_f1": 0.17,
+    "kappa": 0.0
+   },
+   "bag of words, in-domain": {
+    "macro_f1": 0.742,
+    "kappa": 0.637
+   },
+   "bag of words, trained on the other datasets": {
+    "macro_f1": 0.412,
+    "kappa": 0.28
+   }
+  }
+ },
+ "t5": {
+  "lifesnaps": {
+   "person_days": 4250,
+   "people": 70,
+   "mase (1.0 = yesterday's value)": {
+    "yesterday": 1.0,
+    "7-day mean": 0.806,
+    "ridge on lags": 0.8
+   }
+  }
+ }
+}

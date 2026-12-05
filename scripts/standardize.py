@@ -75,6 +75,14 @@ def uic():
                          'codes': {k: v for k, v in (('human_stage', r['stage']), ('model_phase', r['phases']), ('model_act', r['act'])) if v}})
     write('uic', 'turns.jsonl', rows)
 
+def rai(r):
+    """BREQ relative autonomy index: -3 amotivation -2 external -1 introjected +2 identified +3 intrinsic (Markland & Tobin 2004)."""
+    try:
+        return -3 * float(r['breq_amotivation']) - 2 * float(r['breq_external_regulation']) - float(r['breq_introjected_regulation']) \
+               + 2 * float(r['breq_identified_regulation']) + 3 * float(r['breq_intrinsic_regulation'])
+    except (ValueError, KeyError):
+        return None
+
 def lifesnaps():
     """One row per person-day. Self-report = the day's short survey (mood, place) or the day's step goal."""
     from datetime import date
@@ -98,6 +106,22 @@ def lifesnaps():
                      'goal_met': None if goal is None or steps is None or not goal[0] else steps >= goal[0],
                      'gender': r['gender'] or None, 'age': r['age'] or None})
     write('lifesnaps', 'days.jsonl', rows)
+    # scored surveys (intake and later rounds), same person numbers; people only in surveys get new numbers after the rest
+    sd = os.path.join(RAW, 'lifesnaps', 'unz', 'rais_anonymized', 'scored_surveys')
+    nxt = max(ids.values()) + 1; M = []
+    SPEC = {'breq': [('motivation_autonomy', 'BREQ-2 relative autonomy', lambda r: rai(r))],
+            'ttm': [('stage_of_change', 'TTM stage (1-5)', lambda r: {'Precontemplation': 1, 'Contemplation': 2, 'Preparation': 3, 'Action': 4, 'Maintenance': 5}.get(r['stage']))],
+            'panas': [('positive_affect', 'PANAS', lambda r: f(r['positive_affect_score'])), ('negative_affect', 'PANAS', lambda r: f(r['negative_affect_score']))],
+            'stai': [('anxiety', 'STAI', lambda r: f(r['stai_stress']))],
+            'personality': [('conscientiousness', 'IPIP Big Five', lambda r: f(r['conscientiousness']))]}
+    for name, spec in SPEC.items():
+        for r in csv.DictReader(open(os.path.join(sd, name + '.csv'))):
+            if r['user_id'] not in ids: ids[r['user_id']] = nxt; nxt += 1
+            for construct, instrument, get in spec:
+                v = get(r)
+                if v is not None:
+                    M.append({'dataset': 'lifesnaps', 'person': ids[r['user_id']], 'date': r['submitdate'], 'construct': construct, 'instrument': instrument, 'value': v})
+    write('lifesnaps', 'measures.jsonl', M)
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or ('heartsteps', 'annomi', 'esconv', 'uic', 'lifesnaps'): globals()[n]()
