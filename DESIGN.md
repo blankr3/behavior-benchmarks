@@ -20,7 +20,7 @@ One row per event. Core on every row: `dataset`, `domain`, `unit` (person, or co
 
 | kind | Meaning (literature term) | Fields |
 |---|---|---|
-| `intention` | a goal or plan the person holds (goal intention; implementation intention when it names a cue) | `behavior` (taxonomy), `target`, `unit_of_measure`, `horizon` (day, week), `cue`, `set_by` (self, coach, study) |
+| `intention` | a goal or plan the person holds (goal intention; implementation intention when it names a cue) | `behavior` (taxonomy), `target`, `unit_of_measure`, `horizon` (day, week, deadline + `due_t`), `strength` + `strength_range` (rated intention), `cue`, `set_by` (self, coach, course, study) |
 | `opportunity` | a decision point: a moment the behavior or a prompt could happen (JITAI) | `available`, `planned` |
 | `prompt` | an intervention delivered at an opportunity | `prompted`, `p_prompt` (known if randomized: micro-randomized trial), `content` |
 | `report` | a request for self-report, and whether and what came back (EMA) | `asked_by` (app, person), `answered`, `latency`, `value` |
@@ -46,6 +46,10 @@ Every task reports in-domain (test people from datasets seen in training) and, w
 ## Metric cards (signal-to-noise)
 
 For each behavioral metric (report rate, enactment rate, lapse recovery, retention, prompt burden) on each dataset: coverage, spread (floor and ceiling), reliability within a person (split-half, Spearman-Brown: the share of variance that is signal), stability under missing data, and whether it predicts later behavior. A metric that is unreliable in most datasets should not be anyone's outcome.
+
+## Adding a dataset
+
+One file in `scripts/adapters/` (contract in its README): metadata card, any new vocabulary, `fetch()` and `build()`. `scripts/build.py` checks every row against the schema and vocabulary before writing. Tasks and metric cards pick the dataset up with no change.
 
 ## Datasets
 

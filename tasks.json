@@ -1,66 +1,305 @@
 {
  "t1": {
+  "leichter_leben": {
+   "intentions": 1849,
+   "people": 28,
+   "enacted": 0.37,
+   "baselines": {
+    "person's own past rate": {
+     "auroc": 0.628,
+     "auroc_95": [
+      0.56,
+      0.694
+     ],
+     "auprc": 0.472,
+     "positives": 0.37,
+     "brier": 0.236
+    },
+    "logistic regression": {
+     "auroc": 0.64,
+     "auroc_95": [
+      0.598,
+      0.683
+     ],
+     "auprc": 0.507,
+     "positives": 0.37,
+     "brier": 0.22
+    },
+    "gradient boosting": {
+     "auroc": 0.578,
+     "auroc_95": [
+      0.537,
+      0.613
+     ],
+     "auprc": 0.46,
+     "positives": 0.37,
+     "brier": 0.247
+    },
+    "intention strength alone": {
+     "auroc": 0.383,
+     "auroc_95": [
+      0.348,
+      0.418
+     ],
+     "auprc": 0.318,
+     "positives": 0.37,
+     "brier": 0.431
+    },
+    "logistic regression, trained on the other datasets": {
+     "auroc": 0.595,
+     "auroc_95": [
+      0.522,
+      0.668
+     ],
+     "auprc": 0.436,
+     "positives": 0.37,
+     "brier": 0.264
+    }
+   },
+   "features": [
+    "past enactment rate",
+    "has history",
+    "last intention enacted",
+    "intentions so far",
+    "log target",
+    "intention strength (0-1)",
+    "strength given",
+    "weekday",
+    "day",
+    "set by self"
+   ]
+  },
   "lifesnaps": {
    "intentions": 1439,
    "people": 53,
    "enacted": 0.769,
    "baselines": {
-    "base_rate": {
-     "auroc": 0.5
-    },
     "person's own past rate": {
      "auroc": 0.706,
      "auroc_95": [
-      0.64,
-      0.754
+      0.639,
+      0.751
      ],
      "auprc": 0.871,
      "positives": 0.769,
      "brier": 0.168
     },
     "logistic regression": {
-     "auroc": 0.704,
+     "auroc": 0.683,
      "auroc_95": [
-      0.636,
-      0.758
+      0.612,
+      0.738
      ],
-     "auprc": 0.878,
+     "auprc": 0.861,
      "positives": 0.769,
-     "brier": 0.162
+     "brier": 0.164
     },
     "gradient boosting": {
-     "auroc": 0.65,
+     "auroc": 0.631,
      "auroc_95": [
-      0.601,
-      0.691
+      0.577,
+      0.676
      ],
-     "auprc": 0.858,
+     "auprc": 0.834,
      "positives": 0.769,
-     "brier": 0.182
+     "brier": 0.184
+    },
+    "logistic regression, trained on the other datasets": {
+     "auroc": 0.691,
+     "auroc_95": [
+      0.623,
+      0.742
+     ],
+     "auprc": 0.864,
+     "positives": 0.769,
+     "brier": 0.244
     }
    },
    "features": [
     "past enactment rate",
     "has history",
-    "yesterday enacted",
+    "last intention enacted",
     "intentions so far",
     "log target",
-    "last-7-day steps / target",
-    "has steps history",
+    "intention strength (0-1)",
+    "strength given",
     "weekday",
-    "day"
+    "day",
+    "set by self"
+   ]
+  },
+  "oulad": {
+   "intentions": 286898,
+   "people": 32593,
+   "enacted": 0.41,
+   "baselines": {
+    "person's own past rate": {
+     "auroc": 0.839,
+     "auroc_95": [
+      0.837,
+      0.841
+     ],
+     "auprc": 0.746,
+     "positives": 0.41,
+     "brier": 0.166
+    },
+    "logistic regression": {
+     "auroc": 0.867,
+     "auroc_95": [
+      0.864,
+      0.869
+     ],
+     "auprc": 0.816,
+     "positives": 0.41,
+     "brier": 0.142
+    },
+    "gradient boosting": {
+     "auroc": 0.934,
+     "auroc_95": [
+      0.933,
+      0.935
+     ],
+     "auprc": 0.891,
+     "positives": 0.41,
+     "brier": 0.096
+    },
+    "logistic regression, trained on the other datasets": {
+     "auroc": 0.846,
+     "auroc_95": [
+      0.843,
+      0.848
+     ],
+     "auprc": 0.746,
+     "positives": 0.41,
+     "brier": 0.294
+    }
+   },
+   "features": [
+    "past enactment rate",
+    "has history",
+    "last intention enacted",
+    "intentions so far",
+    "log target",
+    "intention strength (0-1)",
+    "strength given",
+    "weekday",
+    "day",
+    "set by self"
+   ]
+  },
+  "stress_r01": {
+   "intentions": 12184,
+   "people": 79,
+   "enacted": 0.522,
+   "baselines": {
+    "person's own past rate": {
+     "auroc": 0.7,
+     "auroc_95": [
+      0.663,
+      0.734
+     ],
+     "auprc": 0.703,
+     "positives": 0.522,
+     "brier": 0.222
+    },
+    "logistic regression": {
+     "auroc": 0.721,
+     "auroc_95": [
+      0.691,
+      0.751
+     ],
+     "auprc": 0.721,
+     "positives": 0.522,
+     "brier": 0.213
+    },
+    "gradient boosting": {
+     "auroc": 0.707,
+     "auroc_95": [
+      0.675,
+      0.736
+     ],
+     "auprc": 0.708,
+     "positives": 0.522,
+     "brier": 0.217
+    },
+    "intention strength alone": {
+     "auroc": 0.612,
+     "auroc_95": [
+      0.569,
+      0.655
+     ],
+     "auprc": 0.6,
+     "positives": 0.522,
+     "brier": 0.296
+    },
+    "logistic regression, trained on the other datasets": {
+     "auroc": 0.589,
+     "auroc_95": [
+      0.559,
+      0.617
+     ],
+     "auprc": 0.591,
+     "positives": 0.522,
+     "brier": 0.431
+    }
+   },
+   "features": [
+    "past enactment rate",
+    "has history",
+    "last intention enacted",
+    "intentions so far",
+    "log target",
+    "intention strength (0-1)",
+    "strength given",
+    "weekday",
+    "day",
+    "set by self"
    ]
   }
  },
  "t2": {
+  "drink_less_mrt": {
+   "people": 279,
+   "quiet_later": 0.946,
+   "week-1 answer rate (no training)": {
+    "auroc": 0.904,
+    "auroc_95": [
+     0.852,
+     0.948
+    ],
+    "auprc": 0.993,
+    "positives": 0.946,
+    "brier": 0.089
+   },
+   "logistic regression, in-domain": {
+    "auroc": 0.868,
+    "auroc_95": [
+     0.783,
+     0.936
+    ],
+    "auprc": 0.991,
+    "positives": 0.946,
+    "brier": 0.045
+   },
+   "logistic regression, trained on the other datasets": {
+    "auroc": 0.891,
+    "auroc_95": [
+     0.824,
+     0.952
+    ],
+    "auprc": 0.993,
+    "positives": 0.946,
+    "brier": 0.135
+   }
+  },
   "heartsteps": {
    "people": 37,
    "quiet_later": 0.541,
    "week-1 answer rate (no training)": {
     "auroc": 0.737,
     "auroc_95": [
-     0.568,
-     0.887
+     0.553,
+     0.889
     ],
     "auprc": 0.707,
     "positives": 0.541,
@@ -69,22 +308,56 @@
    "logistic regression, in-domain": {
     "auroc": 0.524,
     "auroc_95": [
-     0.327,
-     0.727
+     0.333,
+     0.711
     ],
     "auprc": 0.549,
     "positives": 0.541,
     "brier": 0.264
    },
    "logistic regression, trained on the other datasets": {
-    "auroc": 0.706,
+    "auroc": 0.735,
     "auroc_95": [
-     0.506,
-     0.866
+     0.544,
+     0.898
     ],
-    "auprc": 0.689,
+    "auprc": 0.699,
     "positives": 0.541,
-    "brier": 0.285
+    "brier": 0.224
+   }
+  },
+  "leichter_leben": {
+   "people": 28,
+   "quiet_later": 0.25,
+   "week-1 answer rate (no training)": {
+    "auroc": 0.612,
+    "auroc_95": [
+     0.38,
+     0.831
+    ],
+    "auprc": 0.32,
+    "positives": 0.25,
+    "brier": 0.211
+   },
+   "logistic regression, in-domain": {
+    "auroc": 0.354,
+    "auroc_95": [
+     0.121,
+     0.617
+    ],
+    "auprc": 0.222,
+    "positives": 0.25,
+    "brier": 0.201
+   },
+   "logistic regression, trained on the other datasets": {
+    "auroc": 0.588,
+    "auroc_95": [
+     0.339,
+     0.828
+    ],
+    "auprc": 0.322,
+    "positives": 0.25,
+    "brier": 0.226
    }
   },
   "lifesnaps": {
@@ -93,8 +366,8 @@
    "week-1 answer rate (no training)": {
     "auroc": 0.892,
     "auroc_95": [
-     0.805,
-     0.958
+     0.81,
+     0.966
     ],
     "auprc": 0.798,
     "positives": 0.408,
@@ -103,22 +376,56 @@
    "logistic regression, in-domain": {
     "auroc": 0.879,
     "auroc_95": [
-     0.764,
-     0.959
+     0.768,
+     0.965
     ],
     "auprc": 0.76,
     "positives": 0.408,
     "brier": 0.111
    },
    "logistic regression, trained on the other datasets": {
-    "auroc": 0.828,
+    "auroc": 0.899,
     "auroc_95": [
-     0.714,
-     0.918
+     0.82,
+     0.966
     ],
-    "auprc": 0.69,
+    "auprc": 0.812,
     "positives": 0.408,
-    "brier": 0.207
+    "brier": 0.151
+   }
+  },
+  "stress_r01": {
+   "people": 77,
+   "quiet_later": 0.039,
+   "week-1 answer rate (no training)": {
+    "auroc": 0.827,
+    "auroc_95": [
+     0.64,
+     1.0
+    ],
+    "auprc": 0.406,
+    "positives": 0.039,
+    "brier": 0.057
+   },
+   "logistic regression, in-domain": {
+    "auroc": 0.473,
+    "auroc_95": [
+     0.28,
+     0.747
+    ],
+    "auprc": 0.048,
+    "positives": 0.039,
+    "brier": 0.038
+   },
+   "logistic regression, trained on the other datasets": {
+    "auroc": 0.84,
+    "auroc_95": [
+     0.671,
+     1.0
+    ],
+    "auprc": 0.413,
+    "positives": 0.039,
+    "brier": 0.063
    }
   },
   "uic": {
@@ -127,8 +434,8 @@
    "week-1 answer rate (no training)": {
     "auroc": 0.486,
     "auroc_95": [
-     0.181,
-     0.746
+     0.206,
+     0.742
     ],
     "auprc": 0.348,
     "positives": 0.308,
@@ -137,42 +444,123 @@
    "logistic regression, in-domain": {
     "auroc": 0.479,
     "auroc_95": [
-     0.237,
-     0.729
+     0.225,
+     0.733
     ],
     "auprc": 0.322,
     "positives": 0.308,
     "brier": 0.296
    },
    "logistic regression, trained on the other datasets": {
-    "auroc": 0.438,
+    "auroc": 0.417,
     "auroc_95": [
-     0.21,
-     0.702
+     0.205,
+     0.662
     ],
-    "auprc": 0.297,
+    "auprc": 0.288,
     "positives": 0.308,
-    "brier": 0.285
+    "brier": 0.274
+   }
+  },
+  "wealth_ema": {
+   "people": 143,
+   "quiet_later": 0.203,
+   "week-1 answer rate (no training)": {
+    "auroc": 0.859,
+    "auroc_95": [
+     0.79,
+     0.922
+    ],
+    "auprc": 0.622,
+    "positives": 0.203,
+    "brier": 0.148
+   },
+   "logistic regression, in-domain": {
+    "auroc": 0.773,
+    "auroc_95": [
+     0.673,
+     0.861
+    ],
+    "auprc": 0.541,
+    "positives": 0.203,
+    "brier": 0.133
+   },
+   "logistic regression, trained on the other datasets": {
+    "auroc": 0.706,
+    "auroc_95": [
+     0.603,
+     0.81
+    ],
+    "auprc": 0.413,
+    "positives": 0.203,
+    "brier": 0.197
    }
   }
  },
  "t3": {
+  "drink_less_mrt": {
+   "decision_points": 10470,
+   "scale": "difference in probability",
+   "outcome": "app_engagement.open, app opened 8-9pm",
+   "base_rate_unprompted": 0.036,
+   "effect_ratio_minus_1": 0.09,
+   "ci95": [
+    0.075,
+    0.106
+   ],
+   "weeks_1_3": 0.104,
+   "weeks_1_3_ci95": [
+    0.085,
+    0.124
+   ],
+   "weeks_4_6": 0.059,
+   "weeks_4_6_ci95": [
+    0.042,
+    0.077
+   ],
+   "estimator": "centered least squares on log behavior, controlling for the window before (Boruvka et al. 2018)"
+  },
   "heartsteps": {
    "decision_points": 5599,
+   "scale": "ratio - 1",
+   "outcome": "physical_activity.walk_after_prompt, 30 min after the decision point",
+   "base_rate_unprompted": 238.431,
    "effect_ratio_minus_1": 0.163,
    "ci95": [
-    0.015,
-    0.347
+    0.018,
+    0.353
    ],
    "weeks_1_3": 0.404,
    "weeks_1_3_ci95": [
-    0.125,
-    0.723
+    0.146,
+    0.676
    ],
    "weeks_4_6": -0.065,
    "weeks_4_6_ci95": [
-    -0.218,
-    0.105
+    -0.219,
+    0.112
+   ],
+   "estimator": "centered least squares on log behavior, controlling for the window before (Boruvka et al. 2018)"
+  },
+  "oralytics_pilot": {
+   "decision_points": 697,
+   "scale": "ratio - 1",
+   "outcome": "oral_health.brushing_quality, brushing window after the decision point (evening)",
+   "base_rate_unprompted": 91.836,
+   "effect_ratio_minus_1": 0.135,
+   "ci95": [
+    -0.312,
+    1.054
+   ],
+   "weeks_1_3": 0.997,
+   "weeks_1_3_ci95": [
+    -0.02,
+    3.361
+   ],
+   "weeks_4_6": -0.347,
+   "weeks_4_6_ci95": [
+    -0.669,
+    0.239
    ],
    "estimator": "centered least squares on log behavior, controlling for the window before (Boruvka et al. 2018)"
   }
@@ -253,6 +641,24 @@
   }
  },
  "t5": {
+  "drink_less_mrt": {
+   "person_days": 14716,
+   "people": 566,
+   "mase (1.0 = yesterday's value)": {
+    "yesterday": 1.0,
+    "7-day mean": 0.967,
+    "ridge on lags": 0.939
+   }
+  },
+  "leichter_leben": {
+   "person_days": 830,
+   "people": 28,
+   "mase (1.0 = yesterday's value)": {
+    "yesterday": 1.0,
+    "7-day mean": 0.86,
+    "ridge on lags": 0.867
+   }
+  },
   "lifesnaps": {
    "person_days": 4250,
    "people": 70,
@@ -260,6 +666,42 @@
     "yesterday": 1.0,
     "7-day mean": 0.806,
     "ridge on lags": 0.8
+   }
+  },
+  "nethealth": {
+   "person_days": 282830,
+   "people": 615,
+   "mase (1.0 = yesterday's value)": {
+    "yesterday": 1.0,
+    "7-day mean": 0.979,
+    "ridge on lags": 0.952
+   }
+  },
+  "oralytics_pilot": {
+   "person_days": 312,
+   "people": 9,
+   "mase (1.0 = yesterday's value)": {
+    "yesterday": 1.0,
+    "7-day mean": 0.962,
+    "ridge on lags": 0.923
+   }
+  },
+  "oulad": {
+   "person_days": 15,
+   "people": 14,
+   "mase (1.0 = yesterday's value)": {
+    "yesterday": null,
+    "7-day mean": null,
+    "ridge on lags": null
+   }
+  },
+  "stress_r01": {
+   "person_days": 19649,
+   "people": 79,
+   "mase (1.0 = yesterday's value)": {
+    "yesterday": 1.0,
+    "7-day mean": 0.887,
+    "ridge on lags": 0.907
    }
   }
  }

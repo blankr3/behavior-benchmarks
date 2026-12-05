@@ -1,0 +1,280 @@
+{
+ "haie_4": {
+  "name": "haie_4",
+  "title": "4HAIE: physical activity and life satisfaction in four 14-day bursts over a year",
+  "domain": "physical activity",
+  "url": "https://doi.org/10.5281/zenodo.20829133",
+  "citation": "Physical Activity and Life Satisfaction Data from the 4HAIE Study for Modelling Nonlinear Dynamics. Zenodo, 10.5281/zenodo.20829133.",
+  "license": "CC-BY-4.0",
+  "redistribute": true,
+  "access": "open download",
+  "people": 1264,
+  "design": "observational: repeated measurement bursts (Fitbit + daily survey)",
+  "has": {
+   "intention": false,
+   "behavior": true,
+   "report": false,
+   "prompt": false,
+   "measure": true,
+   "turn": false
+  },
+  "notes": "Adults 18-66 in two Czech regions (runners and inactive people), 2019-2022; four 14-day bursts about 4 months apart, so a person's t has gaps of months. Steps are counted in waking hours only; wear_minutes on each row is that day's Fitbit wear time. The file holds complete cases only (a day appears only when both steps and the 2-item life-satisfaction slider exist), so survey answer rates cannot be studied here and no report rows are emitted. burst = measurement burst 1-4. The companion EMA-affect record (Zenodo 23670852) was not merged: its participant IDs are new pseudonyms with no mapping to these IDs and it has no dates.",
+  "units": 1264,
+  "rows": 68462,
+  "kinds": {
+   "behavior": 34231,
+   "measure": 34231
+  }
+ },
+ "gym_team": {
+  "name": "gym_team",
+  "title": "Gym Use Behavioral Economics Experiment: team-based incentives and gym visits",
+  "domain": "physical activity",
+  "url": "https://doi.org/10.5281/zenodo.18866086",
+  "citation": "Condliffe S, Isgin E, Saboe M. Gym Use Behavioral Economics Experiment. Zenodo (2026), 10.5281/zenodo.18866086.",
+  "license": "CC-BY-4.0",
+  "redistribute": true,
+  "access": "open download",
+  "people": 389,
+  "design": "RCT (two field experiments, randomized incentive arms)",
+  "has": {
+   "intention": false,
+   "behavior": true,
+   "report": false,
+   "prompt": true,
+   "measure": false,
+   "turn": false
+  },
+  "notes": "Undergraduates; weekly gym visits for 3 weeks before (prewk1-3), 3 incentive weeks (week1-3) and 3 weeks after (week4-6). Dates are not in the file: t assumes the 9 weeks are back to back (prewk1 = day 0, week1 = day 21). expvisits/postvisits/previsits are the means of week1-3/week4-6/prewk1-3 (checked on every row): measured visits, not expected visits, so there are no intention rows. Arms by colour from the flags in the file: red individual incentive, yellow teams of two, aqua teams of three (experiment 1), grey community group (experiment 2), green control (flagged in both). blue, orange and purple (144 people) carry no arm or experiment flag; the record describes 245 participants in two experiments (= the 245 flagged rows), so these three colours are undocumented, kept with arm = colour. p_prompt is None: assignment probabilities are not documented. No person ID in the file: unit = row number. team = team code for team arms.",
+  "units": 389,
+  "rows": 3890,
+  "kinds": {
+   "behavior": 3501,
+   "prompt": 389
+  }
+ },
+ "nethealth": {
+  "name": "nethealth",
+  "title": "NetHealth: Fitbit activity and sleep of Notre Dame undergraduates, 2015-2019",
+  "domain": "physical activity",
+  "url": "https://doi.org/10.5281/zenodo.21904040",
+  "citation": "Purta R, Mattingly S, Song L, et al. Experiences measuring sleep and physical activity patterns across a large college cohort with fitbits. ISWC 2016. Data: NetHealth Project Data, Zenodo 10.5281/zenodo.21904040.",
+  "license": "CC-BY-4.0",
+  "redistribute": true,
+  "access": "open download",
+  "people": 722,
+  "design": "observational cohort (Fitbit + surveys each semester)",
+  "has": {
+   "intention": false,
+   "behavior": true,
+   "report": false,
+   "prompt": false,
+   "measure": true,
+   "turn": false
+  },
+  "notes": "Students entering Notre Dame in 2015, followed up to 4 years. Daily Fitbit rows: steps (wear_percent = Fitbit compliance that day: share of minutes with heart rate), MVPA minutes = fairly + very active minutes, minutes asleep = sum over all sleep episodes with that sleep date (naps included), bedtime = time to bed of the longest episode, in hours from midnight (23:30 = -0.5, 01:30 = 1.5); window night = the Fitbit sleep date. The sleep date is Fitbit's (in the Fitbit API the date the sleep ends); the file does not say. 2,163 duplicate person-days in the activity file: the row with the highest wear is kept. Activity days with wear under 50% (about 12 hours; 34k of 357k days) are left out to keep the file under ~300 MB and because their steps are not comparable. Survey scales (wave 1-8, about one per semester) are dated by that wave's survey start; t is None when the wave has a score but no start date. Only FitbitActivity, FitbitSleep and BasicSurvey are used (CommEvents, 6 GB, is not). Calendar.csv (semester weeks, breaks) is fetched for reference.",
+  "units": 665,
+  "rows": 1241929,
+  "kinds": {
+   "measure": 6768,
+   "behavior": 1235161
+  }
+ },
+ "stress_r01": {
+  "name": "stress_r01",
+  "title": "Ecological Link of Psychosocial Stress to Exercise (Stress R01): a year of daily exercise intentions, Fitbit and stress EMA",
+  "domain": "physical activity",
+  "url": "https://osf.io/kmszn",
+  "citation": "Burg MM, Schwartz JE, Kronish IM, Diaz KM, Alcantara C, Duer-Hefele J, Davidson KW (2017). Does stress result in you exercising less? Or does exercising result in you being less stressed? Or is it both? Testing the bi-directional stress-exercise association at the group and person (N of 1) level. Annals of Behavioral Medicine 51(6):799-809. Data: OSF https://osf.io/kmszn (node ym9sr). NHLBI R01 HL115941.",
+  "license": "none stated",
+  "redistribute": false,
+  "access": "open download",
+  "people": 79,
+  "design": "observational EMA cohort (12 months) with a randomized feedback arm from month 6",
+  "has": {
+   "intention": true,
+   "behavior": true,
+   "report": true,
+   "prompt": false,
+   "measure": true,
+   "turn": false
+  },
+  "notes": "Intermittently exercising, otherwise healthy adults recruited around Columbia University, 2014-2015, followed ~1 year (median 363 days). t = days since the baseline visit (date_bl). Intention: the morning EMA item \"How likely are you to exercise today for 30 minutes or more at moderate or vigorous level?\" (EMA_AM_ExpExercise, 0-10) is the strength; strictly it is a behavioral expectation (self-prediction), the closest item to intention strength in the study. Target 1 on physical_activity.exercise_30min, the same day. Enactment: Exercise_any from the Fitbit = any bout of >=30 min of moderate/vigorous activity that day (identical to the derived modvig_act). Bouts seem to tolerate interrupted minutes: on bout days the MVPA minutes inside bouts (Exercise_minutes, emitted as physical_activity.mvpa_bout_minutes) go down to 20, so the bout rule is probably >=20 of 30 minutes; a stricter >=24-of-30 variant (Exercise_Any_24of30) exists in the file and is not used. Fitbit behavior rows exist only on valid wear days (fitbit_valid_day: >=6 hours with activity counts >=10); 7,618 non-valid days are left out, including 746 on which a bout was nevertheless recorded, so non-wear is not read as no exercise. physical_activity.exercise_30min_self = the evening EMA \"Did you exercise today for 30 minutes or more at a moderate or vigorous level?\" (0/1); it agrees only moderately with the Fitbit. Reports: 5 prompts a day (morning on rising, 3 random text-message links that expired ~70 min after sending, evening); Completed_* = -1 marks a prompt not sent (703 days without EMA) and those are left out; send times are not in the data, so latency is unknown. Participants had to keep 65% compliance to stay enrolled. Measures: momentary stress (midday \"just before the prompt, how stressed did you feel?\" 0-10), the day's stress (evening), anticipated stress (morning for today, evening for tomorrow), and the study's own scale scores from the questionnaire file at baseline and monthly (PSS-14, STAI state, ENRICHD social support, Paffenbarger kcal/week, Holmes-Rahe life change units) and baseline only (Rosenberg self-esteem, Pearlin mastery, LOT optimism, anxiety sensitivity). Stressor checklists, sedentary-bout and weather variables are not converted. Design events not in rows: at month 6 people were randomized (group 1 = 37 people, documented to receive their personalized \"stress fingerprint\" model; group 2 = 39 without; -1 = 3 people not randomized). A later, undocumented incentive phase ran (Motiv_Consent, Winner, Prize_Eligible); its weeks are flagged incentive_week on intention rows. The OSF project also has a \"Data Request Form\" node, but the files download without one.",
+  "units": 79,
+  "rows": 304794,
+  "kinds": {
+   "measure": 107997,
+   "intention": 15954,
+   "report": 127810,
+   "behavior": 53033
+  }
+ },
+ "leichter_leben": {
+  "name": "leichter_leben",
+  "title": "Leichter Leben: daily intentions, self-efficacy and self-rated activity and eating in a health promotion course",
+  "domain": "physical activity",
+  "url": "https://osf.io/ubvn5/",
+  "citation": "Aulbach MB, Blechert J (2024). Positive associations between day-level physical activity and healthy eating in participants of a health promotion course: an exploratory study. Preprint; data and materials: OSF https://osf.io/ubvn5/.",
+  "license": "none stated",
+  "redistribute": false,
+  "access": "open download",
+  "people": 28,
+  "design": "observational EMA (one evening prompt a day) during a group health promotion course",
+  "has": {
+   "intention": true,
+   "behavior": true,
+   "report": true,
+   "prompt": false,
+   "measure": true,
+   "turn": false
+  },
+  "notes": "Austrian adults (mostly women, mean age ~56) with high BMI, blood sugar or lipids in a 6-session diabetes-prevention course (Pre-dias, health insurer run), April-June 2023; German items, m-path app, one push prompt a day at 21:00 for 56-57 days. All 28 people in the file are kept; the paper analysed 25 (excluded people with fewer than 10 pairs of consecutive days). Each evening: \"How physically active were you today for your health?\" and \"How healthily did you eat today?\" (0-100 sliders; PA instructions: 0 = none, 100 = the most the person could do in their condition, work activity excluded), then intentions for tomorrow (\"How much are you intending to be physically active for your health / eat healthily tomorrow?\" 0-100) and self-efficacy for those intentions (0-100). An intention row sits on the day it is FOR (answer day + 1). Strength = the intention rating; target = the same rating, so enacted = the next evening's behavior rating >= the intention, i.e. the paper's intention-behavior gap (IBG = intention - behavior) <= 0. Because target and strength are the same number, stronger intentions are harder to \"enact\" here; use the behavior value for graded analyses. Behavior and intention are self-rated perceptions, not measured amounts. Reports: one per prompt (sentBeepId). When a prompt was answered after a reminder, the file holds only the reminder row, pointing to the original beep; latency is measured from the original send. A few prompts were answered twice or a day late: answers are dated to the day of the answer (shifted 6 h so a just-after-midnight answer counts for the evening before) and only the first answer per person-day is used. Timestamps are local time stored as epoch seconds. Measures: daily self-efficacy, mood, tiredness, stress (time pressure, burden), sleep hours as a behavior; baseline WHO-5 (as given, 0-100), IPAQ MET-min/week (not truncated: one value is 61,560), implicit theory of willpower, transfer cognitions (TRACS) and compensatory health beliefs per behavior, AUDIT. Course session attendance items (participation_today_yesno) are not converted.",
+  "units": 28,
+  "rows": 13690,
+  "kinds": {
+   "report": 1572,
+   "behavior": 3258,
+   "measure": 6688,
+   "intention": 2172
+  }
+ },
+ "stepup_gym": {
+  "name": "stepup_gym",
+  "title": "StepUp megastudy: 54 four-week programs to build gym habits",
+  "domain": "physical activity",
+  "url": "https://osf.io/9av87/?view_only=8bb9282111c24f81a19c2237e7d7eba3",
+  "citation": "Milkman KL, Gromet D, Ho H, et al. Megastudies improve the impact of applied behavioural science. Nature 600, 478-483 (2021).",
+  "license": "none stated",
+  "redistribute": false,
+  "access": "view-only link (OSF, no login)",
+  "people": 61293,
+  "design": "RCT (megastudy: 54 arms, randomized within cohort)",
+  "has": {
+   "intention": false,
+   "behavior": true,
+   "report": false,
+   "prompt": true,
+   "measure": false,
+   "turn": false
+  },
+  "notes": "Weekly gym check-ins (visits) of 24 Hour Fitness members who enrolled in StepUp, 2019. Weeks in the file run -52..-1 and 1..14 (no week 0); the 4-week program is weeks 1-4. Only weeks -8..12 are kept (8 before, the program, 8 after) to keep the file manageable; t = days since the person's first kept week (week w starts 7*(w-1) days after the program start, 7*w for w<0), so t of the prompt row is the program start. One prompt row per person: arm = exp_condition (the arm actually delivered; intended_arm is added where the randomized arm differs, 3,808 people), prompted = False for Placebo Control only. p_prompt = share of that arm in the person's cohort (randomization was within cohort and arms were unequal: Placebo Control and \"Planning, Reminders & Micro-Incentives\" were larger); it equals Ngc / cohort size in the file. Arms that asked people to plan workouts are not turned into intention rows: the data record only the arm, not whether or what a person planned. experience_error = a delivery problem logged for that person (ppt_experience_errors.csv). The paper estimates arm effects vs Placebo Control with person and cohort-by-week fixed effects, weeks -52..4. unit = the first 13 characters of participant_id (unique; shortened to keep the file near 300 MB).",
+  "units": 61293,
+  "rows": 1215206,
+  "kinds": {
+   "behavior": 1153913,
+   "prompt": 61293
+  }
+ },
+ "oralytics_pilot": {
+  "name": "oralytics_pilot",
+  "title": "Oralytics pilot: RL-chosen engagement prompts and sensor-measured toothbrushing",
+  "domain": "oral health",
+  "url": "https://github.com/StatisticalReinforcementLearningLab/oralytics_pilot_data",
+  "citation": "Nahum-Shani I, Greer ZM, Trella AL, Zhang KW, Carpenter SM, Ruenger D, Elashoff D, Murphy SA, Shetty V. Optimizing an adaptive digital oral health intervention for promoting oral self-care behaviors: Micro-randomized trial protocol. Contemporary Clinical Trials 139, 107464 (2024). Trella AL et al. Oralytics Reinforcement Learning Algorithm. arXiv:2406.13127 (2024).",
+  "license": "GPL-3.0 (repository license; the data file is in the repository, no separate data license)",
+  "redistribute": false,
+  "access": "open download (GitHub, pinned to commit 932e35500075)",
+  "people": 9,
+  "design": "micro-randomized trial with an online RL policy (pilot, phase 1 of NCT05624489)",
+  "has": {
+   "intention": false,
+   "behavior": true,
+   "report": false,
+   "prompt": true,
+   "measure": false,
+   "turn": false
+  },
+  "notes": "Each row of the source is a decision point (user_decision_t 0..~88; 69-89 per person; one person misses one). Decision points are the person's own morning and evening brushing times (state_tod 0 = morning, 1 = evening); t = days since the date of the person's first decision point + clock time of decision_time / 24. prompt.prompted = action (engagement message sent), p_prompt = prob, the RL policy's probability of sending (0.20-0.76, clipped Thompson sampling; it depends on the state, so the centered estimator must use it per row). behavior oral_health.brushing_quality, window \"brushing window after the decision point\" = quality: brushing seconds (duration minus time brushed with too much pressure, per the reward-design paper), stated as truncated at 180, but 10 of 707 values are 184-283 (kept as given); 0 = no brushing recorded (278 of 707). before = quality at the person's previous decision point (the window before), None at the first and after a missing one. A daily row (window \"day\") sums both windows when both exist. Algorithm state is kept on the opportunity row: b_bar / a_bar (normalized 7-day exponential averages of brushing and of prompts), app_engage_prior_day (app opened the day before). No self-report is collected, so there are no report rows. License: the GitHub repository is GPL-3.0, a software license; it does not clearly grant data redistribution, so redistribute is False.",
+  "units": 9,
+  "rows": 2470,
+  "kinds": {
+   "behavior": 1056,
+   "opportunity": 707,
+   "prompt": 707
+  }
+ },
+ "wealth_ema": {
+  "name": "wealth_ema",
+  "title": "WEALTH: compliance with time- and event-based EMA prompts for physical behavior",
+  "domain": "physical activity",
+  "url": "https://osf.io/u89v4",
+  "citation": "Bouchan J, Oppert J-M, Vetrovsky T, Hebestreit A, Donnelly A, Cardon G, Compernolle S, et al. Patterns of compliance with ecological momentary assessment for physical behavior in adults: the WEALTH project. OSF registration u89v4 (2026).",
+  "license": "none stated",
+  "redistribute": false,
+  "access": "open download (OSF registration)",
+  "people": 626,
+  "design": "observational EMA (time-based random prompts 7/day + event-based prompts triggered by Fitbit-detected sitting or walking)",
+  "has": {
+   "intention": false,
+   "behavior": false,
+   "report": true,
+   "prompt": false,
+   "measure": false,
+   "turn": false
+  },
+  "notes": "One report row per survey prompt, in the order given by QUESTIONNAIRE COUNT (seq, and asked_index = count - 1). answered = COMPLIANCE == \"Completed\", which the authors define as >= 2 items answered (a partly answered survey counts). The file has no dates or clock times: only DAY PERIOD (Morning, Afternoon, Evening, Night), WEEK PERIOD (weekday/weekend), SURVEY TYPE (Time-based = random, Event-based = triggered by 20 min uninterrupted sitting, max 4/day, or 5 min walking/running, max 3/day each; which trigger is not recorded) and SMARTPHONE MODEL (ios/android), all kept on the row. So t = None. day_inferred is a reconstruction, not data: a new day starts when the day period goes back (e.g. Evening -> Morning, Night counted as the end of a day) or the week period changes; days with no prompts in a later period than the day before merge, so it finds ~7 days for most people against a 9-day protocol. Prompt counts differ by person (49-98); prompts a person never received are not in the file, and self-initiated surveys are not included. The survey answers (activity, affect, place, company) are not in this file, so value is None.",
+  "units": 626,
+  "rows": 50552,
+  "kinds": {
+   "report": 50552
+  }
+ },
+ "oulad": {
+  "name": "oulad",
+  "title": "Open University Learning Analytics Dataset (OULAD)",
+  "domain": "study",
+  "url": "https://archive.ics.uci.edu/dataset/349",
+  "citation": "Kuzilek J, Hlosta M, Zdrahal Z. Open University Learning Analytics dataset. Scientific Data 4, 170171 (2017). doi:10.1038/sdata.2017.171",
+  "license": "CC-BY-4.0",
+  "redistribute": true,
+  "access": "open download",
+  "people": 28785,
+  "design": "observational (learning platform logs)",
+  "has": {
+   "intention": true,
+   "behavior": true,
+   "report": false,
+   "prompt": false,
+   "measure": false,
+   "turn": false
+  },
+  "notes": "7 Open University modules, 22 presentations (2013-2014). unit = one student in one module presentation (32,593 units, 28,785 students; a student can appear in several). Course day 0 = presentation start; t = course day minus the start of the course week of the unit's first event (so t = 0 is a week start and weekly rows fall on t multiples of 7). VLE clicks are summed per course week (the daily file would be ~370 MB): value = clicks, active_days = days with any click, t = the week's first day. Each assessment deadline is an intention set by the course for every registered student: behavior study.submission, target 1, horizon \"deadline\", t = course day 0, due_t = the deadline (exams with no date: the presentation's last day, due_estimated true); withdrawn_before_due when the student unregistered before it. Submissions are behavior rows on the day submitted (score, late; banked: true = carried over from an earlier presentation; its t is None because its day is not a submission day in this presentation). Exams have no submission rows for most students in the file. Outcome course_passed = Pass or Distinction (native = final_result).",
+  "units": 32593,
+  "rows": 1120434,
+  "kinds": {
+   "behavior": 800943,
+   "intention": 286898,
+   "outcome": 32593
+  }
+ },
+ "drink_less_mrt": {
+  "name": "drink_less_mrt",
+  "title": "Drink Less: micro-randomized trial of daily 8 pm notifications in an alcohol reduction app",
+  "domain": "alcohol reduction",
+  "url": "https://osf.io/w3szp/",
+  "citation": "Bell L, Garnett C, Bao Y, Cheng Z, Qian T, Perski O, Potts HWW, Williamson E. How Notifications Affect Engagement With a Behavior Change App: Results From a Micro-Randomized Trial. JMIR mHealth and uHealth 11, e38342 (2023).",
+  "license": "none stated",
+  "redistribute": false,
+  "access": "open download (OSF)",
+  "people": 566,
+  "design": "micro-randomized trial (daily, 3 options) with two parallel arms (fixed standard notification; none)",
+  "has": {
+   "intention": false,
+   "behavior": true,
+   "report": true,
+   "prompt": true,
+   "measure": true,
+   "turn": false
+  },
+  "notes": "UK adults with AUDIT >= 8 who downloaded Drink Less in Jan-Mar 2020. Units: 566 people (Dataset D): 349 MRT, 120 standard arm (the standard message \"Please complete your mood and drinks diary\" at 11 am daily), 97 no-notification arm; the arm is on every row (arm_policy). t = days since onboarding (day 0); decision points are day 1..30 at 8 pm (t = d + 20/24). MRT rows come from Dataset A, the analysis file of the paper: opportunity (all available) + prompt + report + two behaviors per decision point. prompt: prompted = a notification was sent (Treatment), arm = standard / new / none (Subversion Y / X / Z; the dictionary maps Y to standard, X to new), content = the message text, p_prompt = P(any notification) = 0.6 (so prompted - p_prompt is the centered treatment for \"any prompt\"), p_assigned = probability of the option actually given (Prob B: 0.3 / 0.3 / 0.4), p_arms = all three. behavior app_engagement.open: window \"app opened 8-9pm\" = Primary Outcome, before = Already Engaged (opened 8-9pm the day before; the same window a day earlier); and window \"app opened 8pm to 8pm next day\" = Outcome 24 hour (before None). Opportunity rows carry the paper's time-varying covariates: used_before_8pm, used_after_9pm_day_before, habituation (a notification the day before). report: one per notification sent, answered = opened the app 8-9pm (the dictionary has no diary-completion data, so this is engagement, not a completed diary), latency = hours from 8 pm to the first session start. Daily behavior rows (window \"day\", all 566 people, days 1..30) count session starts per day from Dataset C (Europe/London clock); Dataset C's own day index reproduces the Primary Outcome exactly (10,470 of 10,470). Dataset B is not used: its localScheduledDate is often a day off from Dataset A for the same day index. measure: baseline AUDIT total (alcohol_use_risk). Gender and employment were imputed for 60 people by the authors; age, gender, employment are on the measure row. The .rds files are converted to csv in fetch() with the rdata package (uv run), strings forced to UTF-8 (the files mark UTF-8 text as native).",
+  "units": 566,
+  "rows": 65684,
+  "kinds": {
+   "measure": 566,
+   "behavior": 37920,
+   "opportunity": 10470,
+   "prompt": 10470,
+   "report": 6258
+  }
+ }
+}

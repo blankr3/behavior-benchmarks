@@ -59,7 +59,7 @@ def lifesnaps():
         t = p['day_index']
         if p['day'] in running:
             rows.append(ev('lifesnaps', p['person'], t, 0, 'report', asked_by='app', answered=bool(p['any_report']), latency=None,
-                           value={'mood': p['mood'], 'place': p['place']} if p['mood'] is not None else None, within='the same day', asked_index=n[p['person']]))
+                           value={'mood': p['mood'], 'place': p['place']} if p['mood'] is not None else None, within='the same day', asked_index=n[p['person']], exposure_day=n[p['person']]))
             n[p['person']] += 1
         if p['step_goal'] is not None:
             rows.append(ev('lifesnaps', p['person'], t, 1, 'intention', behavior='physical_activity.steps', target=p['step_goal'][0], target_range=p['step_goal'],

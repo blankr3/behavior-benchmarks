@@ -38,3 +38,18 @@ CANNOT_CODE = {'annomi': {'affirmation'}, 'uic': {'reflection'}}
 
 DOMAIN = {'heartsteps': 'physical activity', 'lifesnaps': 'physical activity', 'uic': 'health coaching',
           'annomi': 'counselling', 'esconv': 'emotional support'}
+
+# Terms adapters add (TAXONOMY in scripts/adapters/<name>.py), merged here so there is still one vocabulary to read.
+def _adapter_terms(key):
+    import importlib, os
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'adapters'); out = {}
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if f.endswith('.py') and not f.startswith('_'):
+            out.update(getattr(importlib.import_module('adapters.' + f[:-3]), 'TAXONOMY', {}).get(key, {}))
+    return out
+
+def all_behaviors(): return {**BEHAVIORS, **_adapter_terms('behaviors')}
+def all_constructs(): return {**CONSTRUCTS, **_adapter_terms('constructs')}
+def domain_of(ds):
+    if ds in DOMAIN: return DOMAIN[ds]
+    import importlib; return importlib.import_module('adapters.' + ds).META['domain']

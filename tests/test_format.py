@@ -1,7 +1,8 @@
 """Every events.jsonl keeps to the one format. python3 -I tests/test_format.py"""
 import glob, json, os, sys, unittest
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'scripts'))
-from taxonomy import ACTS, CROSSWALK, DOMAIN, BEHAVIORS, CONSTRUCTS
+from taxonomy import ACTS, CROSSWALK, all_behaviors, all_constructs, domain_of
+BEHAVIORS, CONSTRUCTS = all_behaviors(), all_constructs()
 CORE = {'dataset', 'domain', 'unit', 't', 'seq', 'kind'}
 KIND = {'intention': {'behavior', 'target', 'unit_of_measure', 'horizon', 'set_by'}, 'opportunity': {'available', 'planned'},
         'prompt': {'prompted', 'p_prompt'}, 'report': {'asked_by', 'answered', 'within'}, 'behavior': {'behavior', 'value', 'unit_of_measure', 'source', 'window'},
@@ -16,7 +17,7 @@ class Format(unittest.TestCase):
                 r = json.loads(l)
                 self.assertTrue(CORE <= set(r), (f, n))
                 self.assertIn(r['kind'], KIND, (f, n)); self.assertTrue(KIND[r['kind']] <= set(r), (f, n, r['kind']))
-                self.assertEqual(r['domain'], DOMAIN[r['dataset']])
+                self.assertEqual(r['domain'], domain_of(r['dataset']))
                 self.assertTrue(r['unit'].startswith(r['dataset'] + ':'))
                 if r['kind'] == 'turn': self.assertIn(r['role'], ('helper', 'client')); self.assertTrue(r['act'] is None or r['act'] in ACTS)
                 if r['kind'] == 'report': self.assertIsInstance(r['answered'], bool)

@@ -23,6 +23,7 @@ def boot_people(units, y, s, f, B=1000):
     g = collections.defaultdict(list)
     for i, u in enumerate(units): g[u].append(i)
     keys = list(g); v = []
+    if len(y) > 50000: B = 200  # big datasets: intervals are narrow anyway
     for _ in range(B):
         idx = [i for k in rng.choice(keys, len(keys)) for i in g[k]]
         yy, ss = y[idx], s[idx]
@@ -46,31 +47,39 @@ def cv(units, X, y, make):
 LR = lambda: LogisticRegression(max_iter=1000)
 GB = lambda: HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_leaf_nodes=15)
 
-# ---------- T1 enactment: will today's self-set intention be carried out? ----------
+# ---------- T1 enactment: will this intention be carried out? ----------
+FEATURES_T1 = ['past enactment rate', 'has history', 'last intention enacted', 'intentions so far', 'log target',
+               'intention strength (0-1)', 'strength given', 'weekday', 'day', 'set by self']
+
+def t1_rows(ev):
+    rows = dv.enactments(ev); U, X, y, persist, strength = [], [], [], [], []
+    hist = collections.defaultdict(list)
+    for r in rows:
+        h = hist[(r['unit'], r['behavior'])]
+        past = float(np.mean([x['enacted'] for x in h])) if h else np.nan
+        st = r['strength']
+        X.append([past if h else 0.5, float(bool(h)), float(h[-1]['enacted']) if h else 0.5, len(h), math.log(r['target']),
+                  st if st is not None else 0.5, float(st is not None), r['t'] % 7, r['t'], float(r['set_by'] == 'self')])
+        persist.append(past); strength.append(st if st is not None else np.nan); U.append(r['unit']); y.append(int(r['enacted'])); h.append(r)
+    return U, np.array(X), np.array(y), np.array(persist), np.array(strength)
+
 def t1(E):
-    out = {}
+    out, pooled = {}, {}
     for ds, ev in E.items():
-        rows = dv.enactments(ev)
-        if len(rows) < 100: continue
-        beh = collections.defaultdict(dict)
-        for e in ev:
-            if e['kind'] == 'behavior' and e['t'] is not None: beh[e['unit']][int(e['t'])] = e['value']
-        U, X, y, persist = [], [], [], []
-        hist = collections.defaultdict(list)
-        for r in rows:
-            h = hist[r['unit']]; b = beh[r['unit']]
-            prev = [b.get(r['t'] - k) for k in range(1, 8)]; prev = [v for v in prev if v is not None]
-            past = np.mean([x['enacted'] for x in h]) if h else np.nan
-            X.append([past if h else 0.5, float(bool(h)), float(h[-1]['enacted']) if h else 0.5, len(h), math.log(r['target']),
-                      (np.mean(prev) / r['target']) if prev else 1.0, float(bool(prev)), r['t'] % 7, r['t']])
-            persist.append(past if h else np.nan); U.append(r['unit']); y.append(int(r['enacted'])); h.append(r)
-        X, y, persist = np.array(X), np.array(y), np.array(persist)
-        persist = np.where(np.isnan(persist), y.mean(), persist)  # no history yet: the overall rate (fit on all, a tiny leak noted below)
-        out[ds] = {'intentions': len(y), 'people': len(set(U)), 'enacted': r3(y.mean()),
-                   'baselines': {'base_rate': {'auroc': 0.5}, "person's own past rate": score_bin(U, y, persist),
-                                 'logistic regression': score_bin(U, y, cv(U, X, y, LR)), 'gradient boosting': score_bin(U, y, cv(U, X, y, GB))},
-                   'features': ['past enactment rate', 'has history', 'yesterday enacted', 'intentions so far', 'log target',
-                                'last-7-day steps / target', 'has steps history', 'weekday', 'day']}
+        U, X, y, persist, strength = t1_rows(ev)
+        if len(y) < 100 or len(set(y)) < 2: continue
+        pooled[ds] = (U, X, y)
+        persist = np.where(np.isnan(persist), y.mean(), persist)  # no history yet: the overall rate (a tiny leak, noted below)
+        b = {"person's own past rate": score_bin(U, y, persist), 'logistic regression': score_bin(U, y, cv(U, X, y, LR)),
+             'gradient boosting': score_bin(U, y, cv(U, X, y, GB))}
+        if not np.isnan(strength).all():
+            m = ~np.isnan(strength); b['intention strength alone'] = score_bin([u for u, k in zip(U, m) if k], y[m], strength[m])
+        out[ds] = {'intentions': len(y), 'people': len(set(U)), 'enacted': r3(y.mean()), 'baselines': b, 'features': FEATURES_T1}
+    for ds in out:  # cross-domain: train on every other dataset with intentions
+        o = [k for k in pooled if k != ds]
+        if not o: continue
+        Xo = np.vstack([pooled[k][1] for k in o]); yo = np.concatenate([pooled[k][2] for k in o]); U, X, y = pooled[ds]
+        out[ds]['baselines']['logistic regression, trained on the other datasets'] = score_bin(U, y, LR().fit(Xo, yo).predict_proba(X)[:, 1])
     return out
 
 # ---------- T2 disengagement: from week 1, will this person answer under half in weeks 2-4? ----------
@@ -108,7 +117,11 @@ def t3(E):
         rows = [(e, pr[(e['unit'], e['seq'])]) for e in ev if e['kind'] == 'behavior' and (e['unit'], e['seq']) in pr and e.get('before') is not None]
         if len(rows) < 200: continue
         units = [e['unit'] for e, _ in rows]
-        y = np.log(np.array([e['value'] for e, _ in rows]) + .5); pre = np.log(np.array([e['before'] for e, _ in rows]) + .5)
+        raw_y = np.array([e['value'] for e, _ in rows], float); raw_pre = np.array([e['before'] for e, _ in rows], float)
+        binary = set(np.unique(raw_y)) <= {0.0, 1.0}
+        # binary outcome: risk difference (percentage points); counts/amounts: ratio on the log scale
+        y, pre = (raw_y, raw_pre) if binary else (np.log(raw_y + .5), np.log(raw_pre + .5))
+        tr = (lambda v: v) if binary else (lambda v: math.exp(v) - 1)
         a = np.array([p['prompted'] for _, p in rows], float); pp = np.array([p['p_prompt'] for _, p in rows]); wk = np.array([int(e['t']) // 7 + 1 for e, _ in rows])
         def eff(idx):
             X = np.column_stack([np.ones(len(idx)), pre[idx], a[idx] - pp[idx]]); return float(np.linalg.lstsq(X, y[idx], rcond=None)[0][2])
@@ -119,11 +132,13 @@ def t3(E):
             for _ in range(500):
                 idx = [i for k in rng.choice(keys, len(keys)) for i in g[k] if sel[i]]
                 v.append(eff(np.array(idx)))
-            return [r3(math.exp(np.percentile(v, 2.5)) - 1), r3(math.exp(np.percentile(v, 97.5)) - 1)]
+            return [r3(tr(np.percentile(v, 2.5))), r3(tr(np.percentile(v, 97.5)))]
         allx = np.ones(len(y), bool); early = wk <= 3; late = (wk >= 4) & (wk <= 6)
-        out[ds] = {'decision_points': len(y), 'effect_ratio_minus_1': r3(math.exp(eff(np.where(allx)[0])) - 1), 'ci95': ci(allx),
-                   'weeks_1_3': r3(math.exp(eff(np.where(early)[0])) - 1), 'weeks_1_3_ci95': ci(early),
-                   'weeks_4_6': r3(math.exp(eff(np.where(late)[0])) - 1), 'weeks_4_6_ci95': ci(late),
+        out[ds] = {'decision_points': len(y), 'scale': 'difference in probability' if binary else 'ratio - 1',
+                   'outcome': rows[0][0]['behavior'] + ', ' + rows[0][0]['window'], 'base_rate_unprompted': r3(raw_y[a == 0].mean()),
+                   'effect_ratio_minus_1': r3(tr(eff(np.where(allx)[0]))), 'ci95': ci(allx),
+                   'weeks_1_3': r3(tr(eff(np.where(early)[0]))) if early.sum() > 50 else None, 'weeks_1_3_ci95': ci(early) if early.sum() > 50 else None,
+                   'weeks_4_6': r3(tr(eff(np.where(late)[0]))) if late.sum() > 50 else None, 'weeks_4_6_ci95': ci(late) if late.sum() > 50 else None,
                    'estimator': 'centered least squares on log behavior, controlling for the window before (Boruvka et al. 2018)'}
     return out
 
@@ -171,6 +186,7 @@ def t5(E):
                 if lags[0] is None or sum(v is not None for v in lags) < 4: continue
                 lv = [v for v in lags if v is not None]
                 rows.append((u, d[t], lags[0], float(np.mean(lv)), [lags[0], float(np.mean(lv)), float(np.std(lv)), t % 7]))
+        if len(rows) < 100: continue
         U = [r[0] for r in rows]; y = np.array([r[1] for r in rows]); yest = np.array([r[2] for r in rows]); m7 = np.array([r[3] for r in rows])
         X = np.array([r[4] for r in rows]); f = np.array([fold(u) for u in U]); lin = np.zeros(len(y))
         from sklearn.linear_model import Ridge
@@ -184,19 +200,22 @@ def t5(E):
 
 def md(T):
     L = ['# Tasks', '', 'Grouped 5-fold cross-validation by person; 95% intervals by resampling people. Code: `scripts/tasks.py`. Design: [DESIGN.md](DESIGN.md).', '',
-         '## T1 Enactment: will today\'s self-set intention be carried out?', '', '| Dataset | Intentions | People | Enacted | Baseline | AUROC (95%) | AUPRC | Brier |', '|---|---|---|---|---|---|---|---|']
+         '## T1 Enactment: will this intention (a goal for the day, or a course deadline) be carried out?', '', '| Dataset | Intentions | People | Enacted | Baseline | AUROC (95%) | AUPRC | Brier |', '|---|---|---|---|---|---|---|---|']
     for ds, v in T['t1'].items():
         for b, s in v['baselines'].items():
             if b == 'base_rate': continue
-            L.append(f'| {ds} | {v["intentions"]} | {v["people"]} | {v["enacted"]} | {b} | {s["auroc"]} ({s["auroc_95"][0]}–{s["auroc_95"][1]}) | {s["auprc"]} | {s["brier"]} |')
+            L.append(f'| {ds} | {v["intentions"]} | {v["people"]} | {v["enacted"]} | {b} | {s["auroc"]} ({(s["auroc_95"] or ["-", "-"])[0]}–{(s["auroc_95"] or ["-", "-"])[1]}) | {s["auprc"]} | {s["brier"]} |')
     L += ['', '## T2 Disengagement: from week 1, will this person answer under half in weeks 2–4?', '', '| Dataset | People | Quiet later | Method | AUROC (95%) |', '|---|---|---|---|---|']
     for ds, v in T['t2'].items():
         for k, s in v.items():
             if isinstance(s, dict): L.append(f'| {ds} | {v["people"]} | {v["quiet_later"]} | {k} | {s["auroc"]} ({s["auroc_95"][0] if s["auroc_95"] else "-"}–{s["auroc_95"][1] if s["auroc_95"] else "-"}) |')
-    L += ['', '## T3 Prompt effect (micro-randomized data)', '', '| Dataset | Decision points | Effect on behavior (95%) | Weeks 1–3 | Weeks 4–6 |', '|---|---|---|---|---|']
+    L += ['', '## T3 Prompt effect (micro-randomized data)', '', 'Binary outcomes: difference in probability (points); counts: change in ratio.', '',
+          '| Dataset | Outcome | Decision points | Base rate unprompted | Effect (95%) | Weeks 1–3 | Weeks 4–6 |', '|---|---|---|---|---|---|---|']
     for ds, v in T['t3'].items():
-        p = lambda x: f'{x:+.0%}'
-        L.append(f'| {ds} | {v["decision_points"]} | {p(v["effect_ratio_minus_1"])} ({p(v["ci95"][0])} to {p(v["ci95"][1])}) | {p(v["weeks_1_3"])} ({p(v["weeks_1_3_ci95"][0])} to {p(v["weeks_1_3_ci95"][1])}) | {p(v["weeks_4_6"])} ({p(v["weeks_4_6_ci95"][0])} to {p(v["weeks_4_6_ci95"][1])}) |')
+        bin_ = v['scale'].startswith('difference')
+        p = (lambda x: '-' if x is None else f'{x * 100:+.1f} pts') if bin_ else (lambda x: '-' if x is None else f'{x:+.0%}')
+        ci = lambda c: f' ({p(c[0])} to {p(c[1])})' if c else ''
+        L.append(f'| {ds} | {v["outcome"]} | {v["decision_points"]} | {v["base_rate_unprompted"]} | {p(v["effect_ratio_minus_1"])}{ci(v["ci95"])} | {p(v["weeks_1_3"])}{ci(v["weeks_1_3_ci95"])} | {p(v["weeks_4_6"])}{ci(v["weeks_4_6_ci95"])} |')
     L += ['', '## T4 Helper acts: what does this helper turn do?', '', '| Dataset | Coded by | Test turns | Method | Macro-F1 | Kappa |', '|---|---|---|---|---|---|']
     for ds, v in T['t4'].items():
         for k, s in v.items():

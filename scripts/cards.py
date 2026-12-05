@@ -30,7 +30,7 @@ def card(name, defn, ds, P):
     oe = [(v[1], v[2]) for v in P.values() if v[1] is not None and v[2] is not None]
     el = [(v[3], v[4]) for v in P.values() if v[3] is not None and v[4] is not None]
     rho = spearman([a for a, _ in oe], [b for _, b in oe]) if len(oe) >= 8 else None
-    rel = 2 * rho / (1 + rho) if rho is not None and rho > -1 else None
+    rel = max(0.0, 2 * rho / (1 + rho)) if rho is not None and rho > -1 else None  # negative split-half = no between-person signal
     tr = spearman([a for a, _ in el], [b for _, b in el]) if len(el) >= 8 else None
     bounded = all(0 <= x <= 1 for x in full)
     return {'metric': name, 'definition': defn, 'dataset': ds, 'people': len(full), 'mean': r3(st.mean(full)), 'sd': r3(st.pstdev(full)),
@@ -63,7 +63,7 @@ def cards():
                         if nxt: rec.setdefault(u, []).append((x['t'], any(y['enacted'] for y in nxt)))
             C.append(card('lapse recovery', 'lapses followed by an enacted intention within the next 2 intentions / lapses', ds, per_person(rec, rate, 4)))
         pr = [e for e in ev if e['kind'] == 'prompt' and e['prompted']] or [e for e in ev if e['kind'] == 'turn' and e['role'] == 'helper' and e['t'] is not None]
-        if pr:
+        if pr and st.median(collections.Counter(e['unit'] for e in pr).values()) >= 10:  # one-off prompts (an RCT arm) are not a daily load
             s = collections.defaultdict(lambda: collections.Counter())
             for e in pr: s[e['unit']][int(e['t'])] += 1
             series = {u: [(d, c.get(d, 0)) for d in range(0, max(c) + 1)] for u, c in s.items()}
@@ -102,6 +102,40 @@ def predictors():
                 out.append({'dataset': ds, 'predictor': c, 'target': tn, 'people': len(pairs), 'rho': r3(f(pairs)), 'ci95': boot(pairs, f, 1000)})
     return out
 
+def intention_behavior():
+    """The intention-behavior link where intentions are rated: does a stronger intention go with doing it?
+    Day level within a person (strength minus the person's mean, vs enacted), across people (mean strength vs enactment
+    rate), and the gap: intentions rated in the upper half of the scale that were not carried out ('inclined abstainers').
+    Reference: intention-behavior r about 0.5 (Sheeran 2002); about half of intenders fail to act (Sheeran & Webb 2016)."""
+    from measures import boot
+    out = []
+    for ds, ev in dv.events().items():
+        rows = [r for r in dv.enactments(ev) if r['strength'] is not None]
+        if len(rows) < 50: continue
+        g = dv.by_unit(rows)
+        mean = {u: st.mean([r['strength'] for r in v]) for u, v in g.items()}
+        within = [(r['strength'] - mean[r['unit']], float(r['enacted'])) for r in rows]
+        people = [(mean[u], rate([r['enacted'] for r in v])) for u, v in g.items() if len(v) >= 5]
+        strong = [r for r in rows if r['strength'] >= 0.5]
+        f = lambda ps: spearman([a for a, _ in ps], [b for _, b in ps])
+        mv = {u: st.mean([r['value'] for r in v]) for u, v in g.items()}
+        amount = [(r['strength'] - mean[r['unit']], r['value'] - mv[r['unit']]) for r in rows]
+        out.append({'dataset': ds, 'intentions': len(rows), 'people': len(g), 'within_person_amount_rho': r3(f(amount)),
+                    'within_person_rho': r3(f(within)), 'between_people_rho': r3(f(people)) if len(people) >= 8 else None,
+                    'between_ci95': boot(people, f, 1000) if len(people) >= 8 else None,
+                    'gap_strong_not_done': r3(1 - rate([r['enacted'] for r in strong])) if strong else None, 'strong_intentions': len(strong)})
+    return out
+
+def md_ib(I):
+    if not I: return ''
+    L = ['', '## The intention-behavior link (where intentions are rated)', '',
+         'Within a person: on days the intention is stronger than usual, is it done more? Across people: do stronger intenders do more? Gap: intentions in the upper half of the scale that were not carried out. Literature: r about 0.5; about half of intenders do not act. Where the target is the intention itself (Leichter Leben: done = did at least what was intended), "done" falls with strength by construction; read "amount done" there.', '',
+         '| Dataset | Intentions | People | Within person: done (rho) | Within person: amount done (rho) | Across people: done (rho, 95%) | Gap: strong intention, not done |', '|---|---|---|---|---|---|---|']
+    for i in I:
+        ci = f' ({i["between_ci95"][0]} to {i["between_ci95"][1]})' if i['between_ci95'] else ''
+        L.append(f'| {i["dataset"]} | {i["intentions"]} | {i["people"]} | {i["within_person_rho"]} | {i["within_person_amount_rho"]} | {i["between_people_rho"]}{ci} | {i["gap_strong_not_done"]} ({i["strong_intentions"]}) |')
+    return '\n'.join(L) + '\n'
+
 def md_pred(P):
     L = ['', '## Do person-level scales predict behavior? (the intention-behavior gap)', '',
          'First measurement of each scale vs what the person then did. Spearman rho across people, 95% interval by resampling people. An interval that crosses 0 is no evidence either way.', '',
@@ -110,6 +144,6 @@ def md_pred(P):
     return '\n'.join(L) + '\n'
 
 if __name__ == '__main__':
-    C = cards(); P = predictors()
-    json.dump({'cards': C, 'predictors': P}, open(os.path.join(R, 'cards.json'), 'w'), indent=1)
-    open(os.path.join(R, 'CARDS.md'), 'w').write(md(C) + md_pred(P)); print(md(C) + md_pred(P))
+    C = cards(); P = predictors(); I = intention_behavior()
+    json.dump({'cards': C, 'predictors': P, 'intention_behavior': I}, open(os.path.join(R, 'cards.json'), 'w'), indent=1)
+    out = md(C) + md_ib(I) + md_pred(P); open(os.path.join(R, 'CARDS.md'), 'w').write(out); print(out)

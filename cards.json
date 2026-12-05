@@ -3,6 +3,62 @@
   {
    "metric": "report rate",
    "definition": "answered asks / asks (EMA compliance)",
+   "dataset": "drink_less_mrt",
+   "people": 347,
+   "mean": 0.128,
+   "sd": 0.173,
+   "floor": 0.403,
+   "ceiling": 0.0,
+   "reliability": 0.792,
+   "people_in_reliability": 340,
+   "test_retest": 0.614,
+   "people_in_retest": 329
+  },
+  {
+   "metric": "retention",
+   "definition": "any answer on days 21-29 of being asked",
+   "dataset": "drink_less_mrt",
+   "people": 349,
+   "mean": 0.252,
+   "sd": null,
+   "floor": null,
+   "ceiling": null,
+   "reliability": null,
+   "people_in_reliability": 0,
+   "test_retest": null,
+   "people_in_retest": 0
+  },
+  {
+   "metric": "reply latency",
+   "definition": "median hours to reply",
+   "dataset": "drink_less_mrt",
+   "people": 14,
+   "mean": 0.213,
+   "sd": 0.15,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.446,
+   "people_in_reliability": 12,
+   "test_retest": 0.273,
+   "people_in_retest": 11
+  },
+  {
+   "metric": "prompt burden",
+   "definition": "prompts or helper messages per day",
+   "dataset": "drink_less_mrt",
+   "people": 349,
+   "mean": 0.591,
+   "sd": 0.085,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.0,
+   "people_in_reliability": 349,
+   "test_retest": -0.019,
+   "people_in_retest": 349
+  },
+  {
+   "metric": "report rate",
+   "definition": "answered asks / asks (EMA compliance)",
    "dataset": "heartsteps",
    "people": 37,
    "mean": 0.508,
@@ -41,6 +97,76 @@
    "people_in_reliability": 37,
    "test_retest": 0.233,
    "people_in_retest": 37
+  },
+  {
+   "metric": "report rate",
+   "definition": "answered asks / asks (EMA compliance)",
+   "dataset": "leichter_leben",
+   "people": 28,
+   "mean": 0.689,
+   "sd": 0.266,
+   "floor": 0.0,
+   "ceiling": 0.071,
+   "reliability": 0.968,
+   "people_in_reliability": 28,
+   "test_retest": 0.649,
+   "people_in_retest": 28
+  },
+  {
+   "metric": "retention",
+   "definition": "any answer on days 21-29 of being asked",
+   "dataset": "leichter_leben",
+   "people": 28,
+   "mean": 1.0,
+   "sd": null,
+   "floor": null,
+   "ceiling": null,
+   "reliability": null,
+   "people_in_reliability": 0,
+   "test_retest": null,
+   "people_in_retest": 0
+  },
+  {
+   "metric": "reply latency",
+   "definition": "median hours to reply",
+   "dataset": "leichter_leben",
+   "people": 28,
+   "mean": 0.208,
+   "sd": 0.204,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.819,
+   "people_in_reliability": 27,
+   "test_retest": 0.331,
+   "people_in_retest": 27
+  },
+  {
+   "metric": "enactment rate",
+   "definition": "intentions met by the measured behavior / intentions (1 - intention-behavior gap)",
+   "dataset": "leichter_leben",
+   "people": 28,
+   "mean": 0.354,
+   "sd": 0.131,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.755,
+   "people_in_reliability": 28,
+   "test_retest": 0.521,
+   "people_in_retest": 26
+  },
+  {
+   "metric": "lapse recovery",
+   "definition": "lapses followed by an enacted intention within the next 2 intentions / lapses",
+   "dataset": "leichter_leben",
+   "people": 28,
+   "mean": 0.535,
+   "sd": 0.191,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.781,
+   "people_in_reliability": 28,
+   "test_retest": 0.664,
+   "people_in_retest": 26
   },
   {
    "metric": "report rate",
@@ -99,6 +225,104 @@
    "people_in_retest": 11
   },
   {
+   "metric": "prompt burden",
+   "definition": "prompts or helper messages per day",
+   "dataset": "oralytics_pilot",
+   "people": 9,
+   "mean": 0.798,
+   "sd": 0.081,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.0,
+   "people_in_reliability": 9,
+   "test_retest": -0.349,
+   "people_in_retest": 9
+  },
+  {
+   "metric": "enactment rate",
+   "definition": "intentions met by the measured behavior / intentions (1 - intention-behavior gap)",
+   "dataset": "oulad",
+   "people": 21650,
+   "mean": 0.369,
+   "sd": 0.361,
+   "floor": 0.299,
+   "ceiling": 0.124,
+   "reliability": 0.866,
+   "people_in_reliability": 11738,
+   "test_retest": null,
+   "people_in_retest": 0
+  },
+  {
+   "metric": "lapse recovery",
+   "definition": "lapses followed by an enacted intention within the next 2 intentions / lapses",
+   "dataset": "oulad",
+   "people": 18073,
+   "mean": 0.223,
+   "sd": 0.34,
+   "floor": 0.603,
+   "ceiling": 0.095,
+   "reliability": 0.845,
+   "people_in_reliability": 14022,
+   "test_retest": null,
+   "people_in_retest": 0
+  },
+  {
+   "metric": "report rate",
+   "definition": "answered asks / asks (EMA compliance)",
+   "dataset": "stress_r01",
+   "people": 79,
+   "mean": 0.646,
+   "sd": 0.201,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.993,
+   "people_in_reliability": 79,
+   "test_retest": 0.607,
+   "people_in_retest": 78
+  },
+  {
+   "metric": "retention",
+   "definition": "any answer on days 21-29 of being asked",
+   "dataset": "stress_r01",
+   "people": 79,
+   "mean": 0.987,
+   "sd": null,
+   "floor": null,
+   "ceiling": null,
+   "reliability": null,
+   "people_in_reliability": 0,
+   "test_retest": null,
+   "people_in_retest": 0
+  },
+  {
+   "metric": "enactment rate",
+   "definition": "intentions met by the measured behavior / intentions (1 - intention-behavior gap)",
+   "dataset": "stress_r01",
+   "people": 79,
+   "mean": 0.523,
+   "sd": 0.195,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "reliability": 0.951,
+   "people_in_reliability": 79,
+   "test_retest": 0.528,
+   "people_in_retest": 68
+  },
+  {
+   "metric": "lapse recovery",
+   "definition": "lapses followed by an enacted intention within the next 2 intentions / lapses",
+   "dataset": "stress_r01",
+   "people": 78,
+   "mean": 0.695,
+   "sd": 0.211,
+   "floor": 0.0,
+   "ceiling": 0.077,
+   "reliability": 0.94,
+   "people_in_reliability": 76,
+   "test_retest": 0.364,
+   "people_in_retest": 55
+  },
+  {
    "metric": "report rate",
    "definition": "answered asks / asks (EMA compliance)",
    "dataset": "uic",
@@ -153,9 +377,34 @@
    "people_in_reliability": 26,
    "test_retest": 0.542,
    "people_in_retest": 26
+  },
+  {
+   "metric": "report rate",
+   "definition": "answered asks / asks (EMA compliance)",
+   "dataset": "wealth_ema",
+   "people": 626,
+   "mean": 0.634,
+   "sd": 0.191,
+   "floor": 0.003,
+   "ceiling": 0.0,
+   "reliability": 0.905,
+   "people_in_reliability": 626,
+   "test_retest": null,
+   "people_in_retest": 0
   }
  ],
  "predictors": [
+  {
+   "dataset": "drink_less_mrt",
+   "predictor": "alcohol_use_risk",
+   "target": "report rate",
+   "people": 347,
+   "rho": -0.085,
+   "ci95": [
+    -0.195,
+    0.017
+   ]
+  },
   {
    "dataset": "heartsteps",
    "predictor": "activity_level",
@@ -163,8 +412,8 @@
    "people": 37,
    "rho": -0.126,
    "ci95": [
-    -0.489,
-    0.219
+    -0.483,
+    0.241
    ]
   },
   {
@@ -174,8 +423,8 @@
    "people": 37,
    "rho": 0.091,
    "ci95": [
-    -0.232,
-    0.437
+    -0.24,
+    0.415
    ]
   },
   {
@@ -185,8 +434,228 @@
    "people": 37,
    "rho": -0.206,
    "ci95": [
-    -0.523,
-    0.166
+    -0.529,
+    0.139
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "activity_level",
+   "target": "enactment rate",
+   "people": 28,
+   "rho": -0.082,
+   "ci95": [
+    -0.451,
+    0.323
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "activity_level",
+   "target": "report rate",
+   "people": 28,
+   "rho": 0.039,
+   "ci95": [
+    -0.344,
+    0.432
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "alcohol_use",
+   "target": "enactment rate",
+   "people": 23,
+   "rho": 0.139,
+   "ci95": [
+    -0.261,
+    0.492
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "alcohol_use",
+   "target": "report rate",
+   "people": 23,
+   "rho": -0.315,
+   "ci95": [
+    -0.701,
+    0.114
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "compensatory_health_beliefs",
+   "target": "enactment rate",
+   "people": 20,
+   "rho": 0.55,
+   "ci95": [
+    0.162,
+    0.767
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "compensatory_health_beliefs",
+   "target": "report rate",
+   "people": 20,
+   "rho": 0.152,
+   "ci95": [
+    -0.304,
+    0.568
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "fatigue",
+   "target": "enactment rate",
+   "people": 28,
+   "rho": 0.237,
+   "ci95": [
+    -0.237,
+    0.662
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "fatigue",
+   "target": "report rate",
+   "people": 28,
+   "rho": 0.182,
+   "ci95": [
+    -0.218,
+    0.529
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "mood",
+   "target": "enactment rate",
+   "people": 28,
+   "rho": -0.141,
+   "ci95": [
+    -0.563,
+    0.265
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "mood",
+   "target": "report rate",
+   "people": 28,
+   "rho": -0.292,
+   "ci95": [
+    -0.624,
+    0.089
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "perceived_stress",
+   "target": "enactment rate",
+   "people": 28,
+   "rho": -0.006,
+   "ci95": [
+    -0.401,
+    0.379
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "perceived_stress",
+   "target": "report rate",
+   "people": 28,
+   "rho": -0.072,
+   "ci95": [
+    -0.436,
+    0.308
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "self_efficacy",
+   "target": "enactment rate",
+   "people": 28,
+   "rho": -0.031,
+   "ci95": [
+    -0.446,
+    0.406
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "self_efficacy",
+   "target": "report rate",
+   "people": 28,
+   "rho": -0.177,
+   "ci95": [
+    -0.553,
+    0.25
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "transfer_cognitions",
+   "target": "enactment rate",
+   "people": 21,
+   "rho": -0.396,
+   "ci95": [
+    -0.773,
+    0.114
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "transfer_cognitions",
+   "target": "report rate",
+   "people": 21,
+   "rho": -0.033,
+   "ci95": [
+    -0.401,
+    0.369
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "wellbeing",
+   "target": "enactment rate",
+   "people": 27,
+   "rho": -0.132,
+   "ci95": [
+    -0.582,
+    0.314
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "wellbeing",
+   "target": "report rate",
+   "people": 27,
+   "rho": -0.269,
+   "ci95": [
+    -0.606,
+    0.108
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "willpower_theory",
+   "target": "enactment rate",
+   "people": 21,
+   "rho": 0.159,
+   "ci95": [
+    -0.32,
+    0.628
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "predictor": "willpower_theory",
+   "target": "report rate",
+   "people": 21,
+   "rho": 0.046,
+   "ci95": [
+    -0.362,
+    0.454
    ]
   },
   {
@@ -196,8 +665,8 @@
    "people": 35,
    "rho": -0.18,
    "ci95": [
-    -0.457,
-    0.178
+    -0.488,
+    0.142
    ]
   },
   {
@@ -207,8 +676,8 @@
    "people": 53,
    "rho": -0.273,
    "ci95": [
-    -0.538,
-    0.005
+    -0.516,
+    -0.006
    ]
   },
   {
@@ -218,8 +687,8 @@
    "people": 34,
    "rho": 0.306,
    "ci95": [
-    -0.039,
-    0.637
+    -0.058,
+    0.619
    ]
   },
   {
@@ -229,8 +698,8 @@
    "people": 50,
    "rho": 0.17,
    "ci95": [
-    -0.116,
-    0.45
+    -0.119,
+    0.468
    ]
   },
   {
@@ -240,8 +709,8 @@
    "people": 34,
    "rho": 0.257,
    "ci95": [
-    -0.104,
-    0.582
+    -0.107,
+    0.572
    ]
   },
   {
@@ -251,8 +720,8 @@
    "people": 52,
    "rho": -0.016,
    "ci95": [
-    -0.298,
-    0.274
+    -0.301,
+    0.256
    ]
   },
   {
@@ -262,8 +731,8 @@
    "people": 33,
    "rho": 0.017,
    "ci95": [
-    -0.309,
-    0.377
+    -0.347,
+    0.36
    ]
   },
   {
@@ -273,8 +742,8 @@
    "people": 51,
    "rho": 0.032,
    "ci95": [
-    -0.283,
-    0.306
+    -0.271,
+    0.329
    ]
   },
   {
@@ -284,8 +753,8 @@
    "people": 33,
    "rho": -0.0,
    "ci95": [
-    -0.39,
-    0.365
+    -0.329,
+    0.37
    ]
   },
   {
@@ -295,8 +764,8 @@
    "people": 51,
    "rho": -0.144,
    "ci95": [
-    -0.411,
-    0.098
+    -0.385,
+    0.116
    ]
   },
   {
@@ -306,8 +775,8 @@
    "people": 35,
    "rho": 0.284,
    "ci95": [
-    -0.039,
-    0.577
+    -0.013,
+    0.558
    ]
   },
   {
@@ -317,9 +786,259 @@
    "people": 53,
    "rho": -0.069,
    "ci95": [
-    -0.372,
-    0.224
+    -0.343,
+    0.222
    ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "activity_level",
+   "target": "enactment rate",
+   "people": 79,
+   "rho": 0.104,
+   "ci95": [
+    -0.146,
+    0.347
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "activity_level",
+   "target": "report rate",
+   "people": 79,
+   "rho": 0.204,
+   "ci95": [
+    -0.031,
+    0.397
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "anticipated_stress",
+   "target": "enactment rate",
+   "people": 79,
+   "rho": -0.005,
+   "ci95": [
+    -0.214,
+    0.213
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "anticipated_stress",
+   "target": "report rate",
+   "people": 79,
+   "rho": -0.167,
+   "ci95": [
+    -0.346,
+    0.036
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "anxiety",
+   "target": "enactment rate",
+   "people": 79,
+   "rho": 0.004,
+   "ci95": [
+    -0.223,
+    0.239
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "anxiety",
+   "target": "report rate",
+   "people": 79,
+   "rho": -0.225,
+   "ci95": [
+    -0.439,
+    -0.022
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "anxiety_sensitivity",
+   "target": "enactment rate",
+   "people": 77,
+   "rho": -0.048,
+   "ci95": [
+    -0.26,
+    0.181
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "anxiety_sensitivity",
+   "target": "report rate",
+   "people": 77,
+   "rho": -0.053,
+   "ci95": [
+    -0.271,
+    0.161
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "life_events",
+   "target": "enactment rate",
+   "people": 79,
+   "rho": -0.263,
+   "ci95": [
+    -0.454,
+    -0.049
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "life_events",
+   "target": "report rate",
+   "people": 79,
+   "rho": 0.009,
+   "ci95": [
+    -0.196,
+    0.228
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "mastery",
+   "target": "enactment rate",
+   "people": 79,
+   "rho": 0.01,
+   "ci95": [
+    -0.193,
+    0.234
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "mastery",
+   "target": "report rate",
+   "people": 79,
+   "rho": -0.225,
+   "ci95": [
+    -0.406,
+    -0.016
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "optimism",
+   "target": "enactment rate",
+   "people": 78,
+   "rho": -0.085,
+   "ci95": [
+    -0.314,
+    0.133
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "optimism",
+   "target": "report rate",
+   "people": 78,
+   "rho": 0.191,
+   "ci95": [
+    -0.03,
+    0.382
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "perceived_stress",
+   "target": "enactment rate",
+   "people": 79,
+   "rho": -0.04,
+   "ci95": [
+    -0.256,
+    0.191
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "perceived_stress",
+   "target": "report rate",
+   "people": 79,
+   "rho": -0.132,
+   "ci95": [
+    -0.336,
+    0.081
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "self_esteem",
+   "target": "enactment rate",
+   "people": 79,
+   "rho": -0.061,
+   "ci95": [
+    -0.27,
+    0.149
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "self_esteem",
+   "target": "report rate",
+   "people": 79,
+   "rho": 0.22,
+   "ci95": [
+    0.011,
+    0.417
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "social_support",
+   "target": "enactment rate",
+   "people": 79,
+   "rho": -0.168,
+   "ci95": [
+    -0.365,
+    0.046
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "predictor": "social_support",
+   "target": "report rate",
+   "people": 79,
+   "rho": 0.129,
+   "ci95": [
+    -0.103,
+    0.346
+   ]
+  }
+ ],
+ "intention_behavior": [
+  {
+   "dataset": "leichter_leben",
+   "intentions": 1849,
+   "people": 28,
+   "within_person_amount_rho": 0.387,
+   "within_person_rho": -0.149,
+   "between_people_rho": -0.465,
+   "between_ci95": [
+    -0.659,
+    -0.142
+   ],
+   "gap_strong_not_done": 0.671,
+   "strong_intentions": 1546
+  },
+  {
+   "dataset": "stress_r01",
+   "intentions": 12184,
+   "people": 79,
+   "within_person_amount_rho": 0.179,
+   "within_person_rho": 0.18,
+   "between_people_rho": 0.284,
+   "between_ci95": [
+    0.052,
+    0.485
+   ],
+   "gap_strong_not_done": 0.377,
+   "strong_intentions": 5844
   }
  ]
 }
