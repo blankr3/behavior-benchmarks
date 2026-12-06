@@ -91,9 +91,9 @@ Prolific smokers contemplating or preparing to quit, May-June 2021. Sessions wer
 - **Will an intention be carried out? (T1)** 2,369 intentions of 672 people, 91% carried out. AUROC: the person's own past rate 0.616 (0.57 to 0.658); best model here (gradient boosting) 0.652; a model trained only on the other datasets 0.579 (0.53 to 0.624).
 - **Answering when asked** (bot; answered = 2-5 days (session invitation)): 92% (91 to 93%) of 2,559 asks, 717 people.
 - **Randomized moves (T6)**: 4 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - action_planning vs none, effort on the preparation activity, next session: +0.019 (-0.453 to 0.529)
-  - authority vs none, effort on the preparation activity, next session: +0.076 (-0.539 to 0.721)
-  - commitment vs none, effort on the preparation activity, next session: -0.022 (-0.431 to 0.332)
-  - consensus vs none, effort on the preparation activity, next session: +0.167 (-0.238 to 0.547)
+  - action_planning vs none, effort on the preparation activity, next session: -0.222 (-0.677 to 0.232)
+  - authority vs none, effort on the preparation activity, next session: -0.43 (-0.879 to 0.018)
+  - commitment vs none, effort on the preparation activity, next session: +0.129 (-0.352 to 0.609)
+  - consensus vs none, effort on the preparation activity, next session: -0.088 (-0.563 to 0.387)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

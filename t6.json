@@ -1,20 +1,417 @@
 [
  {
   "dataset": "college_goals",
-  "design": "between people",
-  "arm": "asked to set goals",
+  "design": "between people, within experiment",
+  "arm": "asked to set goals (task goals)",
+  "group": "task goals",
   "control": "control",
   "outcome": "course grade points",
-  "n_arm": 1979,
-  "n_control": 1992,
-  "control_mean": 3.01,
-  "effect": 0.018,
+  "n_arm": 984,
+  "n_control": 1020,
+  "control_mean": 2.999,
+  "effect": 0.063,
   "effect_ci95": [
-   -0.039,
-   0.073
+   -0.027,
+   0.151
   ],
-  "relative": 0.006,
-  "d": 0.018
+  "relative": null,
+  "d": 0.061
+ },
+ {
+  "dataset": "college_goals",
+  "design": "between people, within experiment",
+  "arm": "asked to set goals (task goals)",
+  "group": "task goals",
+  "control": "control",
+  "outcome": "practice exams completed (of 15; task-goal experiment only)",
+  "n_arm": 984,
+  "n_control": 1020,
+  "control_mean": 8.627,
+  "effect": 0.47,
+  "effect_ci95": [
+   0.119,
+   0.872
+  ],
+  "relative": null,
+  "d": 0.101
+ },
+ {
+  "dataset": "college_goals",
+  "design": "between people, within experiment",
+  "arm": "asked to set goals (performance goals)",
+  "group": "performance goals",
+  "control": "control",
+  "outcome": "course grade points",
+  "n_arm": 995,
+  "n_control": 972,
+  "control_mean": 3.022,
+  "effect": -0.023,
+  "effect_ci95": [
+   -0.114,
+   0.061
+  ],
+  "relative": null,
+  "d": -0.024
+ },
+ {
+  "dataset": "gym_team",
+  "design": "between people",
+  "arm": "community group",
+  "group": null,
+  "control": "control",
+  "outcome": "gym visits per week, 3 incentive weeks",
+  "n_arm": 49,
+  "n_control": 45,
+  "control_mean": 0.681,
+  "effect": 0.482,
+  "effect_ci95": [
+   0.038,
+   0.976
+  ],
+  "relative": 0.707,
+  "d": 0.413
+ },
+ {
+  "dataset": "gym_team",
+  "design": "between people",
+  "arm": "individual incentive",
+  "group": null,
+  "control": "control",
+  "outcome": "gym visits per week, 3 incentive weeks",
+  "n_arm": 52,
+  "n_control": 45,
+  "control_mean": 0.681,
+  "effect": 0.267,
+  "effect_ci95": [
+   -0.187,
+   0.712
+  ],
+  "relative": 0.392,
+  "d": 0.233
+ },
+ {
+  "dataset": "gym_team",
+  "design": "between people",
+  "arm": "team of three",
+  "group": null,
+  "control": "control",
+  "outcome": "gym visits per week, 3 incentive weeks",
+  "n_arm": 49,
+  "n_control": 45,
+  "control_mean": 0.681,
+  "effect": 0.679,
+  "effect_ci95": [
+   0.226,
+   1.128
+  ],
+  "relative": 0.996,
+  "d": 0.585
+ },
+ {
+  "dataset": "gym_team",
+  "design": "between people",
+  "arm": "team of two",
+  "group": null,
+  "control": "control",
+  "outcome": "gym visits per week, 3 incentive weeks",
+  "n_arm": 50,
+  "n_control": 45,
+  "control_mean": 0.681,
+  "effect": 0.312,
+  "effect_ci95": [
+   -0.112,
+   0.764
+  ],
+  "relative": 0.458,
+  "d": 0.285
+ },
+ {
+  "dataset": "gym_team",
+  "design": "between people",
+  "arm": "community group",
+  "group": null,
+  "control": "control",
+  "outcome": "after: weeks 4-6",
+  "n_arm": 49,
+  "n_control": 45,
+  "control_mean": 0.6,
+  "effect": 0.046,
+  "effect_ci95": [
+   -0.437,
+   0.498
+  ],
+  "relative": 0.077,
+  "d": 0.042
+ },
+ {
+  "dataset": "gym_team",
+  "design": "between people",
+  "arm": "individual incentive",
+  "group": null,
+  "control": "control",
+  "outcome": "after: weeks 4-6",
+  "n_arm": 52,
+  "n_control": 45,
+  "control_mean": 0.6,
+  "effect": 0.041,
+  "effect_ci95": [
+   -0.402,
+   0.444
+  ],
+  "relative": 0.068,
+  "d": 0.036
+ },
+ {
+  "dataset": "gym_team",
+  "design": "between people",
+  "arm": "team of three",
+  "group": null,
+  "control": "control",
+  "outcome": "after: weeks 4-6",
+  "n_arm": 49,
+  "n_control": 45,
+  "control_mean": 0.6,
+  "effect": -0.022,
+  "effect_ci95": [
+   -0.453,
+   0.385
+  ],
+  "relative": -0.036,
+  "d": -0.02
+ },
+ {
+  "dataset": "gym_team",
+  "design": "between people",
+  "arm": "team of two",
+  "group": null,
+  "control": "control",
+  "outcome": "after: weeks 4-6",
+  "n_arm": 50,
+  "n_control": 45,
+  "control_mean": 0.6,
+  "effect": 0.08,
+  "effect_ci95": [
+   -0.343,
+   0.505
+  ],
+  "relative": 0.133,
+  "d": 0.076
+ },
+ {
+  "dataset": "heartsteps",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "prompt",
+  "control": "none",
+  "outcome": "log steps in the 30 minutes after the decision point (0.1 = about 10% more steps)",
+  "n_arm": 37,
+  "n_control": 37,
+  "decision_points": 5599,
+  "people_with_both": 37,
+  "control_mean": 3.252,
+  "effect": 0.151,
+  "effect_ci95": [
+   -0.001,
+   0.303
+  ],
+  "relative": null,
+  "d": 0.052
+ },
+ {
+  "dataset": "sam_smoking",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "action_planning",
+  "control": "none",
+  "outcome": "effort on the preparation activity, next session",
+  "n_arm": 415,
+  "n_control": 415,
+  "decision_points": 527,
+  "people_with_both": 63,
+  "control_mean": 5.523,
+  "effect": -0.222,
+  "effect_ci95": [
+   -0.677,
+   0.232
+  ],
+  "relative": -0.04,
+  "d": -0.083
+ },
+ {
+  "dataset": "sam_smoking",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "authority",
+  "control": "none",
+  "outcome": "effort on the preparation activity, next session",
+  "n_arm": 413,
+  "n_control": 413,
+  "decision_points": 529,
+  "people_with_both": 55,
+  "control_mean": 5.523,
+  "effect": -0.43,
+  "effect_ci95": [
+   -0.879,
+   0.018
+  ],
+  "relative": -0.078,
+  "d": -0.164
+ },
+ {
+  "dataset": "sam_smoking",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "commitment",
+  "control": "none",
+  "outcome": "effort on the preparation activity, next session",
+  "n_arm": 444,
+  "n_control": 444,
+  "decision_points": 548,
+  "people_with_both": 46,
+  "control_mean": 5.523,
+  "effect": 0.129,
+  "effect_ci95": [
+   -0.352,
+   0.609
+  ],
+  "relative": 0.023,
+  "d": 0.048
+ },
+ {
+  "dataset": "sam_smoking",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "consensus",
+  "control": "none",
+  "outcome": "effort on the preparation activity, next session",
+  "n_arm": 417,
+  "n_control": 417,
+  "decision_points": 520,
+  "people_with_both": 46,
+  "control_mean": 5.523,
+  "effect": -0.088,
+  "effect_ci95": [
+   -0.563,
+   0.387
+  ],
+  "relative": -0.016,
+  "d": -0.032
+ },
+ {
+  "dataset": "savings_trial",
+  "design": "between people",
+  "arm": "goal-setting",
+  "group": null,
+  "control": "control",
+  "outcome": "daily spending after the start (lower = spent less)",
+  "n_arm": 72,
+  "n_control": 85,
+  "control_mean": 73.332,
+  "effect": -2.416,
+  "effect_ci95": [
+   -24.417,
+   19.521
+  ],
+  "relative": -0.033,
+  "d": -0.031
+ },
+ {
+  "dataset": "savings_trial",
+  "design": "between people",
+  "arm": "habit",
+  "group": null,
+  "control": "control",
+  "outcome": "daily spending after the start (lower = spent less)",
+  "n_arm": 67,
+  "n_control": 85,
+  "control_mean": 73.332,
+  "effect": 11.835,
+  "effect_ci95": [
+   -16.514,
+   39.194
+  ],
+  "relative": 0.161,
+  "d": 0.127
+ },
+ {
+  "dataset": "steph_coach",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "dec",
+  "control": "nothing",
+  "outcome": "mean daily steps, the next 7 days",
+  "n_arm": 96,
+  "n_control": 96,
+  "decision_points": 183,
+  "people_with_both": 34,
+  "control_mean": 5836.683,
+  "effect": -608.367,
+  "effect_ci95": [
+   -1418.605,
+   201.871
+  ],
+  "relative": -0.104,
+  "d": -0.196
+ },
+ {
+  "dataset": "steph_coach",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "inc",
+  "control": "nothing",
+  "outcome": "mean daily steps, the next 7 days",
+  "n_arm": 86,
+  "n_control": 86,
+  "decision_points": 180,
+  "people_with_both": 37,
+  "control_mean": 5836.683,
+  "effect": -612.031,
+  "effect_ci95": [
+   -1485.503,
+   261.44
+  ],
+  "relative": -0.105,
+  "d": -0.2
+ },
+ {
+  "dataset": "steph_coach",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "sdec",
+  "control": "nothing",
+  "outcome": "mean daily steps, the next 7 days",
+  "n_arm": 94,
+  "n_control": 94,
+  "decision_points": 182,
+  "people_with_both": 34,
+  "control_mean": 5836.683,
+  "effect": -183.93,
+  "effect_ci95": [
+   -1038.377,
+   670.517
+  ],
+  "relative": -0.032,
+  "d": -0.061
+ },
+ {
+  "dataset": "steph_coach",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "sinc",
+  "control": "nothing",
+  "outcome": "mean daily steps, the next 7 days",
+  "n_arm": 91,
+  "n_control": 91,
+  "decision_points": 178,
+  "people_with_both": 33,
+  "control_mean": 5836.683,
+  "effect": -671.782,
+  "effect_ci95": [
+   -1575.05,
+   231.486
+  ],
+  "relative": -0.115,
+  "d": -0.218
  },
  {
   "dataset": "drink_less_mrt",
@@ -31,7 +428,8 @@
    0.105
   ],
   "relative": 2.363,
-  "d": 0.506
+  "d": 0.506,
+  "stale": true
  },
  {
   "dataset": "drink_less_mrt",
@@ -48,143 +446,8 @@
    0.117
   ],
   "relative": 2.701,
-  "d": 0.54
- },
- {
-  "dataset": "gym_team",
-  "design": "between people",
-  "arm": "community group",
-  "control": "control",
-  "outcome": "gym visits per week, 3 incentive weeks",
-  "n_arm": 49,
-  "n_control": 45,
-  "control_mean": 0.681,
-  "effect": 0.482,
-  "effect_ci95": [
-   -0.035,
-   0.944
-  ],
-  "relative": 0.707,
-  "d": 0.413
- },
- {
-  "dataset": "gym_team",
-  "design": "between people",
-  "arm": "individual incentive",
-  "control": "control",
-  "outcome": "gym visits per week, 3 incentive weeks",
-  "n_arm": 52,
-  "n_control": 45,
-  "control_mean": 0.681,
-  "effect": 0.267,
-  "effect_ci95": [
-   -0.19,
-   0.723
-  ],
-  "relative": 0.392,
-  "d": 0.233
- },
- {
-  "dataset": "gym_team",
-  "design": "between people",
-  "arm": "team of three",
-  "control": "control",
-  "outcome": "gym visits per week, 3 incentive weeks",
-  "n_arm": 49,
-  "n_control": 45,
-  "control_mean": 0.681,
-  "effect": 0.679,
-  "effect_ci95": [
-   0.212,
-   1.179
-  ],
-  "relative": 0.996,
-  "d": 0.585
- },
- {
-  "dataset": "gym_team",
-  "design": "between people",
-  "arm": "team of two",
-  "control": "control",
-  "outcome": "gym visits per week, 3 incentive weeks",
-  "n_arm": 50,
-  "n_control": 45,
-  "control_mean": 0.681,
-  "effect": 0.312,
-  "effect_ci95": [
-   -0.202,
-   0.752
-  ],
-  "relative": 0.458,
-  "d": 0.285
- },
- {
-  "dataset": "gym_team",
-  "design": "between people",
-  "arm": "community group",
-  "control": "control",
-  "outcome": "after: weeks 4-6",
-  "n_arm": 49,
-  "n_control": 45,
-  "control_mean": 0.6,
-  "effect": 0.046,
-  "effect_ci95": [
-   -0.373,
-   0.456
-  ],
-  "relative": 0.077,
-  "d": 0.042
- },
- {
-  "dataset": "gym_team",
-  "design": "between people",
-  "arm": "individual incentive",
-  "control": "control",
-  "outcome": "after: weeks 4-6",
-  "n_arm": 52,
-  "n_control": 45,
-  "control_mean": 0.6,
-  "effect": 0.041,
-  "effect_ci95": [
-   -0.348,
-   0.462
-  ],
-  "relative": 0.068,
-  "d": 0.036
- },
- {
-  "dataset": "gym_team",
-  "design": "between people",
-  "arm": "team of three",
-  "control": "control",
-  "outcome": "after: weeks 4-6",
-  "n_arm": 49,
-  "n_control": 45,
-  "control_mean": 0.6,
-  "effect": -0.022,
-  "effect_ci95": [
-   -0.436,
-   0.44
-  ],
-  "relative": -0.036,
-  "d": -0.02
- },
- {
-  "dataset": "gym_team",
-  "design": "between people",
-  "arm": "team of two",
-  "control": "control",
-  "outcome": "after: weeks 4-6",
-  "n_arm": 50,
-  "n_control": 45,
-  "control_mean": 0.6,
-  "effect": 0.08,
-  "effect_ci95": [
-   -0.358,
-   0.512
-  ],
-  "relative": 0.133,
-  "d": 0.076
+  "d": 0.54,
+  "stale": true
  },
  {
   "dataset": "habitwalk",
@@ -201,7 +464,8 @@
    2.24
   ],
   "relative": -0.094,
-  "d": -0.125
+  "d": -0.125,
+  "stale": true
  },
  {
   "dataset": "habitwalk",
@@ -218,7 +482,8 @@
    1.961
   ],
   "relative": -0.111,
-  "d": -0.147
+  "d": -0.147,
+  "stale": true
  },
  {
   "dataset": "planning_studying",
@@ -235,7 +500,8 @@
    0.063
   ],
   "relative": 0.05,
-  "d": 0.158
+  "d": 0.158,
+  "stale": true
  },
  {
   "dataset": "procrastination_diaries",
@@ -252,109 +518,8 @@
    3.513
   ],
   "relative": 0.005,
-  "d": 0.024
- },
- {
-  "dataset": "sam_smoking",
-  "design": "within people",
-  "arm": "action_planning",
-  "control": "none",
-  "outcome": "effort on the preparation activity, next session",
-  "n_arm": 116,
-  "n_control": 116,
-  "control_mean": 5.392,
-  "effect": 0.019,
-  "effect_ci95": [
-   -0.453,
-   0.529
-  ],
-  "relative": 0.003,
-  "d": 0.007
- },
- {
-  "dataset": "sam_smoking",
-  "design": "within people",
-  "arm": "authority",
-  "control": "none",
-  "outcome": "effort on the preparation activity, next session",
-  "n_arm": 77,
-  "n_control": 77,
-  "control_mean": 5.6,
-  "effect": 0.076,
-  "effect_ci95": [
-   -0.539,
-   0.721
-  ],
-  "relative": 0.014,
-  "d": 0.027
- },
- {
-  "dataset": "sam_smoking",
-  "design": "within people",
-  "arm": "commitment",
-  "control": "none",
-  "outcome": "effort on the preparation activity, next session",
-  "n_arm": 182,
-  "n_control": 182,
-  "control_mean": 6.003,
-  "effect": -0.022,
-  "effect_ci95": [
-   -0.431,
-   0.332
-  ],
-  "relative": -0.004,
-  "d": -0.009
- },
- {
-  "dataset": "sam_smoking",
-  "design": "within people",
-  "arm": "consensus",
-  "control": "none",
-  "outcome": "effort on the preparation activity, next session",
-  "n_arm": 157,
-  "n_control": 157,
-  "control_mean": 5.407,
-  "effect": 0.167,
-  "effect_ci95": [
-   -0.238,
-   0.547
-  ],
-  "relative": 0.031,
-  "d": 0.066
- },
- {
-  "dataset": "savings_trial",
-  "design": "between people",
-  "arm": "goal-setting",
-  "control": "control",
-  "outcome": "daily spending after the start (lower = spent less)",
-  "n_arm": 72,
-  "n_control": 85,
-  "control_mean": 73.332,
-  "effect": -2.416,
-  "effect_ci95": [
-   -23.92,
-   20.481
-  ],
-  "relative": -0.033,
-  "d": -0.031
- },
- {
-  "dataset": "savings_trial",
-  "design": "between people",
-  "arm": "habit",
-  "control": "control",
-  "outcome": "daily spending after the start (lower = spent less)",
-  "n_arm": 67,
-  "n_control": 85,
-  "control_mean": 73.332,
-  "effect": 11.835,
-  "effect_ci95": [
-   -20.33,
-   42.935
-  ],
-  "relative": 0.161,
-  "d": 0.127
+  "d": 0.024,
+  "stale": true
  },
  {
   "dataset": "staywell_mrt",
@@ -371,7 +536,8 @@
    0.008
   ],
   "relative": -0.007,
-  "d": -0.029
+  "d": -0.029,
+  "stale": true
  },
  {
   "dataset": "staywell_mrt",
@@ -388,7 +554,8 @@
    0.014
   ],
   "relative": -0.002,
-  "d": -0.006
+  "d": -0.006,
+  "stale": true
  },
  {
   "dataset": "staywell_mrt",
@@ -405,75 +572,8 @@
    0.013
   ],
   "relative": 0.001,
-  "d": 0.004
- },
- {
-  "dataset": "steph_coach",
-  "design": "within people",
-  "arm": "dec",
-  "control": "nothing",
-  "outcome": "mean daily steps, the next 7 days",
-  "n_arm": 34,
-  "n_control": 34,
-  "control_mean": 5695.588,
-  "effect": -218.976,
-  "effect_ci95": [
-   -587.859,
-   102.85
-  ],
-  "relative": -0.038,
-  "d": -0.205
- },
- {
-  "dataset": "steph_coach",
-  "design": "within people",
-  "arm": "inc",
-  "control": "nothing",
-  "outcome": "mean daily steps, the next 7 days",
-  "n_arm": 37,
-  "n_control": 37,
-  "control_mean": 6138.673,
-  "effect": -285.84,
-  "effect_ci95": [
-   -796.439,
-   232.453
-  ],
-  "relative": -0.047,
-  "d": -0.183
- },
- {
-  "dataset": "steph_coach",
-  "design": "within people",
-  "arm": "sdec",
-  "control": "nothing",
-  "outcome": "mean daily steps, the next 7 days",
-  "n_arm": 34,
-  "n_control": 34,
-  "control_mean": 6146.792,
-  "effect": 192.438,
-  "effect_ci95": [
-   -152.898,
-   621.557
-  ],
-  "relative": 0.031,
-  "d": 0.175
- },
- {
-  "dataset": "steph_coach",
-  "design": "within people",
-  "arm": "sinc",
-  "control": "nothing",
-  "outcome": "mean daily steps, the next 7 days",
-  "n_arm": 33,
-  "n_control": 33,
-  "control_mean": 6075.317,
-  "effect": -415.706,
-  "effect_ci95": [
-   -845.923,
-   -25.454
-  ],
-  "relative": -0.068,
-  "d": -0.332
+  "d": 0.004,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -490,7 +590,8 @@
    0.145
   ],
   "relative": null,
-  "d": 0.063
+  "d": 0.063,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -507,7 +608,8 @@
    0.253
   ],
   "relative": null,
-  "d": 0.123
+  "d": 0.123,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -524,7 +626,8 @@
    0.163
   ],
   "relative": null,
-  "d": 0.083
+  "d": 0.083,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -541,7 +644,8 @@
    0.209
   ],
   "relative": null,
-  "d": 0.111
+  "d": 0.111,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -558,7 +662,8 @@
    0.175
   ],
   "relative": null,
-  "d": 0.048
+  "d": 0.048,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -575,7 +680,8 @@
    0.354
   ],
   "relative": null,
-  "d": 0.243
+  "d": 0.243,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -592,7 +698,8 @@
    0.156
   ],
   "relative": null,
-  "d": 0.054
+  "d": 0.054,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -609,7 +716,8 @@
    0.229
   ],
   "relative": null,
-  "d": 0.109
+  "d": 0.109,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -626,7 +734,8 @@
    0.179
   ],
   "relative": null,
-  "d": 0.029
+  "d": 0.029,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -643,7 +752,8 @@
    0.186
   ],
   "relative": null,
-  "d": 0.067
+  "d": 0.067,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -660,7 +770,8 @@
    0.227
   ],
   "relative": null,
-  "d": 0.105
+  "d": 0.105,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -677,7 +788,8 @@
    0.119
   ],
   "relative": null,
-  "d": 0.03
+  "d": 0.03,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -694,7 +806,8 @@
    0.226
   ],
   "relative": null,
-  "d": 0.123
+  "d": 0.123,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -711,7 +824,8 @@
    0.204
   ],
   "relative": null,
-  "d": 0.102
+  "d": 0.102,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -728,7 +842,8 @@
    0.182
   ],
   "relative": null,
-  "d": 0.075
+  "d": 0.075,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -745,7 +860,8 @@
    0.151
   ],
   "relative": null,
-  "d": 0.036
+  "d": 0.036,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -762,7 +878,8 @@
    0.139
   ],
   "relative": null,
-  "d": 0.041
+  "d": 0.041,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -779,7 +896,8 @@
    0.255
   ],
   "relative": null,
-  "d": 0.144
+  "d": 0.144,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -796,7 +914,8 @@
    0.219
   ],
   "relative": null,
-  "d": 0.113
+  "d": 0.113,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -813,7 +932,8 @@
    0.241
   ],
   "relative": null,
-  "d": 0.112
+  "d": 0.112,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -830,7 +950,8 @@
    0.23
   ],
   "relative": null,
-  "d": 0.117
+  "d": 0.117,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -847,7 +968,8 @@
    0.201
   ],
   "relative": null,
-  "d": 0.085
+  "d": 0.085,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -864,7 +986,8 @@
    0.284
   ],
   "relative": null,
-  "d": 0.161
+  "d": 0.161,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -881,7 +1004,8 @@
    0.248
   ],
   "relative": null,
-  "d": 0.143
+  "d": 0.143,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -898,7 +1022,8 @@
    0.157
   ],
   "relative": null,
-  "d": 0.057
+  "d": 0.057,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -915,7 +1040,8 @@
    0.193
   ],
   "relative": null,
-  "d": 0.087
+  "d": 0.087,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -932,7 +1058,8 @@
    0.198
   ],
   "relative": null,
-  "d": 0.102
+  "d": 0.102,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -949,7 +1076,8 @@
    0.257
   ],
   "relative": null,
-  "d": 0.128
+  "d": 0.128,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -966,7 +1094,8 @@
    0.234
   ],
   "relative": null,
-  "d": 0.13
+  "d": 0.13,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -983,7 +1112,8 @@
    0.246
   ],
   "relative": null,
-  "d": 0.145
+  "d": 0.145,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1000,7 +1130,8 @@
    0.162
   ],
   "relative": null,
-  "d": 0.03
+  "d": 0.03,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1017,7 +1148,8 @@
    0.282
   ],
   "relative": null,
-  "d": 0.167
+  "d": 0.167,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1034,7 +1166,8 @@
    0.19
   ],
   "relative": null,
-  "d": 0.062
+  "d": 0.062,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1051,7 +1184,8 @@
    0.289
   ],
   "relative": null,
-  "d": 0.21
+  "d": 0.21,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1068,7 +1202,8 @@
    0.255
   ],
   "relative": null,
-  "d": 0.179
+  "d": 0.179,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1085,7 +1220,8 @@
    0.345
   ],
   "relative": null,
-  "d": 0.239
+  "d": 0.239,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1102,7 +1238,8 @@
    0.145
   ],
   "relative": null,
-  "d": 0.048
+  "d": 0.048,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1119,7 +1256,8 @@
    0.272
   ],
   "relative": null,
-  "d": 0.149
+  "d": 0.149,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1136,7 +1274,8 @@
    0.146
   ],
   "relative": null,
-  "d": 0.043
+  "d": 0.043,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1153,7 +1292,8 @@
    0.188
   ],
   "relative": null,
-  "d": 0.074
+  "d": 0.074,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1170,7 +1310,8 @@
    0.201
   ],
   "relative": null,
-  "d": 0.101
+  "d": 0.101,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1187,7 +1328,8 @@
    0.221
   ],
   "relative": null,
-  "d": 0.12
+  "d": 0.12,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1204,7 +1346,8 @@
    0.166
   ],
   "relative": null,
-  "d": 0.112
+  "d": 0.112,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1221,7 +1364,8 @@
    0.226
   ],
   "relative": null,
-  "d": 0.125
+  "d": 0.125,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1238,7 +1382,8 @@
    0.102
   ],
   "relative": null,
-  "d": 0.0
+  "d": 0.0,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1255,7 +1400,8 @@
    0.123
   ],
   "relative": null,
-  "d": 0.045
+  "d": 0.045,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1272,7 +1418,8 @@
    0.357
   ],
   "relative": null,
-  "d": 0.254
+  "d": 0.254,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1289,7 +1436,8 @@
    0.19
   ],
   "relative": null,
-  "d": 0.116
+  "d": 0.116,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1306,7 +1454,8 @@
    0.183
   ],
   "relative": null,
-  "d": 0.101
+  "d": 0.101,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1323,7 +1472,8 @@
    0.179
   ],
   "relative": null,
-  "d": 0.092
+  "d": 0.092,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1340,7 +1490,8 @@
    0.14
   ],
   "relative": null,
-  "d": 0.06
+  "d": 0.06,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1357,7 +1508,8 @@
    0.217
   ],
   "relative": null,
-  "d": 0.091
+  "d": 0.091,
+  "stale": true
  },
  {
   "dataset": "stepup_gym",
@@ -1374,6 +1526,7 @@
    0.228
   ],
   "relative": null,
-  "d": 0.106
+  "d": 0.106,
+  "stale": true
  }
 ]

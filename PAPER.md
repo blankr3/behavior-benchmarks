@@ -19,7 +19,7 @@ Dec 6, 2026. Working paper, not peer reviewed.
 1. Intentions matter, and leave a gap. Raising intention by 0.66 standard deviations (SD) raises behavior by 0.36, and in physical activity 46% of people who intend to act do not.
 2. A small set of techniques works at 0.3 to 0.4 SD across hundreds of studies: a specific goal, a concrete plan, tracked progress, a prompt to act, and another person who sees.
 3. Nearly every effect shrinks or disappears when the mechanism is switched off.
-4. In our datasets, people who engage early tend to engage later, though part of that is dropout and the size is overstated ([GAPS.md](GAPS.md), item 6). Whether rated intention strength predicts action is inconclusive in this data.
+4. In our datasets, people who engage early tend to engage later. Part of that is dropout; with dropouts removed the link is smaller and still present in the three datasets where we could check. Whether rated intention strength predicts action is inconclusive in this data.
 5. In the trials so far, a language-model coach has not beaten a well-built app with plans and reminders on measured behavior. Its measured contribution is sharper plans and a short-lived feeling of accountability.
 6. The mechanics of high-retention products change real behavior only when they are attached to the real-world action, and several should be left out.
 
@@ -82,7 +82,7 @@ It is a structured narrative review, not a systematic review: there was no regis
 | A when-and-where plan | 0.27 to 0.66 SD across 642 tests, mostly laboratory. In the field: +4.2 points on a one-time action, nothing for repeated gym visits. In our data: +3.7 points of next-day study from an evening planning prompt. | High for one-time actions, modest for repeated |
 | Being asked | A notification multiplied app opening in the next hour by 3.5. Text-message programs: 0.33 SD across 19 trials. | High for today's response |
 | A person who sees | Odds of completing a program about 1.65 times higher with a guide (22 trials). Guides without clinical training did about as well as clinicians on results. | High for staying, moderate for outcomes |
-| Coaching at work | 0.36 to 0.74 SD across three meta-analyses, one restricted to 37 randomized trials. Mostly self-rated outcomes. | Moderate |
+| Coaching at work | 0.36 to 0.74 SD across three meta-analyses, one restricted to 37 randomized trials. Mostly self-rated outcomes. The 0.36 figure covers professional coaches only (manager and peer coaching were left out), and coaching that used feedback from several raters showed smaller effects. | Moderate |
 
 Intentions do cause behavior, with a gap left over: 0.66 SD of intention change gives 0.36 SD of behavior change (47 experiments), and in physical activity 46% of intenders do not act. What does not hold up: one-off nudges at scale (8.7 points in journals, 1.4 points when government units ran them on 23 million people; near zero on average after correcting for selective publication); sensors as a requirement (in a 24-month weight-loss trial the wearable arm lost less weight than the website-logging arm, 3.5 kg against 5.9 kg).
 
@@ -100,24 +100,40 @@ The reading we take from it: behavior needs a system that stays on. A program th
 
 ![What our 49 datasets say, pooled](paper/fig4_pooled.png)
 
-*Figure 4. Pooled correlations across people. Blue: the pooled estimate and its 95% interval. Orange: the 95% prediction interval for a new dataset. Where the orange line crosses zero, the next dataset could show nothing.*
+*Figure 4. Pooled correlations across people. Blue: the pooled estimate and its 95% interval. Orange: the 95% prediction interval for a new dataset. Rows marked † count people who dropped out as answering nothing later, which inflates them.*
+
+Two flaws in the first version of this analysis change how these numbers should be read ([GAPS.md](GAPS.md), items 6 and 7). People who dropped out were counted as silent later, so "early engagement predicts later engagement" was partly a statement that people who leave stay gone. And "intention" pooled self-set goals with deadlines set by others and books shelved to read. Results with either flaw are no longer graded A.
 
 | Grade | Finding | Pooled | Datasets (domains) |
 |---|---|---|---|
-| A | People who answer in the first two weeks answer in the next two | rho 0.71 (0.64 to 0.77) | 14 (7) |
-| A | The week-1 answer rate tells who will go quiet in weeks 2 to 4 | AUROC 0.91 (0.87 to 0.94) | 10 (6) |
 | A | Follow-through in the first two weeks goes with follow-through in the next two | rho 0.59 (0.43 to 0.71) | 8 (3) |
-| B | A person's past follow-through rate tells which intention they will carry out | AUROC 0.72 (0.66 to 0.78) | 13 (4) |
-| B | People who answer early follow through more later | rho 0.24 (0.07 to 0.39) | 7 (2) |
-| C | Rated intention strength tells which intention will be carried out (inconclusive: see below) | AUROC 0.53 (0.24 to 0.80) | 3 (2) |
+| B † | People who answer in the first two weeks answer in the next two | rho 0.71 (0.64 to 0.77) | 14 (7) |
+| B † | The week-1 answer rate tells who will answer under half in weeks 2 to 4 | AUROC 0.91 (0.87 to 0.94) | 10 (6) |
+| B ‡ | A person's past follow-through rate tells which intention they will carry out | AUROC 0.72 (0.66 to 0.78) | 13 (4) |
+| C | Rated intention strength tells which intention will be carried out | AUROC 0.60 (0.43 to 0.74) | 2 (2) |
 
-Three points for a builder:
+† inflated by dropout. ‡ mixes kinds of intention. Leaving out any one dataset or any one domain does not change which of the first four results clear "no effect" ([SYNTHESIS.md](SYNTHESIS.md)).
 
-- **The first week is informative.** Who will stay is visible early and the result holds across domains. Part of it is mechanical (someone who has already stopped is already quiet), but it is enough to know where to direct attention.
-- **The data say who, not when.** Follow-through is stable between people. None of the datasets lets us predict which day a given person will slip.
-- **Intention strength: inconclusive.** Three datasets, and in one of them (Leichter Leben) the strength rating is also the target, so a stronger intention is harder to "carry out" by construction. The other two cannot settle it either way. The published literature finds that stronger intentions are acted on more often.
+**Corrected versions.** We redid both analyses on the datasets we could rebuild (27 of 49; only 3 or 4 have what each question needs, so these are not pooled claims). Full tables: [REVISION.md](REVISION.md).
 
-Of the 81 randomized comparisons, 32 had an interval that left out zero and 23 survived correction; 19 of those are arms of the same gym megastudy. The others: a notification (app opened in the next hour, +9 to 10 points), a team incentive (+0.68 gym visits a week while paid), a planning prompt (+3.7 points next-day study).
+| Question | Earlier method | Corrected | Datasets |
+|---|---|---|---|
+| Early vs later answer rate, only among people still active after day 28 | rho 0.81 (LifeSnaps) | rho 0.64 (0.44 to 0.81); unchanged in two studies with no dropout (0.67, 0.53) | 3 |
+| Week-1 answer rate tells who answers under half later, among people who stayed | AUROC 0.91 pooled, with dropouts | AUROC 0.73 and 0.86 | 2 |
+| Never answers again after three misses, only where 14+ more asks follow | 64% and 75% | 57% and 55%; near zero in two research studies (HeartSteps and a smoking-lapse study) | 4 |
+| Past rate predicts the next self-set intention, using only resolved intentions | AUROC 0.72 pooled, mixed kinds | AUROC 0.72, 0.72 and 0.93 across people; no day-level signal within a person | 3 |
+
+What survives:
+
+- **Engagement is partly a stable difference between people, not only dropout.** The correlation shrinks when dropouts are removed and does not vanish. Three datasets is too few to say how far this holds.
+- **The data say who, not when.** Across people the past rate predicts follow-through. Within one person it does not tell which day they will slip.
+- **Intention strength: inconclusive.** With Leichter Leben removed (its strength rating is also its target), two datasets remain. In each, people who rate their intentions stronger carry out more of them (rho 0.33 and 0.28), the direction the published literature reports; pooled over two datasets the interval is too wide to conclude anything.
+
+**Randomized moves.** Of 84 arm-against-control comparisons in 12 trials, 23 survive correction for multiple testing, and 19 of those are arms of one gym megastudy that share a control group. Without that trial, 4 of 31 survive: two notification wordings (app opened in the next hour), a team-of-three gym incentive while it was paid, and an evening planning prompt. Within-person trials are now estimated with the weighted, centered least-squares method standard for such designs; on HeartSteps it gives +0.15 log steps (-0.00 to 0.30), close to the published 0.13. Six trials, the megastudy among them, could not be rebuilt and still carry the earlier estimates ([T6.md](T6.md)).
+
+![Every move, ranked by effect](paper/fig6_moves.png)
+
+*Figure 6. Every randomized move, as a standardized effect with its 95% interval; bigger dots mean more people. Three panels because the sources cannot be put in one ranking: published summaries, our estimates from each trial's public data, and the 53 arms of the gym megastudy. Most intervals in panel B include zero.*
 
 ### 3.4 Language-model coaches
 
@@ -163,11 +179,9 @@ Some mechanics do have trial evidence on real behavior, when they count the real
 
 ## 4. Discussion
 
-### 4.1 If the effects are moderate, is it worth building?
+### 4.1 How large are the effects?
 
-The effects fall into three groups. Small: one-off messages to everyone, and anything measured after it ended. Moderate and replicated across hundreds of studies: tracking, goals and plans, at 0.3 to 0.4 SD, a size routinely acted on in medicine and education. Largest: a person's sustained attention, on whether people stay at all.
-
-That rules out a product whose value is clever notifications or a pleasant chat. It supports a product that keeps the moderate techniques running for months at low cost and puts human attention where people are slipping. Until recently the "keeps running" part needed a paid person for every user. That is what has changed.
+They fall into three groups. Small: one-off messages to everyone, and anything measured after it ended. Moderate and replicated across hundreds of studies: tracking, goals and plans, at 0.3 to 0.4 SD in the published literature. Largest: a person's sustained attention, on whether people stay in a program at all. In our own trial data the pattern is similar and weaker: outside one megastudy, four moves clear correction, and three of them are measured within a day.
 
 ### 4.2 What this does not cover
 
@@ -176,6 +190,8 @@ Product design principles and the leadership-growth case were removed from this 
 ### 4.3 Limitations
 
 - **Not a systematic review** (section 2.3). A different search could change details.
+- **Not pre-specified.** The pooled questions and the grading rule were chosen after seeing the data. [PROTOCOL.md](PROTOCOL.md) fixes them for the next run, when all 49 datasets are rebuilt.
+- **The megastudy re-analysis is not the original authors' model** (no person fixed effects, 8 baseline weeks instead of 52), and it could not be redone on the review machine.
 - **Verification is uneven.** Thirteen foundation sources and most engagement sources were checked only against search text. This includes the planning meta-analyses, nudges at scale, feedback, the original habit study and all workplace-coaching figures. Open the source before quoting them.
 - **Company figures** (retention ratios, streak experiments) are unaudited and were not seen at their original source.
 - **Several language-model trials are preprints**, with short follow-up and self-rated outcomes.
@@ -198,7 +214,7 @@ Each is unanswered in the literature and answerable with a few hundred users.
 
 ## 5. Conclusion
 
-A century of behavioral research and a few years of AI trials agree on more than their reputation suggests. A handful of techniques work, moderately and repeatedly. They stop working when they stop running. People stay when another person is watching. A conversation helps make the plan and does not replace the rest. An AI system's opening is to keep the whole loop running for months, cheaply, and to measure what people did. Whether that changes behavior over months is the experiment the field has not run.
+Within the populations and designs tested (mostly health and study, mostly weeks), a handful of techniques work moderately and repeatedly, and their effects shrink when they stop. People stay in programs more often when another person is involved. A conversation with a language model has helped people make sharper plans and has not, so far, beaten a structured app on measured behavior. Whether any system changes measured behavior over months, and whether any of this transfers to work goals, has not been tested.
 
 ## References and materials
 

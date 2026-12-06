@@ -27,7 +27,7 @@
 | physical activity | [gym_team](gym_team.md) | RCT | 389 | 3,890 |  |  | ✓ |  | ✓ |  |  |  | T6 |
 | physical activity | [habitwalk](habitwalk.md) | micro-randomized trial | 40 | 28,287 | ✓ |  | ✓ | ✓ | ✓ | ✓ |  |  | T1, T5, T6 |
 | physical activity | [haie_4](haie_4.md) | observational | 1,264 | 68,462 |  |  |  |  | ✓ | ✓ |  |  | - |
-| physical activity | [heartsteps](heartsteps.md) | micro-randomized trial | 37 | 26,186 |  | ✓ | ✓ | ✓ | ✓ | ✓ |  |  | T2, T3 |
+| physical activity | [heartsteps](heartsteps.md) | micro-randomized trial | 37 | 26,186 |  | ✓ | ✓ | ✓ | ✓ | ✓ |  |  | T2, T3, T6 |
 | physical activity | [jamie_coach](jamie_coach.md) | observational single-session study | 114 | 2,874 | ✓ |  | ✓ |  |  | ✓ |  | ✓ | - |
 | physical activity | [jody_coach](jody_coach.md) | RCT | 39 | 273 | ✓ |  | ✓ |  |  | ✓ |  |  | - |
 | physical activity | [leichter_leben](leichter_leben.md) | observational EMA | 28 | 13,690 | ✓ |  |  | ✓ | ✓ | ✓ |  |  | T1, T2, T5 |

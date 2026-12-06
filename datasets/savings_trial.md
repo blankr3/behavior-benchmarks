@@ -57,7 +57,7 @@ University students at Warwick (UK, site 1, GBP; 84 people) and Monash (Australi
 
 - **Tomorrow's behavior (T5)** 17,327 person-days, 224 people. Error relative to "same as yesterday" (1.0): 7-day mean 0.94, ridge on lags 0.911.
 - **Randomized moves (T6)**: 2 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - goal-setting vs control, daily spending after the start (lower = spent less): -2.416 (-23.92 to 20.481)
-  - habit vs control, daily spending after the start (lower = spent less): +11.835 (-20.33 to 42.935)
+  - goal-setting vs control, daily spending after the start (lower = spent less): -2.416 (-24.417 to 19.521)
+  - habit vs control, daily spending after the start (lower = spent less): +11.835 (-16.514 to 39.194)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

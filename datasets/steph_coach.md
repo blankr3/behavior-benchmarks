@@ -78,10 +78,10 @@ Prolific adults (18-65) who exercised under 150 min/week and intended to reach 1
 - **Will an intention be carried out? (T1)** 456 intentions of 117 people, 67% carried out. AUROC: the person's own past rate 0.577 (0.514 to 0.637); best model here (logistic regression) 0.579; a model trained only on the other datasets 0.574 (0.509 to 0.636).
 - **Tomorrow's behavior (T5)** 1,041 person-days, 117 people. Error relative to "same as yesterday" (1.0): 7-day mean 0.805, ridge on lags 0.797.
 - **Answering when asked** (bot; answered = the next day (session invitation)): 90% (88 to 93%) of 421 asks, 117 people.
-- **Randomized moves (T6)**: 4 comparisons, 1 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - dec vs nothing, mean daily steps, the next 7 days: -218.976 (-587.859 to 102.85)
-  - inc vs nothing, mean daily steps, the next 7 days: -285.84 (-796.439 to 232.453)
-  - sdec vs nothing, mean daily steps, the next 7 days: +192.438 (-152.898 to 621.557)
-  - sinc vs nothing, mean daily steps, the next 7 days: -415.706 (-845.923 to -25.454)
+- **Randomized moves (T6)**: 4 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
+  - dec vs nothing, mean daily steps, the next 7 days: -608.367 (-1418.605 to 201.871)
+  - inc vs nothing, mean daily steps, the next 7 days: -612.031 (-1485.503 to 261.44)
+  - sdec vs nothing, mean daily steps, the next 7 days: -183.93 (-1038.377 to 670.517)
+  - sinc vs nothing, mean daily steps, the next 7 days: -671.782 (-1575.05 to 231.486)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

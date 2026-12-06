@@ -76,7 +76,9 @@ Undergraduates in an introductory economics course at a US public university, fo
 
 - **Will an intention be carried out? (T1)** 4,162 intentions of 1,953 people, 42% carried out. AUROC: the person's own past rate 0.619 (0.603 to 0.635); best model here (gradient boosting) 0.706; a model trained only on the other datasets 0.562 (0.542 to 0.579).
 - **Answering when asked** (course; answered = the survey window before the exam): 88% (87 to 88%) of 8,475 asks, 2,825 people.
-- **Randomized moves (T6)**: 1 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - asked to set goals vs control, course grade points: +0.018 (-0.039 to 0.073)
+- **Randomized moves (T6)**: 3 comparisons, 1 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
+  - asked to set goals (task goals) vs control, course grade points: +0.063 (-0.027 to 0.151)
+  - asked to set goals (task goals) vs control, practice exams completed (of 15; task-goal experiment only): +0.47 (0.119 to 0.872)
+  - asked to set goals (performance goals) vs control, course grade points: -0.023 (-0.114 to 0.061)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

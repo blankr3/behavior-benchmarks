@@ -42,7 +42,19 @@
     "smoking cessation",
     "study"
    ],
-   "grade": "B"
+   "grade": "B",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.706,
+     "highest": 0.731,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.695,
+     "highest": 0.756,
+     "always_clear_of_no_effect": true
+    }
+   }
   },
   {
    "key": "t1_cross",
@@ -88,39 +100,51 @@
     "smoking cessation",
     "study"
    ],
-   "grade": "B"
+   "grade": "B",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.656,
+     "highest": 0.699,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.639,
+     "highest": 0.699,
+     "always_clear_of_no_effect": true
+    }
+   }
   },
   {
    "key": "t1_strength",
    "question": "Does rated intention strength alone tell which intention will be carried out? (AUROC)",
    "scale": "auroc",
    "null": 0.5,
-   "note": "",
-   "k": 3,
+   "note": "Leichter Leben is left out: its strength rating is also its target. Two datasets cannot settle this either way.",
+   "k": 2,
    "datasets": [
-    "leichter_leben",
     "planning_studying",
     "stress_r01"
    ],
-   "pooled": 0.529,
+   "pooled": 0.598,
    "ci95": [
-    0.236,
-    0.803
+    0.434,
+    0.744
    ],
-   "i2": 0.98,
-   "prediction95": [
-    0.001,
-    1.0
-   ],
+   "i2": 0.0,
+   "prediction95": null,
    "range": [
-    0.383,
+    0.592,
     0.612
    ],
    "domains": [
     "physical activity",
     "study"
    ],
-   "grade": "C"
+   "grade": "C",
+   "sensitivity": {
+    "leave_one_dataset_out": null,
+    "leave_one_domain_out": null
+   }
   },
   {
    "key": "t2_week1",
@@ -163,7 +187,19 @@
     "procrastination",
     "study"
    ],
-   "grade": "A"
+   "grade": "B",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.898,
+     "highest": 0.915,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.898,
+     "highest": 0.922,
+     "always_clear_of_no_effect": true
+    }
+   }
   },
   {
    "key": "week1_rho",
@@ -213,7 +249,19 @@
     "smoking cessation",
     "study"
    ],
-   "grade": "A"
+   "grade": "B",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.599,
+     "highest": 0.628,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.599,
+     "highest": 0.628,
+     "always_clear_of_no_effect": true
+    }
+   }
   },
   {
    "key": "report_early__report_late",
@@ -261,7 +309,19 @@
     "procrastination",
     "study"
    ],
-   "grade": "A"
+   "grade": "B",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.686,
+     "highest": 0.718,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.686,
+     "highest": 0.729,
+     "always_clear_of_no_effect": true
+    }
+   }
   },
   {
    "key": "enact_early__enact_late",
@@ -299,7 +359,19 @@
     "reading",
     "study"
    ],
-   "grade": "A"
+   "grade": "A",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.521,
+     "highest": 0.61,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.501,
+     "highest": 0.61,
+     "always_clear_of_no_effect": true
+    }
+   }
   },
   {
    "key": "report_early__enact_late",
@@ -335,7 +407,19 @@
     "physical activity",
     "study"
    ],
-   "grade": "B"
+   "grade": "B",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.195,
+     "highest": 0.322,
+     "always_clear_of_no_effect": false
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.125,
+     "highest": 0.34,
+     "always_clear_of_no_effect": false
+    }
+   }
   },
   {
    "key": "report_early__active_late",
@@ -377,7 +461,19 @@
     "procrastination",
     "study"
    ],
-   "grade": "B"
+   "grade": "B",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.387,
+     "highest": 0.47,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.341,
+     "highest": 0.487,
+     "always_clear_of_no_effect": true
+    }
+   }
   },
   {
    "key": "strength_early__enact_late",
@@ -385,31 +481,31 @@
    "scale": "rho",
    "null": 0.0,
    "note": "",
-   "k": 3,
+   "k": 2,
    "datasets": [
-    "leichter_leben",
     "planning_studying",
     "stress_r01"
    ],
-   "pooled": -0.006,
+   "pooled": 0.152,
    "ci95": [
-    -0.706,
-    0.7
+    -0.499,
+    0.693
    ],
-   "i2": 0.78,
-   "prediction95": [
-    -0.999,
-    0.999
-   ],
+   "i2": 0.0,
+   "prediction95": null,
    "range": [
-    -0.479,
+    0.152,
     0.153
    ],
    "domains": [
     "physical activity",
     "study"
    ],
-   "grade": "C"
+   "grade": "C",
+   "sensitivity": {
+    "leave_one_dataset_out": null,
+    "leave_one_domain_out": null
+   }
   },
   {
    "key": "recovery_early__enact_late",
@@ -447,7 +543,19 @@
     "reading",
     "study"
    ],
-   "grade": "A"
+   "grade": "A",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.394,
+     "highest": 0.46,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.405,
+     "highest": 0.46,
+     "always_clear_of_no_effect": true
+    }
+   }
   },
   {
    "key": "recovery_partial",
@@ -485,7 +593,19 @@
     "reading",
     "study"
    ],
-   "grade": "C"
+   "grade": "C",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.069,
+     "highest": 0.125,
+     "always_clear_of_no_effect": false
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.058,
+     "highest": 0.129,
+     "always_clear_of_no_effect": false
+    }
+   }
   },
   {
    "key": "strength_between",
@@ -493,31 +613,31 @@
    "scale": "rho",
    "null": 0.0,
    "note": "",
-   "k": 3,
+   "k": 2,
    "datasets": [
-    "leichter_leben",
     "planning_studying",
     "stress_r01"
    ],
-   "pooled": 0.071,
+   "pooled": 0.32,
    "ci95": [
-    -0.791,
-    0.839
+    -0.315,
+    0.757
    ],
-   "i2": 0.91,
-   "prediction95": [
-    -1.0,
-    1.0
-   ],
+   "i2": 0.0,
+   "prediction95": null,
    "range": [
-    -0.465,
+    0.284,
     0.328
    ],
    "domains": [
     "physical activity",
     "study"
    ],
-   "grade": "C"
+   "grade": "C",
+   "sensitivity": {
+    "leave_one_dataset_out": null,
+    "leave_one_domain_out": null
+   }
   },
   {
    "key": "stepup_arms",
@@ -546,7 +666,11 @@
    "domains": [
     "physical activity"
    ],
-   "grade": "C"
+   "grade": "C",
+   "sensitivity": {
+    "leave_one_dataset_out": null,
+    "leave_one_domain_out": null
+   }
   }
  ],
  "spread": {
@@ -618,7 +742,7 @@
    0.91
   ]
  },
- "comparisons": 81,
- "nominal": 32,
+ "comparisons": 84,
+ "nominal": 33,
  "after_fdr": 23
 }

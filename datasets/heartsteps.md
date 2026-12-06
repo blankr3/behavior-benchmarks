@@ -64,5 +64,7 @@ Walking, not a behavior the person chose to work on. The behavior row is steps i
 - **Answering when asked** (app; answered = until the next prompt): 52% (46 to 58%) of 3,915 asks, 37 people. Week 4 is 0.858 of week 1. Week 1 vs weeks 2-4 across people: rho 0.626 (0.34 to 0.827).
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.935 (37 people, first vs second two weeks 0.66); prompt burden 0.594 (37 people, first vs second two weeks 0.233).
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.668 (0.329 to 0.861), 37 people.
+- **Randomized moves (T6)**: 1 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
+  - prompt vs none, log steps in the 30 minutes after the decision point (0.1 = about 10% more steps): +0.151 (-0.001 to 0.303)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

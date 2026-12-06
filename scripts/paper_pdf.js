@@ -7,7 +7,7 @@ h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 6pt; } h2 { font-size: 14pt;
 p, li { orphans: 3; widows: 3; } a { color: #1a5fb4; text-decoration: none; } code { font-size: 9pt; background: #f3f3f3; padding: 0 2pt; border-radius: 2pt; }
 table { border-collapse: collapse; width: 100%; font-size: 9pt; line-height: 1.35; margin: 8pt 0 12pt; } th { text-align: left; border-bottom: 1.2pt solid #191919; padding: 4pt 6pt; }
 td { border-bottom: 0.5pt solid #d9d9d9; padding: 4pt 6pt; vertical-align: top; } tr { break-inside: avoid; }
-img { width: 100%; display: block; margin: 10pt 0 2pt; } p:has(> img) { break-inside: avoid; break-after: avoid; margin-bottom: 0; } p:has(> img) + p { color: #555; font-size: 9pt; margin-top: 2pt; }`;
+img { max-width: 100%; max-height: 232mm; display: block; margin: 10pt auto 2pt; } p:has(> img) { break-inside: avoid; break-after: avoid; margin-bottom: 0; } p:has(> img) + p { color: #555; font-size: 9pt; margin-top: 2pt; }`;
 const COVER = `<div style="break-after: page; padding-top: 60mm"><h1 style="font-size: 30pt">Under revision</h1>
 <p style="font-size: 13pt">Dec 6, 2026. Two independent reviews of this working paper (a behavioral-science postdoc review run on Claude: major revision; a journal-reviewer review run on Gemini: reject) found serious problems in its claims and methods.</p>
 <p style="font-size: 13pt"><b>Do not cite or act on its headline conclusions yet.</b> The data and format are fine to use; the conclusions are not settled. Some wording has been corrected since; the analyses have not yet been redone.</p>

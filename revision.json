@@ -1,0 +1,327 @@
+[
+ {
+  "dataset": "heartsteps",
+  "analysis": "report rate, days 0-13 vs 14-27",
+  "who": "everyone",
+  "people": 37,
+  "est": 0.668,
+  "ci95": [
+   0.392,
+   0.842
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "heartsteps",
+  "analysis": "report rate, days 0-13 vs 14-27",
+  "who": "still active on day 28 or later",
+  "people": 37,
+  "est": 0.668,
+  "ci95": [
+   0.388,
+   0.85
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "heartsteps",
+  "analysis": "share with no answer from day 28 on, of people still being asked",
+  "who": "asked on day 28 or later",
+  "people": 37,
+  "est": 0.0,
+  "ci95": null,
+  "scale": "share"
+ },
+ {
+  "dataset": "heartsteps",
+  "analysis": "week-1 answer rate tells who answers under half in weeks 2-4 (AUROC)",
+  "who": "still active on day 28 or later",
+  "people": 37,
+  "est": 0.729,
+  "ci95": [
+   0.521,
+   0.889
+  ],
+  "scale": "auroc"
+ },
+ {
+  "dataset": "heartsteps",
+  "analysis": "never answers again after 3+ misses in a row",
+  "who": "every run of 3+ misses",
+  "people": 33,
+  "est": 0.032,
+  "ci95": [
+   0.0,
+   0.074
+  ],
+  "scale": "share",
+  "decisions": 677
+ },
+ {
+  "dataset": "heartsteps",
+  "analysis": "never answers again after 3+ misses in a row",
+  "who": "runs with 14+ more asks over 14+ more days",
+  "people": 32,
+  "est": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "scale": "share",
+  "decisions": 462
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "report rate, days 0-13 vs 14-27",
+  "who": "everyone",
+  "people": 71,
+  "est": 0.805,
+  "ci95": [
+   0.68,
+   0.884
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "report rate, days 0-13 vs 14-27",
+  "who": "still active on day 28 or later",
+  "people": 52,
+  "est": 0.636,
+  "ci95": [
+   0.411,
+   0.795
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "enactment rate, days 0-13 vs 14-27",
+  "who": "everyone",
+  "people": 23,
+  "est": 0.597,
+  "ci95": [
+   0.177,
+   0.869
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "enactment rate, days 0-13 vs 14-27",
+  "who": "still active on day 28 or later",
+  "people": 21,
+  "est": 0.595,
+  "ci95": [
+   0.177,
+   0.873
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "share with no answer from day 28 on, of people still being asked",
+  "who": "asked on day 28 or later",
+  "people": 71,
+  "est": 0.282,
+  "ci95": null,
+  "scale": "share"
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "week-1 answer rate tells who is gone by day 28 (AUROC)",
+  "who": "asked on day 28 or later",
+  "people": 71,
+  "est": 0.779,
+  "ci95": [
+   0.689,
+   0.869
+  ],
+  "scale": "auroc"
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "week-1 answer rate tells who answers under half in weeks 2-4 (AUROC)",
+  "who": "still active on day 28 or later",
+  "people": 52,
+  "est": 0.864,
+  "ci95": [
+   0.708,
+   0.976
+  ],
+  "scale": "auroc"
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "never answers again after 3+ misses in a row",
+  "who": "every run of 3+ misses",
+  "people": 53,
+  "est": 0.64,
+  "ci95": [
+   0.51,
+   0.769
+  ],
+  "scale": "share",
+  "decisions": 2117
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "never answers again after 3+ misses in a row",
+  "who": "runs with 14+ more asks over 14+ more days",
+  "people": 51,
+  "est": 0.571,
+  "ci95": [
+   0.418,
+   0.717
+  ],
+  "scale": "share",
+  "decisions": 1658
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "past rate tells whether the next self-set intention is carried out (AUROC)",
+  "who": "across everyone: mostly who follows through",
+  "people": 47,
+  "est": 0.718,
+  "ci95": [
+   0.653,
+   0.768
+  ],
+  "scale": "auroc",
+  "intentions": 1287
+ },
+ {
+  "dataset": "lifesnaps",
+  "analysis": "past rate tells whether the next self-set intention is carried out (AUROC)",
+  "who": "within each person: which day",
+  "people": 31,
+  "est": 0.36,
+  "ci95": [
+   0.306,
+   0.413
+  ],
+  "scale": "auroc"
+ },
+ {
+  "dataset": "pmdata",
+  "analysis": "report rate, days 0-13 vs 14-27",
+  "who": "everyone",
+  "people": 16,
+  "est": 0.529,
+  "ci95": [
+   0.088,
+   0.828
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "pmdata",
+  "analysis": "report rate, days 0-13 vs 14-27",
+  "who": "still active on day 28 or later",
+  "people": 16,
+  "est": 0.529,
+  "ci95": [
+   0.104,
+   0.82
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "pmdata",
+  "analysis": "share with no answer from day 28 on, of people still being asked",
+  "who": "asked on day 28 or later",
+  "people": 16,
+  "est": 0.0,
+  "ci95": null,
+  "scale": "share"
+ },
+ {
+  "dataset": "smartpa",
+  "analysis": "report rate, days 0-13 vs 14-27",
+  "who": "everyone",
+  "people": 52,
+  "est": 0.887,
+  "ci95": [
+   0.795,
+   0.947
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "smartpa",
+  "analysis": "enactment rate, days 0-13 vs 14-27",
+  "who": "everyone",
+  "people": 27,
+  "est": 0.545,
+  "ci95": [
+   0.184,
+   0.77
+  ],
+  "scale": "rho"
+ },
+ {
+  "dataset": "smartpa",
+  "analysis": "never answers again after 3+ misses in a row",
+  "who": "every run of 3+ misses",
+  "people": 34,
+  "est": 0.752,
+  "ci95": [
+   0.514,
+   0.879
+  ],
+  "scale": "share",
+  "decisions": 622
+ },
+ {
+  "dataset": "smartpa",
+  "analysis": "never answers again after 3+ misses in a row",
+  "who": "runs with 14+ more asks over 14+ more days",
+  "people": 15,
+  "est": 0.545,
+  "ci95": [
+   0.247,
+   0.764
+  ],
+  "scale": "share",
+  "decisions": 121
+ },
+ {
+  "dataset": "smartpa",
+  "analysis": "past rate tells whether the next self-set intention is carried out (AUROC)",
+  "who": "across everyone: mostly who follows through",
+  "people": 26,
+  "est": 0.715,
+  "ci95": [
+   0.57,
+   0.802
+  ],
+  "scale": "auroc",
+  "intentions": 192
+ },
+ {
+  "dataset": "smoking_lapse_ema",
+  "analysis": "never answers again after 3+ misses in a row",
+  "who": "every run of 3+ misses",
+  "people": 36,
+  "est": 0.018,
+  "ci95": [
+   0.0,
+   0.053
+  ],
+  "scale": "share",
+  "decisions": 727
+ },
+ {
+  "dataset": "smoking_lapse_ema",
+  "analysis": "past rate tells whether the next self-set intention is carried out (AUROC)",
+  "who": "across everyone: mostly who follows through",
+  "people": 38,
+  "est": 0.927,
+  "ci95": [
+   0.857,
+   0.97
+  ],
+  "scale": "auroc",
+  "intentions": 269
+ }
+]

@@ -53,14 +53,14 @@ Undergraduates; weekly gym visits for 3 weeks before (prewk1-3), 3 incentive wee
 
 ## What it shows
 
-- **Randomized moves (T6)**: 8 comparisons, 1 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - community group vs control, gym visits per week, 3 incentive weeks: +0.482 (-0.035 to 0.944)
-  - individual incentive vs control, gym visits per week, 3 incentive weeks: +0.267 (-0.19 to 0.723)
-  - team of three vs control, gym visits per week, 3 incentive weeks: +0.679 (0.212 to 1.179)
-  - team of two vs control, gym visits per week, 3 incentive weeks: +0.312 (-0.202 to 0.752)
-  - community group vs control, after: weeks 4-6: +0.046 (-0.373 to 0.456)
-  - individual incentive vs control, after: weeks 4-6: +0.041 (-0.348 to 0.462)
-  - team of three vs control, after: weeks 4-6: -0.022 (-0.436 to 0.44)
-  - team of two vs control, after: weeks 4-6: +0.08 (-0.358 to 0.512)
+- **Randomized moves (T6)**: 8 comparisons, 2 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
+  - community group vs control, gym visits per week, 3 incentive weeks: +0.482 (0.038 to 0.976)
+  - individual incentive vs control, gym visits per week, 3 incentive weeks: +0.267 (-0.187 to 0.712)
+  - team of three vs control, gym visits per week, 3 incentive weeks: +0.679 (0.226 to 1.128)
+  - team of two vs control, gym visits per week, 3 incentive weeks: +0.312 (-0.112 to 0.764)
+  - community group vs control, after: weeks 4-6: +0.046 (-0.437 to 0.498)
+  - individual incentive vs control, after: weeks 4-6: +0.041 (-0.402 to 0.444)
+  - team of three vs control, after: weeks 4-6: -0.022 (-0.453 to 0.385)
+  - team of two vs control, after: weeks 4-6: +0.08 (-0.343 to 0.505)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

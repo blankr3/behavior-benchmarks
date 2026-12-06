@@ -26,6 +26,7 @@ Start here:
 - **[FOUNDATION.md](FOUNDATION.md)**: what is known to help people act on their goals, from the published literature and from this data, and what that means for building an AI coach.
 - **[ENGAGEMENT.md](ENGAGEMENT.md)**: what Duolingo, games and social media do to keep people, which of it has been shown to change real behavior, and how to use it in coaching.
 - **[datasets/](datasets/README.md)**: one page per dataset. Source, license, how it fills the format, what it shows.
+- **[REVISION.md](REVISION.md)** and **[PROTOCOL.md](PROTOCOL.md)**: the analyses redone after review, and the questions and rules fixed in advance for the next full run.
 - **[SYNTHESIS.md](SYNTHESIS.md)**: what holds across datasets, with how far each result can be trusted.
 - **[REVIEW.md](REVIEW.md)**: an honest review of this repo. What is solid, what is not, what comes next.
 
@@ -94,20 +95,22 @@ Each question is answered once per dataset, then pooled. Two numbers matter: the
 | Finding | Pooled (95%) | Datasets (domains) | A new dataset would land |
 |---|---|---|---|
 | **Holds across domains** | | | |
-| People who answer in the first two weeks keep answering in the next two | rho 0.71 (0.64 to 0.77) | 14 (7) | 0.43 to 0.86 |
-| The week-1 answer rate alone tells who will mostly stop answering in weeks 2-4 | AUROC 0.91 (0.87 to 0.94) | 10 (6) | 0.77 to 0.97 |
 | How often a person carries out intentions is stable from one fortnight to the next | rho 0.59 (0.43 to 0.71) | 8 (3) | 0.14 to 0.83 |
-| **True on average; a new dataset could show nothing** | | | |
-| A person's own past rate tells which intention gets carried out next | AUROC 0.72 (0.66 to 0.78) | 13 (4) | 0.46 to 0.89 |
-| A model trained only on other datasets does nearly as well | AUROC 0.67 (0.58 to 0.75) | 14 (5) | 0.34 to 0.89 |
-| People who answer more also carry out more | rho 0.24 (0.07 to 0.39) | 7 (2) | -0.12 to 0.55 |
+| **True on average, but the measure has a known flaw** | | | |
+| People who answer in the first two weeks keep answering in the next two † | rho 0.71 (0.64 to 0.77) | 14 (7) | 0.43 to 0.86 |
+| The week-1 answer rate alone tells who will mostly stop answering in weeks 2-4 † | AUROC 0.91 (0.87 to 0.94) | 10 (6) | 0.77 to 0.97 |
+| A person's own past rate tells which intention gets carried out next ‡ | AUROC 0.72 (0.66 to 0.78) | 13 (4) | 0.46 to 0.89 |
+| A model trained only on other datasets does nearly as well ‡ | AUROC 0.67 (0.58 to 0.75) | 14 (5) | 0.34 to 0.89 |
+| People who answer more also carry out more † | rho 0.24 (0.07 to 0.39) | 7 (2) | -0.12 to 0.55 |
 | **Not supported yet** | | | |
-| Rated intention strength tells which intention gets carried out | AUROC 0.53 (0.24 to 0.80) | 3 (2) | anywhere |
+| Rated intention strength tells which intention gets carried out | AUROC 0.60 (0.43 to 0.74) | 2 (2) | too few to say |
 | Return after a miss adds something beyond the plain enactment rate | partial rho 0.08 (-0.01 to 0.18) | 8 (3) | -0.02 to 0.18 |
 
-On what changes behavior: of 81 randomized comparisons, 23 survive a correction for how many were tested. 19 are arms of one gym megastudy (small gains, mostly from incentives and planning). The other four: evening notifications in an alcohol app (two versions, +9 points of app opens, fading over weeks), a team-of-three gym incentive (visits doubled while it ran, nothing after), and an evening planning prompt for vocabulary study (+4 points next-day use).
+† People who dropped out count as answering nothing later, which inflates these. ‡ "Intention" here mixes self-set goals, deadlines set by others and books shelved to read. Corrected versions, on the 27 datasets that could be rebuilt: [REVISION.md](REVISION.md). With dropouts removed, the early-to-later answer-rate link falls from 0.81 to 0.64 in the one dataset with real dropout, and holds in two without.
 
-In plain words: **who will engage and follow through is predictable early and across domains; which day a given person will slip, and what a person says about their own intention, are not yet.** The first is known ground. The second is the open problem this repo is for.
+On what changes behavior: of 84 randomized comparisons in 12 trials, 23 survive a correction for how many were tested, and 19 of those are arms of one gym megastudy that share a control group. Without that trial, 4 of 31 survive: evening notifications in an alcohol app (two versions; app opened in the next hour), a team-of-three gym incentive (while paid; gone afterwards), and an evening planning prompt in a vocabulary app. All moves on one chart: [paper/fig6_moves.png](paper/fig6_moves.png). Detail: [T6.md](T6.md).
+
+In plain words: **follow-through differs stably between people; engagement does too, by less than first reported once dropout is removed. Which day a given person will slip, and whether stated intention strength predicts action, this data cannot yet say.**
 
 ## What this cannot say yet
 
@@ -130,6 +133,7 @@ uv run --with numpy python -I scripts/t6.py   # -> T6.md, t6.json
 python3 -I scripts/validity.py          # -> VALIDITY.md, validity.json
 python3 -I scripts/cross.py             # -> CROSS.md, cross.json, cross.svg
 python3 -I scripts/profiles.py          # -> catalog.json, datasets/*.md
+python3 -I scripts/revision.py          # -> REVISION.md, revision.json (dropout and intention analyses, corrected)
 python3 -I scripts/synthesis.py         # -> SYNTHESIS.md, synthesis.json
 python3 -I scripts/figures.py && node scripts/figures_png.js   # -> paper/fig*.svg, .png (PNG step needs Playwright)
 node scripts/paper_pdf.js               # -> paper/paper.pdf (needs pandoc and Playwright)

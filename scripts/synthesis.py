@@ -45,18 +45,23 @@ def bh(ps, q=0.05):
         if ps[i] <= q * rank / len(ps): cut = rank
     return set(order[:cut]) if cut > 0 else keep
 
+SAME_TARGET = {'leichter_leben'}   # the strength rating is also the target there: stronger intentions are harder to 'carry out' by construction
+DROPOUT = {'t2_week1', 'week1_rho', 'report_early__report_late', 'report_early__enact_late', 'report_early__active_late'}   # people who stopped count as answering nothing later
+MIXED = {'t1_past', 't1_cross'}     # pools self-set goals, deadlines set by others and books shelved to read
+
 def questions(C):
     T, X, V, K, S = J('tasks.json'), J('cross.json'), J('validity.json'), J('cards.json'), J('t6.json')
     Q = []
     def add(key, question, scale, items, null, note=''):
         p = pool(items, scale)
-        if p: Q.append({'key': key, 'question': question, 'scale': scale, 'null': null, 'note': note, **p, 'domains': sorted({C[d]['domain'] for d in p['datasets']})})
-    b = lambda name: [(ds, v['baselines'][name]['auroc'], v['baselines'][name]['auroc_95']) for ds, v in T['t1'].items() if name in v['baselines']]
+        if p: Q.append({'items': items, 'key': key, 'question': question, 'scale': scale, 'null': null, 'note': note, **p, 'domains': sorted({C[d]['domain'] for d in p['datasets']})})
+    b = lambda name: [(ds, v['baselines'][name]['auroc'], v['baselines'][name]['auroc_95']) for ds, v in T['t1'].items() if name in v['baselines'] and not (ds in SAME_TARGET and 'strength' in name)]
     add('t1_past', 'Does a person\'s own past rate of carrying out intentions tell which intention will be carried out next? (AUROC)', 'auroc', b("person's own past rate"), 0.5,
         'Mostly a between-person signal: who follows through, not which day. "Intention" covers self-set daily goals, course deadlines and books shelved to read.')
     add('t1_cross', 'Does a model trained only on other datasets do the same? (AUROC, logistic regression, none of the test dataset seen)', 'auroc', b('logistic regression, trained on the other datasets'), 0.5,
         'The model leans on the past-rate feature, which means the same thing everywhere. This shows the feature transfers, not that anything richer does.')
-    add('t1_strength', 'Does rated intention strength alone tell which intention will be carried out? (AUROC)', 'auroc', b('intention strength alone'), 0.5)
+    add('t1_strength', 'Does rated intention strength alone tell which intention will be carried out? (AUROC)', 'auroc', b('intention strength alone'), 0.5,
+        'Leichter Leben is left out: its strength rating is also its target. Two datasets cannot settle this either way.')
     def enough(v):
         n = round(v['people'] * v['quiet_later']); return min(n, v['people'] - n) >= 10
     t2 = [(ds, v['week-1 answer rate (no training)']['auroc'], v['week-1 answer rate (no training)']['auroc_95']) for ds, v in T['t2'].items() if enough(v)]
@@ -70,21 +75,32 @@ def questions(C):
     notes = {'recovery_early': 'It predicts, but not beyond the plain enactment rate: see the partial rho below.',
              'report_early': 'People who stop entirely count as answering nothing later, so part of this is dropout, not a steady habit of answering.'}
     for (e, l), name in lab.items():
-        add(f'{e}__{l}', name + ' (Spearman rho across people)', 'rho', [(v['dataset'], v['rho'], v['ci95']) for v in V['validity'] if (v['early'], v['later']) == (e, l)], 0.0,
+        add(f'{e}__{l}', name + ' (Spearman rho across people)', 'rho', [(v['dataset'], v['rho'], v['ci95']) for v in V['validity'] if (v['early'], v['later']) == (e, l) and not (e == 'strength_early' and v['dataset'] in SAME_TARGET)], 0.0,
             notes.get(e, '') if l != 'active_late' else '')
     add('recovery_partial', 'Does return-after-a-miss add anything beyond the enactment rate? (partial rho with later enactment)', 'rho',
         [(v['dataset'], v['partial_rho'], v['partial_ci95']) for v in V['validity'] if (v['early'], v['later']) == ('recovery_early', 'enact_late')], 0.0)
     add('strength_between', 'Do people who rate their intentions stronger carry out more of them? (rho across people)', 'rho',
-        [(v['dataset'], v['between_people_rho'], v.get('between_ci95')) for v in K['intention_behavior']], 0.0)
+        [(v['dataset'], v['between_people_rho'], v.get('between_ci95')) for v in K['intention_behavior'] if v['dataset'] not in SAME_TARGET], 0.0)
     step = [(t['arm'], t['effect'], t['effect_ci95']) for t in S if t['dataset'] == 'stepup_gym' and t.get('effect_ci95')]
     p = pool(step, 'raw')
     if p: Q.append({'key': 'stepup_arms', 'question': 'StepUp megastudy: the average program arm vs placebo (gym visits per week, change from the 8 weeks before)', 'scale': 'raw', 'null': 0.0,
                     'note': 'One trial, many arms: this is the spread across interventions in one population, not across datasets.', **{**p, 'datasets': ['stepup_gym']}, 'domains': ['physical activity']})
     return Q, S
 
+def sensitivity(q, C):
+    """Pooled estimate with each dataset left out in turn, and with each domain left out in turn."""
+    out = lambda c: bool(c) and (c[0] > q['null'] or c[1] < q['null']); it = [i for i in q['items'] if i[0] in q['datasets']]
+    def span(groups):
+        ps = [p for p in (pool([i for i in it if i[0] not in g], q['scale']) for g in groups) if p]
+        return {'lowest': min(p['pooled'] for p in ps), 'highest': max(p['pooled'] for p in ps), 'always_clear_of_no_effect': all(out(p['ci95']) for p in ps)} if ps else None
+    doms = {}
+    for d in q['datasets']: doms.setdefault(C[d]['domain'], set()).add(d)
+    return {'leave_one_dataset_out': span([{d} for d in q['datasets']]) if q['k'] >= 3 else None, 'leave_one_domain_out': span(list(doms.values())) if len(doms) >= 2 and q['k'] >= 3 else None}
+
 def grade(q):
     out = lambda c: c and (c[0] > q['null'] or c[1] < q['null'])
     if q['key'] == 'stepup_arms': return 'C'
+    if q['key'] in DROPOUT | MIXED: return 'B' if q['k'] >= 3 and out(q['ci95']) else 'C'   # a known flaw in the measure: never A
     if q['k'] >= 5 and len(q['domains']) >= 3 and out(q['ci95']) and out(q['prediction95']): return 'A'
     if q['k'] >= 3 and out(q['ci95']): return 'B'
     return 'C'
@@ -117,11 +133,21 @@ def md(Q, D, X, rows, keep):
     L = ['# Across datasets: what holds, and how far', '', '> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.', '',
          'Each dataset gives one estimate per question; here they are pooled, with how much the datasets disagree. Read the **prediction interval**: it is where a new dataset, from a domain not in the pool, would be expected to land. '
          'A pooled interval that leaves out "no effect" says the average is real; a prediction interval that leaves it out says the result should hold in the next dataset too. Method and code: `scripts/synthesis.py`.', '',
-         'Grade: **A** = 5+ datasets from 3+ domains, and both intervals leave out "no effect". **B** = 3+ datasets and the pooled interval leaves it out, but a new dataset could show nothing. **C** = too few datasets, or the pooled interval includes "no effect".', '',
+         'Grade: **A** = 5+ datasets from 3+ domains, and both intervals leave out "no effect". **B** = 3+ datasets and the pooled interval leaves it out, but a new dataset could show nothing. **C** = too few datasets, or the pooled interval includes "no effect". '
+         'A question whose measure has a known flaw is never graded A: † = people who dropped out count as answering nothing later, which inflates it (corrected versions on fewer datasets: [REVISION.md](REVISION.md)); '
+         '‡ = "intention" mixes self-set goals, deadlines set by others and books shelved to read. The questions and the grading rule were set after seeing the data ([PROTOCOL.md](PROTOCOL.md) fixes them from here on).', '',
          '| Grade | Question | Datasets (domains) | Pooled (95%) | Range | Disagreement (I2) | A new dataset (95% prediction) |', '|---|---|---|---|---|---|---|']
     for q in sorted(Q, key=lambda q: (q['grade'], -q['k'])):
-        L.append(f'| {q["grade"]} | {q["question"]} | {q["k"]} ({len(q["domains"])}) | **{q["pooled"]}** ({f(q, q["ci95"])}) | {q["range"][0]} to {q["range"][1]} | {q["i2"] * 100:.0f}% | {f(q, q["prediction95"])} |')
+        mark = ' †' if q['key'] in DROPOUT else ' ‡' if q['key'] in MIXED else ''
+        L.append(f'| {q["grade"]} | {q["question"]}{mark} | {q["k"]} ({len(q["domains"])}) | **{q["pooled"]}** ({f(q, q["ci95"])}) | {q["range"][0]} to {q["range"][1]} | {q["i2"] * 100:.0f}% | {f(q, q["prediction95"])} |')
     L += ['', '"No effect" is 0.5 for AUROC and 0 for rho. Notes:', ''] + [f'- {q["question"].split("?")[0].split(" (")[0]}: {q["note"]}' for q in Q if q['note']]
+    L += ['', '## Does it depend on one dataset or one domain?', '', 'The pooled estimate recomputed with each dataset left out in turn, then each domain. "Holds" = the pooled interval leaves out "no effect" every time.', '',
+          '| Question | Pooled | Leaving out one dataset | Holds | Leaving out one domain | Holds |', '|---|---|---|---|---|---|']
+    for q in sorted(Q, key=lambda q: (q['grade'], -q['k'])):
+        a, b = q['sensitivity']['leave_one_dataset_out'], q['sensitivity']['leave_one_domain_out']
+        if not a or q['key'] == 'stepup_arms': continue
+        g = lambda x: (f'{x["lowest"]} to {x["highest"]}', 'yes' if x['always_clear_of_no_effect'] else 'no') if x else ('-', '-')
+        L.append(f'| {q["question"].split(" (")[0]} | {q["pooled"]} | {g(a)[0]} | {g(a)[1]} | {g(b)[0]} | {g(b)[1]} |')
     L += ['', '## Shown as spread, not pooled', '', 'These have no interval per dataset yet, so only the middle and the range are given.', '', '| What | Datasets | Median | Range | Note |', '|---|---|---|---|---|']
     for name, k, m, lo, hi, ok in D: L.append(f'| {name} | {k} | {m} | {lo} to {hi} | {ok} of {k} at 0.7 or more |')
     k, m, lo, hi, ok = X['t5_best_mase']; L.append(f'| Tomorrow\'s behavior: best simple forecast, error relative to "same as yesterday" | {k} | {m} | {lo} to {hi} | {ok} of {k} beat it |')
@@ -129,17 +155,23 @@ def md(Q, D, X, rows, keep):
     k, m, lo, hi = X['t4_gap']; L.append(f'| Helper acts: bag of words trained here minus trained elsewhere (kappa) | {k} | {m} | {lo} to {hi} | |')
     k, m, lo, hi = X['enacted']; L.append(f'| Share of intentions carried out | {k} | {m} | {lo} to {hi} | levels are not comparable: each dataset defines "carried out" its own way |')
     n = len(rows); sig = sum(s for _, _, s in rows)
+    rest = [(t, p_, s_) for t, p_, s_ in rows if t['dataset'] != 'stepup_gym']; keep2 = bh([p_ for _, p_, _ in rest]); stale = sorted({t['dataset'] for t, _, _ in rows if t.get('stale')})
     L += ['', '## Randomized moves: many comparisons', '',
           f'{n} arm-vs-control comparisons in {len({t["dataset"] for t, _, _ in rows})} trials. {sig} have a 95% interval that leaves out 0; about {n * 0.05:.0f} would by chance alone. '
           f'Holding the share of false discoveries to 5% (Benjamini-Hochberg), **{len(keep)}** remain:', '', '| Trial | Move | vs | Outcome | Effect (95%) |', '|---|---|---|---|---|']
     for i in sorted(keep, key=lambda i: (rows[i][0]['dataset'], -abs(rows[i][0].get('d') or 0))):
         t = rows[i][0]; L.append(f'| {t["dataset"]} | {t["arm"]} | {t["control"]} | {t["outcome"]} | {t["effect"]:+} ({t["effect_ci95"][0]} to {t["effect_ci95"][1]}) |')
-    L += ['', 'The p-values come from the bootstrap intervals under a normal approximation, so treat the cut as approximate. StepUp arms share one control group, so they are not independent.', '']
+    L += ['', f'**Without the gym megastudy (StepUp):** {len(rest)} comparisons in {len({t["dataset"] for t, _, _ in rest})} trials, {sum(s_ for _, _, s_ in rest)} with an interval that leaves out 0, **{len(keep2)}** after the same correction: '
+          + ('; '.join(f'{rest[i][0]["dataset"]}, {rest[i][0]["arm"]} ({rest[i][0]["effect"]:+})' for i in sorted(keep2, key=lambda i: rest[i][0]['dataset'])) or 'none') + '.', '',
+          'Limits. The p-values come from the intervals under a normal approximation, so treat the cut as approximate. The 53 StepUp arms share one control group, so their estimates rise and fall together; '
+          'the correction used here stays valid under that kind of positive dependence, but the count of "survivors" from one trial is not 19 independent findings. '
+          'The StepUp rows are our re-analysis, not the model of Milkman et al. 2021 (no person fixed effects, 8 baseline weeks, not 52).'
+          + (f' Not recomputed on the last run, because the events were not on that machine: {", ".join(stale)}; their within-person rows still use the earlier estimator.' if stale else ''), '']
     return '\n'.join(L)
 
 if __name__ == '__main__':
     C = J('catalog.json'); Q, S = questions(C)
-    for q in Q: q['grade'] = grade(q)
+    for q in Q: q['grade'] = grade(q); q['sensitivity'] = sensitivity(q, C) if 'items' in q else {'leave_one_dataset_out': None, 'leave_one_domain_out': None}; q.pop('items', None)
     D, X = descriptives(C); rows, keep = multiplicity(S)
     json.dump({'questions': Q, 'spread': {'reliability': D, **X}, 'comparisons': len(rows), 'nominal': sum(s for _, _, s in rows), 'after_fdr': len(keep)}, open(os.path.join(R, 'synthesis.json'), 'w'), indent=1)
     out = md(Q, D, X, rows, keep); open(os.path.join(R, 'SYNTHESIS.md'), 'w').write(out); print(out)
