@@ -1,5 +1,7 @@
 # Do early metrics predict later behavior? What does a run of misses mean?
 
+> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.
+
 Days are counted from each person's first intention or ask. Spearman rho across people, 95% by resampling people. "Beyond" = partial rho after taking out the early enactment rate: does the metric add anything to the simplest one. Code: `scripts/validity.py`.
 
 ## 1. Early metric (days 0-13) vs later outcome (days 14-27)

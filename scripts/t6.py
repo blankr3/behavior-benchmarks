@@ -162,7 +162,7 @@ def run():
 def sig(r): return r['effect_ci95'] is not None and (r['effect_ci95'][0] > 0 or r['effect_ci95'][1] < 0)
 
 def md(T):
-    L = ['# T6 What works: randomized moves and their effect on behavior', '',
+    L = ['# T6 What works: randomized moves and their effect on behavior', '', '> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.', '',
          'Each row: one move (arm) against that trial\'s control. Between people = an RCT, each person gets one arm. Within people = micro-randomized, '
          'the same person gets the move at some decision points and not at others. Effect in the outcome\'s units, then as a share of the control mean. '
          '95% intervals by resampling people. **Bold** = the interval leaves out 0. Not adjusted for many arms. Code: `scripts/t6.py`.', '']

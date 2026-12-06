@@ -1,5 +1,7 @@
 # Across datasets: what holds, and how far
 
+> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.
+
 Each dataset gives one estimate per question; here they are pooled, with how much the datasets disagree. Read the **prediction interval**: it is where a new dataset, from a domain not in the pool, would be expected to land. A pooled interval that leaves out "no effect" says the average is real; a prediction interval that leaves it out says the result should hold in the next dataset too. Method and code: `scripts/synthesis.py`.
 
 Grade: **A** = 5+ datasets from 3+ domains, and both intervals leave out "no effect". **B** = 3+ datasets and the pooled interval leaves it out, but a new dataset could show nothing. **C** = too few datasets, or the pooled interval includes "no effect".

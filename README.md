@@ -1,5 +1,7 @@
 # Behavior benchmarks
 
+> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result. A 60-second summary of the work so far: [media/research-summary-60s.mp4](media/research-summary-60s.mp4).
+
 Public data on what people meant to do, what they were asked, and what they then did, from 49 studies in 17 domains, in one format with one loader.
 
 It exists to answer one question with evidence instead of opinion: **how well can the gap between intention and behavior be predicted, and what closes it?** It is the data side of Cardinal, a harness for narrowing that gap.

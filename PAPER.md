@@ -1,5 +1,7 @@
 # Closing the gap between intention and action: a review of the evidence, and a pooled analysis of 49 public datasets
 
+> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.
+
 **Ron Blank and Erez Abutbul**, Carter
 
 Dec 6, 2026. Working paper, not peer reviewed.
