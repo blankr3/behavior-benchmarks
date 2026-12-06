@@ -108,14 +108,20 @@ def svg(res):
     g = [f'<line x1="{x0}" x2="{x1}" y1="{Y(t)}" y2="{Y(t)}" stroke="#e6e6e6"/><text x="{x0 - 8}" y="{Y(t) + 4}" text-anchor="end" class="ax">{int(t * 100)}%</text>' for t in (0, .25, .5, .75, 1)]
     g += [f'<text x="{X(w)}" y="{y1 + 18}" text-anchor="middle" class="ax">{w}</text>' for w in range(1, 13)]
     g.append(f'<text x="{(x0 + x1) / 2}" y="{y1 + 36}" text-anchor="middle" class="ax">week of being asked (study pauses left out)</text>')
-    leg = []
-    for i, (ds, a) in enumerate(A.items()):
-        c = COLOR.get(ds, '#6a4ce2'); pts = sorted((int(w), v) for w, v in a['by_week'].items())
-        band = ' '.join(f'{X(w)},{Y(v["ci95"][1])}' for w, v in pts) + ' ' + ' '.join(f'{X(w)},{Y(v["ci95"][0])}' for w, v in reversed(pts))
-        g.append(f'<polygon points="{band}" fill="{c}" opacity="0.12"/>')
-        g.append(f'<polyline points="{" ".join(f"{X(w)},{Y(v["rate"])}" for w, v in pts)}" fill="none" stroke="{c}" stroke-width="2"/>')
-        g += [f'<circle cx="{X(w)}" cy="{Y(v["rate"])}" r="4" fill="{c}" stroke="#fff" stroke-width="2"><title>{ds}, week {w}: {round(100 * v["rate"])}% ({v["people"]} people)</title></circle>' for w, v in pts]
-        leg.append(f'<rect x="{x0}" y="{y1 + 52 + 18 * i}" width="11" height="11" rx="3" fill="{c}"/><text x="{x0 + 18}" y="{y1 + 62 + 18 * i}" class="lab">{LABEL.get(ds, ds)}</text>')
+    leg = []; byw = {}
+    for ds, a in A.items():  # each dataset: a thin grey line (hover for its name); the middle across datasets in one bold colour
+        pts = sorted((int(w), v) for w, v in a['by_week'].items())
+        for w, v in pts: byw.setdefault(w, []).append(v['rate'])
+        g.append(f'<polyline points="{" ".join(f"{X(w)},{Y(v["rate"])}" for w, v in pts)}" fill="none" stroke="#bdbdbd" stroke-width="1.5"><title>{LABEL.get(ds, ds)}</title></polyline>')
+        g += [f'<circle cx="{X(w)}" cy="{Y(v["rate"])}" r="6" fill="transparent"><title>{LABEL.get(ds, ds)}, week {w}: {round(100 * v["rate"])}% ({v["people"]} people)</title></circle>' for w, v in pts]
+    med = [(w, st.median(v)) for w, v in sorted(byw.items()) if len(v) >= 8]
+    if med:
+        g.append(f'<polyline points="{" ".join(f"{X(w)},{Y(v)}" for w, v in med)}" fill="none" stroke="#e4002b" stroke-width="3.5"/>')
+        g += [f'<circle cx="{X(w)}" cy="{Y(v)}" r="4.5" fill="#e4002b" stroke="#fff" stroke-width="2"><title>middle of {len(byw[w])} datasets, week {w}: {round(100 * v)}%</title></circle>' for w, v in med]
+        w, v = med[-1]
+        g.append(f'<text x="{X(w) + 8}" y="{Y(v) - 10}" class="lab" fill="#e4002b" style="font-weight:600">middle: {round(100 * v)}%</text>')
+    leg.append(f'<text x="{x0}" y="{y1 + 58}" class="lab"><tspan fill="#e4002b" font-weight="600">Red</tspan>: the middle dataset each week, while 8+ datasets are still running.</text>'
+               f'<text x="{x0}" y="{y1 + 76}" class="lab">Grey: one line per dataset ({len(A)}); hover for names in cross.svg.</text>')
     left = f'<text x="{x0 - 60}" y="24" class="h">Answering when asked, by week</text>' + ''.join(g) + ''.join(leg)
     # right: stacked bars of helper acts
     B = res['acts']; bx0, bx1, by0 = 640, 950, 50; bh = 26
@@ -123,7 +129,7 @@ def svg(res):
     for i, (gname, v) in enumerate(B.items()):
         y = by0 + i * (bh + 30); x = bx0
         r.append(f'<text x="{bx0 - 8}" y="{y + 11}" text-anchor="end" class="lab">{gname.replace("annomi, ", "AnnoMI, ").replace("esconv", "ESConv").replace("uic", "UIC coach")}</text>')
-        r.append(f'<text x="{bx0 - 8}" y="{y + 25}" text-anchor="end" class="ax">{v["domain"]}, coded by {v["coded_by"]}</text>')
+        r.append(f'<text x="{bx0 - 8}" y="{y + 25}" text-anchor="end" class="ax">{v["domain"]}, {"synthetic" if v["coded_by"] == "synthetic" else "coded by " + v["coded_by"]}</text>')
         for a in ACTS:
             w = (bx1 - bx0) * v['share'][a]
             if w > 0: r.append(f'<rect x="{x}" y="{y}" width="{max(w - 2, 1)}" height="{bh}" rx="3" fill="{ACOLOR[a]}"><title>{a}: {round(100 * v["share"][a])}%</title></rect>')
@@ -131,6 +137,7 @@ def svg(res):
             x += w
     yl = by0 + len(B) * (bh + 30)
     r += [f'<rect x="{bx0 - 150 + 120 * (i % 3)}" y="{yl + 18 * (i // 3)}" width="11" height="11" rx="3" fill="{ACOLOR[a]}"/><text x="{bx0 - 132 + 120 * (i % 3)}" y="{yl + 10 + 18 * (i // 3)}" class="lab">{a.replace("_or_", " or ")}</text>' for i, a in enumerate(ACTS)]
+    H1 = max(H1, yl + 18 * ((len(ACTS) + 2) // 3) - 40)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H1 + 60}" viewBox="0 0 {W} {H1 + 60}" font-family="-apple-system,Segoe UI,Roboto,sans-serif">'
             '<style>.h{font-size:15px;font-weight:600;fill:#191919}.lab{font-size:12px;fill:#191919}.ax{font-size:11px;fill:#666}.in{font-size:11px;font-weight:600}</style>'
             f'<rect width="100%" height="100%" fill="#fff"/>{left}{"".join(r)}</svg>')

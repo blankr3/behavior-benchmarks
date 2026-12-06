@@ -32,7 +32,9 @@ Intention-behavior data across domains, treated the way machine learning treats 
 | Enactment rate (1 - intention-behavior gap) | 0.56-0.96 in 10 datasets; first vs second two weeks 0.43-0.75 | Usable for groups; drifts over time |
 | Rated intention vs doing it | Across people rho 0.28-0.33 (Columbia, study planning); within a person about 0 to 0.18 | Weaker than the textbook 0.5; strong intentions still fail 18-38% of the time |
 
-Full tables: [TASKS.md](TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](CROSS.md). All datasets: [DATASETS.md](DATASETS.md).
+Across datasets ([CROSS.md](CROSS.md)): answering when asked is a trait of the person (split-half 0.78-0.99 in 16 datasets) and barely fades (week 4 ÷ week 1 is 0.79-1.04 in most). People who answer under half in week 1 answer 3-44% later; the rest mostly 57-92%. Expert-rated good motivational interviewing is 56% questions and reflections and 11% advice; poor is 39% and 33%. In 1,150 emotional-support chats, the mix of strategies has no link to the drop in distress.
+
+Full tables: [TASKS.md](TASKS.md), [T6.md](T6.md), [VALIDITY.md](VALIDITY.md), [CARDS.md](CARDS.md), [CROSS.md](CROSS.md). All datasets: [DATASETS.md](DATASETS.md).
 
 ![Answering when asked, by week; what helpers do](cross.png)
 
@@ -48,7 +50,7 @@ The other 44 come in through adapters (`scripts/adapters/`, one file each, contr
 | **AnnoMI** ([source](https://github.com/uccollab/AnnoMI); Wu et al. 2022, 2023) | Demonstrations of high- and low-quality motivational interviewing, expert-coded turn by turn; 7 coded by 10 experts each | 133 conversations, 9,699 turns | Public domain per the paper; no license file | No: fetch |
 | **ESConv** ([source](https://github.com/thu-coai/Emotional-Support-Conversation); Liu et al. 2021, ACL) | Emotional-support chats; the helper marks each turn's strategy; the seeker rates distress before and after | 1,300 conversations, 38,365 turns | CC BY-NC 4.0 | No: fetch (research use) |
 
-## Per-dataset descriptives (Dec 5, 2026)
+## Per-dataset descriptives, first five datasets (Dec 5, 2026)
 
 95% intervals by resampling people or conversations. `python3 -I scripts/measures.py` writes these to `results.json`.
 
