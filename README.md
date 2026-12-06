@@ -16,6 +16,7 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 
 Start here:
 
+- **[PAPER.md](PAPER.md)**: the whole case in one paper with five figures: what works, what fades, what the datasets add, what AI coaches have shown so far.
 - **[FOUNDATION.md](FOUNDATION.md)**: what is known to help people act on their goals, from the published literature and from this data, and what that means for building an AI coach.
 - **[ENGAGEMENT.md](ENGAGEMENT.md)**: what Duolingo, games and social media do to keep people, which of it has been shown to change real behavior, and how to use it in coaching.
 - **[datasets/](datasets/README.md)**: one page per dataset. Source, license, how it fills the format, what it shows.
@@ -124,6 +125,7 @@ python3 -I scripts/validity.py          # -> VALIDITY.md, validity.json
 python3 -I scripts/cross.py             # -> CROSS.md, cross.json, cross.svg
 python3 -I scripts/profiles.py          # -> catalog.json, datasets/*.md
 python3 -I scripts/synthesis.py         # -> SYNTHESIS.md, synthesis.json
+python3 -I scripts/figures.py && node scripts/figures_png.js   # -> paper/fig*.svg, .png (PNG step needs Playwright)
 python3 -I -m unittest discover tests   # format of every row; pooling; a page per dataset
 ```
 
