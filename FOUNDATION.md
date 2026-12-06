@@ -13,7 +13,7 @@ Effect sizes are mostly given as *d*: the difference between groups in standard 
 3. **Almost everything stops working when it stops running.** In the largest field test (54 programs, 61,293 gym members), 45% of programs raised attendance while they ran and 8% left any measurable change afterwards. Incentives leave a small trace at best. The lesson is not "nothing works". It is that behavior needs a system that stays on.
 4. **Staying on is the hard part, and it is where people matter.** Popular self-help apps keep 3.3% of users at 30 days. Human support mainly buys persistence: the odds of completing a program are 1.7 to 2.8 times higher when someone guides them. The guide need not be a clinician.
 5. **Coaching works, on the outcomes it has been measured on.** Workplace coaching shows effects of 0.36 to 0.74 across meta-analyses, including one restricted to 37 randomized trials. The weakness: outcomes are mostly self-rated, and coaching happens in sessions, with nothing in between.
-6. **AI can now run the in-between.** In a 368-person trial (JAMA, 2025), a fully automated program matched a human-coach program on the 12-month outcome, with more people starting and finishing it. An AI coach matched human coaches on goal attainment across two parallel trials. The evidence for language-model coaches specifically is new and thin.
+6. **AI can now run the in-between.** In a 368-person trial (JAMA, 2025), a fully automated program matched a human-coach program on the 12-month outcome, with more people starting and finishing it. An AI coach matched human coaches on goal attainment across two parallel trials. For language-model coaches the evidence is one preregistered trial (517 adults): a single coaching conversation raised self-rated goal progress two weeks later by 0.33 SD over no support, mainly by making goals specific and making people feel accountable, and that feeling faded within the two weeks.
 7. **So the foundation is the loop, not the nudge**: a specific goal, a concrete plan, a scheduled ask, visible progress, and someone who notices silence. Each part is supported. What is not yet known, and what a company in this space would be first to measure well, is listed under "What nobody knows yet".
 
 ## What works
@@ -48,7 +48,14 @@ Effect sizes are mostly given as *d*: the difference between groups in standard 
 
 **Human or AI?** The evidence says: AI for the routine, a human for staying power, and the human need not be an expert. Automated programs have matched human-led ones on outcomes in the two comparisons that exist. Human contact has its clearest effect on whether people stay. Nobody has tested the hybrid against each alone.
 
-**What is the conversation for?** This is the newest piece and the least tested. In the one randomized trial of a language-model career coach (517 employed adults, 2026, not yet peer reviewed), the coach beat no support on goal progress, and its clearest advantage over a structured written questionnaire was that people felt accountable. That fits everything above: the active ingredients are the plan, the tracking and the sense that someone is watching. Conversation is a way to deliver them, and to make a good plan in the first place.
+**What is the conversation for?** This is the newest piece and the least tested. The closest study to this product is a preregistered three-arm trial of a language-model career coach (Schimpf, Voigt & Bohné 2026, a preprint): 517 employed adults randomized to one goal-setting conversation with the coach (about 22 minutes), a written questionnaire covering the same topics, or nothing; 323 reported back two weeks later.
+
+- The coach beat no support on self-rated goal progress: d = 0.33 (p = .016).
+- The questionnaire came close (d = 0.24 against no support, p = .076), and coach and questionnaire did not differ (d = 0.08, p = .54). Structured reflection does most of the work, whoever delivers it.
+- What the conversation added was the feeling of being accountable to someone, and that feeling carried its advantage over the questionnaire (indirect effect 0.15, 95% interval 0.04 to 0.31). Goals set with the coach were also more specific.
+- The accountability faded: two weeks after a single conversation, it had dropped significantly and no longer differed from the questionnaire.
+
+Read together with the rest: the active ingredients are the specific plan, the tracking and the sense that someone is watching. A conversation is a good way to make the plan and to create that sense, and one conversation is not enough to keep it. That is the argument for follow-up check-ins, and the untested step is whether they sustain it. Limits: one session, two weeks, self-rated progress, online panel, 37.5% of those randomized not in the analysis.
 
 **How long until it is a habit?** Longer than people think and very variable: 18 to 254 days in the original study, medians around two months and means of three to five in a 2024 review, mostly for simple health behaviors. Missing one day did not matter. A harness should be planned in months.
 
@@ -82,7 +89,8 @@ Each of these is unanswered in the literature and answerable with a few hundred 
 
 | Question | Why it is open |
 |---|---|
-| Does an AI coach change measured behavior over 6+ months? | Trials are short, pre-language-model, or self-rated. |
+| Does an AI coach change measured behavior over 6+ months? | Trials are short, pre-language-model, or self-rated. The one language-model trial is a single session with a two-week self-rated follow-up. |
+| Do follow-up check-ins keep the accountability a first conversation creates? | In that trial it faded within two weeks with no follow-up. Nobody has tested the follow-up. |
 | Daily or weekly check-ins? | One randomized trial exists (weight tracking), result not located. |
 | Does a human who sees the check-ins beat AI alone, and how little human is enough? | Hybrid has never been tested against each alone. |
 | Which day will a given person slip? | Our data predict *who* follows through, not *when* ([REVIEW.md](REVIEW.md), item 2). |
@@ -134,7 +142,7 @@ Checked against the abstract unless marked †(secondary source only) or ‡(pre
 - Morrison et al. 2017. Timing and frequency of notifications. *PLoS ONE* 12(1):e0169162
 - Musiat, Johnson, Atkinson, Wilksch, Wade 2022. Guidance and adherence. *Psychol Med* 52:229
 - Royer, Stehr, Sydnor 2015. Incentives, commitments and habit formation. *AEJ: Applied* 7(3):51
-- Schimpf 2026. AI career coach, three-arm RCT. arXiv:2603.17887 ‡ (outcome numbers not retrieved)
+- Schimpf, Voigt, Bohné 2026. AI-assisted goal setting improves goal progress through social accountability. arXiv:2603.17887 ‡ (full text read)
 - Sheeran, Listrom, Gollwitzer 2024. Implementation intentions in 642 tests. *Eur Rev Soc Psychol*. doi:10.1080/10463283.2024.2334563
 - Singh, Murphy, Maher, Smith 2024. Time to form a habit. *Healthcare* 12(23):2488. doi:10.3390/healthcare12232488
 - Szaszi et al. 2022. No reason to expect large and consistent effects of nudges. *PNAS* 119(31):e2200732119
