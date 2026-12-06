@@ -95,18 +95,18 @@ Each question is answered once per dataset, then pooled. Two numbers matter: the
 | Finding | Pooled (95%) | Datasets (domains) | A new dataset would land |
 |---|---|---|---|
 | **Holds across domains (corrected measures)** | | | |
-| Among people who stayed, those who answer more early answer more later | rho 0.62 (0.55 to 0.68) | 12 (6) | 0.44 to 0.75 |
+| Among people who stayed, those who answer more early answer more later | rho 0.61 (0.55 to 0.67) | 13 (7) | 0.45 to 0.74 |
 | Among people who stayed, the week-1 answer rate tells who answers under half in weeks 2-4 | AUROC 0.86 (0.81 to 0.90) | 5 (4) | 0.80 to 0.91 |
 | A person's past rate on self-set intentions tells whether the next one is carried out | AUROC 0.76 (0.66 to 0.83) | 8 (3) | 0.52 to 0.90 |
 | **True on average; a new dataset could show nothing** | | | |
-| Among people who stayed, follow-through early goes with follow-through later | rho 0.61 (0.41 to 0.76) | 6 (2) | 0.06 to 0.88 |
+| Among people who stayed, follow-through early goes with follow-through later | rho 0.59 (0.41 to 0.73) | 7 (3) | 0.07 to 0.86 |
 | The week-1 answer rate tells who is gone by day 28 | AUROC 0.85 (0.72 to 0.92) | 4 (4) | 0.49 to 0.97 |
 | **Not supported** | | | |
 | Within one person, the past rate tells which day they follow through | AUROC 0.42 (0.35 to 0.49) | 6 (2) | no signal |
 | Rated intention strength tells which intention gets carried out | AUROC 0.60 (0.43 to 0.74) | 2 (2) | too few to say |
 | Return after a miss adds something beyond the plain enactment rate | partial rho 0.08 (-0.01 to 0.18) | 8 (3) | -0.02 to 0.18 |
 
-These use the corrected measures (dropouts removed; self-set intentions only) on the 44 of 49 datasets that could be rebuilt: [REVISION.md](REVISION.md). The first version's numbers, which counted dropouts as silent and mixed kinds of intention, are kept and marked in [SYNTHESIS.md](SYNTHESIS.md); dropout had inflated the answer-rate correlation from 0.62 to 0.71.
+These use the corrected measures (dropouts removed; self-set intentions only) on the 48 of 49 datasets that could be rebuilt: [REVISION.md](REVISION.md). The first version's numbers, which counted dropouts as silent and mixed kinds of intention, are kept and marked in [SYNTHESIS.md](SYNTHESIS.md); dropout had inflated the answer-rate correlation from 0.62 to 0.71.
 
 On what changes behavior: of 84 randomized comparisons in 12 trials, 18 survive a correction for how many were tested. 15 are arms of one gym megastudy that share a control group (the original authors' coefficients; our re-analysis did not reproduce them). The other 3: evening notifications in an alcohol app (two wordings; app opened in the next hour) and a team-of-three gym incentive (while paid; gone afterwards). All moves on one chart: [paper/fig6_moves.png](paper/fig6_moves.png). Detail: [T6.md](T6.md).
 

@@ -645,7 +645,7 @@
    "scale": "rho",
    "null": 0.0,
    "note": "Corrected for dropout: only people still active on day 28 or later.",
-   "k": 12,
+   "k": 13,
    "datasets": [
     "drink_less_mrt",
     "habitwalk",
@@ -658,17 +658,18 @@
     "procrastination_diaries",
     "procrastination_phone",
     "staywell_mrt",
-    "stress_r01"
+    "stress_r01",
+    "uic"
    ],
-   "pooled": 0.616,
+   "pooled": 0.614,
    "ci95": [
-    0.549,
-    0.676
+    0.552,
+    0.67
    ],
-   "i2": 0.55,
+   "i2": 0.5,
    "prediction95": [
-    0.436,
-    0.749
+    0.45,
+    0.739
    ],
    "range": [
     0.339,
@@ -677,6 +678,7 @@
    "domains": [
     "alcohol reduction",
     "experience sampling (mixed)",
+    "health coaching",
     "mental health",
     "physical activity",
     "procrastination",
@@ -685,13 +687,13 @@
    "grade": "A",
    "sensitivity": {
     "leave_one_dataset_out": {
-     "lowest": 0.592,
-     "highest": 0.632,
+     "lowest": 0.587,
+     "highest": 0.63,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
-     "lowest": 0.592,
-     "highest": 0.64,
+     "lowest": 0.587,
+     "highest": 0.637,
      "always_clear_of_no_effect": true
     }
    }
@@ -702,8 +704,9 @@
    "scale": "rho",
    "null": 0.0,
    "note": "",
-   "k": 6,
+   "k": 7,
    "datasets": [
+    "goodreads_toread",
     "habitwalk",
     "leichter_leben",
     "lifesnaps",
@@ -711,35 +714,36 @@
     "procrastination_diaries",
     "stress_r01"
    ],
-   "pooled": 0.614,
+   "pooled": 0.59,
    "ci95": [
-    0.411,
-    0.759
+    0.409,
+    0.726
    ],
-   "i2": 0.77,
+   "i2": 0.81,
    "prediction95": [
-    0.058,
-    0.879
+    0.068,
+    0.858
    ],
    "range": [
-    0.529,
+    0.471,
     0.755
    ],
    "domains": [
     "physical activity",
+    "reading",
     "study"
    ],
-   "grade": "B",
+   "grade": "A",
    "sensitivity": {
     "leave_one_dataset_out": {
-     "lowest": 0.539,
-     "highest": 0.644,
+     "lowest": 0.517,
+     "highest": 0.615,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
-     "lowest": 0.56,
-     "highest": 0.657,
-     "always_clear_of_no_effect": false
+     "lowest": 0.507,
+     "highest": 0.615,
+     "always_clear_of_no_effect": true
     }
    }
   },
@@ -757,15 +761,15 @@
     "planning_studying",
     "staywell_mrt"
    ],
-   "pooled": 0.861,
+   "pooled": 0.862,
    "ci95": [
-    0.81,
-    0.9
+    0.814,
+    0.899
    ],
-   "i2": 0.01,
+   "i2": 0.0,
    "prediction95": [
-    0.799,
-    0.906
+    0.806,
+    0.903
    ],
    "range": [
     0.729,
@@ -780,13 +784,13 @@
    "grade": "A",
    "sensitivity": {
     "leave_one_dataset_out": {
-     "lowest": 0.855,
-     "highest": 0.869,
+     "lowest": 0.856,
+     "highest": 0.868,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
-     "lowest": 0.855,
-     "highest": 0.869,
+     "lowest": 0.856,
+     "highest": 0.868,
      "always_clear_of_no_effect": true
     }
    }
@@ -804,15 +808,15 @@
     "procrastination_diaries",
     "staywell_mrt"
    ],
-   "pooled": 0.848,
+   "pooled": 0.844,
    "ci95": [
-    0.724,
-    0.922
+    0.717,
+    0.921
    ],
-   "i2": 0.54,
+   "i2": 0.61,
    "prediction95": [
-    0.486,
-    0.97
+    0.451,
+    0.973
    ],
    "range": [
     0.779,
@@ -827,13 +831,13 @@
    "grade": "B",
    "sensitivity": {
     "leave_one_dataset_out": {
-     "lowest": 0.827,
-     "highest": 0.868,
+     "lowest": 0.823,
+     "highest": 0.866,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
-     "lowest": 0.827,
-     "highest": 0.868,
+     "lowest": 0.823,
+     "highest": 0.866,
      "always_clear_of_no_effect": true
     }
    }
@@ -855,15 +859,15 @@
     "smoking_lapse_ema",
     "stress_r01"
    ],
-   "pooled": 0.757,
+   "pooled": 0.758,
    "ci95": [
     0.662,
-    0.832
+    0.834
    ],
-   "i2": 0.92,
+   "i2": 0.93,
    "prediction95": [
     0.52,
-    0.899
+    0.901
    ],
    "range": [
     0.59,
@@ -878,12 +882,12 @@
    "sensitivity": {
     "leave_one_dataset_out": {
      "lowest": 0.736,
-     "highest": 0.775,
+     "highest": 0.777,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
      "lowest": 0.736,
-     "highest": 0.827,
+     "highest": 0.828,
      "always_clear_of_no_effect": true
     }
    }
@@ -906,12 +910,12 @@
    "pooled": 0.418,
    "ci95": [
     0.353,
-    0.487
+    0.486
    ],
    "i2": 0.93,
    "prediction95": [
-    0.264,
-    0.591
+    0.268,
+    0.585
    ],
    "range": [
     0.36,
@@ -930,7 +934,7 @@
     },
     "leave_one_domain_out": {
      "lowest": 0.396,
-     "highest": 0.43,
+     "highest": 0.429,
      "always_clear_of_no_effect": false
     }
    }

@@ -175,7 +175,7 @@ def md(Q, D, X, rows, keep):
     L += ['', f'**Without the gym megastudy (StepUp):** {len(rest)} comparisons in {len({t["dataset"] for t, _, _ in rest})} trials, {sum(s_ for _, _, s_ in rest)} with an interval that leaves out 0, **{len(keep2)}** after the same correction: '
           + ('; '.join(f'{rest[i][0]["dataset"]}, {rest[i][0]["arm"]} ({rest[i][0]["effect"]:+})' for i in sorted(keep2, key=lambda i: rest[i][0]['dataset'])) or 'none') + '.', '',
           'Limits. The p-values come from the intervals under a normal approximation, so treat the cut as approximate. The 53 StepUp arms share one control group, so their estimates rise and fall together; '
-          'the correction used here stays valid under that kind of positive dependence, but the count of "survivors" from one trial is not 19 independent findings. '
+          'the correction used here stays valid under that kind of positive dependence, but the count of "survivors" from one trial is not that many independent findings. '
           'The StepUp rows are the original authors\' coefficients from their archive; our own re-analysis did not reproduce them (correlation 0.52; see T6.md and stepup_replication.json).'
           + (f' Not recomputed on the last run, because the events were not on that machine: {", ".join(stale)}; their within-person rows still use the earlier estimator.' if stale else ''), '']
     return '\n'.join(L)

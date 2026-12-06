@@ -127,7 +127,7 @@ Each of these is unanswered in the literature and answerable with a few hundred 
 
 ## How this was checked
 
-**Our data.** Every number is produced by code in this repo from the datasets' own files, with 95% intervals by resampling people. Randomized comparisons were corrected for how many were tested ([SYNTHESIS.md](SYNTHESIS.md)). Limits are in [REVIEW.md](REVIEW.md); 44 of 49 datasets were rebuilt on the review machine on Dec 6; the first version's pooled numbers were inflated by dropout and are superseded by [REVISION.md](REVISION.md).
+**Our data.** Every number is produced by code in this repo from the datasets' own files, with 95% intervals by resampling people. Randomized comparisons were corrected for how many were tested ([SYNTHESIS.md](SYNTHESIS.md)). Limits are in [REVIEW.md](REVIEW.md); 48 of 49 datasets were rebuilt on the review machine on Dec 6; the first version's pooled numbers were inflated by dropout and are superseded by [REVISION.md](REVISION.md).
 
 **Literature.** Checked on Dec 6, 2026, in three tiers, marked on each source below.
 

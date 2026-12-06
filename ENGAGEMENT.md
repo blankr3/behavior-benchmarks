@@ -78,7 +78,7 @@ Derived from the table. Each line names its evidence.
 
 1. **The streak counts the real action, or the honest check-in about it.** Never app opens. (Structural finding: every lasting result tracked the real-world behavior.)
 2. **Build in slack and repair.** Two free misses a week; a broken streak can be restored by coming back. Never show a break as failure. (Emergency-reserves trial; broken-streak studies.)
-3. **Invite people back after a miss.** A specific, warm invitation to do the next small thing. This is a design judgment, not a finding: the megastudy arm often cited for it was a cash bonus, and what silence means differs by setting: after three unanswered asks, with two more weeks of asks to come, 0 to 2% never answer again in five studies and 41 to 77% in seven others ([REVISION.md](REVISION.md)).
+3. **Invite people back after a miss.** A specific, warm invitation to do the next small thing. This is a design judgment, not a finding: the megastudy arm often cited for it was a cash bonus, and what silence means differs by setting: after three unanswered asks, with two more weeks of asks to come, 0 to 2% never answer again in six studies and 41 to 77% in seven others ([REVISION.md](REVISION.md)).
 4. **Put people in a small cohort that can see each other's progress.** Matched, opt-in, ranked on actions taken. Support alone is not enough; visibility is the active part. (STEP UP; exercise-class trial; goal-setting works better in public and in groups.)
 5. **One person sees the answers.** Internal to the organization where possible. (Guidance meta-analyses; workplace coaching.)
 6. **Few prompts, at times the person chose, batched.** Expect a response today, not loyalty. (Notification trials.)

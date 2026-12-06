@@ -19,7 +19,7 @@ Dec 6, 2026. Working paper, not peer reviewed.
 1. Intentions matter, and leave a gap. Raising intention by 0.66 standard deviations (SD) raises behavior by 0.36, and in physical activity 46% of people who intend to act do not.
 2. A small set of techniques works at 0.3 to 0.4 SD across hundreds of studies: a specific goal, a concrete plan, tracked progress, a prompt to act, and another person who sees.
 3. Nearly every effect shrinks or disappears when the mechanism is switched off.
-4. In our datasets, engagement and follow-through are stable differences between people, also with dropouts removed (rho 0.62 across 12 datasets). The data tell who follows through, not which day. Whether rated intention strength predicts action is inconclusive.
+4. In our datasets, engagement and follow-through are stable differences between people, also with dropouts removed (rho 0.61 across 13 datasets). The data tell who follows through, not which day. Whether rated intention strength predicts action is inconclusive.
 5. In the trials so far, a language-model coach has not beaten a well-built app with plans and reminders on measured behavior. Its measured contribution is sharper plans and a short-lived feeling of accountability.
 6. The mechanics of high-retention products change real behavior only when they are attached to the real-world action, and several should be left out.
 
@@ -102,14 +102,14 @@ The reading we take from it: behavior needs a system that stays on. A program th
 
 *Figure 4. Pooled correlations across people. Blue: the pooled estimate and its 95% interval. Orange: the 95% prediction interval for a new dataset. The row marked † counts people who dropped out as answering nothing later, which inflates it.*
 
-The first version of this analysis had two flaws ([GAPS.md](GAPS.md), items 6 and 7). People who dropped out were counted as silent later, so "early engagement predicts later engagement" was partly a statement that people who leave stay gone. And "intention" pooled self-set goals with deadlines set by others and books shelved to read. Both analyses were redone on the 44 datasets that could be rebuilt (of 49), with dropouts removed and only self-set intentions. Full tables: [REVISION.md](REVISION.md) and [SYNTHESIS.md](SYNTHESIS.md).
+The first version of this analysis had two flaws ([GAPS.md](GAPS.md), items 6 and 7). People who dropped out were counted as silent later, so "early engagement predicts later engagement" was partly a statement that people who leave stay gone. And "intention" pooled self-set goals with deadlines set by others and books shelved to read. Both analyses were redone on the 48 datasets that could be rebuilt (of 49), with dropouts removed and only self-set intentions. Full tables: [REVISION.md](REVISION.md) and [SYNTHESIS.md](SYNTHESIS.md).
 
 | Grade | Finding (corrected) | Pooled | Datasets (domains) | A new dataset would land |
 |---|---|---|---|---|
-| A | Among people who stayed, those who answer more in the first two weeks answer more in the next two | rho 0.62 (0.55 to 0.68) | 12 (6) | 0.44 to 0.75 |
+| A | Among people who stayed, those who answer more in the first two weeks answer more in the next two | rho 0.61 (0.55 to 0.67) | 13 (7) | 0.45 to 0.74 |
 | A | Among people who stayed, the week-1 answer rate tells who answers under half in weeks 2 to 4 | AUROC 0.86 (0.81 to 0.90) | 5 (4) | 0.80 to 0.91 |
 | A | A person's past rate on self-set intentions tells whether the next one is carried out | AUROC 0.76 (0.66 to 0.83) | 8 (3) | 0.52 to 0.90 |
-| B | Among people who stayed, follow-through in the first two weeks goes with follow-through in the next two | rho 0.61 (0.41 to 0.76) | 6 (2) | 0.06 to 0.88 |
+| A | Among people who stayed, follow-through in the first two weeks goes with follow-through in the next two | rho 0.59 (0.41 to 0.73) | 7 (3) | 0.07 to 0.86 |
 | B | The week-1 answer rate tells who is gone by day 28 | AUROC 0.85 (0.72 to 0.92) | 4 (4) | 0.49 to 0.97 |
 | C | Within one person, the past rate tells which day they follow through | AUROC 0.42 (0.35 to 0.49) | 6 (2) | no signal |
 | C | Rated intention strength tells which intention will be carried out | AUROC 0.60 (0.43 to 0.74) | 2 (2) | too few |
@@ -118,9 +118,9 @@ The three A results keep clear of "no effect" when any one dataset or any one do
 
 What this says:
 
-- **Engagement is a stable difference between people, and not only because some leave.** With dropouts removed the correlation is 0.62 across 12 datasets in 6 domains.
+- **Engagement is a stable difference between people, and not only because some leave.** With dropouts removed the correlation is 0.61 across 13 datasets in 7 domains.
 - **The data say who, not when.** Across people, the past rate predicts follow-through. Within one person it carries no day-level signal (the value below 0.5 is a by-product of the measure, not a reversed effect).
-- **Silence means different things in different studies.** After three unanswered asks in a row, with at least two more weeks of asks to come, the share who never answer again is 0 to 2% in five studies and 41 to 77% in the other seven. There is no general "three misses" rule; it depends on the setting.
+- **Silence means different things in different studies.** After three unanswered asks in a row, with at least two more weeks of asks to come, the share who never answer again is 0 to 2% in six studies and 41 to 77% in the other seven. There is no general "three misses" rule; it depends on the setting.
 - **Intention strength: inconclusive.** With Leichter Leben removed (its strength rating is also its target), two datasets remain. In each, people who rate their intentions stronger carry out more of them (rho 0.33 and 0.28), the direction the published literature reports; pooled over two datasets the interval is too wide to conclude anything.
 
 **Randomized moves.** There are 84 arm-against-control comparisons in 12 trials. Within-person trials are estimated with the weighted, centered least-squares method standard for such designs, using only decision points that were actually randomized; on HeartSteps this gives +0.15 log steps (-0.00 to 0.30), close to the published 0.13. For the gym megastudy we report the original authors' own coefficients, because our re-analysis did not reproduce them (correlation 0.52; [T6.md](T6.md)). After correction for multiple testing 18 comparisons survive: 15 arms of the megastudy, which share one control group, and 3 others. The 3 are two notification wordings in an alcohol app (app opened in the next hour) and a team-of-three gym incentive while it was paid. The evening planning prompt, which cleared the bar in the first version, does not once only its randomized days are used.
@@ -189,7 +189,7 @@ Product design principles and the leadership-growth case were removed from this 
 - **Verification is uneven.** Thirteen foundation sources and most engagement sources were checked only against search text. This includes the planning meta-analyses, nudges at scale, feedback, the original habit study and all workplace-coaching figures. Open the source before quoting them.
 - **Company figures** (retention ratios, streak experiments) are unaudited and were not seen at their original source.
 - **Several language-model trials are preprints**, with short follow-up and self-rated outcomes.
-- **The datasets**: 5 of 49 could not be rebuilt on the review machine. The uncorrected rows in SYNTHESIS.md (marked there) are as computed on Dec 5. "Intention" covers three different things across datasets (self-set daily goals, deadlines, items saved for later). Levels of follow-through are not comparable between datasets. More in [REVIEW.md](REVIEW.md).
+- **The datasets**: 1 of 49 (StudentLife) could not be rebuilt on the review machine. The uncorrected rows in SYNTHESIS.md (marked there) are as computed on Dec 5. "Intention" covers three different things across datasets (self-set daily goals, deadlines, items saved for later). Levels of follow-through are not comparable between datasets. More in [REVIEW.md](REVIEW.md).
 - **Figures 2 and 3 put different outcomes on one axis.** They show the pattern, not a ranking.
 
 ### 4.4 Open questions
