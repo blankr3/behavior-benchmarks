@@ -1,6 +1,6 @@
 # Does a prompt move people most when they are near one half?
 
-*Exploratory, not pre-specified ([PROTOCOL.md](PROTOCOL.md)). Produced by `uv run --with numpy python -I scripts/susceptibility.py`; numbers in [susceptibility.json](susceptibility.json).*
+*Exploratory, not pre-specified ([PROTOCOL.md](../docs/PROTOCOL.md)). Produced by `uv run --with numpy python -I scripts/susceptibility.py`; numbers in [susceptibility.json](susceptibility.json).*
 
 **The prediction** ([PHYSICS.md](PHYSICS.md)). If a prompt acts like a small push on the field of a two-state chain, it shifts the log-odds of acting by a constant. The change in probability is then proportional to 4p(1-p): largest for a person who acts half the time, small for people who rarely or nearly always act, and never negative.
 

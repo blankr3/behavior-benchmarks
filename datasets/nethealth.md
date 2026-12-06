@@ -44,4 +44,4 @@ Students entering Notre Dame in 2015, followed up to 4 years. Daily Fitbit rows:
 
 - **Tomorrow's behavior (T5)** 282,830 person-days, 615 people. Error relative to "same as yesterday" (1.0): 7-day mean 0.979, ridge on lags 0.952.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

@@ -81,4 +81,4 @@ Undergraduates in an introductory economics course at a US public university, fo
   - asked to set goals (task goals) vs control, practice exams completed (of 15; task-goal experiment only): +0.47 (0.119 to 0.872)
   - asked to set goals (performance goals) vs control, course grade points: -0.023 (-0.114 to 0.061)
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

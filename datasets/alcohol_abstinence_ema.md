@@ -64,4 +64,4 @@ Dutch outpatients in treatment for alcohol dependence (2013-2014) whose treatmen
 
 Nothing yet: this dataset is in the format but in none of the tasks or tables.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

@@ -140,7 +140,7 @@ def results(name, T, K, X, V, S):
     if ts:
         sig = [t for t in ts if t.get('effect_ci95') and (t['effect_ci95'][0] > 0 or t['effect_ci95'][1] < 0)]
         L.append(f'- **Randomized moves (T6)**: {len(ts)} comparisons, {len(sig)} with an interval that leaves out 0 (not adjusted for the number of comparisons). ' +
-                 ('All in [T6.md](../T6.md).' if len(ts) > 8 else ''))
+                 ('All in [T6.md](../results/T6.md).' if len(ts) > 8 else ''))
         L += [f'  - {t["arm"]} vs {t["control"]}, {t["outcome"]}: {t["effect"]:+}{ci(t["effect_ci95"])}' for t in (ts if len(ts) <= 8 else [])]
     return L
 
@@ -165,7 +165,7 @@ def page(name, c, P, res, here):
         L += ['Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.', '']
     if c.get('notes'): L += ['## What a reader must know', '', c['notes'], '']
     L += ['## What it shows', ''] + (res or ['Nothing yet: this dataset is in the format but in none of the tasks or tables.']) + ['']
-    L += ['Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).', '']
+    L += ['Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).', '']
     return '\n'.join(L)
 
 def main():
@@ -178,7 +178,7 @@ def main():
             PR[n] = profile(n, sample=n in git and bool(C[n].get('redistribute')))
             C[n]['units'], C[n]['rows'], C[n]['kinds'] = PR[n]['units'], PR[n]['events'], PR[n]['kinds']
     json.dump(PR, open(pp, 'w'), indent=1, ensure_ascii=False); json.dump(C, open(os.path.join(R, 'catalog.json'), 'w'), indent=1, ensure_ascii=False)
-    T, K, X, V, S = J('tasks.json'), J('cards.json'), J('cross.json'), J('validity.json'), J('t6.json') or []
+    T, K, X, V, S = J('results/tasks.json'), J('results/cards.json'), J('results/cross.json'), J('results/validity.json'), J('results/t6.json') or []
     used = collections.defaultdict(list)
     for t, lab in TASKS.items():
         for n in T.get(t, {}): used[n].append(lab.split()[0])

@@ -101,7 +101,7 @@ def runs(ev, ds):
     return out
 
 def md(V, Rn):
-    L = ['# Do early metrics predict later behavior? What does a run of misses mean?', '', '> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.', '',
+    L = ['# Do early metrics predict later behavior? What does a run of misses mean?', '', '> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](../docs/GAPS.md) before citing or acting on any result.', '',
          'Days are counted from each person\'s first intention or ask. Spearman rho across people, 95% by resampling people. '
          '"Beyond" = partial rho after taking out the early enactment rate: does the metric add anything to the simplest one. Code: `scripts/validity.py`.', '',
          '## 1. Early metric (days 0-13) vs later outcome (days 14-27)', '',
@@ -122,5 +122,5 @@ if __name__ == '__main__':
     for ds, ev in dv.events().items():
         if not any(e['kind'] in ('intention', 'report') for e in ev): continue
         P = person_windows(ev); V += validity(P, ds); Rn += runs(ev, ds); print(ds, flush=True)
-    json.dump({'validity': V, 'runs': Rn}, open(os.path.join(R, 'validity.json'), 'w'), indent=1)
-    out = md(V, Rn); open(os.path.join(R, 'VALIDITY.md'), 'w').write(out); print(out)
+    json.dump({'validity': V, 'runs': Rn}, open(os.path.join(R, 'results/validity.json'), 'w'), indent=1)
+    out = md(V, Rn); open(os.path.join(R, 'results/VALIDITY.md'), 'w').write(out); print(out)

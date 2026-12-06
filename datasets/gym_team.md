@@ -63,4 +63,4 @@ Undergraduates; weekly gym visits for 3 weeks before (prewk1-3), 3 incentive wee
   - team of three vs control, after: weeks 4-6: -0.022 (-0.453 to 0.385)
   - team of two vs control, after: weeks 4-6: +0.08 (-0.343 to 0.505)
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

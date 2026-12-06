@@ -67,4 +67,4 @@ Walking, not a behavior the person chose to work on. The behavior row is steps i
 - **Randomized moves (T6)**: 1 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
   - prompt vs none, log steps in the 30 minutes after the decision point (0.1 = about 10% more steps): +0.151 (-0.001 to 0.303)
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

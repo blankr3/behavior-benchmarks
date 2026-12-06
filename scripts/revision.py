@@ -116,7 +116,7 @@ def intentions(P, ds):
 
 def md(X, C):
     L = ['# Corrected analyses: dropout, and what counts as an intention', '',
-         '> **Status, Dec 6, 2026.** These redo the analyses that [GAPS.md](GAPS.md) items 6 and 7 found wrong. They use the datasets that could be rebuilt on the machine that ran them (' + str(len(dv.events())) + ' of ' + f'{len(C)}); {len({x["dataset"] for x in X})} of those have enough asks or intentions per person to enter at least one table. The questions were chosen after seeing the data. Code: `scripts/revision.py`.', '']
+         '> **Status, Dec 6, 2026.** These redo the analyses that [GAPS.md](../docs/GAPS.md) items 6 and 7 found wrong. They use the datasets that could be rebuilt on the machine that ran them (' + str(len(dv.events())) + ' of ' + f'{len(C)}); {len({x["dataset"] for x in X})} of those have enough asks or intentions per person to enter at least one table. The questions were chosen after seeing the data. Code: `scripts/revision.py`.', '']
     def table(title, lead, analyses, fmt=lambda x: x):
         rows = [x for x in X if x['analysis'] in analyses]
         if not rows: return
@@ -147,5 +147,5 @@ if __name__ == '__main__':
     for ds, ev in dv.events().items():
         if not any(e['kind'] in ('intention', 'report') for e in ev): continue
         P = people(ev); X += stability(P, ds) + dropout(P, ds) + runs(P, ds) + intentions(P, ds); print(ds, flush=True)
-    json.dump(X, open(os.path.join(R, 'revision.json'), 'w'), indent=1)
-    out = md(X, json.load(open(os.path.join(R, 'catalog.json')))); open(os.path.join(R, 'REVISION.md'), 'w').write(out); print(out)
+    json.dump(X, open(os.path.join(R, 'results/revision.json'), 'w'), indent=1)
+    out = md(X, json.load(open(os.path.join(R, 'catalog.json')))); open(os.path.join(R, 'results/REVISION.md'), 'w').write(out); print(out)

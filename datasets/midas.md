@@ -45,4 +45,4 @@ Each unit is observed for a median of None days. 2,974 events have no time (the 
 - **What does a helper turn do? (T4)** 269 test turns, coded by experts. Bag of words trained here: kappa 0.361; trained on the other corpora: 0.301.
 - **What helpers do** (midas; 74 conversations, coded by experts): .
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

@@ -58,7 +58,7 @@ if __name__ == '__main__':
         print(b, 'correlation with the authors\' coefficients:', out[b]['correlation_with_authors'])
     out['authors_summary'] = {'arms': len(A), 'p_below_05': sum(a['p'] < .05 for a in A), 'mean_effect': round(float(np.mean([a['effect'] for a in A])), 3), 'largest': max(a['effect'] for a in A)}
     print(out['authors_summary'])
-    json.dump(out, open(os.path.join(R, 'stepup_replication.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(R, 'results/stepup_replication.json'), 'w'), indent=1)
     for b, o in out.items():
         print(b, 'week baseline:', o['people'], 'people; placebo mean', o['placebo_mean_visits_program_weeks'], '; arms above zero', o['arms_above_zero'], 'of', len(o['arms']), o['weeks_per_person_most_common'])
         for a in o['arms'][:6] + o['arms'][-2:]: print('  ', a['arm'][:60], a['effect'], a['ci95'], a['people'])

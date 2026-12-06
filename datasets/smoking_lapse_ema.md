@@ -67,4 +67,4 @@ UK adult smokers attempting to stop (2022-2023), 38 in the shared analytic sampl
 - **Answering when asked** (app; answered = hourly EMA (next prompt an hour later)): 77% (74 to 80%) of 6,080 asks, 38 people. Week 1 vs weeks 2-4 across people: rho 0.429 (0.101 to 0.684).
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.83 (38 people); reply latency 0.936 (38 people); enactment rate 0.893 (38 people); lapse recovery 0.996 (11 people).
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

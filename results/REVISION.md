@@ -1,6 +1,6 @@
 # Corrected analyses: dropout, and what counts as an intention
 
-> **Status, Dec 6, 2026.** These redo the analyses that [GAPS.md](GAPS.md) items 6 and 7 found wrong. They use the datasets that could be rebuilt on the machine that ran them (48 of 49); 17 of those have enough asks or intentions per person to enter at least one table. The questions were chosen after seeing the data. Code: `scripts/revision.py`.
+> **Status, Dec 6, 2026.** These redo the analyses that [GAPS.md](../docs/GAPS.md) items 6 and 7 found wrong. They use the datasets that could be rebuilt on the machine that ran them (48 of 49); 17 of those have enough asks or intentions per person to enter at least one table. The questions were chosen after seeing the data. Code: `scripts/revision.py`.
 
 ## 1. Is engagement stable, once dropout is taken out?
 

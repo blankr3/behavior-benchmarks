@@ -147,4 +147,4 @@ def lifesnaps():
 
 if __name__ == '__main__':
     out = {k: f() for k, f in (('heartsteps', heartsteps), ('annomi', annomi), ('esconv', esconv), ('uic', uic), ('lifesnaps', lifesnaps))}
-    json.dump(out, open(os.path.join(R, 'results.json'), 'w'), indent=1); print(json.dumps(out, indent=1))
+    json.dump(out, open(os.path.join(R, 'results/results.json'), 'w'), indent=1); print(json.dumps(out, indent=1))

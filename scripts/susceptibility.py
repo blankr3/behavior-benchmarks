@@ -98,8 +98,8 @@ def run():
         r['slope_q'] = r3(slope(D, Q)); r['slope_q_ci'] = boot(G, lambda d: slope(d, Q)); r['slope_p'] = r3(slope(D, lambda p: p)); r['slope_p_ci'] = boot(G, lambda d: slope(d, lambda p: p))
         r['corr_p_q'] = r3(np.corrcoef(ph, Q(ph))[0, 1])
         X[ds] = r; print(ds, json.dumps(r)[:900], flush=True)
-    json.dump(X, open(os.path.join(R, 'susceptibility.json'), 'w'), indent=1)
-    open(os.path.join(R, 'SUSCEPTIBILITY.md'), 'w').write(md(X))
+    json.dump(X, open(os.path.join(R, 'exploratory/susceptibility.json'), 'w'), indent=1)
+    open(os.path.join(R, 'exploratory/SUSCEPTIBILITY.md'), 'w').write(md(X))
     return X
 
 def md(X):
@@ -116,7 +116,7 @@ def md(X):
 
 TOP = """# Does a prompt move people most when they are near one half?
 
-*Exploratory, not pre-specified ([PROTOCOL.md](PROTOCOL.md)). Produced by `uv run --with numpy python -I scripts/susceptibility.py`; numbers in [susceptibility.json](susceptibility.json).*
+*Exploratory, not pre-specified ([PROTOCOL.md](../docs/PROTOCOL.md)). Produced by `uv run --with numpy python -I scripts/susceptibility.py`; numbers in [susceptibility.json](susceptibility.json).*
 
 **The prediction** ([PHYSICS.md](PHYSICS.md)). If a prompt acts like a small push on the field of a two-state chain, it shifts the log-odds of acting by a constant. The change in probability is then proportional to 4p(1-p): largest for a person who acts half the time, small for people who rarely or nearly always act, and never negative.
 

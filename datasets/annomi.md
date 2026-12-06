@@ -53,4 +53,4 @@ Demonstrations chosen to contrast good and poor practice, not real sessions. No 
 - **What helpers do** (annomi, low-quality MI; 23 conversations, coded by experts): .
 - **Listening and outcome** (high-quality MI (1) vs low (0)): share of questions and reflections vs outcome, rho 0.491 (0.346 to 0.61).
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

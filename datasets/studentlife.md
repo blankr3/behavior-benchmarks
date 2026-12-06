@@ -33,4 +33,4 @@ Students of the CS65 smartphone programming class, Dartmouth, spring term 2013 (
 
 - **Tomorrow's behavior (T5)** 2,851 person-days, 49 people. Error relative to "same as yesterday" (1.0): 7-day mean 1.024, ridge on lags 1.127.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

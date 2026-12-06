@@ -11,7 +11,7 @@ Behavioral science runs on small, separate studies, each with its own variables,
 | Machine-readable dataset cards | Croissant (MLCommons; Hugging Face, Kaggle, OpenML); Datasheets for Datasets | `catalog.json` and a page per dataset in `datasets/`: source, license, design, what each field holds, caveats (Croissant export: planned) |
 | Subject-wise splits | Wearable activity recognition: random splits inflate accuracy (89% vs 76% when people are held out) | `splits.json`: train/val/test by person, a fixed function of the person id. Today only T4 uses it; T1, T2 and T5 use 5-fold cross-validation by person ([REVIEW.md](REVIEW.md), item 4) |
 | Test on unseen domains | WILDS; GLOBEM (behavior models generalize poorly across datasets) | Leave-one-dataset-out next to in-domain, on every task that has 2+ datasets |
-| Tasks + metrics + baselines | GLUE, MTEB, GIFT-Eval | Tasks T1-T5 below and T6 (randomized moves, [T6.md](T6.md)), each with metric, baselines, and a 95% interval by person; pooled across datasets in [SYNTHESIS.md](SYNTHESIS.md) |
+| Tasks + metrics + baselines | GLUE, MTEB, GIFT-Eval | Tasks T1-T5 below and T6 (randomized moves, [T6.md](../results/T6.md)), each with metric, baselines, and a 95% interval by person; pooled across datasets in [SYNTHESIS.md](../results/SYNTHESIS.md) |
 | Label noise is measured | Inter-annotator agreement; confident learning | Metric cards: how reliable each behavioral metric is (its signal-to-noise), per dataset |
 
 ## The schema: `events`
@@ -53,4 +53,4 @@ One file in `scripts/adapters/` (contract in its README): metadata card, any new
 
 ## Datasets
 
-Admitted when the license allows research use and the data can be fetched without an agreement. Committed only when the license allows redistribution; otherwise fetched and converted locally. Each gets a page in [datasets/](datasets/README.md).
+Admitted when the license allows research use and the data can be fetched without an agreement. Committed only when the license allows redistribution; otherwise fetched and converted locally. Each gets a page in [datasets/](../datasets/README.md).

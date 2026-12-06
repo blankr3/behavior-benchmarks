@@ -63,4 +63,4 @@ Austrian adults (mostly women, mean age ~56) with high BMI, blood sugar or lipid
 - **Rated intention vs doing it**: across people rho -0.465 (-0.662 to -0.119); within a person -0.149; 67% of 1,546 strong intentions were not carried out.
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.649 (0.33 to 0.83), 28 people; report rate → enactment rate: rho -0.009 (-0.394 to 0.385), 26 people; enactment rate → enactment rate: rho 0.521 (0.132 to 0.749), 26 people; return after a miss → enactment rate: rho 0.553 (0.171 to 0.819), 26 people; intention strength → enactment rate: rho -0.479 (-0.75 to -0.116), 26 people.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

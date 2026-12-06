@@ -2,7 +2,7 @@
 
 Dec 6, 2026. For anyone deciding whether, and on what, to build an AI harness for behavior: first for leadership growth inside organizations, later for any personal goal.
 
-Two sources, kept apart throughout. **Our data**: the 49 public datasets in this repo, analyzed here ([SYNTHESIS.md](../SYNTHESIS.md), [T6.md](../T6.md), [VALIDITY.md](../VALIDITY.md)). **Literature**: published meta-analyses and trials. How each literature number was checked, and how far, is at the end and marked on every source.
+Two sources, kept apart throughout. **Our data**: the 49 public datasets in this repo, analyzed here ([SYNTHESIS.md](../results/SYNTHESIS.md), [T6.md](../results/T6.md), [VALIDITY.md](../results/VALIDITY.md)). **Literature**: published meta-analyses and trials. How each literature number was checked, and how far, is at the end and marked on every source.
 
 Effect sizes are mostly given as *d*: the difference between groups in standard deviations. 0.2 is small, 0.5 medium. A *d* of 0.4 moves the average person from the 50th to about the 66th percentile.
 
@@ -121,13 +121,13 @@ Each of these is unanswered in the literature and answerable with a few hundred 
 | Do follow-up check-ins keep the accountability a first conversation creates? | In that trial it faded within two weeks with no follow-up. Nobody has tested the follow-up. |
 | Daily or weekly check-ins? | One randomized trial exists (weight tracking), result not located. |
 | Does a human who sees the check-ins beat AI alone, and how little human is enough? | Hybrid has never been tested against each alone. |
-| Which day will a given person slip? | Our data predict *who* follows through, not *when* ([REVIEW.md](../REVIEW.md), item 2). |
+| Which day will a given person slip? | Our data predict *who* follows through, not *when* ([REVIEW.md](../docs/REVIEW.md), item 2). |
 | Do the techniques transfer to work goals? | Nearly all trials are health or study. Job search is the exception: job-search programs raise the odds of employment 2.67 times overall (47 programs), and only those that combine skills with motivation work. |
 | When do prompts wear out? | Two trials, opposite answers. |
 
 ## How this was checked
 
-**Our data.** Every number is produced by code in this repo from the datasets' own files, with 95% intervals by resampling people. Randomized comparisons were corrected for how many were tested ([SYNTHESIS.md](../SYNTHESIS.md)). Limits are in [REVIEW.md](../REVIEW.md); 48 of 49 datasets were rebuilt on the review machine on Dec 6; the first version's pooled numbers were inflated by dropout and are superseded by [REVISION.md](../REVISION.md).
+**Our data.** Every number is produced by code in this repo from the datasets' own files, with 95% intervals by resampling people. Randomized comparisons were corrected for how many were tested ([SYNTHESIS.md](../results/SYNTHESIS.md)). Limits are in [REVIEW.md](../docs/REVIEW.md); 48 of 49 datasets were rebuilt on the review machine on Dec 6; the first version's pooled numbers were inflated by dropout and are superseded by [REVISION.md](../results/REVISION.md).
 
 **Literature.** Checked on Dec 6, 2026, in three tiers, marked on each source below.
 

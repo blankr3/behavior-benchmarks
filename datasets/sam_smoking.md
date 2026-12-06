@@ -96,4 +96,4 @@ Prolific smokers contemplating or preparing to quit, May-June 2021. Sessions wer
   - commitment vs none, effort on the preparation activity, next session: +0.129 (-0.352 to 0.609)
   - consensus vs none, effort on the preparation activity, next session: -0.088 (-0.563 to 0.387)
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

@@ -35,4 +35,4 @@ One report row per survey prompt, in the order given by QUESTIONNAIRE COUNT (seq
 - **Answering when asked** (app; answered = the survey window (length not given)): 64% (62 to 65%) of 50,552 asks, 626 people. Week 1 vs weeks 2-4 across people: rho 0.606 (0.484 to 0.704).
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.905 (626 people).
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

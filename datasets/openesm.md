@@ -54,4 +54,4 @@ Each unit is observed for a median of 13 days. 76,701 events have no time (the s
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.86 (4,802 people, first vs second two weeks 0.821); reply latency 0.96 (581 people, first vs second two weeks 0.734).
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.821 (0.79 to 0.849), 734 people; report rate → still active: rho 0.159 (0.088 to 0.216), 740 people.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

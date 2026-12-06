@@ -30,4 +30,4 @@ XuetangX (Tsinghua) courses 2015-2016, the dropout-prediction release of Feng et
 
 - **Tomorrow's behavior (T5)** 48,622 person-days, 14,747 people. Error relative to "same as yesterday" (1.0): 7-day mean 0.917, ridge on lags 0.861.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

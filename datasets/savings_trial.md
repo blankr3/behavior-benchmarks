@@ -60,4 +60,4 @@ University students at Warwick (UK, site 1, GBP; 84 people) and Monash (Australi
   - goal-setting vs control, daily spending after the start (lower = spent less): -2.416 (-24.417 to 19.521)
   - habit vs control, daily spending after the start (lower = spent less): +11.835 (-16.514 to 39.194)
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

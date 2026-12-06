@@ -201,7 +201,7 @@ def t5(E):
     return out
 
 def md(T):
-    L = ['# Tasks', '', 'Grouped 5-fold cross-validation by person; 95% intervals by resampling people. Code: `scripts/tasks.py`. Design: [DESIGN.md](DESIGN.md).', '',
+    L = ['# Tasks', '', 'Grouped 5-fold cross-validation by person; 95% intervals by resampling people. Code: `scripts/tasks.py`. Design: [DESIGN.md](../docs/DESIGN.md).', '',
          '## T1 Enactment: will this intention (a goal for the day, or a course deadline) be carried out?', '', '| Dataset | Intentions | People | Enacted | Baseline | AUROC (95%) | AUPRC | Brier |', '|---|---|---|---|---|---|---|---|']
     for ds, v in T['t1'].items():
         for b, s in v['baselines'].items():
@@ -235,5 +235,5 @@ def md(T):
 if __name__ == '__main__':
     E = dv.events()
     T = {'t1': t1(E), 't2': t2(E), 't3': t3(E), 't4': t4(E), 't5': t5(E)}
-    json.dump(T, open(os.path.join(R, 'tasks.json'), 'w'), indent=1)
-    open(os.path.join(R, 'TASKS.md'), 'w').write(md(T)); print(md(T))
+    json.dump(T, open(os.path.join(R, 'results/tasks.json'), 'w'), indent=1)
+    open(os.path.join(R, 'results/TASKS.md'), 'w').write(md(T)); print(md(T))

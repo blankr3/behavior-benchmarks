@@ -84,4 +84,4 @@ Prolific adults (18-65) who exercised under 150 min/week and intended to reach 1
   - sdec vs nothing, mean daily steps, the next 7 days: -183.93 (-1038.377 to 670.517)
   - sinc vs nothing, mean daily steps, the next 7 days: -671.782 (-1575.05 to 231.486)
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

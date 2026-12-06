@@ -95,7 +95,7 @@ MOVE = {'new': 'Notification, new wording', 'standard': 'Notification, standard 
 
 def fig_moves():
     """Every randomized move in the collection plus the literature summary, as standardized effects, ranked within each panel."""
-    T = json.load(open(os.path.join(R, 't6.json'))); rows, left = [], set()
+    T = json.load(open(os.path.join(R, 'results/t6.json'))); rows, left = [], set()
     for r in T:
         d, e, c = r.get('d'), r['effect'], r.get('effect_ci95')
         if r.get('stale') and r['design'] == 'within people':            # earlier rows give a paired d: redo it for 0/1 outcomes, leave the rest out
@@ -134,7 +134,7 @@ def fig_moves():
     save('fig6_moves.svg', frame(w, y + 6, 'Every move, ranked by effect', 'Under revision: see GAPS.md. Three panels because the three sources cannot be put in one ranking.', B))
 
 def fig_pooled():
-    Q = {q['key']: q for q in json.load(open(os.path.join(R, 'synthesis.json')))['questions']}
+    Q = {q['key']: q for q in json.load(open(os.path.join(R, 'results/synthesis.json')))['questions']}
     rows = [('rev_report_stay', 'Answering early vs later, people who stayed'), ('report_early__report_late', 'The same with dropouts counted as silent †'),
             ('rev_enact_stay', 'Follow-through early vs later, people who stayed'), ('enact_early__enact_late', 'The same, everyone'),
             ('recovery_partial', 'Return after a miss, beyond follow-through'), ('strength_early__enact_late', 'Rated intention strength vs follow-through')]

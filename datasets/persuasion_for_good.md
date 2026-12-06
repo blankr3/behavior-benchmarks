@@ -77,4 +77,4 @@ Amazon Mechanical Turk workers, 2018. unit = one conversation (1,017; workers ap
 - **What does a helper turn do? (T4)** 1,233 test turns, coded by experts. Bag of words trained here: kappa 0.628; trained on the other corpora: 0.427.
 - **What helpers do** (persuasion_for_good; 300 conversations, coded by experts): .
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

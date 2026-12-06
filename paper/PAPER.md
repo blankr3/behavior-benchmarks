@@ -1,6 +1,6 @@
 # Closing the gap between intention and action: a review of the evidence, and a pooled analysis of 49 public datasets
 
-> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.
+> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](../docs/GAPS.md) before citing or acting on any result.
 
 **Ron Blank and Erez Abutbul**, Carter
 
@@ -25,7 +25,7 @@ Dec 6, 2026. Working paper, not peer reviewed.
 
 **Conclusion.** The evidence supports a loop that keeps running, more than any single nudge or conversation (Figure 1). The claim nobody has yet tested is that a language-model coach changes measured behavior over months.
 
-![The loop: five parts, each with evidence](paper/fig1_loop.png)
+![The loop: five parts, each with evidence](fig1_loop.png)
 
 *Figure 1. The five supported parts. Each number is from a published meta-analysis or trial, cited in section 3.1. The parts were mostly tested separately; the full loop, run for months, has not been.*
 
@@ -49,11 +49,11 @@ Every number was compared with its source, as far as the source could be opened:
 | Abstract | Compared with the abstract | 13 | 8 |
 | Search text | Publisher site could not be opened; compared with abstract text returned by search | 13 | the rest |
 
-The tier of each source is marked in the reference lists of [FOUNDATION.md](literature/FOUNDATION.md) and [ENGAGEMENT.md](literature/ENGAGEMENT.md). The full-text pass changed eleven statements, mostly by narrowing them. An earlier version dropped "about half of people with an intention fail to act" as untraceable. It is traceable: In physical activity, 46% of people who intend to act do not (Rhodes & de Bruijn 2013, 10 studies, 3,899 people; checked against the abstract as returned by search). Sheeran 2002 is cited for a similar figure (47%) across health behaviors; that paper could not be opened from the review machine.
+The tier of each source is marked in the reference lists of [FOUNDATION.md](../literature/FOUNDATION.md) and [ENGAGEMENT.md](../literature/ENGAGEMENT.md). The full-text pass changed eleven statements, mostly by narrowing them. An earlier version dropped "about half of people with an intention fail to act" as untraceable. It is traceable: In physical activity, 46% of people who intend to act do not (Rhodes & de Bruijn 2013, 10 studies, 3,899 people; checked against the abstract as returned by search). Sheeran 2002 is cited for a similar figure (47%) across health behaviors; that paper could not be opened from the review machine.
 
 ### 2.2 The datasets
 
-Forty-nine public datasets from 17 domains (exercise, study, sleep, substance use, mental health, reading, coaching conversations and others) were converted to one format: one row per event, of eight kinds (intention, opportunity, prompt, report, behavior, measure, turn, outcome). Sixteen datasets have both intentions and behavior, 15 have prompts, 23 have self-reports. Details: [README.md](README.md) and one page per dataset in [datasets/](datasets/README.md).
+Forty-nine public datasets from 17 domains (exercise, study, sleep, substance use, mental health, reading, coaching conversations and others) were converted to one format: one row per event, of eight kinds (intention, opportunity, prompt, report, behavior, measure, turn, outcome). Sixteen datasets have both intentions and behavior, 15 have prompts, 23 have self-reports. Details: [README.md](../README.md) and one page per dataset in [datasets/](../datasets/README.md).
 
 For each question a dataset could answer, we computed one estimate per dataset with a 95% interval by resampling people. Estimates were pooled with a random-effects model (DerSimonian-Laird with the Knapp-Hartung adjustment; correlations on the Fisher z scale, AUROC on the logit scale). We report the pooled estimate, how much datasets disagree (I²), and the 95% prediction interval: where a new dataset would be expected to land. Results were graded:
 
@@ -61,7 +61,7 @@ For each question a dataset could answer, we computed one estimate per dataset w
 - **B**: 3 or more datasets and the pooled interval leaves it out, but a new dataset could show nothing.
 - **C**: too few datasets, or the pooled interval includes "no effect".
 
-Eighty-one randomized arm-versus-control comparisons from 11 trials in the collection were corrected for multiple testing (Benjamini-Hochberg, false discoveries held to 5%). Code: `scripts/synthesis.py`; full tables: [SYNTHESIS.md](SYNTHESIS.md).
+Eighty-one randomized arm-versus-control comparisons from 11 trials in the collection were corrected for multiple testing (Benjamini-Hochberg, false discoveries held to 5%). Code: `scripts/synthesis.py`; full tables: [SYNTHESIS.md](../results/SYNTHESIS.md).
 
 ### 2.3 What this paper is not
 
@@ -71,7 +71,7 @@ It is a structured narrative review, not a systematic review: there was no regis
 
 ### 3.1 What moves behavior
 
-![How much each approach moves behavior](paper/fig2_effects.png)
+![How much each approach moves behavior](fig2_effects.png)
 
 *Figure 2. Effects reported by published meta-analyses and trials, in standard deviations. Rows measure different outcomes in different populations, so compare sizes roughly, not exactly. A dot without a line means the source interval was not retrieved.*
 
@@ -88,7 +88,7 @@ Intentions do cause behavior, with a gap left over: 0.66 SD of intention change 
 
 ### 3.2 Effects fade when the mechanism stops
 
-![What is left after it stops](paper/fig3_fade.png)
+![What is left after it stops](fig3_fade.png)
 
 *Figure 3. For eight programs or groups of programs, the effect after the program ended as a share of the effect while it ran. The "53 gym programs" row is a share of programs, not of effect size: 45% beat placebo during, 8% after. The walking game row is observational.*
 
@@ -98,11 +98,11 @@ The reading we take from it: behavior needs a system that stays on. A program th
 
 ### 3.3 What the datasets add
 
-![What the datasets say, pooled](paper/fig4_pooled.png)
+![What the datasets say, pooled](fig4_pooled.png)
 
 *Figure 4. Pooled correlations across people. Blue: the pooled estimate and its 95% interval. Orange: the 95% prediction interval for a new dataset. The row marked † counts people who dropped out as answering nothing later, which inflates it.*
 
-The first version of this analysis had two flaws ([GAPS.md](GAPS.md), items 6 and 7). People who dropped out were counted as silent later, so "early engagement predicts later engagement" was partly a statement that people who leave stay gone. And "intention" pooled self-set goals with deadlines set by others and books shelved to read. Both analyses were redone on the 48 datasets that could be rebuilt (of 49), with dropouts removed and only self-set intentions. Full tables: [REVISION.md](REVISION.md) and [SYNTHESIS.md](SYNTHESIS.md).
+The first version of this analysis had two flaws ([GAPS.md](../docs/GAPS.md), items 6 and 7). People who dropped out were counted as silent later, so "early engagement predicts later engagement" was partly a statement that people who leave stay gone. And "intention" pooled self-set goals with deadlines set by others and books shelved to read. Both analyses were redone on the 48 datasets that could be rebuilt (of 49), with dropouts removed and only self-set intentions. Full tables: [REVISION.md](../results/REVISION.md) and [SYNTHESIS.md](../results/SYNTHESIS.md).
 
 | Grade | Finding (corrected) | Pooled | Datasets (domains) | A new dataset would land |
 |---|---|---|---|---|
@@ -123,9 +123,9 @@ What this says:
 - **Silence means different things in different studies.** After three unanswered asks in a row, with at least two more weeks of asks to come, the share who never answer again is 0 to 2% in six studies and 41 to 77% in the other seven. There is no general "three misses" rule; it depends on the setting.
 - **Intention strength: inconclusive.** With Leichter Leben removed (its strength rating is also its target), two datasets remain. In each, people who rate their intentions stronger carry out more of them (rho 0.33 and 0.28), the direction the published literature reports; pooled over two datasets the interval is too wide to conclude anything.
 
-**Randomized moves.** There are 84 arm-against-control comparisons in 12 trials. Within-person trials are estimated with the weighted, centered least-squares method standard for such designs, using only decision points that were actually randomized; on HeartSteps this gives +0.15 log steps (-0.00 to 0.30), close to the published 0.13. For the gym megastudy we report the original authors' own coefficients, because our re-analysis did not reproduce them (correlation 0.52; [T6.md](T6.md)). After correction for multiple testing 18 comparisons survive: 15 arms of the megastudy, which share one control group, and 3 others. The 3 are two notification wordings in an alcohol app (app opened in the next hour) and a team-of-three gym incentive while it was paid. The evening planning prompt, which cleared the bar in the first version, does not once only its randomized days are used.
+**Randomized moves.** There are 84 arm-against-control comparisons in 12 trials. Within-person trials are estimated with the weighted, centered least-squares method standard for such designs, using only decision points that were actually randomized; on HeartSteps this gives +0.15 log steps (-0.00 to 0.30), close to the published 0.13. For the gym megastudy we report the original authors' own coefficients, because our re-analysis did not reproduce them (correlation 0.52; [T6.md](../results/T6.md)). After correction for multiple testing 18 comparisons survive: 15 arms of the megastudy, which share one control group, and 3 others. The 3 are two notification wordings in an alcohol app (app opened in the next hour) and a team-of-three gym incentive while it was paid. The evening planning prompt, which cleared the bar in the first version, does not once only its randomized days are used.
 
-![Every move, ranked by effect](paper/fig6_moves.png)
+![Every move, ranked by effect](fig6_moves.png)
 
 *Figure 6. Every randomized move, as a standardized effect with its 95% interval; bigger dots mean more people. Three panels because the sources cannot be put in one ranking: published summaries, our estimates from each trial's public data, and the 53 arms of the gym megastudy as estimated by its authors. Most intervals in panel B include zero.*
 
@@ -150,7 +150,7 @@ Read together: behavior moves when the model writes a specific, personal prompt 
 
 ### 3.5 Retention: what consumer products know
 
-![The retention gap](paper/fig5_retention.png)
+![The retention gap](fig5_retention.png)
 
 *Figure 5. Share of users active on a given day. The first two are company figures (daily over monthly users); the last two are from a usage panel of 93 mental-health apps. The measures differ, so read orders of magnitude only.*
 
@@ -179,17 +179,17 @@ They fall into three groups. Small: one-off messages to everyone, and anything m
 
 ### 4.2 What this does not cover
 
-Product design principles and the leadership-growth case were removed from this paper: they go past the populations and designs tested here. None of the 49 datasets is from a workplace, and no trial shows a language-model coach beating a structured app on measured behavior. The reasoning is kept, as product notes and not as findings, in [FOUNDATION.md](literature/FOUNDATION.md) and [ENGAGEMENT.md](literature/ENGAGEMENT.md).
+Product design principles and the leadership-growth case were removed from this paper: they go past the populations and designs tested here. None of the 49 datasets is from a workplace, and no trial shows a language-model coach beating a structured app on measured behavior. The reasoning is kept, as product notes and not as findings, in [FOUNDATION.md](../literature/FOUNDATION.md) and [ENGAGEMENT.md](../literature/ENGAGEMENT.md).
 
 ### 4.3 Limitations
 
 - **Not a systematic review** (section 2.3). A different search could change details.
-- **Not pre-specified.** The pooled questions and the grading rule were chosen after seeing the data. [PROTOCOL.md](PROTOCOL.md) fixes them for the next run.
+- **Not pre-specified.** The pooled questions and the grading rule were chosen after seeing the data. [PROTOCOL.md](../docs/PROTOCOL.md) fixes them for the next run.
 - **We could not reproduce the megastudy's coefficients.** With person-level change from a 52-week baseline and cohort fixed effects, ours correlate 0.52 with the authors'. We report theirs; the difference is unexplained.
 - **Verification is uneven.** Thirteen foundation sources and most engagement sources were checked only against search text. This includes the planning meta-analyses, nudges at scale, feedback, the original habit study and all workplace-coaching figures. Open the source before quoting them.
 - **Company figures** (retention ratios, streak experiments) are unaudited and were not seen at their original source.
 - **Several language-model trials are preprints**, with short follow-up and self-rated outcomes.
-- **The datasets**: 1 of 49 (StudentLife) could not be rebuilt on the review machine. The uncorrected rows in SYNTHESIS.md (marked there) are as computed on Dec 5. "Intention" covers three different things across datasets (self-set daily goals, deadlines, items saved for later). Levels of follow-through are not comparable between datasets. More in [REVIEW.md](REVIEW.md).
+- **The datasets**: 1 of 49 (StudentLife) could not be rebuilt on the review machine. The uncorrected rows in SYNTHESIS.md (marked there) are as computed on Dec 5. "Intention" covers three different things across datasets (self-set daily goals, deadlines, items saved for later). Levels of follow-through are not comparable between datasets. More in [REVIEW.md](../docs/REVIEW.md).
 - **Figures 2 and 3 put different outcomes on one axis.** They show the pattern, not a ranking.
 
 ### 4.4 Open questions
@@ -212,8 +212,8 @@ Within the populations and designs tested (mostly health and study, mostly weeks
 
 ## References and materials
 
-- Full source lists with verification tier per source: [FOUNDATION.md](literature/FOUNDATION.md#sources) (53 sources) and [ENGAGEMENT.md](literature/ENGAGEMENT.md#sources) (37 entries).
-- Pooled results, grades and the 81 randomized comparisons: [SYNTHESIS.md](SYNTHESIS.md), `synthesis.json`.
-- Dataset pages, sources and licenses: [datasets/](datasets/README.md).
-- Known problems with the data and the plan to fix them: [REVIEW.md](REVIEW.md).
+- Full source lists with verification tier per source: [FOUNDATION.md](../literature/FOUNDATION.md#sources) (53 sources) and [ENGAGEMENT.md](../literature/ENGAGEMENT.md#sources) (37 entries).
+- Pooled results, grades and the 81 randomized comparisons: [SYNTHESIS.md](../results/SYNTHESIS.md), `synthesis.json`.
+- Dataset pages, sources and licenses: [datasets/](../datasets/README.md).
+- Known problems with the data and the plan to fix them: [REVIEW.md](../docs/REVIEW.md).
 - Figures are generated by `scripts/figures.py` (vector files in `paper/`).

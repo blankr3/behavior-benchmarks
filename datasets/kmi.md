@@ -53,4 +53,4 @@ Entirely synthetic: both the therapist and the client are LLM-generated, and the
 - **What does a helper turn do? (T4)** 1,984 test turns, coded by synthetic. Bag of words trained here: kappa 0.767; trained on the other corpora: 0.528.
 - **What helpers do** (kmi; 1,000 conversations, coded by synthetic): .
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

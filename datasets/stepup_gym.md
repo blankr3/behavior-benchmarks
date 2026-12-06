@@ -52,6 +52,6 @@ Weekly gym check-ins (visits) of 24 Hour Fitness members who enrolled in StepUp,
 
 ## What it shows
 
-- **Randomized moves (T6)**: 53 comparisons, 24 with an interval that leaves out 0 (not adjusted for the number of comparisons). All in [T6.md](../T6.md).
+- **Randomized moves (T6)**: 53 comparisons, 24 with an interval that leaves out 0 (not adjusted for the number of comparisons). All in [T6.md](../results/T6.md).
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

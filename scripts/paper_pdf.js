@@ -1,4 +1,4 @@
-// PAPER.md -> paper/paper.pdf. Needs pandoc and Playwright: node scripts/paper_pdf.js
+// paper/PAPER.md -> paper/paper.pdf. Needs pandoc and Playwright: node scripts/paper_pdf.js
 const { chromium } = require('playwright'); const { execFileSync } = require('child_process'); const fs = require('fs'); const path = require('path');
 const root = path.join(__dirname, '..'); const REPO = 'https://github.com/blankr3/behavior-benchmarks/blob/main/';
 const CSS = `@page { size: A4; margin: 20mm 18mm 20mm 18mm; }
@@ -11,10 +11,10 @@ img { max-width: 100%; max-height: 232mm; display: block; margin: 10pt auto 2pt;
 const COVER = `<div style="break-after: page; padding-top: 60mm"><h1 style="font-size: 30pt">Under revision</h1>
 <p style="font-size: 13pt">Dec 6, 2026. Two independent reviews of this working paper (a behavioral-science postdoc review run on Claude: major revision; a journal-reviewer review run on Gemini: reject) found serious problems in its claims and methods.</p>
 <p style="font-size: 13pt"><b>Do not cite or act on its headline conclusions yet.</b> The data and format are fine to use; the conclusions are not settled. Most of them have since been fixed and the analyses redone on 48 of the 49 datasets; what remains open is listed in the link below.</p>
-<p style="font-size: 13pt">The full list of known gaps, what has been fixed and what is planned: <a href="${REPO}GAPS.md">github.com/blankr3/behavior-benchmarks/blob/main/GAPS.md</a></p></div>`;
+<p style="font-size: 13pt">The full list of known gaps, what has been fixed and what is planned: <a href="${REPO}docs/GAPS.md">github.com/blankr3/behavior-benchmarks/blob/main/docs/GAPS.md</a></p></div>`;
 (async () => {
-  let html = execFileSync('pandoc', ['-f', 'gfm', '-t', 'html', path.join(root, 'PAPER.md')]).toString();
-  html = html.replace(/src="paper\/(fig\d_\w+)\.png"/g, 'src="$1.svg"').replace(/href="(?!https?:|#)([^"]+)"/g, (m, p) => `href="${REPO}${p}"`);
+  let html = execFileSync('pandoc', ['-f', 'gfm', '-t', 'html', path.join(root, 'paper/PAPER.md')]).toString();
+  html = html.replace(/src="(fig\d_\w+)\.png"/g, 'src="$1.svg"').replace(/href="(?!https?:|#)([^"]+)"/g, (m, p) => `href="${REPO}${path.posix.normalize('paper/' + p)}"`);
   const tmp = path.join(root, 'paper', '_paper.html');
   fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><title>Closing the gap between intention and action</title><style>${CSS}</style>${COVER}${html}`);
   const b = await chromium.launch(); const page = await b.newPage(); await page.goto('file://' + tmp);

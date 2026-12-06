@@ -1,6 +1,6 @@
 # Tasks
 
-Grouped 5-fold cross-validation by person; 95% intervals by resampling people. Code: `scripts/tasks.py`. Design: [DESIGN.md](DESIGN.md).
+Grouped 5-fold cross-validation by person; 95% intervals by resampling people. Code: `scripts/tasks.py`. Design: [DESIGN.md](../docs/DESIGN.md).
 
 ## T1 Enactment: will this intention (a goal for the day, or a course deadline) be carried out?
 

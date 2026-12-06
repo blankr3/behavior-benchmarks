@@ -45,4 +45,4 @@ Exam deadlines are left out (exam sittings are mostly missing from studentAssess
 - **Will an intention be carried out? (T1)** 286,898 intentions of 32,593 people, 41% carried out. AUROC: the person's own past rate 0.839 (0.836 to 0.841); best model here (gradient boosting) 0.934; a model trained only on the other datasets 0.831 (0.828 to 0.834).
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): enactment rate 0.866 (11,738 people); lapse recovery 0.845 (14,022 people).
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

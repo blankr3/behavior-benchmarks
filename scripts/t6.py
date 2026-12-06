@@ -201,15 +201,15 @@ def run():
         if spec['design'] != 'between': rows = within(ds, spec, units)
         elif 'by' in spec: rows = [r for g_ in ('task goals', 'performance goals') for r in between(ds, spec, units, g_)]
         else: rows = between(ds, spec, units)
-        if ds == 'stepup_gym' and os.path.exists(os.path.join(R, 'stepup_replication.json')):   # report the authors' own coefficients; ours did not reproduce them
-            rep = json.load(open(os.path.join(R, 'stepup_replication.json'))); mine = {r['arm']: r for r in rows}
+        if ds == 'stepup_gym' and os.path.exists(os.path.join(R, 'results/stepup_replication.json')):   # report the authors' own coefficients; ours did not reproduce them
+            rep = json.load(open(os.path.join(R, 'results/stepup_replication.json'))); mine = {r['arm']: r for r in rows}
             k = float(np.median([r['d'] / r['effect'] for r in rows if r['effect'] and r['d']]))   # visits per week -> standard deviations, from our pooled SD
             rows = [{'dataset': ds, 'design': 'between people, within cohort', 'method': "the original authors' coefficients (main_coef.csv in their archive)", 'arm': a['arm'], 'control': 'Placebo Control',
                      'outcome': 'gym visits per week during the 4-week program (authors\' model)', 'n_arm': mine[a['arm']]['n_arm'] if a['arm'] in mine else None, 'n_control': mine[a['arm']]['n_control'] if a['arm'] in mine else None,
                      'control_mean': rep['52']['placebo_mean_visits_program_weeks'], 'effect': a['effect'], 'effect_ci95': a['ci95'], 'p': a['p'], 'relative': r3(a['effect'] / rep['52']['placebo_mean_visits_program_weeks']),
                      'd': r3(a['effect'] * k), 'our_estimate': mine[a['arm']]['effect'] if a['arm'] in mine else None} for a in rep['authors']]
         print(ds, len(rows), 'comparisons', flush=True); out += rows
-    p = os.path.join(R, 't6.json'); done = {r['dataset'] for r in out}
+    p = os.path.join(R, 'results/t6.json'); done = {r['dataset'] for r in out}
     if os.path.exists(p):                                                # events not on this machine: keep the earlier rows, marked
         old = [dict(r, stale=True) for r in json.load(open(p)) if r['dataset'] in SPECS and r['dataset'] not in done]
         print('kept from the earlier run:', sorted({r['dataset'] for r in old})); out += old
@@ -218,7 +218,7 @@ def run():
 def sig(r): return r['effect_ci95'] is not None and (r['effect_ci95'][0] > 0 or r['effect_ci95'][1] < 0)
 
 def md(T):
-    L = ['# T6 What works: randomized moves and their effect on behavior', '', '> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.', '',
+    L = ['# T6 What works: randomized moves and their effect on behavior', '', '> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](../docs/GAPS.md) before citing or acting on any result.', '',
          'Each row: one move (arm) against that trial\'s control. Between people = an RCT, each person gets one arm. Within people = micro-randomized, '
          'the same person gets the move at some decision points and not at others. Effect in the outcome\'s units, then as a share of the control mean. '
          '95% intervals: between people by resampling people; within people from the weighted, centered least-squares estimator (Boruvka et al. 2018) with standard errors clustered by person. '
@@ -243,5 +243,5 @@ def md(T):
 
 if __name__ == '__main__':
     T = run()
-    json.dump(T, open(os.path.join(R, 't6.json'), 'w'), indent=1)
-    open(os.path.join(R, 'T6.md'), 'w').write(md(T)); print(md(T))
+    json.dump(T, open(os.path.join(R, 'results/t6.json'), 'w'), indent=1)
+    open(os.path.join(R, 'results/T6.md'), 'w').write(md(T)); print(md(T))

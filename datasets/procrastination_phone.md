@@ -53,4 +53,4 @@ Main study (units main:<person>, 221 Tilburg University students, 2019): Ethica 
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.938 (251 people, first vs second two weeks 0.733); reply latency 0.819 (30 people).
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.733 (0.648 to 0.805), 203 people; report rate → still active: rho 0.048 (-0.086 to 0.2), 209 people.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

@@ -69,4 +69,4 @@ Swiss German-speaking adults (University of Bern, May-Oct 2023). 40 people have 
   - commitment: yes vs commitment: no, brisk walking minutes that day: -2.097 (-7.676 to 3.482)
   - prompts_and_cues: yes vs prompts_and_cues: no, brisk walking minutes that day: +0.115 (-4.125 to 4.355)
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

@@ -167,7 +167,7 @@ def md(res):
 if __name__ == '__main__':
     E = events()
     res = {'answering': answering(E), 'acts': acts(E), 'listening': listening(E)}
-    json.dump(res, open(os.path.join(R, 'cross.json'), 'w'), indent=1)
-    open(os.path.join(R, 'cross.svg'), 'w').write(svg(res).replace('><', '>\n<'))  # one element per line, so text viewers can open it
-    open(os.path.join(R, 'CROSS.md'), 'w').write(md(res))
+    json.dump(res, open(os.path.join(R, 'results/cross.json'), 'w'), indent=1)
+    open(os.path.join(R, 'results/cross.svg'), 'w').write(svg(res).replace('><', '>\n<'))  # one element per line, so text viewers can open it
+    open(os.path.join(R, 'results/CROSS.md'), 'w').write(md(res))
     print(md(res))

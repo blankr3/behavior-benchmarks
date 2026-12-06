@@ -49,4 +49,4 @@ Each row of the source is a decision point (user_decision_t 0..~88; 69-89 per pe
 - **Tomorrow's behavior (T5)** 312 person-days, 9 people. Error relative to "same as yesterday" (1.0): 7-day mean 0.962, ridge on lags 0.923.
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): prompt burden 0.0 (9 people, first vs second two weeks -0.349).
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

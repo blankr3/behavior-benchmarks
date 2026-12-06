@@ -32,4 +32,4 @@ Public Goodreads shelves crawled in late 2017; this is the poetry genre subset (
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): enactment rate 0.665 (8,721 people, first vs second two weeks 0.429); lapse recovery 0.776 (13,745 people, first vs second two weeks 0.292).
 - **Do the first two weeks predict the next two?** enactment rate → enactment rate: rho 0.469 (0.368 to 0.564), 454 people; return after a miss → enactment rate: rho 0.296 (0.146 to 0.44), 390 people.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

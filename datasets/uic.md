@@ -35,4 +35,4 @@ Helper acts are a model's labels, not hand-coded, and the scheme has no reflecti
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.78 (26 people, first vs second two weeks 0.631); reply latency 0.615 (26 people, first vs second two weeks 0.341); prompt burden 0.707 (26 people, first vs second two weeks 0.542).
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.631 (0.31 to 0.866), 25 people.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

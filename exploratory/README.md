@@ -1,0 +1,6 @@
+# Exploratory
+
+Analyses that were not planned in advance ([../docs/PROTOCOL.md](../docs/PROTOCOL.md)). Nothing here is pooled or graded, and nothing is corrected for the number of things looked at. Treat each as a lead for a planned test.
+
+- **[PHYSICS.md](PHYSICS.md)**: answer sequences read as spin chains: a field and a coupling per person, memory, going silent as an absorbing state, two-channel modes.
+- **[SUSCEPTIBILITY.md](SUSCEPTIBILITY.md)**: one prediction from that model, tested on four micro-randomized trials: does a prompt move people most when they act about half the time?

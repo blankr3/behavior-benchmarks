@@ -53,4 +53,4 @@ Strategy labels are the helper's own. Distress is rated by the seeker before and
 - **What helpers do** (esconv; 1,300 conversations, coded by crowd): .
 - **Listening and outcome** (drop in distress, 1-5 scale): share of questions and reflections vs outcome, rho 0.03 (-0.031 to 0.094).
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

@@ -1,6 +1,6 @@
 # Behavior benchmarks
 
-> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.
+> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](docs/GAPS.md) before citing or acting on any result.
 
 [![60-second summary of the work so far (click for the version with sound)](media/research-summary-60s.gif)](https://github.com/blankr3/behavior-benchmarks/raw/main/media/research-summary-60s.mp4)
 
@@ -20,18 +20,20 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 | With requests for self-report | 23 |
 | With helping conversations | 11 |
 
-Start here:
+## Where things are
 
-- **[PHYSICS.md](PHYSICS.md)**: exploratory. Answer sequences read as spin chains (field, coupling, absorbing state, two-channel modes). Not part of the pre-specified analysis.
-- **[THERAPIES.md](literature/THERAPIES.md)**: a second literature pass. What CBT, classical behavior therapy, ACT, DBT and recent AI delivery show about getting people to act, with each source marked as opened or not.
-- **[SUSCEPTIBILITY.md](SUSCEPTIBILITY.md)**: exploratory. Does a prompt move people most when they act about half the time? Tested on four micro-randomized trials.
-- **[PAPER.md](PAPER.md)**: the whole case in one paper with five figures: what works, what fades, what the datasets add, what AI coaches have shown so far. PDF: [paper/paper.pdf](paper/paper.pdf).
-- **[FOUNDATION.md](literature/FOUNDATION.md)**: what is known to help people act on their goals, from the published literature and from this data, and what that means for building an AI coach.
-- **[ENGAGEMENT.md](literature/ENGAGEMENT.md)**: what Duolingo, games and social media do to keep people, which of it has been shown to change real behavior, and how to use it in coaching.
-- **[datasets/](datasets/README.md)**: one page per dataset. Source, license, how it fills the format, what it shows.
-- **[REVISION.md](REVISION.md)** and **[PROTOCOL.md](PROTOCOL.md)**: the analyses redone after review, and the questions and rules fixed in advance for the next full run.
-- **[SYNTHESIS.md](SYNTHESIS.md)**: what holds across datasets, with how far each result can be trusted.
-- **[REVIEW.md](REVIEW.md)**: an honest review of this repo. What is solid, what is not, what comes next.
+| Folder | What is in it | Start with |
+|---|---|---|
+| [`datasets/`](datasets/README.md) | One page per dataset: source, license, how it fills the format, what it shows | [datasets/README.md](datasets/README.md) |
+| [`results/`](results/README.md) | What the datasets say, pooled across studies, with how far each result can be trusted | [SYNTHESIS.md](results/SYNTHESIS.md), [REVISION.md](results/REVISION.md) |
+| [`literature/`](literature/README.md) | What published research says: behavior-change techniques, retention, therapy traditions, AI delivery | [FOUNDATION.md](literature/FOUNDATION.md) |
+| [`paper/`](paper/PAPER.md) | The working paper that joins the two, its figures and PDF | [PAPER.md](paper/PAPER.md), [paper.pdf](paper/paper.pdf) |
+| [`exploratory/`](exploratory/README.md) | Analyses that were not planned in advance and are not graded | [PHYSICS.md](exploratory/PHYSICS.md) |
+| [`docs/`](docs/README.md) | How the format and tasks are designed, the protocol for the next run, the reviews and known gaps | [GAPS.md](docs/GAPS.md), [PROTOCOL.md](docs/PROTOCOL.md) |
+| `scripts/`, `tests/` | Adapters (one per dataset), the loader, every analysis, the tests | [scripts/adapters/README.md](scripts/adapters/README.md) |
+| `data/`, `raw/` | Built events and downloaded sources. Mostly not stored here: see Rebuild | |
+
+At the top level: `catalog.json` (every dataset's card), `datasets.json` (what is built on this machine), `splits.json` (train, validation and test people).
 
 ## One format
 
@@ -75,7 +77,7 @@ sum(d['enacted'] for d in done) / len(done)   # 0.77: step goals met
 
 Change `'lifesnaps'` to `'smoking_lapse_ema'` or `'college_goals'` and nothing else changes. Three things are derived from events and never stored by hand: **enactment** (an intention met by the behavior within its horizon), **lapse** (one not met), **disengagement** (answers stop).
 
-The format is strict at this core and loose beyond it; [REVIEW.md](REVIEW.md) item 6 lists what still varies between datasets.
+The format is strict at this core and loose beyond it; [REVIEW.md](docs/REVIEW.md) item 6 lists what still varies between datasets.
 
 ## What each dataset shows
 
@@ -85,15 +87,15 @@ Side-by-side tables over all datasets:
 
 | Table | Question |
 |---|---|
-| [TASKS.md](TASKS.md) | T1 will this intention be carried out? T2 will this person go quiet? T3 what does a prompt change? T4 what does a helper's turn do? T5 tomorrow's behavior |
-| [T6.md](T6.md) | What works: 81 randomized comparisons in 11 trials |
-| [CARDS.md](CARDS.md) | How much of each metric is signal and how much is day-to-day noise |
-| [VALIDITY.md](VALIDITY.md) | Do early metrics predict later behavior? What follows a run of misses? |
-| [CROSS.md](CROSS.md) | Answering by week, and what helpers do, dataset by dataset |
+| [TASKS.md](results/TASKS.md) | T1 will this intention be carried out? T2 will this person go quiet? T3 what does a prompt change? T4 what does a helper's turn do? T5 tomorrow's behavior |
+| [T6.md](results/T6.md) | What works: 81 randomized comparisons in 11 trials |
+| [CARDS.md](datasets/CARDS.md) | How much of each metric is signal and how much is day-to-day noise |
+| [VALIDITY.md](results/VALIDITY.md) | Do early metrics predict later behavior? What follows a run of misses? |
+| [CROSS.md](results/CROSS.md) | Answering by week, and what helpers do, dataset by dataset |
 
 ## What holds across datasets
 
-Each question is answered once per dataset, then pooled. Two numbers matter: the pooled estimate, and where a **new** dataset would be expected to land. Full table and method: [SYNTHESIS.md](SYNTHESIS.md).
+Each question is answered once per dataset, then pooled. Two numbers matter: the pooled estimate, and where a **new** dataset would be expected to land. Full table and method: [SYNTHESIS.md](results/SYNTHESIS.md).
 
 | Finding | Pooled (95%) | Datasets (domains) | A new dataset would land |
 |---|---|---|---|
@@ -109,9 +111,9 @@ Each question is answered once per dataset, then pooled. Two numbers matter: the
 | Rated intention strength tells which intention gets carried out | AUROC 0.60 (0.43 to 0.74) | 2 (2) | too few to say |
 | Return after a miss adds something beyond the plain enactment rate | partial rho 0.08 (-0.01 to 0.18) | 8 (3) | -0.02 to 0.18 |
 
-These use the corrected measures (dropouts removed; self-set intentions only) on the 48 of 49 datasets that could be rebuilt: [REVISION.md](REVISION.md). The first version's numbers, which counted dropouts as silent and mixed kinds of intention, are kept and marked in [SYNTHESIS.md](SYNTHESIS.md); dropout had inflated the answer-rate correlation from 0.62 to 0.71.
+These use the corrected measures (dropouts removed; self-set intentions only) on the 48 of 49 datasets that could be rebuilt: [REVISION.md](results/REVISION.md). The first version's numbers, which counted dropouts as silent and mixed kinds of intention, are kept and marked in [SYNTHESIS.md](results/SYNTHESIS.md); dropout had inflated the answer-rate correlation from 0.62 to 0.71.
 
-On what changes behavior: of 84 randomized comparisons in 12 trials, 18 survive a correction for how many were tested. 15 are arms of one gym megastudy that share a control group (the original authors' coefficients; our re-analysis did not reproduce them). The other 3: evening notifications in an alcohol app (two wordings; app opened in the next hour) and a team-of-three gym incentive (while paid; gone afterwards). All moves on one chart: [paper/fig6_moves.png](paper/fig6_moves.png). Detail: [T6.md](T6.md).
+On what changes behavior: of 84 randomized comparisons in 12 trials, 18 survive a correction for how many were tested. 15 are arms of one gym megastudy that share a control group (the original authors' coefficients; our re-analysis did not reproduce them). The other 3: evening notifications in an alcohol app (two wordings; app opened in the next hour) and a team-of-three gym incentive (while paid; gone afterwards). All moves on one chart: [paper/fig6_moves.png](paper/fig6_moves.png). Detail: [T6.md](results/T6.md).
 
 In plain words: **engagement and follow-through are stable differences between people, also once dropout is removed. Which day a given person will slip, and whether stated intention strength predicts action, this data cannot say.**
 
@@ -122,7 +124,7 @@ In plain words: **engagement and follow-through are stable differences between p
 - No dataset is held back as an untouched test set.
 - 29 datasets must be fetched to rebuild; some sources state no license. Check [the dataset's page](datasets/README.md) before using it for anything but research.
 
-More in [REVIEW.md](REVIEW.md), with the plan.
+More in [REVIEW.md](docs/REVIEW.md), with the plan.
 
 ## Rebuild
 
@@ -130,17 +132,17 @@ More in [REVIEW.md](REVIEW.md), with the plan.
 python3 -I scripts/build.py --all       # fetch + build every adapter -> data/<name>/events.jsonl, datasets.json
 ./scripts/fetch.sh && python3 -I scripts/standardize.py && python3 -I scripts/common.py   # the five oldest datasets (see REVIEW.md, item 7)
 python3 -I scripts/derive.py            # -> splits.json
-uv run --with numpy --with scikit-learn python -I scripts/tasks.py   # -> TASKS.md, tasks.json
-python3 -I scripts/cards.py             # -> CARDS.md, cards.json
-uv run --with numpy python -I scripts/t6.py   # -> T6.md, t6.json
-python3 -I scripts/validity.py          # -> VALIDITY.md, validity.json
-python3 -I scripts/cross.py             # -> CROSS.md, cross.json, cross.svg
+uv run --with numpy --with scikit-learn python -I scripts/tasks.py   # -> results/TASKS.md
+python3 -I scripts/cards.py             # -> datasets/CARDS.md
+uv run --with numpy python -I scripts/t6.py   # -> results/T6.md
+python3 -I scripts/validity.py          # -> results/VALIDITY.md
+python3 -I scripts/cross.py             # -> results/CROSS.md
 python3 -I scripts/profiles.py          # -> catalog.json, datasets/*.md
-uv run --with numpy python -I scripts/stepup_replication.py   # -> stepup_replication.json (authors' megastudy coefficients and ours), before t6.py
-python3 -I scripts/revision.py          # -> REVISION.md, revision.json (dropout and intention analyses, corrected)
-python3 -I scripts/physics.py           # -> PHYSICS.md, physics.json (exploratory: answer sequences as spin chains)
-uv run --with numpy python -I scripts/susceptibility.py   # -> SUSCEPTIBILITY.md (exploratory: prompt effect by usual rate)
-python3 -I scripts/synthesis.py         # -> SYNTHESIS.md, synthesis.json
+uv run --with numpy python -I scripts/stepup_replication.py   # -> results/stepup_replication.json (authors' megastudy coefficients and ours), before t6.py
+python3 -I scripts/revision.py          # -> results/REVISION.md (dropout and intention analyses, corrected)
+python3 -I scripts/physics.py           # -> exploratory/PHYSICS.md (exploratory: answer sequences as spin chains)
+uv run --with numpy python -I scripts/susceptibility.py   # -> exploratory/SUSCEPTIBILITY.md (exploratory: prompt effect by usual rate)
+python3 -I scripts/synthesis.py         # -> results/SYNTHESIS.md
 python3 -I scripts/figures.py && node scripts/figures_png.js   # -> paper/fig*.svg, .png (PNG step needs Playwright)
 node scripts/paper_pdf.js               # -> paper/paper.pdf (needs pandoc and Playwright)
 python3 -I -m unittest discover tests   # format of every row; pooling; a page per dataset
@@ -154,4 +156,4 @@ One file, `scripts/adapters/<name>.py`: the card (source, citation, license, des
 
 ## Credit and licenses
 
-Cite the original papers: each [dataset page](datasets/README.md) has the citation and the license. Data is stored here only where the source license allows redistribution, reformatted and with no values changed; everything else is fetched from its source and keeps its own terms. This repo's code: MIT. Why it is built this way: [DESIGN.md](DESIGN.md).
+Cite the original papers: each [dataset page](datasets/README.md) has the citation and the license. Data is stored here only where the source license allows redistribution, reformatted and with no values changed; everything else is fetched from its source and keeps its own terms. This repo's code: MIT. Why it is built this way: [DESIGN.md](docs/DESIGN.md).

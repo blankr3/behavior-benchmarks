@@ -75,4 +75,4 @@ Prolific smokers (not necessarily wanting to quit). unit = participant (one conv
 - **What does a helper turn do? (T4)** 1,182 test turns, coded by model. Bag of words trained here: kappa 0.725; trained on the other corpora: 0.55.
 - **What helpers do** (mibot; 106 conversations, coded by model): .
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

@@ -65,4 +65,4 @@ UK adults with AUDIT >= 8 who downloaded Drink Less in Jan-Mar 2020. Units: 566 
   - new vs none, app opened in the hour after 8pm (0/1): +0.086 (0.067 to 0.104)
   - standard vs none, app opened in the hour after 8pm (0/1): +0.094 (0.076 to 0.113)
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

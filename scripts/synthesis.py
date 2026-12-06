@@ -50,7 +50,7 @@ DROPOUT = {'t2_week1', 'week1_rho', 'report_early__report_late', 'report_early__
 MIXED = {'t1_past', 't1_cross'}     # pools self-set goals, deadlines set by others and books shelved to read
 
 def questions(C):
-    T, X, V, K, S = J('tasks.json'), J('cross.json'), J('validity.json'), J('cards.json'), J('t6.json')
+    T, X, V, K, S = J('results/tasks.json'), J('results/cross.json'), J('results/validity.json'), J('results/cards.json'), J('results/t6.json')
     Q = []
     def add(key, question, scale, items, null, note=''):
         p = pool(items, scale)
@@ -81,8 +81,8 @@ def questions(C):
         [(v['dataset'], v['partial_rho'], v['partial_ci95']) for v in V['validity'] if (v['early'], v['later']) == ('recovery_early', 'enact_late')], 0.0)
     add('strength_between', 'Do people who rate their intentions stronger carry out more of them? (rho across people)', 'rho',
         [(v['dataset'], v['between_people_rho'], v.get('between_ci95')) for v in K['intention_behavior'] if v['dataset'] not in SAME_TARGET], 0.0)
-    if os.path.exists(os.path.join(R, 'revision.json')):                 # corrected measures (scripts/revision.py), on the datasets that could be rebuilt
-        X = J('revision.json'); rv = lambda an, who: [(x['dataset'], x['est'], x['ci95']) for x in X if x['analysis'] == an and x['who'] == who]
+    if os.path.exists(os.path.join(R, 'results/revision.json')):                 # corrected measures (scripts/revision.py), on the datasets that could be rebuilt
+        X = J('results/revision.json'); rv = lambda an, who: [(x['dataset'], x['est'], x['ci95']) for x in X if x['analysis'] == an and x['who'] == who]
         stay = 'still active on day 28 or later'; past = 'past rate tells whether the next self-set intention is carried out (AUROC)'
         add('rev_report_stay', 'Among people who stayed: answer rate in days 0-13 vs days 14-27 (Spearman rho)', 'rho', rv('report rate, days 0-13 vs 14-27', stay), 0.0, 'Corrected for dropout: only people still active on day 28 or later.')
         add('rev_enact_stay', 'Among people who stayed: follow-through rate in days 0-13 vs days 14-27 (Spearman rho)', 'rho', rv('enactment rate, days 0-13 vs 14-27', stay), 0.0)
@@ -118,7 +118,7 @@ def grade(q):
 
 def descriptives(C):
     """Things with no interval per dataset: shown as spread, not pooled."""
-    T, K = J('tasks.json'), J('cards.json'); med = lambda v: sorted(v)[len(v) // 2]
+    T, K = J('results/tasks.json'), J('results/cards.json'); med = lambda v: sorted(v)[len(v) // 2]
     D = []
     for m in ('report rate', 'enactment rate', 'lapse recovery', 'reply latency', 'prompt burden'):
         v = [c['reliability'] for c in K['cards'] if c['metric'] == m and c.get('reliability') is not None]
@@ -141,12 +141,12 @@ def multiplicity(S):
 
 def md(Q, D, X, rows, keep):
     f = lambda q, c: '-' if not c else f'{c[0]} to {c[1]}'
-    L = ['# Across datasets: what holds, and how far', '', '> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.', '',
+    L = ['# Across datasets: what holds, and how far', '', '> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](../docs/GAPS.md) before citing or acting on any result.', '',
          'Each dataset gives one estimate per question; here they are pooled, with how much the datasets disagree. Read the **prediction interval**: it is where a new dataset, from a domain not in the pool, would be expected to land. '
          'A pooled interval that leaves out "no effect" says the average is real; a prediction interval that leaves it out says the result should hold in the next dataset too. Method and code: `scripts/synthesis.py`.', '',
          'Grade: **A** = 5+ datasets from 3+ domains, and both intervals leave out "no effect". **B** = 3+ datasets and the pooled interval leaves it out, but a new dataset could show nothing. **C** = too few datasets, or the pooled interval includes "no effect". '
          'A question whose measure has a known flaw is never graded A: † = people who dropped out count as answering nothing later, which inflates it (corrected versions on fewer datasets: [REVISION.md](REVISION.md)); '
-         '‡ = "intention" mixes self-set goals, deadlines set by others and books shelved to read. The questions and the grading rule were set after seeing the data ([PROTOCOL.md](PROTOCOL.md) fixes them from here on).', '',
+         '‡ = "intention" mixes self-set goals, deadlines set by others and books shelved to read. The questions and the grading rule were set after seeing the data ([PROTOCOL.md](../docs/PROTOCOL.md) fixes them from here on).', '',
          '| Grade | Question | Datasets (domains) | Pooled (95%) | Range | Disagreement (I2) | A new dataset (95% prediction) |', '|---|---|---|---|---|---|---|']
     for q in sorted(Q, key=lambda q: (q['grade'], -q['k'])):
         mark = ' †' if q['key'] in DROPOUT else ' ‡' if q['key'] in MIXED else ' (corrected)' if q['key'].startswith('rev_') else ''
@@ -184,5 +184,5 @@ if __name__ == '__main__':
     C = J('catalog.json'); Q, S = questions(C)
     for q in Q: q['grade'] = grade(q); q['sensitivity'] = sensitivity(q, C) if 'items' in q else {'leave_one_dataset_out': None, 'leave_one_domain_out': None}; q.pop('items', None)
     D, X = descriptives(C); rows, keep = multiplicity(S)
-    json.dump({'questions': Q, 'spread': {'reliability': D, **X}, 'comparisons': len(rows), 'nominal': sum(s for _, _, s in rows), 'after_fdr': len(keep)}, open(os.path.join(R, 'synthesis.json'), 'w'), indent=1)
-    out = md(Q, D, X, rows, keep); open(os.path.join(R, 'SYNTHESIS.md'), 'w').write(out); print(out)
+    json.dump({'questions': Q, 'spread': {'reliability': D, **X}, 'comparisons': len(rows), 'nominal': sum(s for _, _, s in rows), 'after_fdr': len(keep)}, open(os.path.join(R, 'results/synthesis.json'), 'w'), indent=1)
+    out = md(Q, D, X, rows, keep); open(os.path.join(R, 'results/SYNTHESIS.md'), 'w').write(out); print(out)

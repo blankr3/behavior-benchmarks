@@ -145,5 +145,5 @@ def md_pred(P):
 
 if __name__ == '__main__':
     C = cards(); P = predictors(); I = intention_behavior()
-    json.dump({'cards': C, 'predictors': P, 'intention_behavior': I}, open(os.path.join(R, 'cards.json'), 'w'), indent=1)
-    out = md(C) + md_ib(I) + md_pred(P); open(os.path.join(R, 'CARDS.md'), 'w').write(out); print(out)
+    json.dump({'cards': C, 'predictors': P, 'intention_behavior': I}, open(os.path.join(R, 'results/cards.json'), 'w'), indent=1)
+    out = md(C) + md_ib(I) + md_pred(P); open(os.path.join(R, 'datasets/CARDS.md'), 'w').write(out); print(out)

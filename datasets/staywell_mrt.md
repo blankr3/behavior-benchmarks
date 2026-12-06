@@ -59,4 +59,4 @@ US adults (English or Spanish) in two phases of a 60-day text-message program: P
   - skills vs none, answered the next mood question (0/1): -0.007 (-0.032 to 0.019)
   - ss vs none, answered the next mood question (0/1): +0.007 (-0.017 to 0.031)
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

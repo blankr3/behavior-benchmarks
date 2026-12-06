@@ -33,4 +33,4 @@ US national sample aged 6+ (2011-12: PAXDAY_G; 2013-14: PAXDAY_H), wrist ActiGra
 
 - **Tomorrow's behavior (T5)** 71,644 person-days, 14,489 people. Error relative to "same as yesterday" (1.0): 7-day mean 1.072, ridge on lags 0.915.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).

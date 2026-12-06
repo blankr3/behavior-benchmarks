@@ -64,4 +64,4 @@ Intermittently exercising, otherwise healthy adults recruited around Columbia Un
 - **Rated intention vs doing it**: across people rho 0.284 (0.066 to 0.489); within a person 0.18; 38% of 5,844 strong intentions were not carried out.
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.6 (0.399 to 0.744), 79 people; report rate → enactment rate: rho -0.019 (-0.228 to 0.201), 71 people; enactment rate → enactment rate: rho 0.535 (0.323 to 0.703), 67 people; return after a miss → enactment rate: rho 0.376 (0.162 to 0.579), 61 people; intention strength → enactment rate: rho 0.153 (-0.098 to 0.384), 67 people.
 
-Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).
+Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../results/TASKS.md), [CARDS.md](CARDS.md), [CROSS.md](../results/CROSS.md), [VALIDITY.md](../results/VALIDITY.md).
