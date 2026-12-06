@@ -8,11 +8,15 @@ p, li { orphans: 3; widows: 3; } a { color: #1a5fb4; text-decoration: none; } co
 table { border-collapse: collapse; width: 100%; font-size: 9pt; line-height: 1.35; margin: 8pt 0 12pt; } th { text-align: left; border-bottom: 1.2pt solid #191919; padding: 4pt 6pt; }
 td { border-bottom: 0.5pt solid #d9d9d9; padding: 4pt 6pt; vertical-align: top; } tr { break-inside: avoid; }
 img { width: 100%; display: block; margin: 10pt 0 2pt; } p:has(> img) { break-inside: avoid; break-after: avoid; margin-bottom: 0; } p:has(> img) + p { color: #555; font-size: 9pt; margin-top: 2pt; }`;
+const COVER = `<div style="break-after: page; padding-top: 60mm"><h1 style="font-size: 30pt">Under revision</h1>
+<p style="font-size: 13pt">Dec 6, 2026. Two independent reviews of this working paper (a behavioral-science postdoc review run on Claude: major revision; a journal-reviewer review run on Gemini: reject) found serious problems in its claims and methods.</p>
+<p style="font-size: 13pt"><b>Do not cite or act on its headline conclusions yet.</b> The data and format are fine to use; the conclusions are not settled. Some wording has been corrected since; the analyses have not yet been redone.</p>
+<p style="font-size: 13pt">The full list of known gaps, what has been fixed and what is planned: <a href="${REPO}GAPS.md">github.com/blankr3/behavior-benchmarks/blob/main/GAPS.md</a></p></div>`;
 (async () => {
   let html = execFileSync('pandoc', ['-f', 'gfm', '-t', 'html', path.join(root, 'PAPER.md')]).toString();
   html = html.replace(/src="paper\/(fig\d_\w+)\.png"/g, 'src="$1.svg"').replace(/href="(?!https?:|#)([^"]+)"/g, (m, p) => `href="${REPO}${p}"`);
   const tmp = path.join(root, 'paper', '_paper.html');
-  fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><title>Closing the gap between intention and action</title><style>${CSS}</style>${html}`);
+  fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><title>Closing the gap between intention and action</title><style>${CSS}</style>${COVER}${html}`);
   const b = await chromium.launch(); const page = await b.newPage(); await page.goto('file://' + tmp);
   await page.pdf({ path: path.join(root, 'paper', 'paper.pdf'), format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>',
     footerTemplate: '<div style="font:8pt Arial;color:#888;width:100%;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>' });

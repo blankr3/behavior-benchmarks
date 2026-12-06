@@ -42,7 +42,7 @@ def fig_loop():
 
 def fig_effects():
     rows = [('Gamified program, while it runs', 0.42, (0.14, 0.69), '16 trials'), ('Tracking progress toward the goal', 0.40, (0.32, 0.48), '138 studies'),
-            ('Workplace coaching', 0.36, None, '17 studies'), ('Raising intention (effect on behavior)', 0.36, None, '47 experiments'),
+            ('Workplace coaching', 0.36, None, '17 studies'), ('Raising intention by 0.66 SD (effect on behavior)', 0.36, None, '47 experiments'),
             ('Setting a specific goal', 0.34, (0.28, 0.41), '141 papers'), ('Text-message programs', 0.33, (0.27, 0.39), '19 trials'),
             ('AI coach, one conversation, 2 weeks later', 0.33, None, '1 trial, preprint'), ('Programs that support choice and competence', 0.23, None, '73 studies'),
             ('Incentives, after they end', 0.10, (0.02, 0.18), 'meta-analysis'), ('Nudges, corrected for selective publication', 0.04, (0.00, 0.14), '200+ studies')]
@@ -83,7 +83,7 @@ def fig_retention():
         B += [text(x0 - 14, y - 2, name, 13, anchor='end'), text(x0 - 14, y + 14, raw, 11.5, MUTED, 'end'),
               f'<path d="M{x0} {y - 10} H{x2 - 4:.1f} a4 4 0 0 1 4 4 v12 a4 4 0 0 1 -4 4 H{x0} Z" fill="{BLUE}"/>', text(x2 + 8, y + 5, f'{v}%', 13, weight='600')]
     B.append(text((x0 + x1) / 2, h - 12, 'Share of users active on a given day. Sources measure this differently: compare orders of magnitude.', 12, MUTED, 'middle'))
-    save('fig4_retention.svg', frame(w, h, 'The retention gap', 'Products where the behavior happens inside the app keep people; self-help apps do not, except those built around other people', B))
+    save('fig5_retention.svg', frame(w, h, 'The retention gap', 'Products where the behavior happens inside the app keep people; self-help apps do not, except those built around other people', B))
 
 def fig_pooled():
     Q = {q['key']: q for q in json.load(open(os.path.join(R, 'synthesis.json')))['questions']}
@@ -105,7 +105,7 @@ def fig_pooled():
         B.append(f'<circle cx="{X(q["pooled"]):.1f}" cy="{y - 3}" r="5.5" fill="{BLUE}" stroke="{SURF}" stroke-width="2"/>')
         B.append(text(x1 + 14, y + 4, f'{q["pooled"]:.2f}', 13, weight='600')); B.append(text(x1 + 56, y + 4, f'{q["k"]} datasets', 12, MUTED))
     B.append(text((x0 + x1) / 2, h - 12, 'Correlation across people (Spearman rho), pooled over datasets with a random-effects model', 12, MUTED, 'middle'))
-    save('fig5_pooled.svg', frame(w, h, 'What our 49 datasets say, pooled', 'Who answers and who follows through is stable and holds in new datasets; what people say about their intention does not predict', B))
+    save('fig4_pooled.svg', frame(w, h, 'What our 49 datasets say, pooled', 'Who answers and who follows through is stable and holds in new datasets; rated intention strength is inconclusive (3 datasets)', B))
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); fig_loop(); fig_effects(); fig_fade(); fig_retention(); fig_pooled()

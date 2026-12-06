@@ -16,10 +16,10 @@ Dec 6, 2026. Working paper, not peer reviewed.
 
 **What we found.**
 
-1. Wanting is not enough. Raising intention by 0.66 standard deviations (SD) raises behavior by 0.36.
+1. Intentions matter, and leave a gap. Raising intention by 0.66 standard deviations (SD) raises behavior by 0.36, and in physical activity 46% of people who intend to act do not.
 2. A small set of techniques works at 0.3 to 0.4 SD across hundreds of studies: a specific goal, a concrete plan, tracked progress, a prompt to act, and another person who sees.
 3. Nearly every effect shrinks or disappears when the mechanism is switched off.
-4. Who engages is stable and visible in the first week; what people say about how strongly they intend does not predict what they do.
+4. In our datasets, people who engage early tend to engage later, though part of that is dropout and the size is overstated ([GAPS.md](GAPS.md), item 6). Whether rated intention strength predicts action is inconclusive in this data.
 5. In the trials so far, a language-model coach has not beaten a well-built app with plans and reminders on measured behavior. Its measured contribution is sharper plans and a short-lived feeling of accountability.
 6. The mechanics of high-retention products change real behavior only when they are attached to the real-world action, and several should be left out.
 
@@ -49,7 +49,7 @@ Every number was compared with its source, as far as the source could be opened:
 | Abstract | Compared with the abstract | 13 | 8 |
 | Search text | Publisher site could not be opened; compared with abstract text returned by search | 13 | the rest |
 
-The tier of each source is marked in the reference lists of [FOUNDATION.md](FOUNDATION.md) and [ENGAGEMENT.md](ENGAGEMENT.md). The full-text pass changed eleven statements, mostly by narrowing them. One widely repeated figure ("half of people with an intention fail to act") could not be traced and was dropped.
+The tier of each source is marked in the reference lists of [FOUNDATION.md](FOUNDATION.md) and [ENGAGEMENT.md](ENGAGEMENT.md). The full-text pass changed eleven statements, mostly by narrowing them. An earlier version dropped "about half of people with an intention fail to act" as untraceable. It is traceable: In physical activity, 46% of people who intend to act do not (Rhodes & de Bruijn 2013, 10 studies, 3,899 people; checked against the abstract as returned by search). Sheeran 2002 is cited for a similar figure (47%) across health behaviors; that paper could not be opened from the review machine.
 
 ### 2.2 The datasets
 
@@ -78,13 +78,13 @@ It is a structured narrative review, not a systematic review: there was no regis
 | Component | Evidence | Confidence |
 |---|---|---|
 | Tracking progress | 0.40 SD on reaching goals (138 studies, 19,951 people). Stronger when progress is recorded or seen by others. | High |
-| A specific goal | 0.34 SD (141 papers). Stronger when difficult, public or shared by a group. Alone it does little: in our data, asking 3,971 students to set a goal changed grades by +0.02 points. | High inside a loop |
+| A specific goal | 0.34 SD (141 papers). Stronger when difficult, public or shared by a group. In our data: Two experiments in one course, 3,971 students, reported separately. Asked to set a *task* goal (how many practice exams to complete): +0.48 practice exams completed (0.07 to 0.87, on a control mean of 8.6) and +0.7 course points (-0.2 to 1.7). Asked to set a *performance* goal (a grade or exam score): -0.2 course points (-1.2 to 0.7). | High in the literature; in our data only the task goal moved the work done |
 | A when-and-where plan | 0.27 to 0.66 SD across 642 tests, mostly laboratory. In the field: +4.2 points on a one-time action, nothing for repeated gym visits. In our data: +3.7 points of next-day study from an evening planning prompt. | High for one-time actions, modest for repeated |
 | Being asked | A notification multiplied app opening in the next hour by 3.5. Text-message programs: 0.33 SD across 19 trials. | High for today's response |
 | A person who sees | Odds of completing a program about 1.65 times higher with a guide (22 trials). Guides without clinical training did about as well as clinicians on results. | High for staying, moderate for outcomes |
 | Coaching at work | 0.36 to 0.74 SD across three meta-analyses, one restricted to 37 randomized trials. Mostly self-rated outcomes. | Moderate |
 
-What does not hold up: raising motivation alone (0.66 SD of intention buys 0.36 of behavior); one-off nudges at scale (8.7 points in journals, 1.4 points when government units ran them on 23 million people; near zero on average after correcting for selective publication); sensors as a requirement (in a 24-month weight-loss trial the wearable arm lost less weight than the website-logging arm, 3.5 kg against 5.9 kg).
+Intentions do cause behavior, with a gap left over: 0.66 SD of intention change gives 0.36 SD of behavior change (47 experiments), and in physical activity 46% of intenders do not act. What does not hold up: one-off nudges at scale (8.7 points in journals, 1.4 points when government units ran them on 23 million people; near zero on average after correcting for selective publication); sensors as a requirement (in a 24-month weight-loss trial the wearable arm lost less weight than the website-logging arm, 3.5 kg against 5.9 kg).
 
 ### 3.2 Effects fade when the mechanism stops
 
@@ -98,7 +98,7 @@ The reading we take from it: behavior needs a system that stays on. A program th
 
 ### 3.3 What the 49 datasets add
 
-![What our 49 datasets say, pooled](paper/fig5_pooled.png)
+![What our 49 datasets say, pooled](paper/fig4_pooled.png)
 
 *Figure 4. Pooled correlations across people. Blue: the pooled estimate and its 95% interval. Orange: the 95% prediction interval for a new dataset. Where the orange line crosses zero, the next dataset could show nothing.*
 
@@ -109,13 +109,13 @@ The reading we take from it: behavior needs a system that stays on. A program th
 | A | Follow-through in the first two weeks goes with follow-through in the next two | rho 0.59 (0.43 to 0.71) | 8 (3) |
 | B | A person's past follow-through rate tells which intention they will carry out | AUROC 0.72 (0.66 to 0.78) | 13 (4) |
 | B | People who answer early follow through more later | rho 0.24 (0.07 to 0.39) | 7 (2) |
-| C | Rated intention strength tells which intention will be carried out | AUROC 0.53 (0.24 to 0.80) | 3 (2) |
+| C | Rated intention strength tells which intention will be carried out (inconclusive: see below) | AUROC 0.53 (0.24 to 0.80) | 3 (2) |
 
 Three points for a builder:
 
 - **The first week is informative.** Who will stay is visible early and the result holds across domains. Part of it is mechanical (someone who has already stopped is already quiet), but it is enough to know where to direct attention.
 - **The data say who, not when.** Follow-through is stable between people. None of the datasets lets us predict which day a given person will slip.
-- **Stated intention strength carries little.** Three datasets, which disagree even in direction. Ask what people will do and when, not how much they want it.
+- **Intention strength: inconclusive.** Three datasets, and in one of them (Leichter Leben) the strength rating is also the target, so a stronger intention is harder to "carry out" by construction. The other two cannot settle it either way. The published literature finds that stronger intentions are acted on more often.
 
 Of the 81 randomized comparisons, 32 had an interval that left out zero and 23 survived correction; 19 of those are arms of the same gym megastudy. The others: a notification (app opened in the next hour, +9 to 10 points), a team incentive (+0.68 gym visits a week while paid), a planning prompt (+3.7 points next-day study).
 
@@ -140,7 +140,7 @@ Read together: behavior moves when the model writes a specific, personal prompt 
 
 ### 3.5 Retention: what consumer products know
 
-![The retention gap](paper/fig4_retention.png)
+![The retention gap](paper/fig5_retention.png)
 
 *Figure 5. Share of users active on a given day. The first two are company figures (daily over monthly users); the last two are from a usage panel of 93 mental-health apps. The measures differ, so read orders of magnitude only.*
 
@@ -151,7 +151,7 @@ Some mechanics do have trial evidence on real behavior, when they count the real
 | Mechanism | Evidence on real behavior | Verdict |
 |---|---|---|
 | Streak with allowed misses | A 7-day goal with two skips: up to 20% more steps than a strict goal. Showing a broken streak lowers engagement unless it can be repaired. | Use, with slack and repair |
-| Prompt to come back after a miss | The best of 53 gym programs: +27% visits | Use |
+| Small cash bonus for returning after a missed workout | One arm of 53 in the gym megastudy: +27% visits in the original paper, about +0.11 visits a week and mid-table in our re-analysis. Top arms in a megastudy are overestimated. It was an incentive, not a prompt. | One noisy estimate |
 | Small-group competition | +920 steps a day over 24 weeks; the only arm still ahead after the game ended | Use, opt-in |
 | A person who sees your progress | Completion odds about 1.65 times higher | Use |
 | Points and badges | 0.42 SD while running, 0.15 fourteen weeks after | Keep thin |
@@ -169,26 +169,11 @@ The effects fall into three groups. Small: one-off messages to everyone, and any
 
 That rules out a product whose value is clever notifications or a pleasant chat. It supports a product that keeps the moderate techniques running for months at low cost and puts human attention where people are slipping. Until recently the "keeps running" part needed a paid person for every user. That is what has changed.
 
-### 4.2 Design principles
+### 4.2 What this does not cover
 
-1. **Build the loop first**: a specific goal, a when-and-where plan, a scheduled ask, visible progress, someone who notices silence.
-2. **Ask on a schedule; keep asks few.** Unprompted use is rare (3.6% where we can measure it). Prompts get today's answer, not loyalty.
-3. **Do not depend on sensors.** Use them where they remove effort.
-4. **Use the conversation to make the plan specific and to make the person feel seen.** Do not count on it as the active ingredient, and follow it up: felt accountability from one conversation fades within two weeks.
-5. **Put a person in view of the answers.** They need not be a clinician. Inside an organization, internal coaches did better than external ones.
-6. **Count the real-world action.** Streaks, cohorts and the steering metric should all be about what people did, never about app opens.
-7. **Forgive misses and invite people back.** The message after a miss matters most.
-8. **Leave out** lotteries, surprise rewards, feeds, and time-with-the-AI as a target.
-9. **Use week 1.** It shows who is at risk; direct human attention there.
-10. **Plan in months.** Habit formation takes a median of about two months and often much longer.
+Product design principles and the leadership-growth case were removed from this paper: they go past the populations and designs tested here. None of the 49 datasets is from a workplace, and no trial shows a language-model coach beating a structured app on measured behavior. The reasoning is kept, as product notes and not as findings, in [FOUNDATION.md](FOUNDATION.md) and [ENGAGEMENT.md](ENGAGEMENT.md).
 
-### 4.3 The first case: leadership growth in organizations
-
-Workplace coaching has the most direct support (0.36 to 0.74 SD), with two weaknesses a system like this addresses: coaching happens in sessions with nothing in between, and outcomes are self-rated. A leadership cohort also supplies, almost for free, the two ingredients that are hardest to manufacture elsewhere: peers who can see each other's progress, and a person inside the organization who notices.
-
-The limit is plain: none of the 49 datasets is from a workplace, and nearly all trials of the core techniques are in health or study.
-
-### 4.4 Limitations
+### 4.3 Limitations
 
 - **Not a systematic review** (section 2.3). A different search could change details.
 - **Verification is uneven.** Thirteen foundation sources and most engagement sources were checked only against search text. This includes the planning meta-analyses, nudges at scale, feedback, the original habit study and all workplace-coaching figures. Open the source before quoting them.
@@ -197,7 +182,7 @@ The limit is plain: none of the 49 datasets is from a workplace, and nearly all 
 - **The datasets**: 22 of 49 could not be rebuilt on the review machine, so their numbers are as computed the day before. "Intention" covers three different things across datasets (self-set daily goals, deadlines, items saved for later). Levels of follow-through are not comparable between datasets. More in [REVIEW.md](REVIEW.md).
 - **Figures 2 and 3 put different outcomes on one axis.** They show the pattern, not a ranking.
 
-### 4.5 Open questions
+### 4.4 Open questions
 
 Each is unanswered in the literature and answerable with a few hundred users.
 
