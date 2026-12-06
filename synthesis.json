@@ -1,0 +1,624 @@
+{
+ "questions": [
+  {
+   "key": "t1_past",
+   "question": "Does a person's own past rate of carrying out intentions tell which intention will be carried out next? (AUROC)",
+   "scale": "auroc",
+   "null": 0.5,
+   "note": "Mostly a between-person signal: who follows through, not which day. \"Intention\" covers self-set daily goals, course deadlines and books shelved to read.",
+   "k": 13,
+   "datasets": [
+    "college_goals",
+    "goodreads_toread",
+    "habitwalk",
+    "leichter_leben",
+    "lifesnaps",
+    "oulad",
+    "planning_studying",
+    "procrastination_diaries",
+    "sam_smoking",
+    "smartpa",
+    "smoking_lapse_ema",
+    "steph_coach",
+    "stress_r01"
+   ],
+   "pooled": 0.72,
+   "ci95": [
+    0.655,
+    0.777
+   ],
+   "i2": 0.99,
+   "prediction95": [
+    0.457,
+    0.887
+   ],
+   "range": [
+    0.577,
+    0.854
+   ],
+   "domains": [
+    "physical activity",
+    "reading",
+    "smoking cessation",
+    "study"
+   ],
+   "grade": "B"
+  },
+  {
+   "key": "t1_cross",
+   "question": "Does a model trained only on other datasets do the same? (AUROC, logistic regression, none of the test dataset seen)",
+   "scale": "auroc",
+   "null": 0.5,
+   "note": "The model leans on the past-rate feature, which means the same thing everywhere. This shows the feature transfers, not that anything richer does.",
+   "k": 14,
+   "datasets": [
+    "college_goals",
+    "goodreads_toread",
+    "habitwalk",
+    "leichter_leben",
+    "lifesnaps",
+    "oulad",
+    "persuasion_for_good",
+    "planning_studying",
+    "procrastination_diaries",
+    "sam_smoking",
+    "smartpa",
+    "smoking_lapse_ema",
+    "steph_coach",
+    "stress_r01"
+   ],
+   "pooled": 0.673,
+   "ci95": [
+    0.582,
+    0.753
+   ],
+   "i2": 0.99,
+   "prediction95": [
+    0.344,
+    0.89
+   ],
+   "range": [
+    0.299,
+    0.872
+   ],
+   "domains": [
+    "charitable giving",
+    "physical activity",
+    "reading",
+    "smoking cessation",
+    "study"
+   ],
+   "grade": "B"
+  },
+  {
+   "key": "t1_strength",
+   "question": "Does rated intention strength alone tell which intention will be carried out? (AUROC)",
+   "scale": "auroc",
+   "null": 0.5,
+   "note": "",
+   "k": 3,
+   "datasets": [
+    "leichter_leben",
+    "planning_studying",
+    "stress_r01"
+   ],
+   "pooled": 0.529,
+   "ci95": [
+    0.236,
+    0.803
+   ],
+   "i2": 0.98,
+   "prediction95": [
+    0.001,
+    1.0
+   ],
+   "range": [
+    0.383,
+    0.612
+   ],
+   "domains": [
+    "physical activity",
+    "study"
+   ],
+   "grade": "C"
+  },
+  {
+   "key": "t2_week1",
+   "question": "Does the week-1 answer rate tell who will answer under half in weeks 2-4? (AUROC, no training; datasets with 10+ people in each class)",
+   "scale": "auroc",
+   "null": 0.5,
+   "note": "4 of 14 datasets have fewer than 10 people in one class and are left out. Partly mechanical: someone who stopped in week 1 is already quiet.",
+   "k": 10,
+   "datasets": [
+    "drink_less_mrt",
+    "heartsteps",
+    "lifesnaps",
+    "openesm",
+    "planning_studying",
+    "procrastination_diaries",
+    "procrastination_phone",
+    "smartpa",
+    "staywell_mrt",
+    "wealth_ema"
+   ],
+   "pooled": 0.907,
+   "ci95": [
+    0.865,
+    0.937
+   ],
+   "i2": 0.73,
+   "prediction95": [
+    0.772,
+    0.966
+   ],
+   "range": [
+    0.737,
+    0.97
+   ],
+   "domains": [
+    "alcohol reduction",
+    "experience sampling (mixed)",
+    "mental health",
+    "physical activity",
+    "procrastination",
+    "study"
+   ],
+   "grade": "A"
+  },
+  {
+   "key": "week1_rho",
+   "question": "How strongly does week-1 answering go with answering in weeks 2-4, across people? (Spearman rho)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "",
+   "k": 15,
+   "datasets": [
+    "drink_less_mrt",
+    "heartsteps",
+    "leichter_leben",
+    "lifesnaps",
+    "openesm",
+    "planning_studying",
+    "pmdata",
+    "procrastination_diaries",
+    "procrastination_phone",
+    "smartpa",
+    "smoking_lapse_ema",
+    "staywell_mrt",
+    "stress_r01",
+    "uic",
+    "wealth_ema"
+   ],
+   "pooled": 0.614,
+   "ci95": [
+    0.53,
+    0.686
+   ],
+   "i2": 0.87,
+   "prediction95": [
+    0.292,
+    0.811
+   ],
+   "range": [
+    0.097,
+    0.821
+   ],
+   "domains": [
+    "alcohol reduction",
+    "experience sampling (mixed)",
+    "health coaching",
+    "mental health",
+    "physical activity",
+    "procrastination",
+    "smoking cessation",
+    "study"
+   ],
+   "grade": "A"
+  },
+  {
+   "key": "report_early__report_late",
+   "question": "Report rate in days 0-13 vs days 14-27 (Spearman rho across people)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "People who stop entirely count as answering nothing later, so part of this is dropout, not a steady habit of answering.",
+   "k": 14,
+   "datasets": [
+    "drink_less_mrt",
+    "habitwalk",
+    "heartsteps",
+    "leichter_leben",
+    "lifesnaps",
+    "openesm",
+    "planning_studying",
+    "pmdata",
+    "procrastination_diaries",
+    "procrastination_phone",
+    "smartpa",
+    "staywell_mrt",
+    "stress_r01",
+    "uic"
+   ],
+   "pooled": 0.707,
+   "ci95": [
+    0.635,
+    0.767
+   ],
+   "i2": 0.84,
+   "prediction95": [
+    0.428,
+    0.863
+   ],
+   "range": [
+    0.529,
+    0.887
+   ],
+   "domains": [
+    "alcohol reduction",
+    "experience sampling (mixed)",
+    "health coaching",
+    "mental health",
+    "physical activity",
+    "procrastination",
+    "study"
+   ],
+   "grade": "A"
+  },
+  {
+   "key": "enact_early__enact_late",
+   "question": "Enactment rate in days 0-13 vs days 14-27 (Spearman rho across people)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "",
+   "k": 8,
+   "datasets": [
+    "goodreads_toread",
+    "habitwalk",
+    "leichter_leben",
+    "lifesnaps",
+    "planning_studying",
+    "procrastination_diaries",
+    "smartpa",
+    "stress_r01"
+   ],
+   "pooled": 0.585,
+   "ci95": [
+    0.433,
+    0.705
+   ],
+   "i2": 0.79,
+   "prediction95": [
+    0.137,
+    0.834
+   ],
+   "range": [
+    0.469,
+    0.751
+   ],
+   "domains": [
+    "physical activity",
+    "reading",
+    "study"
+   ],
+   "grade": "A"
+  },
+  {
+   "key": "report_early__enact_late",
+   "question": "Early report rate vs later enactment rate (Spearman rho across people)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "People who stop entirely count as answering nothing later, so part of this is dropout, not a steady habit of answering.",
+   "k": 7,
+   "datasets": [
+    "habitwalk",
+    "leichter_leben",
+    "lifesnaps",
+    "planning_studying",
+    "procrastination_diaries",
+    "smartpa",
+    "stress_r01"
+   ],
+   "pooled": 0.24,
+   "ci95": [
+    0.073,
+    0.394
+   ],
+   "i2": 0.56,
+   "prediction95": [
+    -0.123,
+    0.547
+   ],
+   "range": [
+    -0.019,
+    0.464
+   ],
+   "domains": [
+    "physical activity",
+    "study"
+   ],
+   "grade": "B"
+  },
+  {
+   "key": "report_early__active_late",
+   "question": "Early report rate vs still active later (Spearman rho across people)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "",
+   "k": 9,
+   "datasets": [
+    "drink_less_mrt",
+    "habitwalk",
+    "lifesnaps",
+    "openesm",
+    "planning_studying",
+    "procrastination_diaries",
+    "procrastination_phone",
+    "smartpa",
+    "staywell_mrt"
+   ],
+   "pooled": 0.429,
+   "ci95": [
+    0.203,
+    0.611
+   ],
+   "i2": 0.97,
+   "prediction95": [
+    -0.321,
+    0.848
+   ],
+   "range": [
+    0.048,
+    0.691
+   ],
+   "domains": [
+    "alcohol reduction",
+    "experience sampling (mixed)",
+    "mental health",
+    "physical activity",
+    "procrastination",
+    "study"
+   ],
+   "grade": "B"
+  },
+  {
+   "key": "strength_early__enact_late",
+   "question": "Early rated intention strength vs later enactment rate (Spearman rho across people)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "",
+   "k": 3,
+   "datasets": [
+    "leichter_leben",
+    "planning_studying",
+    "stress_r01"
+   ],
+   "pooled": -0.006,
+   "ci95": [
+    -0.706,
+    0.7
+   ],
+   "i2": 0.78,
+   "prediction95": [
+    -0.999,
+    0.999
+   ],
+   "range": [
+    -0.479,
+    0.153
+   ],
+   "domains": [
+    "physical activity",
+    "study"
+   ],
+   "grade": "C"
+  },
+  {
+   "key": "recovery_early__enact_late",
+   "question": "Early return-after-a-miss vs later enactment rate (Spearman rho across people)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "It predicts, but not beyond the plain enactment rate: see the partial rho below.",
+   "k": 8,
+   "datasets": [
+    "goodreads_toread",
+    "habitwalk",
+    "leichter_leben",
+    "lifesnaps",
+    "planning_studying",
+    "procrastination_diaries",
+    "smartpa",
+    "stress_r01"
+   ],
+   "pooled": 0.427,
+   "ci95": [
+    0.276,
+    0.558
+   ],
+   "i2": 0.51,
+   "prediction95": [
+    0.089,
+    0.677
+   ],
+   "range": [
+    0.065,
+    0.755
+   ],
+   "domains": [
+    "physical activity",
+    "reading",
+    "study"
+   ],
+   "grade": "A"
+  },
+  {
+   "key": "recovery_partial",
+   "question": "Does return-after-a-miss add anything beyond the enactment rate? (partial rho with later enactment)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "",
+   "k": 8,
+   "datasets": [
+    "goodreads_toread",
+    "habitwalk",
+    "leichter_leben",
+    "lifesnaps",
+    "planning_studying",
+    "procrastination_diaries",
+    "smartpa",
+    "stress_r01"
+   ],
+   "pooled": 0.082,
+   "ci95": [
+    -0.012,
+    0.176
+   ],
+   "i2": 0.0,
+   "prediction95": [
+    -0.016,
+    0.179
+   ],
+   "range": [
+    -0.079,
+    0.523
+   ],
+   "domains": [
+    "physical activity",
+    "reading",
+    "study"
+   ],
+   "grade": "C"
+  },
+  {
+   "key": "strength_between",
+   "question": "Do people who rate their intentions stronger carry out more of them? (rho across people)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "",
+   "k": 3,
+   "datasets": [
+    "leichter_leben",
+    "planning_studying",
+    "stress_r01"
+   ],
+   "pooled": 0.071,
+   "ci95": [
+    -0.791,
+    0.839
+   ],
+   "i2": 0.91,
+   "prediction95": [
+    -1.0,
+    1.0
+   ],
+   "range": [
+    -0.465,
+    0.328
+   ],
+   "domains": [
+    "physical activity",
+    "study"
+   ],
+   "grade": "C"
+  },
+  {
+   "key": "stepup_arms",
+   "question": "StepUp megastudy: the average program arm vs placebo (gym visits per week, change from the 8 weeks before)",
+   "scale": "raw",
+   "null": 0.0,
+   "note": "One trial, many arms: this is the spread across interventions in one population, not across datasets.",
+   "k": 53,
+   "datasets": [
+    "stepup_gym"
+   ],
+   "pooled": 0.111,
+   "ci95": [
+    0.094,
+    0.128
+   ],
+   "i2": 0.34,
+   "prediction95": [
+    0.038,
+    0.184
+   ],
+   "range": [
+    0.0,
+    0.269
+   ],
+   "domains": [
+    "physical activity"
+   ],
+   "grade": "C"
+  }
+ ],
+ "spread": {
+  "reliability": [
+   [
+    "Reliability of report rate (odd vs even days, stepped up)",
+    16,
+    0.938,
+    0.78,
+    0.993,
+    16
+   ],
+   [
+    "Reliability of enactment rate (odd vs even days, stepped up)",
+    10,
+    0.877,
+    0.561,
+    0.955,
+    8
+   ],
+   [
+    "Reliability of lapse recovery (odd vs even days, stepped up)",
+    10,
+    0.869,
+    0.455,
+    0.996,
+    9
+   ],
+   [
+    "Reliability of reply latency (odd vs even days, stepped up)",
+    9,
+    0.819,
+    0.446,
+    0.96,
+    7
+   ],
+   [
+    "Reliability of prompt burden (odd vs even days, stepped up)",
+    8,
+    0.575,
+    0.0,
+    0.733,
+    2
+   ]
+  ],
+  "t5_best_mase": [
+   21,
+   0.911,
+   0.776,
+   1.443,
+   19
+  ],
+  "t1_gap": [
+   14,
+   0.065,
+   -0.012,
+   0.38
+  ],
+  "t4_gap": [
+   8,
+   0.201,
+   0.06,
+   0.401
+  ],
+  "enacted": [
+   14,
+   0.602,
+   0.055,
+   0.91
+  ]
+ },
+ "comparisons": 81,
+ "nominal": 32,
+ "after_fdr": 23
+}

@@ -1,0 +1,2843 @@
+{
+ "alcohol_abstinence_ema": {
+  "units": 43,
+  "events": 15419,
+  "kinds": {
+   "intention": 43,
+   "opportunity": 150,
+   "report": 3072,
+   "behavior": 41,
+   "measure": 12113
+  },
+  "median_days_observed": 28,
+  "events_without_time": 0,
+  "fields": {
+   "intention: behavior, horizon, set by": [
+    [
+     "alcohol.abstinent, deadline, coach",
+     43
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, random PDA assessment (ask inferred: 3 a day)",
+     3072
+    ]
+   ],
+   "measure: construct": [
+    [
+     "temptation",
+     2020
+    ],
+    [
+     "craving",
+     2019
+    ],
+    [
+     "negative_affect",
+     2019
+    ],
+    [
+     "positive_affect",
+     2019
+    ],
+    [
+     "perceived_stress",
+     2018
+    ],
+    [
+     "abstinence_motivation",
+     2018
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "alcohol.abstinent, abstinent (1/0), self, whole EMA period",
+     41
+    ]
+   ]
+  },
+  "shares": {
+   "intention_strength": 0.0,
+   "answered": 0.585,
+   "inferred": 1.0,
+   "available": 1.0
+  },
+  "samples": {
+   "intention": {
+    "dataset": "alcohol_abstinence_ema",
+    "domain": "alcohol reduction",
+    "unit": "alcohol_abstinence_ema:1",
+    "t": 0,
+    "seq": 0,
+    "kind": "intention",
+    "behavior": "alcohol.abstinent",
+    "target": 1,
+    "unit_of_measure": "abstinent (1/0)",
+    "horizon": "deadline",
+    "due_t": 27,
+    "set_by": "coach",
+    "cue": null,
+    "text": "maintain abstinence (treatment goal)"
+   },
+   "report": {
+    "dataset": "alcohol_abstinence_ema",
+    "domain": "alcohol reduction",
+    "unit": "alcohol_abstinence_ema:1",
+    "t": 0.4166666666666667,
+    "seq": 1003,
+    "kind": "report",
+    "asked_by": "app",
+    "answered": true,
+    "latency": null,
+    "value": null,
+    "within": "random PDA assessment (ask inferred: 3 a day)",
+    "asked_index": 0,
+    "inferred": true
+   },
+   "measure": {
+    "dataset": "alcohol_abstinence_ema",
+    "domain": "alcohol reduction",
+    "unit": "alcohol_abstinence_ema:1",
+    "t": 0.6453,
+    "seq": 1,
+    "kind": "measure",
+    "construct": "craving",
+    "instrument": "EMA (random assessment): craving, 1 item",
+    "value": 1.0,
+    "range": [
+     1,
+     7
+    ],
+    "assessment": "random"
+   },
+   "opportunity": {
+    "dataset": "alcohol_abstinence_ema",
+    "domain": "alcohol reduction",
+    "unit": "alcohol_abstinence_ema:1",
+    "t": 1.4921,
+    "seq": 3,
+    "kind": "opportunity",
+    "available": true,
+    "planned": false,
+    "trigger": "temptation"
+   },
+   "behavior": {
+    "dataset": "alcohol_abstinence_ema",
+    "domain": "alcohol reduction",
+    "unit": "alcohol_abstinence_ema:1",
+    "t": 27,
+    "seq": 99999,
+    "kind": "behavior",
+    "behavior": "alcohol.abstinent",
+    "value": 0,
+    "unit_of_measure": "abstinent (1/0)",
+    "source": "self",
+    "window": "whole EMA period"
+   }
+  }
+ },
+ "persuasion_for_good": {
+  "units": 1017,
+  "events": 38083,
+  "kinds": {
+   "intention": 257,
+   "behavior": 2034,
+   "measure": 10135,
+   "turn": 25657
+  },
+  "median_days_observed": 0,
+  "events_without_time": 0,
+  "fields": {
+   "turn: role": [
+    [
+     "helper",
+     13506
+    ],
+    [
+     "client",
+     12151
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "giving.donation_usd_persuader, USD, log, right after the chat",
+     1017
+    ],
+    [
+     "giving.donation_usd, USD, log, right after the chat",
+     1017
+    ]
+   ],
+   "measure: construct": [
+    [
+     "extraversion",
+     2027
+    ],
+    [
+     "agreeableness",
+     2027
+    ],
+    [
+     "conscientiousness",
+     2027
+    ],
+    [
+     "emotional_stability",
+     2027
+    ],
+    [
+     "openness",
+     2027
+    ]
+   ],
+   "turn: helper act (shared vocabulary)": [
+    [
+     "other",
+     2555
+    ],
+    [
+     "advice_or_information",
+     2227
+    ],
+    [
+     "question",
+     1023
+    ],
+    [
+     "affirmation",
+     212
+    ]
+   ],
+   "turn: act coded by": [
+    [
+     "experts",
+     6017
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "giving.donation_usd, deadline, self",
+     217
+    ],
+    [
+     "giving.donation_usd_persuader, deadline, self",
+     40
+    ]
+   ]
+  },
+  "shares": {
+   "intention_strength": 0.0
+  },
+  "samples": {
+   "turn": {
+    "dataset": "persuasion_for_good",
+    "domain": "charitable giving",
+    "unit": "persuasion_for_good:20180527-123001_539_live",
+    "t": 0,
+    "seq": 0,
+    "kind": "turn",
+    "role": "helper",
+    "act": null,
+    "act_source": null,
+    "native": null,
+    "text": "Would you like to donate to a children's charity called Save the Children?",
+    "turn": 0,
+    "annotated": false
+   },
+   "behavior": {
+    "dataset": "persuasion_for_good",
+    "domain": "charitable giving",
+    "unit": "persuasion_for_good:20180527-123001_539_live",
+    "t": 0,
+    "seq": 100001,
+    "kind": "behavior",
+    "behavior": "giving.donation_usd_persuader",
+    "value": 0.0,
+    "unit_of_measure": "USD",
+    "source": "log",
+    "window": "right after the chat",
+    "role": "helper",
+    "person": "user_1107",
+    "over_pay": false,
+    "turns": 10.0
+   },
+   "measure": {
+    "dataset": "persuasion_for_good",
+    "domain": "charitable giving",
+    "unit": "persuasion_for_good:20180527-210026_713_live",
+    "t": 0,
+    "seq": -1,
+    "kind": "measure",
+    "construct": "extraversion",
+    "instrument": "Big Five Inventory (1-5)",
+    "value": 3.6,
+    "range": [
+     1,
+     5
+    ],
+    "role": "helper",
+    "person": "user_1421"
+   },
+   "intention": {
+    "dataset": "persuasion_for_good",
+    "domain": "charitable giving",
+    "unit": "persuasion_for_good:20180717-200206_41_live",
+    "t": 0,
+    "seq": 100000,
+    "kind": "intention",
+    "behavior": "giving.donation_usd",
+    "target": 0.5,
+    "unit_of_measure": "USD",
+    "horizon": "deadline",
+    "due_t": 0,
+    "set_by": "self",
+    "cue": null,
+    "strength": null,
+    "role": "client",
+    "person": "user_1494",
+    "over_pay": false
+   }
+  }
+ },
+ "annomi": {
+  "units": 133,
+  "events": 9832,
+  "kinds": {
+   "turn": 9699,
+   "outcome": 133
+  },
+  "median_days_observed": null,
+  "events_without_time": 9832,
+  "fields": {
+   "turn: role": [
+    [
+     "helper",
+     4882
+    ],
+    [
+     "client",
+     4817
+    ]
+   ],
+   "turn: helper act (shared vocabulary)": [
+    [
+     "other",
+     1586
+    ],
+    [
+     "question",
+     1386
+    ],
+    [
+     "reflection",
+     1296
+    ],
+    [
+     "advice_or_information",
+     614
+    ]
+   ],
+   "turn: act coded by": [
+    [
+     "experts",
+     4882
+    ]
+   ],
+   "outcome: name": [
+    [
+     "mi_quality_high",
+     133
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "hlqc": {
+  "units": 257,
+  "events": 30867,
+  "kinds": {
+   "turn": 30610,
+   "outcome": 257
+  },
+  "median_days_observed": null,
+  "events_without_time": 30867,
+  "fields": {
+   "turn: role": [
+    [
+     "helper",
+     15898
+    ],
+    [
+     "client",
+     14712
+    ]
+   ],
+   "turn: helper act (shared vocabulary)": [
+    [
+     "other",
+     348
+    ],
+    [
+     "reflection",
+     214
+    ],
+    [
+     "question",
+     208
+    ],
+    [
+     "advice_or_information",
+     184
+    ],
+    [
+     "affirmation",
+     32
+    ]
+   ],
+   "turn: act coded by": [
+    [
+     "experts",
+     986
+    ]
+   ],
+   "outcome: name": [
+    [
+     "mi_quality_high",
+     257
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "kmi": {
+  "units": 1000,
+  "events": 18116,
+  "kinds": {
+   "turn": 18116
+  },
+  "median_days_observed": null,
+  "events_without_time": 18116,
+  "fields": {
+   "turn: role": [
+    [
+     "helper",
+     9558
+    ],
+    [
+     "client",
+     8558
+    ]
+   ],
+   "turn: helper act (shared vocabulary)": [
+    [
+     "reflection",
+     4324
+    ],
+    [
+     "question",
+     3414
+    ],
+    [
+     "affirmation",
+     914
+    ],
+    [
+     "other",
+     776
+    ],
+    [
+     "advice_or_information",
+     130
+    ]
+   ],
+   "turn: act coded by": [
+    [
+     "synthetic",
+     9558
+    ]
+   ]
+  },
+  "shares": {},
+  "samples": {
+   "turn": {
+    "dataset": "kmi",
+    "domain": "counselling",
+    "unit": "kmi:1",
+    "t": null,
+    "seq": 0,
+    "kind": "turn",
+    "role": "helper",
+    "act": "question",
+    "act_source": "synthetic",
+    "native": "Open Question",
+    "text": "Hi, what thoughts or feelings have you been having recently that keep coming up for you?",
+    "text_ko": "안녕하세요, 최근에 어떤 생각이나 감정이 반복되었나요?",
+    "category": "Mental Health"
+   }
+  }
+ },
+ "mi_welivita": {
+  "units": 2000,
+  "events": 20462,
+  "kinds": {
+   "turn": 20462
+  },
+  "median_days_observed": null,
+  "events_without_time": 20462,
+  "fields": {
+   "turn: role": [
+    [
+     "helper",
+     17261
+    ],
+    [
+     "client",
+     3201
+    ]
+   ],
+   "turn: helper act (shared vocabulary)": [
+    [
+     "advice_or_information",
+     8636
+    ],
+    [
+     "other",
+     2766
+    ],
+    [
+     "affirmation",
+     2178
+    ],
+    [
+     "reflection",
+     1850
+    ],
+    [
+     "question",
+     1381
+    ]
+   ],
+   "turn: act coded by": [
+    [
+     "experts",
+     16811
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "midas": {
+  "units": 74,
+  "events": 2974,
+  "kinds": {
+   "turn": 2974
+  },
+  "median_days_observed": null,
+  "events_without_time": 2974,
+  "fields": {
+   "turn: role": [
+    [
+     "helper",
+     1506
+    ],
+    [
+     "client",
+     1468
+    ]
+   ],
+   "turn: helper act (shared vocabulary)": [
+    [
+     "question",
+     722
+    ],
+    [
+     "other",
+     448
+    ],
+    [
+     "reflection",
+     336
+    ]
+   ],
+   "turn: act coded by": [
+    [
+     "experts",
+     1506
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "lsapp": {
+  "units": 292,
+  "events": 5898,
+  "kinds": {
+   "behavior": 5898
+  },
+  "median_days_observed": 5,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "digital.app_sessions, sessions, log, day",
+     2949
+    ],
+    [
+     "digital.app_minutes, minutes, log, day",
+     2949
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "esconv": {
+  "units": 1300,
+  "events": 39515,
+  "kinds": {
+   "measure": 1150,
+   "turn": 38365
+  },
+  "median_days_observed": null,
+  "events_without_time": 39515,
+  "fields": {
+   "turn: role": [
+    [
+     "client",
+     19989
+    ],
+    [
+     "helper",
+     18376
+    ]
+   ],
+   "turn: helper act (shared vocabulary)": [
+    [
+     "other",
+     5054
+    ],
+    [
+     "advice_or_information",
+     4169
+    ],
+    [
+     "question",
+     3801
+    ],
+    [
+     "affirmation",
+     2827
+    ],
+    [
+     "reflection",
+     2525
+    ]
+   ],
+   "turn: act coded by": [
+    [
+     "crowd",
+     18376
+    ]
+   ],
+   "measure: construct": [
+    [
+     "distress",
+     1150
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "badas_ema": {
+  "units": 49,
+  "events": 52532,
+  "kinds": {
+   "report": 14584,
+   "behavior": 14059,
+   "measure": 23889
+  },
+  "median_days_observed": 120.4,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "mobility.gps_distance_km, km, sensor, moment of the questionnaire",
+     9534
+    ],
+    [
+     "medication.taken, took as prescribed (1/0), self, since the last morning report (morning item)",
+     4525
+    ]
+   ],
+   "measure: construct": [
+    [
+     "depressive_symptoms",
+     9676
+    ],
+    [
+     "manic_symptoms",
+     9676
+    ],
+    [
+     "sleep_quality",
+     4537
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, am questionnaire that day (ask inferred)",
+     7292
+    ],
+    [
+     "app, pm questionnaire that day (ask inferred)",
+     7292
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.602,
+   "inferred": 1.0
+  },
+  "samples": {
+   "behavior": {
+    "dataset": "badas_ema",
+    "domain": "mental health",
+    "unit": "badas_ema:1286",
+    "t": 0.3125,
+    "seq": 0,
+    "kind": "behavior",
+    "behavior": "medication.taken",
+    "value": 1,
+    "unit_of_measure": "took as prescribed (1/0)",
+    "source": "self",
+    "window": "since the last morning report (morning item)",
+    "adhere_native": 0
+   },
+   "measure": {
+    "dataset": "badas_ema",
+    "domain": "mental health",
+    "unit": "badas_ema:1286",
+    "t": 0.3125,
+    "seq": 0,
+    "kind": "measure",
+    "construct": "depressive_symptoms",
+    "instrument": "BDSx depression (10 items 0-2; cognitive 4, somatic 5)",
+    "value": 9.0,
+    "range": [
+     0,
+     20
+    ],
+    "clinical_depression": 0.0,
+    "mixed": 0.0,
+    "questionnaire": "am",
+    "prompted": false,
+    "sex": 2
+   },
+   "report": {
+    "dataset": "badas_ema",
+    "domain": "mental health",
+    "unit": "badas_ema:1286",
+    "t": 0.375,
+    "seq": 10000,
+    "kind": "report",
+    "asked_by": "app",
+    "answered": true,
+    "latency": null,
+    "value": null,
+    "within": "am questionnaire that day (ask inferred)",
+    "asked_index": 0,
+    "answered_prompted": true,
+    "questionnaire": "am",
+    "inferred": true,
+    "study_compliance": 0.7252511181996767
+   }
+  }
+ },
+ "covidaffect": {
+  "units": 999,
+  "events": 62669,
+  "kinds": {
+   "report": 26995,
+   "behavior": 387,
+   "measure": 35287
+  },
+  "median_days_observed": 0.0,
+  "events_without_time": 0,
+  "fields": {
+   "report: asked by, counted as answered within": [
+    [
+     "app, app notification (ask inferred: 5 a day)",
+     26995
+    ]
+   ],
+   "measure: construct": [
+    [
+     "mood",
+     17452
+    ],
+    [
+     "arousal",
+     17444
+    ],
+    [
+     "perceived_health",
+     391
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.exercise_hours_self, hours (band midpoint), self, context questionnaire (period not stated)",
+     387
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.565,
+   "inferred": 1.0
+  },
+  "samples": {
+   "report": {
+    "dataset": "covidaffect",
+    "domain": "mental health",
+    "unit": "covidaffect:10",
+    "t": 0.4166666666666667,
+    "seq": 100000,
+    "kind": "report",
+    "asked_by": "app",
+    "answered": true,
+    "latency": 0.005,
+    "value": null,
+    "within": "app notification (ask inferred: 5 a day)",
+    "asked_index": 0,
+    "inferred": true
+   },
+   "measure": {
+    "dataset": "covidaffect",
+    "domain": "mental health",
+    "unit": "covidaffect:10",
+    "t": 0.8545,
+    "seq": 0,
+    "kind": "measure",
+    "construct": "mood",
+    "instrument": "valence slider -50..+50 (App)",
+    "value": -22.0,
+    "range": [
+     -50,
+     50
+    ],
+    "slider_start": -22.0,
+    "input": "App",
+    "sex": "fem",
+    "age": 53.0,
+    "valence_before_crisis": 20.0,
+    "household": "5",
+    "income": "1000-1500"
+   },
+   "behavior": {
+    "dataset": "covidaffect",
+    "domain": "mental health",
+    "unit": "covidaffect:10",
+    "t": 34.0,
+    "seq": 200001,
+    "kind": "behavior",
+    "behavior": "physical_activity.exercise_hours_self",
+    "value": 3.0,
+    "unit_of_measure": "hours (band midpoint)",
+    "source": "self",
+    "window": "context questionnaire (period not stated)",
+    "native": "2-4"
+   }
+  }
+ },
+ "oralytics_pilot": {
+  "units": 9,
+  "events": 2470,
+  "kinds": {
+   "opportunity": 707,
+   "prompt": 707,
+   "behavior": 1056
+  },
+  "median_days_observed": 37.3,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "oral_health.brushing_quality, seconds (quality), sensor, brushing window after the decision point (morning)",
+     358
+    ],
+    [
+     "oral_health.brushing_quality, seconds (quality, morning + evening), sensor, day",
+     349
+    ],
+    [
+     "oral_health.brushing_quality, seconds (quality), sensor, brushing window after the decision point (evening)",
+     349
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "0.4819",
+     6
+    ],
+    [
+     "0.4886",
+     6
+    ],
+    [
+     "0.4823",
+     4
+    ],
+    [
+     "0.4856",
+     4
+    ],
+    [
+     "0.4905",
+     4
+    ],
+    [
+     "0.485",
+     3
+    ],
+    [
+     "(other)",
+     680
+    ]
+   ]
+  },
+  "shares": {
+   "available": 1.0,
+   "prompted": 0.395
+  }
+ },
+ "savings_trial": {
+  "units": 224,
+  "events": 54893,
+  "kinds": {
+   "prompt": 224,
+   "behavior": 54669
+  },
+  "median_days_observed": 84,
+  "events_without_time": 0,
+  "fields": {
+   "prompt: probability of prompting": [
+    [
+     "0.3795",
+     85
+    ],
+    [
+     "0.3214",
+     72
+    ],
+    [
+     "0.2991",
+     67
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "control",
+     85
+    ],
+    [
+     "goal-setting",
+     72
+    ],
+    [
+     "habit",
+     67
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "finance.transactions_out, transactions, log, day",
+     18223
+    ],
+    [
+     "finance.spending, AUD, log, day",
+     11595
+    ],
+    [
+     "finance.income, AUD, log, day",
+     11595
+    ],
+    [
+     "finance.spending, GBP, log, day",
+     6628
+    ],
+    [
+     "finance.income, GBP, log, day",
+     6628
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 0.621
+  },
+  "samples": {
+   "prompt": {
+    "dataset": "savings_trial",
+    "domain": "personal finance",
+    "unit": "savings_trial:002A5E472544FC242D5261BA084EFECAC3A57F58006298B79B429062BDEF2D16",
+    "t": 0,
+    "seq": 0,
+    "kind": "prompt",
+    "prompted": false,
+    "p_prompt": 0.3795,
+    "arm": "control",
+    "p_arms": {
+     "control": 0.3795,
+     "habit": 0.2991,
+     "goal-setting": 0.3214
+    },
+    "tool_uses": 0,
+    "site": "Monash",
+    "currency": "AUD",
+    "age": 19,
+    "sex": 1,
+    "degree": 1,
+    "year_of_study": 2,
+    "study_day": 0
+   },
+   "behavior": {
+    "dataset": "savings_trial",
+    "domain": "personal finance",
+    "unit": "savings_trial:002A5E472544FC242D5261BA084EFECAC3A57F58006298B79B429062BDEF2D16",
+    "t": 0,
+    "seq": 1,
+    "kind": "behavior",
+    "behavior": "finance.spending",
+    "value": 9.02,
+    "unit_of_measure": "AUD",
+    "source": "log",
+    "window": "day",
+    "study_day": 0
+   }
+  }
+ },
+ "fitbit_mturk": {
+  "units": 35,
+  "events": 4951,
+  "kinds": {
+   "behavior": 4951
+  },
+  "median_days_observed": 48,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.steps, steps, sensor, day",
+     1373
+    ],
+    [
+     "physical_activity.mvpa_minutes, minutes, sensor, day",
+     1373
+    ],
+    [
+     "physical_activity.calories_burned, kcal, sensor, day",
+     1373
+    ],
+    [
+     "sleep.minutes_asleep, minutes, sensor, day",
+     832
+    ]
+   ]
+  },
+  "shares": {},
+  "samples": {
+   "behavior": {
+    "dataset": "fitbit_mturk",
+    "domain": "physical activity",
+    "unit": "fitbit_mturk:1503960366",
+    "t": 0,
+    "seq": 3,
+    "kind": "behavior",
+    "behavior": "sleep.minutes_asleep",
+    "value": 411,
+    "unit_of_measure": "minutes",
+    "source": "sensor",
+    "window": "day",
+    "date": "2016-03-13",
+    "time_in_bed": 426,
+    "sleep_records": 1
+   }
+  }
+ },
+ "gym_team": {
+  "units": 389,
+  "events": 3890,
+  "kinds": {
+   "prompt": 389,
+   "behavior": 3501
+  },
+  "median_days_observed": 56,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.gym_visits, visits, log, week",
+     3501
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "None",
+     389
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "blue",
+     52
+    ],
+    [
+     "individual incentive",
+     52
+    ],
+    [
+     "team of two",
+     50
+    ],
+    [
+     "team of three",
+     49
+    ],
+    [
+     "community group",
+     49
+    ],
+    [
+     "orange",
+     49
+    ],
+    [
+     "(other)",
+     88
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 0.884
+  },
+  "samples": {
+   "behavior": {
+    "dataset": "gym_team",
+    "domain": "physical activity",
+    "unit": "gym_team:000",
+    "t": 0,
+    "seq": 1,
+    "kind": "behavior",
+    "behavior": "physical_activity.gym_visits",
+    "value": 0,
+    "unit_of_measure": "visits",
+    "source": "log",
+    "window": "week",
+    "phase": "before"
+   },
+   "prompt": {
+    "dataset": "gym_team",
+    "domain": "physical activity",
+    "unit": "gym_team:000",
+    "t": 21,
+    "seq": 0,
+    "kind": "prompt",
+    "prompted": true,
+    "p_prompt": null,
+    "arm": "team of three",
+    "colour": "aqua",
+    "experiment": 1,
+    "team": "K",
+    "content": "incentive for gym visits during weeks 1-3"
+   }
+  }
+ },
+ "haie_4": {
+  "units": 1264,
+  "events": 68462,
+  "kinds": {
+   "behavior": 34231,
+   "measure": 34231
+  },
+  "median_days_observed": 346,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.steps, steps, sensor, waking hours of the day",
+     34231
+    ]
+   ],
+   "measure: construct": [
+    [
+     "life_satisfaction",
+     34231
+    ]
+   ]
+  },
+  "shares": {},
+  "samples": {
+   "behavior": {
+    "dataset": "haie_4",
+    "domain": "physical activity",
+    "unit": "haie_4:1001",
+    "t": 0,
+    "seq": 0,
+    "kind": "behavior",
+    "behavior": "physical_activity.steps",
+    "value": 3120,
+    "unit_of_measure": "steps",
+    "source": "sensor",
+    "window": "waking hours of the day",
+    "wear_minutes": 761,
+    "burst": 1
+   },
+   "measure": {
+    "dataset": "haie_4",
+    "domain": "physical activity",
+    "unit": "haie_4:1001",
+    "t": 0,
+    "seq": 1,
+    "kind": "measure",
+    "construct": "life_satisfaction",
+    "instrument": "2 daily slider items adapted from SWLS (\"close to my ideal\", \"satisfied with my life\"), me...",
+    "value": 73.0,
+    "range": [
+     0,
+     100
+    ],
+    "items": [
+     79.0,
+     67.0
+    ],
+    "burst": 1
+   }
+  }
+ },
+ "heartsteps": {
+  "units": 37,
+  "events": 26186,
+  "kinds": {
+   "opportunity": 8274,
+   "prompt": 6590,
+   "report": 3915,
+   "behavior": 7233,
+   "measure": 174
+  },
+  "median_days_observed": 42.8,
+  "events_without_time": 0,
+  "fields": {
+   "prompt: probability of prompting": [
+    [
+     "0.6",
+     6590
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, until the next prompt",
+     3915
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.walk_after_prompt, steps, sensor, 30 min after the decision point",
+     7233
+    ]
+   ],
+   "measure: construct": [
+    [
+     "self_efficacy",
+     72
+    ],
+    [
+     "activity_level",
+     65
+    ],
+    [
+     "conscientiousness",
+     37
+    ]
+   ]
+  },
+  "shares": {
+   "available": 0.796,
+   "prompted": 0.594,
+   "answered": 0.518,
+   "inferred": 0.0
+  },
+  "samples": {
+   "opportunity": {
+    "dataset": "heartsteps",
+    "domain": "physical activity",
+    "unit": "heartsteps:1",
+    "t": 0.0,
+    "seq": 0,
+    "kind": "opportunity",
+    "available": true,
+    "planned": false
+   },
+   "prompt": {
+    "dataset": "heartsteps",
+    "domain": "physical activity",
+    "unit": "heartsteps:1",
+    "t": 0.0,
+    "seq": 0,
+    "kind": "prompt",
+    "prompted": true,
+    "p_prompt": 0.6,
+    "content": "sedentary"
+   },
+   "report": {
+    "dataset": "heartsteps",
+    "domain": "physical activity",
+    "unit": "heartsteps:1",
+    "t": 0.0,
+    "seq": 0,
+    "kind": "report",
+    "asked_by": "app",
+    "answered": true,
+    "latency": null,
+    "value": "good",
+    "within": "until the next prompt"
+   },
+   "behavior": {
+    "dataset": "heartsteps",
+    "domain": "physical activity",
+    "unit": "heartsteps:1",
+    "t": 0.0,
+    "seq": 0,
+    "kind": "behavior",
+    "behavior": "physical_activity.walk_after_prompt",
+    "value": 1311.0,
+    "before": 0.0,
+    "unit_of_measure": "steps",
+    "source": "sensor",
+    "window": "30 min after the decision point"
+   },
+   "measure": {
+    "dataset": "heartsteps",
+    "domain": "physical activity",
+    "unit": "heartsteps:1",
+    "t": 0,
+    "seq": 0,
+    "kind": "measure",
+    "construct": "self_efficacy",
+    "instrument": "Self-efficacy for physical activity",
+    "value": 19.0,
+    "when": "intake"
+   }
+  }
+ },
+ "jamie_coach": {
+  "units": 114,
+  "events": 2874,
+  "kinds": {
+   "intention": 228,
+   "prompt": 519,
+   "measure": 2013,
+   "outcome": 114
+  },
+  "median_days_observed": 0,
+  "events_without_time": 114,
+  "fields": {
+   "measure: construct": [
+    [
+     "self_efficacy",
+     633
+    ],
+    [
+     "planning_usefulness",
+     633
+    ],
+    [
+     "planning_attitude",
+     633
+    ],
+    [
+     "stage_of_change",
+     114
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "None",
+     519
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "physical_activity.steps, deadline, self",
+     114
+    ],
+    [
+     "physical_activity.walking_minutes, week, coach",
+     114
+    ]
+   ],
+   "outcome: name": [
+    [
+     "dialog_satisfaction",
+     114
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 1.0,
+   "intention_strength": 1.0
+  },
+  "samples": {
+   "measure": {
+    "dataset": "jamie_coach",
+    "domain": "physical activity",
+    "unit": "jamie_coach:participant_1",
+    "t": 0,
+    "seq": -1,
+    "kind": "measure",
+    "construct": "stage_of_change",
+    "instrument": "exercise stage of change (prescreening)",
+    "value": 3,
+    "when": "prescreening"
+   },
+   "prompt": {
+    "dataset": "jamie_coach",
+    "domain": "physical activity",
+    "unit": "jamie_coach:participant_1",
+    "t": 0,
+    "seq": 1,
+    "kind": "prompt",
+    "prompted": true,
+    "p_prompt": null,
+    "content": "show_testimonials",
+    "response": "planning makes it easier to walk everyday | Making a challenge for myself might help",
+    "step": 1
+   },
+   "intention": {
+    "dataset": "jamie_coach",
+    "domain": "physical activity",
+    "unit": "jamie_coach:participant_1",
+    "t": 0,
+    "seq": 1000000,
+    "kind": "intention",
+    "behavior": "physical_activity.steps",
+    "target": 10000.0,
+    "unit_of_measure": "steps per day",
+    "horizon": "deadline",
+    "due_t": 182,
+    "set_by": "self",
+    "strength": 1.0,
+    "strength_range": [
+     0,
+     10
+    ],
+    "text": "take 10000 steps per day in six months"
+   },
+   "outcome": {
+    "dataset": "jamie_coach",
+    "domain": "physical activity",
+    "unit": "jamie_coach:participant_1",
+    "t": null,
+    "seq": 1000000,
+    "kind": "outcome",
+    "name": "dialog_satisfaction",
+    "value": 1.0,
+    "range": [
+     -10,
+     10
+    ]
+   }
+  }
+ },
+ "jody_coach": {
+  "units": 39,
+  "events": 273,
+  "kinds": {
+   "intention": 39,
+   "prompt": 39,
+   "measure": 195
+  },
+  "median_days_observed": 0,
+  "events_without_time": 0,
+  "fields": {
+   "measure: construct": [
+    [
+     "self_efficacy",
+     78
+    ],
+    [
+     "stage_of_change",
+     39
+    ],
+    [
+     "conscientiousness",
+     39
+    ],
+    [
+     "coach_acceptance",
+     39
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "0.5",
+     39
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "generic",
+     20
+    ],
+    [
+     "personalized",
+     19
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "physical_activity.walking, deadline, self",
+     24
+    ],
+    [
+     "physical_activity.running, deadline, self",
+     15
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 0.487,
+   "intention_strength": 0.0
+  },
+  "samples": {
+   "measure": {
+    "dataset": "jody_coach",
+    "domain": "physical activity",
+    "unit": "jody_coach:301",
+    "t": 0,
+    "seq": -1,
+    "kind": "measure",
+    "construct": "self_efficacy",
+    "instrument": "walking self-efficacy (adapted exercise self-efficacy scale, mean 0-100)",
+    "value": 88.0,
+    "range": [
+     0,
+     100
+    ],
+    "when": "before"
+   },
+   "prompt": {
+    "dataset": "jody_coach",
+    "domain": "physical activity",
+    "unit": "jody_coach:301",
+    "t": 0,
+    "seq": 0,
+    "kind": "prompt",
+    "prompted": false,
+    "p_prompt": 0.5,
+    "arm": "generic",
+    "p_arms": {
+     "generic": 0.5,
+     "personalized": 0.5
+    },
+    "content": "two examples of people who reached a walking goal, generic (overall most motivating)"
+   },
+   "intention": {
+    "dataset": "jody_coach",
+    "domain": "physical activity",
+    "unit": "jody_coach:301",
+    "t": 0,
+    "seq": 1,
+    "kind": "intention",
+    "behavior": "physical_activity.walking",
+    "target": null,
+    "unit_of_measure": null,
+    "horizon": "deadline",
+    "due_t": 75,
+    "due_estimated": true,
+    "deadline": "01-06-2022",
+    "set_by": "self",
+    "text": "Starting with hour a day and making the time longer each day",
+    "first_goal": "Hour a day",
+    "importance": "health",
+    "importance_why": "Start taking care of my health to feel good",
+    "mood": "sad",
+    "takeaway": "I can ecreaze thetime I walk everyday"
+   }
+  }
+ },
+ "lifesnaps": {
+  "units": 71,
+  "events": 12460,
+  "kinds": {
+   "intention": 1668,
+   "report": 4964,
+   "behavior": 4777,
+   "measure": 1051
+  },
+  "median_days_observed": 71,
+  "events_without_time": 0,
+  "fields": {
+   "report: asked by, counted as answered within": [
+    [
+     "app, the same day",
+     4964
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.steps, steps, sensor, day",
+     4777
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "physical_activity.steps, day, self",
+     1668
+    ]
+   ],
+   "measure: construct": [
+    [
+     "anxiety",
+     279
+    ],
+    [
+     "positive_affect",
+     268
+    ],
+    [
+     "negative_affect",
+     268
+    ],
+    [
+     "stage_of_change",
+     94
+    ],
+    [
+     "motivation_autonomy",
+     92
+    ],
+    [
+     "conscientiousness",
+     50
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.472,
+   "inferred": 0.0,
+   "intention_strength": 0.0
+  },
+  "samples": {
+   "report": {
+    "dataset": "lifesnaps",
+    "domain": "physical activity",
+    "unit": "lifesnaps:1",
+    "t": 0,
+    "seq": 0,
+    "kind": "report",
+    "asked_by": "app",
+    "answered": false,
+    "latency": null,
+    "value": null,
+    "within": "the same day",
+    "asked_index": 0,
+    "exposure_day": 0
+   },
+   "behavior": {
+    "dataset": "lifesnaps",
+    "domain": "physical activity",
+    "unit": "lifesnaps:1",
+    "t": 0,
+    "seq": 2,
+    "kind": "behavior",
+    "behavior": "physical_activity.steps",
+    "value": 8833.0,
+    "unit_of_measure": "steps",
+    "source": "sensor",
+    "window": "day"
+   },
+   "intention": {
+    "dataset": "lifesnaps",
+    "domain": "physical activity",
+    "unit": "lifesnaps:1",
+    "t": 1,
+    "seq": 1,
+    "kind": "intention",
+    "behavior": "physical_activity.steps",
+    "target": 10000.0,
+    "target_range": [
+     10000.0,
+     15000.0
+    ],
+    "unit_of_measure": "steps",
+    "horizon": "day",
+    "cue": null,
+    "set_by": "self"
+   },
+   "measure": {
+    "dataset": "lifesnaps",
+    "domain": "physical activity",
+    "unit": "lifesnaps:1",
+    "t": 7,
+    "seq": 3,
+    "kind": "measure",
+    "construct": "motivation_autonomy",
+    "instrument": "BREQ-2 relative autonomy",
+    "value": 13.75
+   }
+  }
+ },
+ "pmdata": {
+  "units": 16,
+  "events": 21847,
+  "kinds": {
+   "report": 2299,
+   "behavior": 9204,
+   "measure": 10344
+  },
+  "median_days_observed": 141,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.steps, steps, sensor, day",
+     2104
+    ],
+    [
+     "physical_activity.mvpa_minutes, minutes (Fitbit very + fairly active), sensor, day",
+     2104
+    ],
+    [
+     "sleep.minutes_asleep, minutes, sensor, night ending that day",
+     1834
+    ],
+    [
+     "sleep.hours, hours, self, last night",
+     1724
+    ],
+    [
+     "physical_activity.training_minutes_self, minutes, self, day",
+     719
+    ],
+    [
+     "physical_activity.training_load_srpe, RPE x minutes (AU), self, day",
+     719
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, the day",
+     2299
+    ]
+   ],
+   "measure: construct": [
+    [
+     "mood",
+     1724
+    ],
+    [
+     "sleep_quality",
+     1724
+    ],
+    [
+     "wellness_fatigue",
+     1724
+    ],
+    [
+     "wellness_stress",
+     1724
+    ],
+    [
+     "wellness_soreness",
+     1724
+    ],
+    [
+     "training_readiness",
+     1724
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.75,
+   "inferred": 0.0
+  },
+  "samples": {
+   "behavior": {
+    "dataset": "pmdata",
+    "domain": "physical activity",
+    "unit": "pmdata:p01",
+    "t": 0,
+    "seq": 4,
+    "kind": "behavior",
+    "behavior": "physical_activity.steps",
+    "value": 17873,
+    "unit_of_measure": "steps",
+    "source": "sensor",
+    "window": "day"
+   },
+   "report": {
+    "dataset": "pmdata",
+    "domain": "physical activity",
+    "unit": "pmdata:p01",
+    "t": 0.397,
+    "seq": 0,
+    "kind": "report",
+    "asked_by": "app",
+    "answered": true,
+    "latency": null,
+    "within": "the day",
+    "asked_index": 0,
+    "exposure_day": 0,
+    "value": {
+     "mood": 3.0,
+     "sleep_quality": 3.0,
+     "fatigue": 2.0,
+     "stress": 3.0,
+     "soreness": 2.0,
+     "readiness": 5.0
+    }
+   },
+   "measure": {
+    "dataset": "pmdata",
+    "domain": "physical activity",
+    "unit": "pmdata:p01",
+    "t": 0.397,
+    "seq": 1,
+    "kind": "measure",
+    "construct": "mood",
+    "instrument": "PMSys wellness mood, 1-5 (3 normal, higher better)",
+    "value": 3.0,
+    "range": [
+     1,
+     5
+    ],
+    "when": "daily wellness form"
+   }
+  }
+ },
+ "smartpa": {
+  "units": 52,
+  "events": 32613,
+  "kinds": {
+   "intention": 999,
+   "report": 4368,
+   "behavior": 5845,
+   "measure": 21401
+  },
+  "median_days_observed": 20.5,
+  "events_without_time": 0,
+  "fields": {
+   "report: asked by, counted as answered within": [
+    [
+     "app, until the next prompt",
+     4368
+    ]
+   ],
+   "measure: construct": [
+    [
+     "intention_strength",
+     3683
+    ],
+    [
+     "perceived_stress",
+     2953
+    ],
+    [
+     "positive_affect",
+     2953
+    ],
+    [
+     "negative_affect",
+     2953
+    ],
+    [
+     "fatigue",
+     2953
+    ],
+    [
+     "motivation",
+     2953
+    ],
+    [
+     "(other)",
+     2953
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "physical_activity.active_since_last_prompt, deadline, self",
+     565
+    ],
+    [
+     "physical_activity.mvpa_minutes_self, day, self",
+     434
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.active_since_last_prompt, active (1/0), self, since the last prompt",
+     2952
+    ],
+    [
+     "physical_activity.mvpa_minutes_self, minutes, self, since the last prompt",
+     2893
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.676,
+   "inferred": 0.0,
+   "intention_strength": 0.0
+  },
+  "samples": {
+   "report": {
+    "dataset": "smartpa",
+    "domain": "physical activity",
+    "unit": "smartpa:2gkq",
+    "t": 0.3771,
+    "seq": 0,
+    "kind": "report",
+    "signal": 1,
+    "asked_by": "app",
+    "answered": true,
+    "latency": 0.055,
+    "value": null,
+    "within": "until the next prompt",
+    "asked_index": 0
+   },
+   "measure": {
+    "dataset": "smartpa",
+    "domain": "physical activity",
+    "unit": "smartpa:2gkq",
+    "t": 0.3771,
+    "seq": 1,
+    "kind": "measure",
+    "signal": 1,
+    "construct": "perceived_stress",
+    "instrument": "EMA perceived stress, mean of 2 PSS items (0-100 sliders)",
+    "value": 39.0,
+    "range": [
+     0,
+     100
+    ]
+   },
+   "intention": {
+    "dataset": "smartpa",
+    "domain": "physical activity",
+    "unit": "smartpa:2gkq",
+    "t": 0.3771,
+    "seq": 2,
+    "kind": "intention",
+    "signal": 1,
+    "behavior": "physical_activity.active_since_last_prompt",
+    "target": 1,
+    "unit_of_measure": "active (1/0)",
+    "horizon": "deadline",
+    "due_t": 0.5424,
+    "link": "2022-05-07#1",
+    "set_by": "self",
+    "cue": null,
+    "action_planning": 94.0,
+    "plan_self_efficacy": 90.0
+   },
+   "behavior": {
+    "dataset": "smartpa",
+    "domain": "physical activity",
+    "unit": "smartpa:2gkq",
+    "t": 0.5424,
+    "seq": 3,
+    "kind": "behavior",
+    "signal": 2,
+    "behavior": "physical_activity.active_since_last_prompt",
+    "value": 0,
+    "unit_of_measure": "active (1/0)",
+    "source": "self",
+    "window": "since the last prompt",
+    "link": null,
+    "plan_failed": false,
+    "plan_barrier": null,
+    "other_activity": null,
+    "cycling": null,
+    "running": null,
+    "workout": null,
+    "walking": null,
+    "hiking": null
+   }
+  }
+ },
+ "steph_coach": {
+  "units": 117,
+  "events": 5152,
+  "kinds": {
+   "intention": 498,
+   "prompt": 498,
+   "report": 421,
+   "behavior": 1509,
+   "measure": 2226
+  },
+  "median_days_observed": 13,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.steps, steps, self, day",
+     1509
+    ]
+   ],
+   "measure: construct": [
+    [
+     "motivation",
+     498
+    ],
+    [
+     "self_efficacy",
+     498
+    ],
+    [
+     "sleep_quality",
+     498
+    ],
+    [
+     "available_time",
+     498
+    ],
+    [
+     "stage_of_change",
+     117
+    ],
+    [
+     "activity_level",
+     117
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "1.0",
+     498
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "sdec",
+     101
+    ],
+    [
+     "sinc",
+     100
+    ],
+    [
+     "dec",
+     100
+    ],
+    [
+     "inc",
+     99
+    ],
+    [
+     "nothing",
+     97
+    ],
+    [
+     "3500",
+     1
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "physical_activity.steps, day, bot",
+     498
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "bot, the next day (session invitation)",
+     421
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 1.0,
+   "intention_strength": 0.0,
+   "answered": 0.905,
+   "inferred": 0.0
+  },
+  "samples": {
+   "behavior": {
+    "dataset": "steph_coach",
+    "domain": "physical activity",
+    "unit": "steph_coach:p1",
+    "t": 0,
+    "seq": 0,
+    "kind": "behavior",
+    "behavior": "physical_activity.steps",
+    "value": 5017,
+    "unit_of_measure": "steps",
+    "source": "self",
+    "window": "day",
+    "before_study": true
+   },
+   "measure": {
+    "dataset": "steph_coach",
+    "domain": "physical activity",
+    "unit": "steph_coach:p1",
+    "t": 9,
+    "seq": 0,
+    "kind": "measure",
+    "construct": "stage_of_change",
+    "instrument": "Exercise: Stages of Change short form (10,000 steps a day)",
+    "value": 2,
+    "range": [
+     1,
+     5
+    ],
+    "when": "prescreening"
+   },
+   "prompt": {
+    "dataset": "steph_coach",
+    "domain": "physical activity",
+    "unit": "steph_coach:p1",
+    "t": 9,
+    "seq": 2,
+    "kind": "prompt",
+    "session": 1,
+    "prompted": true,
+    "p_prompt": 1.0,
+    "arm": "sdec",
+    "p_arms": {
+     "dec": 0.2,
+     "sdec": 0.2,
+     "nothing": 0.2,
+     "sinc": 0.2,
+     "inc": 0.2
+    },
+    "content": "initial goal options from 4900 steps",
+    "shift_steps": -200,
+    "initial_proposal": 4900.0
+   },
+   "intention": {
+    "dataset": "steph_coach",
+    "domain": "physical activity",
+    "unit": "steph_coach:p1",
+    "t": 9,
+    "seq": 3,
+    "kind": "intention",
+    "session": 1,
+    "behavior": "physical_activity.steps",
+    "target": 5000,
+    "unit_of_measure": "steps",
+    "horizon": "day",
+    "set_by": "bot",
+    "cue": null,
+    "initial_proposal": 4900.0,
+    "chosen_vs_initial": 100.0,
+    "rl_action": "sdec",
+    "rejected_proposals": 0,
+    "rejection_reason": null
+   },
+   "report": {
+    "dataset": "steph_coach",
+    "domain": "physical activity",
+    "unit": "steph_coach:p1",
+    "t": 10,
+    "seq": 0,
+    "kind": "report",
+    "session": 2,
+    "asked_by": "bot",
+    "answered": true,
+    "latency": null,
+    "value": null,
+    "within": "the next day (session invitation)",
+    "asked_index": 0
+   }
+  }
+ },
+ "mibot": {
+  "units": 106,
+  "events": 10039,
+  "kinds": {
+   "behavior": 106,
+   "measure": 1166,
+   "turn": 8555,
+   "outcome": 212
+  },
+  "median_days_observed": 7,
+  "events_without_time": 212,
+  "fields": {
+   "measure: construct": [
+    [
+     "change_importance",
+     318
+    ],
+    [
+     "self_efficacy",
+     318
+    ],
+    [
+     "readiness_to_change",
+     318
+    ],
+    [
+     "nicotine_dependence",
+     106
+    ],
+    [
+     "perceived_empathy",
+     106
+    ]
+   ],
+   "turn: role": [
+    [
+     "helper",
+     6135
+    ],
+    [
+     "client",
+     2420
+    ]
+   ],
+   "turn: helper act (shared vocabulary)": [
+    [
+     "other",
+     2219
+    ],
+    [
+     "reflection",
+     2104
+    ],
+    [
+     "question",
+     1684
+    ],
+    [
+     "advice_or_information",
+     128
+    ]
+   ],
+   "turn: act coded by": [
+    [
+     "model",
+     6135
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "smoking.quit_attempt, quit attempts, self, week",
+     106
+    ]
+   ],
+   "outcome: name": [
+    [
+     "liked_bot",
+     106
+    ],
+    [
+     "found_helpful",
+     106
+    ]
+   ]
+  },
+  "shares": {},
+  "samples": {
+   "measure": {
+    "dataset": "mibot",
+    "domain": "smoking cessation",
+    "unit": "mibot:0110514810081a14",
+    "t": 0,
+    "seq": 0,
+    "kind": "measure",
+    "construct": "nicotine_dependence",
+    "instrument": "Heaviness of Smoking Index",
+    "value": 3.0,
+    "range": [
+     0,
+     6
+    ],
+    "when": "intake",
+    "cigarettes_per_day": 15.0
+   },
+   "turn": {
+    "dataset": "mibot",
+    "domain": "smoking cessation",
+    "unit": "mibot:0110514810081a14",
+    "t": 0,
+    "seq": 0,
+    "kind": "turn",
+    "role": "helper",
+    "act": "other",
+    "act_source": "model",
+    "native": "Other",
+    "text": "Hello!",
+    "volley": 3272
+   },
+   "behavior": {
+    "dataset": "mibot",
+    "domain": "smoking cessation",
+    "unit": "mibot:0110514810081a14",
+    "t": 0,
+    "seq": 1000001,
+    "kind": "behavior",
+    "behavior": "smoking.quit_attempt",
+    "value": 0.0,
+    "before": 1.0,
+    "unit_of_measure": "quit attempts",
+    "source": "self",
+    "window": "week",
+    "any_attempt": false,
+    "any_before": true
+   },
+   "outcome": {
+    "dataset": "mibot",
+    "domain": "smoking cessation",
+    "unit": "mibot:0110514810081a14",
+    "t": null,
+    "seq": 1000000,
+    "kind": "outcome",
+    "name": "liked_bot",
+    "value": 1
+   }
+  }
+ },
+ "sam_smoking": {
+  "units": 717,
+  "events": 26109,
+  "kinds": {
+   "intention": 3079,
+   "prompt": 3079,
+   "report": 2559,
+   "behavior": 2369,
+   "measure": 11894,
+   "turn": 2629,
+   "outcome": 500
+  },
+  "median_days_observed": 5.0,
+  "events_without_time": 0,
+  "fields": {
+   "measure: construct": [
+    [
+     "self_efficacy",
+     3796
+    ],
+    [
+     "motivation",
+     3079
+    ],
+    [
+     "quitter_identity",
+     717
+    ],
+    [
+     "extraversion",
+     717
+    ],
+    [
+     "agreeableness",
+     717
+    ],
+    [
+     "conscientiousness",
+     717
+    ],
+    [
+     "(other)",
+     2151
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "None",
+     1694
+    ],
+    [
+     "0.8",
+     1385
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "commitment",
+     1033
+    ],
+    [
+     "consensus",
+     791
+    ],
+    [
+     "action_planning",
+     498
+    ],
+    [
+     "none",
+     448
+    ],
+    [
+     "authority",
+     309
+    ]
+   ],
+   "turn: role": [
+    [
+     "client",
+     2629
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "bot, 2-5 days (session invitation)",
+     2559
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "smoking_cessation.prep_activity_effort, day, bot",
+     3079
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "smoking_cessation.prep_activity_effort, effort 0-10, self, since the previous session",
+     2369
+    ]
+   ],
+   "outcome: name": [
+    [
+     "activity_involvement",
+     500
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 0.854,
+   "answered": 0.923,
+   "inferred": 0.0,
+   "intention_strength": 0.0
+  },
+  "samples": {
+   "measure": {
+    "dataset": "sam_smoking",
+    "domain": "smoking cessation",
+    "unit": "sam_smoking:10A21F18594NK",
+    "t": 0.0,
+    "seq": -1,
+    "kind": "measure",
+    "construct": "quitter_identity",
+    "instrument": "Quitter self-identity, 3 items, mean (Meijer et al. 2016), 1-5",
+    "value": 4.667,
+    "range": [
+     1,
+     5
+    ],
+    "when": "pre-questionnaire"
+   },
+   "prompt": {
+    "dataset": "sam_smoking",
+    "domain": "smoking cessation",
+    "unit": "sam_smoking:10A21F18594NK",
+    "t": 0.0,
+    "seq": 2,
+    "kind": "prompt",
+    "session": 1,
+    "prompted": true,
+    "p_prompt": 0.8,
+    "arm": "commitment",
+    "p_arms": {
+     "commitment": 0.2,
+     "consensus": 0.2,
+     "authority": 0.2,
+     "action_planning": 0.2,
+     "none": 0.2
+    },
+    "content": "commitment",
+    "message_index": 2,
+    "activity_index": 18,
+    "group": "1"
+   },
+   "turn": {
+    "dataset": "sam_smoking",
+    "domain": "smoking cessation",
+    "unit": "sam_smoking:10A21F18594NK",
+    "t": 0.0,
+    "seq": 4,
+    "kind": "turn",
+    "session": 1,
+    "role": "client",
+    "act": null,
+    "act_source": null,
+    "native": "reflection",
+    "text": "This activity sounds like it could be effective in helping me quit smoking.",
+    "persuasion": "commitment"
+   },
+   "report": {
+    "dataset": "sam_smoking",
+    "domain": "smoking cessation",
+    "unit": "sam_smoking:10A21F18594NK",
+    "t": 1.0,
+    "seq": 0,
+    "kind": "report",
+    "session": 2,
+    "asked_by": "bot",
+    "answered": true,
+    "latency": null,
+    "value": null,
+    "within": "2-5 days (session invitation)",
+    "asked_index": 0
+   },
+   "intention": {
+    "dataset": "sam_smoking",
+    "domain": "smoking cessation",
+    "unit": "sam_smoking:10A21F18594NK",
+    "t": 1.0,
+    "seq": 5,
+    "kind": "intention",
+    "session": 1,
+    "behavior": "smoking_cessation.prep_activity_effort",
+    "target": 1,
+    "unit_of_measure": "effort 0-10",
+    "horizon": "day",
+    "set_by": "bot",
+    "set_t": 0.0,
+    "cue": null,
+    "text": null,
+    "activity_index": 18,
+    "persuasion": "commitment"
+   },
+   "behavior": {
+    "dataset": "sam_smoking",
+    "domain": "smoking cessation",
+    "unit": "sam_smoking:10A21F18594NK",
+    "t": 1.0,
+    "seq": 6,
+    "kind": "behavior",
+    "session": 1,
+    "behavior": "smoking_cessation.prep_activity_effort",
+    "value": 10.0,
+    "unit_of_measure": "effort 0-10",
+    "source": "self",
+    "window": "since the previous session",
+    "activity_index": 18,
+    "persuasion": "commitment"
+   },
+   "outcome": {
+    "dataset": "sam_smoking",
+    "domain": "smoking cessation",
+    "unit": "sam_smoking:10H17D31773AA",
+    "t": 5.0,
+    "seq": 0,
+    "kind": "outcome",
+    "name": "activity_involvement",
+    "value": -3.667,
+    "range": [
+     -5,
+     5
+    ]
+   }
+  }
+ },
+ "smoking_lapse_ema": {
+  "units": 38,
+  "events": 67705,
+  "kinds": {
+   "intention": 384,
+   "report": 6080,
+   "behavior": 5105,
+   "measure": 56136
+  },
+  "median_days_observed": 10.0,
+  "events_without_time": 0,
+  "fields": {
+   "intention: behavior, horizon, set by": [
+    [
+     "smoking.abstinent, day, self",
+     384
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, hourly EMA (next prompt an hour later)",
+     6080
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "smoking.lapse, lapse (1/0), self, since the previous prompt",
+     4678
+    ],
+    [
+     "smoking.abstinent, abstinent (1/0), self, day",
+     383
+    ],
+    [
+     "smoking.lapse, lapse (1/0), self, lapse button entry",
+     44
+    ]
+   ],
+   "measure: construct": [
+    [
+     "mood_item",
+     37424
+    ],
+    [
+     "craving",
+     4678
+    ],
+    [
+     "abstinence_motivation",
+     4678
+    ],
+    [
+     "self_efficacy",
+     4678
+    ],
+    [
+     "perceived_stress",
+     4678
+    ]
+   ]
+  },
+  "shares": {
+   "intention_strength": 0.0,
+   "answered": 0.769,
+   "inferred": 0.0
+  },
+  "samples": {
+   "intention": {
+    "dataset": "smoking_lapse_ema",
+    "domain": "smoking cessation",
+    "unit": "smoking_lapse_ema:p1",
+    "t": 0,
+    "seq": -1,
+    "kind": "intention",
+    "behavior": "smoking.abstinent",
+    "target": 1,
+    "unit_of_measure": "abstinent (1/0)",
+    "horizon": "day",
+    "set_by": "self",
+    "cue": null,
+    "text": "quit attempt: no smoking",
+    "cigarettes_per_day_baseline": 7.0,
+    "sex": "Male",
+    "age": 37.0,
+    "motivation_to_stop": "I want to stop smoking but haven't though about when"
+   },
+   "report": {
+    "dataset": "smoking_lapse_ema",
+    "domain": "smoking cessation",
+    "unit": "smoking_lapse_ema:p1",
+    "t": 0.2917,
+    "seq": 0,
+    "kind": "report",
+    "asked_by": "app",
+    "answered": true,
+    "latency": 0.003,
+    "value": null,
+    "within": "hourly EMA (next prompt an hour later)",
+    "asked_index": 0,
+    "study_day": 1
+   },
+   "behavior": {
+    "dataset": "smoking_lapse_ema",
+    "domain": "smoking cessation",
+    "unit": "smoking_lapse_ema:p1",
+    "t": 0.2918,
+    "seq": 0,
+    "kind": "behavior",
+    "behavior": "smoking.lapse",
+    "value": 0,
+    "unit_of_measure": "lapse (1/0)",
+    "source": "self",
+    "window": "since the previous prompt"
+   },
+   "measure": {
+    "dataset": "smoking_lapse_ema",
+    "domain": "smoking cessation",
+    "unit": "smoking_lapse_ema:p1",
+    "t": 0.2918,
+    "seq": 0,
+    "kind": "measure",
+    "construct": "craving",
+    "instrument": "hourly EMA: craving, 0-10",
+    "value": 7.0,
+    "range": [
+     0,
+     10
+    ]
+   }
+  }
+ },
+ "college_goals": {
+  "units": 3971,
+  "events": 42475,
+  "kinds": {
+   "intention": 4162,
+   "prompt": 3971,
+   "report": 8475,
+   "behavior": 21896,
+   "outcome": 3971
+  },
+  "median_days_observed": 106,
+  "events_without_time": 0,
+  "fields": {
+   "prompt: probability of prompting": [
+    [
+     "0.507",
+     1290
+    ],
+    [
+     "0.4991",
+     1146
+    ],
+    [
+     "0.5152",
+     821
+    ],
+    [
+     "0.4622",
+     714
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "control",
+     1992
+    ],
+    [
+     "asked to set goals",
+     1979
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "study.practice_exams, deadline, self",
+     2485
+    ],
+    [
+     "study.exam_points, deadline, self",
+     1106
+    ],
+    [
+     "study.course_grade_points, deadline, self",
+     571
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "study.exam_points, points (of 30), log, the exam",
+     7942
+    ],
+    [
+     "study.practice_exams, practice exams (of 5), log, before the exam",
+     6012
+    ],
+    [
+     "study.exam_points, points (of 34), log, the exam",
+     3971
+    ],
+    [
+     "study.course_grade_points, grade points (4 = A), log, course",
+     3971
+    ]
+   ],
+   "outcome: name": [
+    [
+     "course_credit",
+     3971
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "course, the survey window before the exam",
+     8475
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 0.498,
+   "intention_strength": 0.0,
+   "answered": 0.876,
+   "inferred": 0.0
+  },
+  "samples": {
+   "prompt": {
+    "dataset": "college_goals",
+    "domain": "study",
+    "unit": "college_goals:1",
+    "t": 0,
+    "seq": 0,
+    "kind": "prompt",
+    "experiment": "PBG fall",
+    "prompted": true,
+    "p_prompt": 0.4991,
+    "arm": "asked to set goals",
+    "p_arms": {
+     "asked to set goals": 0.4991,
+     "control": 0.5009
+    },
+    "content": "course grade goal",
+    "sat": 0.385148943335708,
+    "hs_gpa": -1.3495297,
+    "age_std": 0.02834682697833866,
+    "male": 0.0
+   },
+   "intention": {
+    "dataset": "college_goals",
+    "domain": "study",
+    "unit": "college_goals:1",
+    "t": 1,
+    "seq": 4,
+    "kind": "intention",
+    "experiment": "PBG fall",
+    "behavior": "study.course_grade_points",
+    "target": 4.0,
+    "unit_of_measure": "grade points (4 = A)",
+    "horizon": "deadline",
+    "due_t": 106,
+    "set_by": "self",
+    "cue": null,
+    "native_goal": 1.0
+   },
+   "behavior": {
+    "dataset": "college_goals",
+    "domain": "study",
+    "unit": "college_goals:1",
+    "t": 35,
+    "seq": 21,
+    "kind": "behavior",
+    "experiment": "PBG fall",
+    "behavior": "study.exam_points",
+    "value": 0.0,
+    "unit_of_measure": "points (of 30)",
+    "source": "log",
+    "window": "the exam",
+    "exam": "midterm1"
+   },
+   "outcome": {
+    "dataset": "college_goals",
+    "domain": "study",
+    "unit": "college_goals:1",
+    "t": 106,
+    "seq": 31,
+    "kind": "outcome",
+    "experiment": "PBG fall",
+    "name": "course_credit",
+    "value": 34.0,
+    "range": [
+     0,
+     100
+    ]
+   },
+   "report": {
+    "dataset": "college_goals",
+    "domain": "study",
+    "unit": "college_goals:1455",
+    "t": 1,
+    "seq": 1,
+    "kind": "report",
+    "experiment": "PBG spring",
+    "asked_by": "course",
+    "answered": false,
+    "latency": null,
+    "value": null,
+    "within": "the survey window before the exam",
+    "asked_index": 0
+   }
+  }
+ }
+}

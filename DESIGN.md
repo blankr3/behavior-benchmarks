@@ -8,10 +8,10 @@ Behavioral science runs on small, separate studies, each with its own variables,
 |---|---|---|
 | One schema for every source | COCO; LOTSA (27B time-series points from many sources, one format, for pretraining) | `events` schema below, one table per dataset |
 | Reconcile labels, don't stack them | MSeg: 7 segmentation datasets merged into one 194-class taxonomy; a naive merge did worse | `taxonomy.py`: one vocabulary for behaviors, outcomes, helper acts; every native code mapped |
-| Machine-readable dataset cards | Croissant (MLCommons; Hugging Face, Kaggle, OpenML); Datasheets for Datasets | `cards/<dataset>.json`: source, license, population, consent, what each field means |
-| Subject-wise splits | Wearable activity recognition: random splits inflate accuracy (89% vs 76% when people are held out) | `splits.json`: train/val/test by person, fixed seed, committed |
+| Machine-readable dataset cards | Croissant (MLCommons; Hugging Face, Kaggle, OpenML); Datasheets for Datasets | `catalog.json` and a page per dataset in `datasets/`: source, license, design, what each field holds, caveats (Croissant export: planned) |
+| Subject-wise splits | Wearable activity recognition: random splits inflate accuracy (89% vs 76% when people are held out) | `splits.json`: train/val/test by person, a fixed function of the person id. Today only T4 uses it; T1, T2 and T5 use 5-fold cross-validation by person ([REVIEW.md](REVIEW.md), item 4) |
 | Test on unseen domains | WILDS; GLOBEM (behavior models generalize poorly across datasets) | Leave-one-dataset-out next to in-domain, on every task that has 2+ datasets |
-| Tasks + metrics + baselines | GLUE, MTEB, GIFT-Eval | Tasks T1-T5 below, each with metric, baselines, and a 95% interval by person |
+| Tasks + metrics + baselines | GLUE, MTEB, GIFT-Eval | Tasks T1-T5 below and T6 (randomized moves, [T6.md](T6.md)), each with metric, baselines, and a 95% interval by person; pooled across datasets in [SYNTHESIS.md](SYNTHESIS.md) |
 | Label noise is measured | Inter-annotator agreement; confident learning | Metric cards: how reliable each behavioral metric is (its signal-to-noise), per dataset |
 
 ## The schema: `events`
@@ -53,4 +53,4 @@ One file in `scripts/adapters/` (contract in its README): metadata card, any new
 
 ## Datasets
 
-Admitted when the license allows research use and the data can be fetched without an agreement. Committed only when the license allows redistribution; otherwise fetched and converted locally. Each gets a card.
+Admitted when the license allows research use and the data can be fetched without an agreement. Committed only when the license allows redistribution; otherwise fetched and converted locally. Each gets a page in [datasets/](datasets/README.md).

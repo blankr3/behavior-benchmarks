@@ -1,101 +1,136 @@
 # Behavior benchmarks
 
-Intention-behavior data across domains, treated the way machine learning treats images and text: **one schema, one vocabulary, fixed person-wise splits, defined tasks with baselines, and a measured signal-to-noise for every metric.** Five public datasets so far: physical activity, health coaching, counselling, emotional support. How and why: [DESIGN.md](DESIGN.md).
+Public data on what people meant to do, what they were asked, and what they then did, from 49 studies in 17 domains, in one format with one loader.
 
-## What is here
+It exists to answer one question with evidence instead of opinion: **how well can the gap between intention and behavior be predicted, and what closes it?** It is the data side of Cardinal, a harness for narrowing that gap.
 
-| Layer | ML counterpart | File |
+| | |
+|---|---|
+| Datasets | 49 (20 stored here; 29 fetched and built from their source because of license or size) |
+| Domains | 17: physical activity (17 datasets), study (7), counselling (6), mental health (3), smoking (3), alcohol (2), and one each of finance, reading, oral health, giving, digital use, digital wellbeing, procrastination, social contact, coaching, emotional support, mixed experience sampling |
+| Size | about 687,000 people or conversations, 9.7 million events |
+| With intentions and measured behavior | 16 datasets |
+| With prompts or programs delivered (most randomized) | 15 |
+| With requests for self-report | 23 |
+| With helping conversations | 11 |
+
+Start here:
+
+- **[datasets/](datasets/README.md)**: one page per dataset. Source, license, how it fills the format, what it shows.
+- **[SYNTHESIS.md](SYNTHESIS.md)**: what holds across datasets, with how far each result can be trusted.
+- **[REVIEW.md](REVIEW.md)**: an honest review of this repo. What is solid, what is not, what comes next.
+
+## One format
+
+Every source arrives different: a Fitbit export, a bank statement, a counselling transcript, a university's click log. Each is turned into a list of events of eight kinds:
+
+| Kind | What it is | Main fields |
 |---|---|---|
-| One schema: intention, opportunity, prompt, report, behavior, measure, turn, outcome | COCO, LOTSA | `data/<dataset>/events.jsonl`, built by `scripts/common.py` |
-| One vocabulary for behaviors, scales and helper acts | MSeg taxonomy | `scripts/taxonomy.py` |
-| Fixed splits by person (hash-based) | subject-wise splits | `splits.json` |
-| Tasks with baselines, in-domain and cross-domain | GLUE, WILDS, GLOBEM | [TASKS.md](TASKS.md) |
-| Signal-to-noise of each metric, and what predicts behavior | label-noise checks | [CARDS.md](CARDS.md) |
-| Cross-domain descriptives | | [CROSS.md](CROSS.md) |
-| The catalog: 49 datasets, 17 domains, about 687k people or conversations, 9.7M events | ImageNet / LOTSA card | [DATASETS.md](DATASETS.md) |
+| `intention` | a goal or plan the person holds | behavior, target, horizon (day, week, deadline), who set it, rated strength |
+| `opportunity` | a moment the behavior or a prompt could happen | available, planned |
+| `prompt` | something delivered to the person, randomized or not | prompted, probability of prompting, content, arm |
+| `report` | a request for self-report, and whether an answer came | asked by, answered, latency, value |
+| `behavior` | what was done, measured or reported | behavior, value, unit, source (sensor, log, self), window |
+| `measure` | a scored scale | construct (self-efficacy, craving, mood...), instrument, value |
+| `turn` | a turn in a helping conversation | role, act (question, reflection, advice or information, affirmation, other), text |
+| `outcome` | a result for the whole person or conversation | name, value |
 
-## First results (49 datasets, Dec 5, 2026)
+Every event also has `dataset`, `domain`, `unit` (the person, or the conversation), `t` (days since that unit's first event) and `seq`.
 
-| Task | What we see | Read |
-|---|---|---|
-| T1 Will this intention be carried out? (13 datasets with intentions and measured behavior) | AUROC 0.58-0.93; the person's own past rate alone gets most of it (Columbia stress 0.70, study planning 0.80, procrastination diaries 0.77, OULAD 0.84). Trained only on other datasets: within 0.05 of the best in-domain model in 7 of 13 | Past behavior is the signal, and it transfers. Rated intention strength alone: 0.59-0.61 |
-| T2 From week 1, will this person go quiet? (14 datasets) | Week-1 answer rate alone: AUROC 0.86-0.97 in 9 of 14 (openESM, 2,659 people: 0.94). Trained on other datasets only: about the same | Transfers across domains whenever an app asks. Fails for a human coach's texts (UIC, 0.49) |
-| T3 What does a prompt change? (3 micro-randomized trials) | Drink Less: +9.0 points app opens (base 3.6%), +10.4 then +5.9. HeartSteps: +40% steps in weeks 1-3, -6% in 4-6 | Prompts work, and wear off |
-| T4 What does a helper turn do? (8 coded corpora) | Bag of words in-domain kappa 0.36-0.77; trained on other corpora 0.24-0.55; LLM panel 0.77; experts 0.81 | Big domain gap for simple models |
-| T5 Tomorrow's behavior (21 datasets) | Best MASE 0.78-0.98 in 19 of 21 vs "same as yesterday" (1.0); nothing beats it in 2 | Day-to-day behavior is mostly noise |
-| T6 What works: randomized moves (11 trials) | Prompts near the moment: Drink Less +9 pts. Planning prompts: +4 pts next-day study app use; StepUp planning arms +0.10 to +0.16 gym visits a week. Team of three (with incentive): +100% while it ran, 0 after. Goal-setting, self-regulation prompts, persuasion messages, savings goals: no effect. Suggesting a slightly higher step goal: -7% steps | Small, reliable effects from prompting and planning; effects stop when the program stops. [T6.md](T6.md) |
-| Validity: do early metrics predict later ones? | Report rate days 0-13 predicts days 14-27: rho 0.53-0.89 (14 datasets). Enactment rate: 0.47-0.75. Return after a miss adds about nothing beyond enactment rate (partial rho about 0.0-0.14, 6 of 8 intervals cross 0). After 3+ unanswered asks in a row, 34-84% never answer again in 8 of 14 datasets (3-10% in the rest) | [VALIDITY.md](VALIDITY.md) |
+The same kind of event from three domains, as stored:
 
-| Metric | Reliability (signal share) | Read |
-|---|---|---|
-| Report rate (EMA compliance) | 0.78-0.99 in 16 datasets | A stable trait of the person |
-| Enactment rate (1 - intention-behavior gap) | 0.56-0.96 in 10 datasets; first vs second two weeks 0.43-0.75 | Usable for groups; drifts over time |
-| Rated intention vs doing it | Across people rho 0.28-0.33 (Columbia, study planning); within a person about 0 to 0.18 | Weaker than the textbook 0.5; strong intentions still fail 18-38% of the time |
+```json
+{"dataset": "lifesnaps", "domain": "physical activity", "unit": "lifesnaps:1", "t": 1, "kind": "intention", "behavior": "physical_activity.steps", "target": 10000.0, "unit_of_measure": "steps", "horizon": "day", "set_by": "self"}
+{"dataset": "college_goals", "domain": "study", "unit": "college_goals:1", "t": 1, "kind": "intention", "behavior": "study.course_grade_points", "target": 4.0, "unit_of_measure": "grade points (4 = A)", "horizon": "deadline", "due_t": 106, "set_by": "self"}
+{"dataset": "smoking_lapse_ema", "domain": "smoking cessation", "unit": "smoking_lapse_ema:p1", "t": 1, "kind": "intention", "behavior": "smoking.abstinent", "target": 1, "unit_of_measure": "abstinent (1/0)", "horizon": "day", "set_by": "self"}
+```
 
-Across datasets ([CROSS.md](CROSS.md)): answering when asked is a trait of the person (split-half 0.78-0.99 in 16 datasets) and barely fades (week 4 ÷ week 1 is 0.79-1.04 in most). People who answer under half in week 1 answer 3-44% later; the rest mostly 57-92%. Expert-rated good motivational interviewing is 56% questions and reflections and 11% advice; poor is 39% and 33%. In 1,150 emotional-support chats, the mix of strategies has no link to the drop in distress.
+(Shortened: fields a single dataset adds are left out.)
 
-Full tables: [TASKS.md](TASKS.md), [T6.md](T6.md), [VALIDITY.md](VALIDITY.md), [CARDS.md](CARDS.md), [CROSS.md](CROSS.md). All datasets: [DATASETS.md](DATASETS.md).
+Because the format is shared, one piece of code works on all of them:
 
-![Answering when asked, by week; what helpers do](cross.png)
+```python
+import sys; sys.path.insert(0, 'scripts')
+import load
 
-## The first five datasets
+load.names()                              # datasets built on this machine
+load.card('lifesnaps')                    # source, citation, license, design, caveats
+for e in load.events('lifesnaps', 'intention'): ...
+done = load.enactments('lifesnaps')       # each intention joined to the behavior over its horizon
+sum(d['enacted'] for d in done) / len(done)   # 0.77: step goals met
+```
 
-The other 44 come in through adapters (`scripts/adapters/`, one file each, contract in its README); see [DATASETS.md](DATASETS.md).
+Change `'lifesnaps'` to `'smoking_lapse_ema'` or `'college_goals'` and nothing else changes. Three things are derived from events and never stored by hand: **enactment** (an intention met by the behavior within its horizon), **lapse** (one not met), **disengagement** (answers stop).
 
-| Dataset | What | Size | License | Data in this repo |
-|---|---|---|---|---|
-| **HeartSteps V1** ([source](https://github.com/klasnja/HeartStepsV1); Klasnja et al. 2019, *Ann Behav Med* 53:573) | Micro-randomized trial: at 5 moments a day, if available, a walking prompt with probability 0.6; steps in the next 30 minutes | 37 adults, 42 days, 8,274 moments | CC BY 4.0 | Yes |
-| **LifeSnaps** ([source](https://doi.org/10.5281/zenodo.7229547); Yfantidou et al. 2022, *Sci Data* 9:663) | Fitbit plus short daily surveys and a self-chosen daily step goal, in daily life | 71 adults, about 4 months, 7,410 person-days | CC BY 4.0 | Yes (daily table only) |
-| **UIC health-coaching SMS** ([source](https://github.com/uic-nlp-lab/virtualcoachdata); Gupta et al. 2020) | A human coach and a patient text about a weekly walking goal; goal-setting stages marked by hand | 26 people, 8 weeks, 3,665 messages | CC BY-NC 4.0 | No: fetch (research use) |
-| **AnnoMI** ([source](https://github.com/uccollab/AnnoMI); Wu et al. 2022, 2023) | Demonstrations of high- and low-quality motivational interviewing, expert-coded turn by turn; 7 coded by 10 experts each | 133 conversations, 9,699 turns | Public domain per the paper; no license file | No: fetch |
-| **ESConv** ([source](https://github.com/thu-coai/Emotional-Support-Conversation); Liu et al. 2021, ACL) | Emotional-support chats; the helper marks each turn's strategy; the seeker rates distress before and after | 1,300 conversations, 38,365 turns | CC BY-NC 4.0 | No: fetch (research use) |
+The format is strict at this core and loose beyond it; [REVIEW.md](REVIEW.md) item 6 lists what still varies between datasets.
 
-## Per-dataset descriptives, first five datasets (Dec 5, 2026)
+## What each dataset shows
 
-95% intervals by resampling people or conversations. `python3 -I scripts/measures.py` writes these to `results.json`.
+[datasets/README.md](datasets/README.md) lists all 49 with their design, size, kinds of event and the tasks they take part in. Each page gives the numbers for that dataset: how often intentions are carried out, how often people answer, how reliable each metric is, what a prompt changed.
 
-| Finding | Number | Data |
-|---|---|---|
-| People can be prompted at most moments | 80% of moments available (76-82%) | HeartSteps |
-| About half of prompts get an answer, and that does not fade | 52% (46-58%); week 1: 55%, week 6: 51% | HeartSteps |
-| A prompt changes behavior right after it, but only at first | +16% steps in 30 min (+2% to +34%); +40% in weeks 1-3, none in weeks 4-6 | HeartSteps |
-| A 30-day trial needs about 30 people to see a 30% rise | 20 people: 78% power; 30 people: 92% (half of moments reported) | HeartSteps, simulated |
-| People mostly meet the step goal they set that day | 77% of days with a goal (71-83%) | LifeSnaps |
-| Daily check-ins fade slowly | 54% of days answered in the first 30 days of being asked, then 42%, 43%, 37% (survey days only) | LifeSnaps |
-| Replies to a coach hold up over two months | 59% of coach texts answered within 24 hours (54-64%); weeks 1-2: 64%, weeks 7-8: 58% | UIC |
-| Two LLM judges code helping turns nearly as experts do | Kappa 0.77 (0.73-0.82) vs the expert label; experts with each other 0.81 | AnnoMI |
-| They tell good from poor motivational interviewing | AUC 0.96 (0.91-1.00), 46 conversations | AnnoMI |
-| Support chats lower distress, whatever the mix of strategies | Drop of 2.0 points on 1-5 (1.9-2.0); share of advice vs drop: rho -0.03 (-0.08 to 0.03); share of questions and reflections: 0.03 (-0.03 to 0.09) | ESConv |
+Side-by-side tables over all datasets:
 
-Read with care: HeartSteps and LifeSnaps are walking, not chosen work behaviors; LifeSnaps ran its surveys in two rounds with a three-month pause, so only survey days count; AnnoMI conversations are staged demonstrations; ESConv is observational (helpers choose strategies in response to the seeker) and its distress ratings are the seeker's own, right after the chat; both AnnoMI judges are Claude models. The causal effect, trial power and judge runs are in the copilot repo: `bench/behavior/heartsteps.py`, `bench/behavior/annomi.py`.
+| Table | Question |
+|---|---|
+| [TASKS.md](TASKS.md) | T1 will this intention be carried out? T2 will this person go quiet? T3 what does a prompt change? T4 what does a helper's turn do? T5 tomorrow's behavior |
+| [T6.md](T6.md) | What works: 81 randomized comparisons in 11 trials |
+| [CARDS.md](CARDS.md) | How much of each metric is signal and how much is day-to-day noise |
+| [VALIDITY.md](VALIDITY.md) | Do early metrics predict later behavior? What follows a run of misses? |
+| [CROSS.md](CROSS.md) | Answering by week, and what helpers do, dataset by dataset |
+
+## What holds across datasets
+
+Each question is answered once per dataset, then pooled. Two numbers matter: the pooled estimate, and where a **new** dataset would be expected to land. Full table and method: [SYNTHESIS.md](SYNTHESIS.md).
+
+| Finding | Pooled (95%) | Datasets (domains) | A new dataset would land |
+|---|---|---|---|
+| **Holds across domains** | | | |
+| People who answer in the first two weeks keep answering in the next two | rho 0.71 (0.64 to 0.77) | 14 (7) | 0.43 to 0.86 |
+| The week-1 answer rate alone tells who will mostly stop answering in weeks 2-4 | AUROC 0.91 (0.87 to 0.94) | 10 (6) | 0.77 to 0.97 |
+| How often a person carries out intentions is stable from one fortnight to the next | rho 0.59 (0.43 to 0.71) | 8 (3) | 0.14 to 0.83 |
+| **True on average; a new dataset could show nothing** | | | |
+| A person's own past rate tells which intention gets carried out next | AUROC 0.72 (0.66 to 0.78) | 13 (4) | 0.46 to 0.89 |
+| A model trained only on other datasets does nearly as well | AUROC 0.67 (0.58 to 0.75) | 14 (5) | 0.34 to 0.89 |
+| People who answer more also carry out more | rho 0.24 (0.07 to 0.39) | 7 (2) | -0.12 to 0.55 |
+| **Not supported yet** | | | |
+| Rated intention strength tells which intention gets carried out | AUROC 0.53 (0.24 to 0.80) | 3 (2) | anywhere |
+| Return after a miss adds something beyond the plain enactment rate | partial rho 0.08 (-0.01 to 0.18) | 8 (3) | -0.02 to 0.18 |
+
+On what changes behavior: of 81 randomized comparisons, 23 survive a correction for how many were tested. 19 are arms of one gym megastudy (small gains, mostly from incentives and planning). The other four: evening notifications in an alcohol app (two versions, +9 points of app opens, fading over weeks), a team-of-three gym incentive (visits doubled while it ran, nothing after), and an evening planning prompt for vocabulary study (+4 points next-day use).
+
+In plain words: **who will engage and follow through is predictable early and across domains; which day a given person will slip, and what a person says about their own intention, are not yet.** The first is known ground. The second is the open problem this repo is for.
+
+## What this cannot say yet
+
+- "Intention" currently covers self-set daily goals, course deadlines and books shelved to read. Results for self-set goals alone are not yet separated.
+- Scores are across people. Scores within a person, which an application needs, are not yet reported.
+- No dataset is held back as an untouched test set.
+- 29 datasets must be fetched to rebuild; some sources state no license. Check [the dataset's page](datasets/README.md) before using it for anything but research.
+
+More in [REVIEW.md](REVIEW.md), with the plan.
 
 ## Rebuild
 
 ```bash
-./scripts/fetch.sh                      # raw files into raw/<dataset>/ (LifeSnaps is 615 MB zipped)
-python3 -I scripts/standardize.py       # -> data/<dataset>/*.jsonl
-python3 -I scripts/measures.py          # -> results.json (per dataset)
-python3 -I scripts/build.py --all        # adapters: fetch + build data/<dataset>/events.jsonl, datasets.json
-python3 -I scripts/common.py            # -> data/<dataset>/events.jsonl for the first five
-python3 -I scripts/catalog.py           # -> DATASETS.md
-python3 -I scripts/derive.py            # -> splits.json (by person, hash-based)
+python3 -I scripts/build.py --all       # fetch + build every adapter -> data/<name>/events.jsonl, datasets.json
+./scripts/fetch.sh && python3 -I scripts/standardize.py && python3 -I scripts/common.py   # the five oldest datasets (see REVIEW.md, item 7)
+python3 -I scripts/derive.py            # -> splits.json
 uv run --with numpy --with scikit-learn python -I scripts/tasks.py   # -> TASKS.md, tasks.json
 python3 -I scripts/cards.py             # -> CARDS.md, cards.json
-uv run --with numpy python -I scripts/t6.py   # -> T6.md, t6.json (randomized moves)
+uv run --with numpy python -I scripts/t6.py   # -> T6.md, t6.json
 python3 -I scripts/validity.py          # -> VALIDITY.md, validity.json
-python3 -I scripts/cross.py             # -> CROSS.md, cross.json, cross.svg (across datasets)
-uv run --with playwright python scripts/render_png.py   # -> cross.png, the chart as a picture for phones
-python3 -I tests/test_format.py         # every events.jsonl keeps to the format
+python3 -I scripts/cross.py             # -> CROSS.md, cross.json, cross.svg
+python3 -I scripts/profiles.py          # -> catalog.json, datasets/*.md
+python3 -I scripts/synthesis.py         # -> SYNTHESIS.md, synthesis.json
+python3 -I -m unittest discover tests   # format of every row; pooling; a page per dataset
 ```
 
-Standard library only, except tasks.py (numpy, scikit-learn) and render_png.py (Playwright). Run Python with `-I` on downloaded data, so files in the data folders can't shadow modules.
+Standard library only, except `tasks.py` and `t6.py` (numpy, scikit-learn). Run Python with `-I` on downloaded data, so files in the data folders cannot shadow modules. One dataset: `python3 -I scripts/build.py <name>`.
 
 ## Add a dataset
 
-Write one file, `scripts/adapters/<name>.py`: META (source, citation, license, design), TAXONOMY (new behaviors, scales, act crosswalk), `fetch(raw)` and `build(raw)`. Contract: [scripts/adapters/README.md](scripts/adapters/README.md). Then `python3 -I scripts/build.py <name>`: it checks every row against the schema and vocabulary, and tasks, cards and cross-domain analytics include the dataset with no other change.
+One file, `scripts/adapters/<name>.py`: the card (source, citation, license, design, caveats), any new vocabulary, `fetch()` and `build()`. Contract: [scripts/adapters/README.md](scripts/adapters/README.md). The build checks every row against the format; the tables, the dataset page and the synthesis pick it up when rerun.
 
-## Credit
+## Credit and licenses
 
-Cite the original papers when you use the data. HeartSteps (Klasnja, Smith, Seewald, Lee, Hall, Luers, Hekler & Murphy) and LifeSnaps (Yfantidou, Karagianni, Efstathiou, Vakali, Palotti, Giakatos, Marchioro, Kazlouski, Ferrari & Girdzijauskas) are redistributed here under CC BY 4.0, reformatted (columns renamed and reduced, LifeSnaps database ids replaced by person numbers; no values changed). The other three are fetched from their sources and keep their own licenses.
-
-This repo's code: MIT.
+Cite the original papers: each [dataset page](datasets/README.md) has the citation and the license. Data is stored here only where the source license allows redistribution, reformatted and with no values changed; everything else is fetched from its source and keeps its own terms. This repo's code: MIT. Why it is built this way: [DESIGN.md](DESIGN.md).
