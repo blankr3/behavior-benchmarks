@@ -1,6 +1,10 @@
 # Closing the gap between intention and action: a review of the evidence, and a pooled analysis of 49 public datasets
 
+**Ron Blank and Erez Abutbul**, Carter
+
 Dec 6, 2026. Working paper, not peer reviewed.
+
+*The literature search, data analysis and drafting were done with an AI assistant. The authors are responsible for the content.*
 
 ## Summary
 
