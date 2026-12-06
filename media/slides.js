@@ -7,18 +7,18 @@ ul{list-style:none}li{font:500 40px/1.3 Inter;padding:24px 0 24px 58px;border-bo
 li b{font-weight:800}p{font:400 40px/1.35 Inter;max-width:1500px}`;
 const S=[
 `<div class=big><div class=k>Behavior benchmarks · update, December 2026</div><h1>Two reviewers found major gaps.<br><span class=r>Here is what changed.</span></h1><p>49 public datasets on what people intend and what they then do, in one schema.</p></div>`,
-`<div class=k>The rerun</div><h1>Rebuilt from source, then reanalysed</h1><div class=st><div><b>44</b><span>of 49 datasets rebuilt from their sources</span></div><div><b>day 28</b><span>only people still active four weeks in are counted</span></div></div><p>People who quit no longer count as zeros.</p>`,
+`<div class=k>The rerun</div><h1>Rebuilt from source, then reanalysed</h1><div class=st><div><b>48</b><span>of 49 datasets rebuilt from their sources</span></div><div><b>day 28</b><span>only people still active four weeks in are counted</span></div></div><p>People who quit no longer count as zeros.</p>`,
 `<div class=k>Among people who stayed</div><h1>What held</h1><ul>
-<li class=g>People who answer a lot keep answering a lot: <b>rho 0.62</b> · 12 datasets, 6 domains</li>
+<li class=g>People who answer a lot keep answering a lot: <b>rho 0.61</b> · 13 datasets, 7 domains</li>
 <li class=g>Week one predicts the weeks after: <b>AUROC 0.86</b> · 5 datasets</li>
 <li class=g>Past follow-through predicts the next self-set intention: <b>AUROC 0.76</b> · 8 datasets</li></ul>`,
 `<div class=k>Corrected</div><h1>What did not hold</h1><ul>
-<li>After three misses, never back: <b>0 to 2%</b> in five studies, <b>41 to 77%</b> in seven</li>
+<li>After three misses, never back: <b>0 to 2%</b> in six studies, <b>41 to 77%</b> in seven</li>
 <li>Strength of intention: 2 datasets, too little to say</li>
 <li>Planning prompt: <b>+1.4 points</b> (−0.7 to 3.6), no longer a clear win</li></ul>`,
 `<div class=k>Randomized moves</div><h1>84 comparisons, 12 trials</h1><div class=st><div><b>18</b><span>survive correction for multiple tests</span></div><div><b>15</b><span>of those are arms of one gym megastudy</span></div><div><b>3</b><span>outside it: two notification wordings, one team incentive</span></div></div><p>Megastudy rows are the authors' own numbers. Ours did not reproduce them.</p>`,
 `<div class=k>Not fixed yet</div><h1>Still open</h1><ul>
-<li>5 of 49 datasets not rebuilt</li>
+<li>1 of 49 datasets not rebuilt</li>
 <li>The literature review is not systematic</li>
 <li>The questions were not set in advance</li>
 <li class=g>New: PROTOCOL.md fixes the questions for the next run</li></ul>`,
