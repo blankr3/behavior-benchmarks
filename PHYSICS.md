@@ -82,10 +82,10 @@ For each person-day: a = share of asks answered, b = log of the sensed behavior,
 
 | Dataset | Sensed behavior | People | Answering today → behavior tomorrow | Behavior today → answering tomorrow | Splitting (95%) | Which leads (95%) | Day-to-day persistence: charge / neutral |
 |---|---|---|---|---|---|---|---|
-| habitwalk | brisk_walk_minutes | 34 | +0.07 | +0.08 | +0.15 (0.094 to 0.216) | +0.01 (-0.05 to 0.064) | +0.13 / -0.01 |
-| lifesnaps | steps | 51 | +0.01 | +0.03 | +0.03 (-0.04 to 0.105) | +0.02 (-0.033 to 0.074) | +0.21 / +0.20 |
-| pmdata | steps | 16 | +0.05 | +0.03 | +0.08 (0.012 to 0.153) | -0.02 (-0.086 to 0.039) | +0.14 / +0.09 |
-| stress_r01 | exercise_30min | 79 | +0.03 | +0.02 | +0.05 (0.013 to 0.075) | -0.01 (-0.035 to 0.002) | +0.19 / +0.15 |
+| habitwalk | brisk_walk_minutes | 34 | +0.07 | +0.08 | +0.15 (0.082 to 0.229) | +0.01 (-0.053 to 0.065) | +0.13 / -0.01 |
+| lifesnaps | steps | 51 | +0.01 | +0.03 | +0.03 (-0.049 to 0.109) | +0.02 (-0.042 to 0.068) | +0.21 / +0.20 |
+| pmdata | steps | 16 | +0.05 | +0.03 | +0.08 (0.005 to 0.162) | -0.02 (-0.108 to 0.053) | +0.14 / +0.09 |
+| stress_r01 | exercise_30min | 79 | +0.03 | +0.02 | +0.05 (0.021 to 0.078) | -0.01 (-0.034 to 0.004) | +0.19 / +0.15 |
 
 ## What this adds, and what it does not
 
@@ -94,5 +94,5 @@ For each person-day: a = share of asks answered, b = log of the sensed behavior,
 - For a coach: a single miss is weak evidence; a low or falling rate over two weeks is the signal. Streak mechanics would have to create persistence; they would not be building on persistence that is already there.
 - Not shown: any critical behavior, glassiness or a propagating neutral mode. The neutral mode here is a definition, and its content is two small cross-lag correlations.
 - Limits: drift and time-of-day rhythm are handled crudely; the chain ignores uneven gaps between asks; section 4 is one dataset; nothing is corrected for the number of things looked at.
-- One prediction worth testing next: in a chain like this the response to a small push is largest where the answer probability is near one half (susceptibility goes as p(1-p)). The micro-randomized trials can test whether prompts move mid-rate people most.
+- One prediction worth testing next: in a chain like this the response to a small push is largest where the answer probability is near one half (susceptibility goes as p(1-p)). Tested in [SUSCEPTIBILITY.md](SUSCEPTIBILITY.md): it fits the one trial with a clear effect, where everyone is under one half; the other trials cannot test it.
 

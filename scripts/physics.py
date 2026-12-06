@@ -273,7 +273,7 @@ END = """
 - For a coach: a single miss is weak evidence; a low or falling rate over two weeks is the signal. Streak mechanics would have to create persistence; they would not be building on persistence that is already there.
 - Not shown: any critical behavior, glassiness or a propagating neutral mode. The neutral mode here is a definition, and its content is two small cross-lag correlations.
 - Limits: drift and time-of-day rhythm are handled crudely; the chain ignores uneven gaps between asks; section 4 is one dataset; nothing is corrected for the number of things looked at.
-- One prediction worth testing next: in a chain like this the response to a small push is largest where the answer probability is near one half (susceptibility goes as p(1-p)). The micro-randomized trials can test whether prompts move mid-rate people most.
+- One prediction worth testing next: in a chain like this the response to a small push is largest where the answer probability is near one half (susceptibility goes as p(1-p)). Tested in [SUSCEPTIBILITY.md](SUSCEPTIBILITY.md): it fits the one trial with a clear effect, where everyone is under one half; the other trials cannot test it.
 """
 
 if __name__ == '__main__': run()

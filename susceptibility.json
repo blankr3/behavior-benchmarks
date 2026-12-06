@@ -1,0 +1,368 @@
+{
+ "drink_less_mrt": {
+  "outcome": "opened the app in the hour after 8pm",
+  "people": 349,
+  "decision_points": 10215,
+  "p_range": [
+   0.038,
+   0.083,
+   0.75
+  ],
+  "effect": 0.091,
+  "effect_ci": [
+   0.074,
+   0.109
+  ],
+  "thirds": [
+   {
+    "third": "low",
+    "people": 242,
+    "p": 0.062,
+    "q": 0.233,
+    "effect": 0.074,
+    "ci": [
+     0.055,
+     0.096
+    ],
+    "log_odds": 1.452,
+    "predicted": 0.059
+   },
+   {
+    "third": "middle",
+    "people": 166,
+    "p": 0.09,
+    "q": 0.328,
+    "effect": 0.071,
+    "ci": [
+     0.047,
+     0.096
+    ],
+    "log_odds": 1.426,
+    "predicted": 0.083
+   },
+   {
+    "third": "high",
+    "people": 121,
+    "p": 0.22,
+    "q": 0.654,
+    "effect": 0.152,
+    "ci": [
+     0.109,
+     0.196
+    ],
+    "log_odds": 1.254,
+    "predicted": 0.166
+   }
+  ],
+  "bands": [
+   {
+    "band": "under 0.25",
+    "people": 341,
+    "p": 0.087,
+    "effect": 0.08,
+    "ci": [
+     0.066,
+     0.097
+    ]
+   },
+   {
+    "band": "0.25 to 0.75",
+    "people": 47,
+    "p": 0.303,
+    "effect": 0.219,
+    "ci": [
+     0.139,
+     0.288
+    ]
+   }
+  ],
+  "slope_q": 0.242,
+  "slope_q_ci": [
+   0.129,
+   0.349
+  ],
+  "slope_p": 0.588,
+  "slope_p_ci": [
+   0.313,
+   0.919
+  ],
+  "corr_p_q": 0.953
+ },
+ "heartsteps": {
+  "outcome": "100+ steps in the 30 minutes after (our cut-off; the trial's outcome is the step count)",
+  "people": 37,
+  "decision_points": 5801,
+  "p_range": [
+   0.181,
+   0.444,
+   0.742
+  ],
+  "effect": 0.017,
+  "effect_ci": [
+   -0.009,
+   0.044
+  ],
+  "thirds": [
+   {
+    "third": "low",
+    "people": 21,
+    "p": 0.335,
+    "q": 0.877,
+    "effect": -0.03,
+    "ci": [
+     -0.078,
+     0.013
+    ],
+    "log_odds": -0.123,
+    "predicted": 0.016
+   },
+   {
+    "third": "middle",
+    "people": 21,
+    "p": 0.443,
+    "q": 0.985,
+    "effect": 0.013,
+    "ci": [
+     -0.035,
+     0.073
+    ],
+    "log_odds": 0.055,
+    "predicted": 0.018
+   },
+   {
+    "third": "high",
+    "people": 18,
+    "p": 0.567,
+    "q": 0.957,
+    "effect": 0.063,
+    "ci": [
+     0.023,
+     0.111
+    ],
+    "log_odds": 0.252,
+    "predicted": 0.017
+   }
+  ],
+  "bands": [
+   {
+    "band": "0.25 to 0.75",
+    "people": 37,
+    "p": 0.458,
+    "effect": 0.019,
+    "ci": [
+     -0.009,
+     0.045
+    ]
+   }
+  ],
+  "slope_q": 0.249,
+  "slope_q_ci": [
+   -0.16,
+   0.626
+  ],
+  "slope_p": 0.3,
+  "slope_p_ci": [
+   0.094,
+   0.582
+  ],
+  "corr_p_q": 0.414
+ },
+ "planning_studying": {
+  "outcome": "used the vocabulary app the next day",
+  "people": 297,
+  "decision_points": 3708,
+  "p_range": [
+   0.071,
+   0.875,
+   0.95
+  ],
+  "effect": 0.008,
+  "effect_ci": [
+   -0.014,
+   0.029
+  ],
+  "thirds": [
+   {
+    "third": "low",
+    "people": 136,
+    "p": 0.55,
+    "q": 0.816,
+    "effect": 0.015,
+    "ci": [
+     -0.038,
+     0.072
+    ],
+    "log_odds": 0.073,
+    "predicted": 0.013
+   },
+   {
+    "third": "middle",
+    "people": 168,
+    "p": 0.887,
+    "q": 0.399,
+    "effect": 0.022,
+    "ci": [
+     -0.01,
+     0.054
+    ],
+    "log_odds": 0.284,
+    "predicted": 0.006
+   },
+   {
+    "third": "high",
+    "people": 105,
+    "p": 0.924,
+    "q": 0.279,
+    "effect": -0.008,
+    "ci": [
+     -0.031,
+     0.018
+    ],
+    "log_odds": -0.223,
+    "predicted": 0.004
+   }
+  ],
+  "bands": [
+   {
+    "band": "under 0.25",
+    "people": 18,
+    "p": 0.108,
+    "effect": 0.087,
+    "ci": [
+     -0.047,
+     0.208
+    ]
+   },
+   {
+    "band": "0.25 to 0.75",
+    "people": 98,
+    "p": 0.56,
+    "effect": 0.013,
+    "ci": [
+     -0.045,
+     0.068
+    ]
+   },
+   {
+    "band": "over 0.75",
+    "people": 234,
+    "p": 0.891,
+    "effect": 0.007,
+    "ci": [
+     -0.014,
+     0.027
+    ]
+   }
+  ],
+  "slope_q": 0.02,
+  "slope_q_ci": [
+   -0.084,
+   0.116
+  ],
+  "slope_p": -0.049,
+  "slope_p_ci": [
+   -0.168,
+   0.102
+  ],
+  "corr_p_q": -0.61
+ },
+ "staywell_mrt": {
+  "outcome": "answered the next mood question",
+  "people": 262,
+  "decision_points": 15217,
+  "p_range": [
+   0.033,
+   0.688,
+   0.964
+  ],
+  "effect": 0.002,
+  "effect_ci": [
+   -0.02,
+   0.022
+  ],
+  "thirds": [
+   {
+    "third": "low",
+    "people": 103,
+    "p": 0.199,
+    "q": 0.543,
+    "effect": 0.029,
+    "ci": [
+     -0.004,
+     0.058
+    ],
+    "log_odds": 0.182,
+    "predicted": 0.002
+   },
+   {
+    "third": "middle",
+    "people": 119,
+    "p": 0.697,
+    "q": 0.816,
+    "effect": -0.008,
+    "ci": [
+     -0.041,
+     0.022
+    ],
+    "log_odds": -0.045,
+    "predicted": 0.003
+   },
+   {
+    "third": "high",
+    "people": 106,
+    "p": 0.902,
+    "q": 0.346,
+    "effect": 0.002,
+    "ci": [
+     -0.018,
+     0.026
+    ],
+    "log_odds": 0.024,
+    "predicted": 0.001
+   }
+  ],
+  "bands": [
+   {
+    "band": "under 0.25",
+    "people": 69,
+    "p": 0.094,
+    "effect": 0.02,
+    "ci": [
+     -0.005,
+     0.048
+    ]
+   },
+   {
+    "band": "0.25 to 0.75",
+    "people": 115,
+    "p": 0.533,
+    "effect": 0.003,
+    "ci": [
+     -0.032,
+     0.035
+    ]
+   },
+   {
+    "band": "over 0.75",
+    "people": 142,
+    "p": 0.864,
+    "effect": -0.0,
+    "ci": [
+     -0.021,
+     0.019
+    ]
+   }
+  ],
+  "slope_q": 0.001,
+  "slope_q_ci": [
+   -0.071,
+   0.069
+  ],
+  "slope_p": -0.029,
+  "slope_p_ci": [
+   -0.072,
+   0.011
+  ],
+  "corr_p_q": 0.017
+ }
+}

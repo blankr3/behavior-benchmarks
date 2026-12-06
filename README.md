@@ -23,6 +23,7 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 Start here:
 
 - **[PHYSICS.md](PHYSICS.md)**: exploratory. Answer sequences read as spin chains (field, coupling, absorbing state, two-channel modes). Not part of the pre-specified analysis.
+- **[SUSCEPTIBILITY.md](SUSCEPTIBILITY.md)**: exploratory. Does a prompt move people most when they act about half the time? Tested on four micro-randomized trials.
 - **[PAPER.md](PAPER.md)**: the whole case in one paper with five figures: what works, what fades, what the datasets add, what AI coaches have shown so far. PDF: [paper/paper.pdf](paper/paper.pdf).
 - **[FOUNDATION.md](FOUNDATION.md)**: what is known to help people act on their goals, from the published literature and from this data, and what that means for building an AI coach.
 - **[ENGAGEMENT.md](ENGAGEMENT.md)**: what Duolingo, games and social media do to keep people, which of it has been shown to change real behavior, and how to use it in coaching.
@@ -137,6 +138,7 @@ python3 -I scripts/profiles.py          # -> catalog.json, datasets/*.md
 uv run --with numpy python -I scripts/stepup_replication.py   # -> stepup_replication.json (authors' megastudy coefficients and ours), before t6.py
 python3 -I scripts/revision.py          # -> REVISION.md, revision.json (dropout and intention analyses, corrected)
 python3 -I scripts/physics.py           # -> PHYSICS.md, physics.json (exploratory: answer sequences as spin chains)
+uv run --with numpy python -I scripts/susceptibility.py   # -> SUSCEPTIBILITY.md (exploratory: prompt effect by usual rate)
 python3 -I scripts/synthesis.py         # -> SYNTHESIS.md, synthesis.json
 python3 -I scripts/figures.py && node scripts/figures_png.js   # -> paper/fig*.svg, .png (PNG step needs Playwright)
 node scripts/paper_pdf.js               # -> paper/paper.pdf (needs pandoc and Playwright)
