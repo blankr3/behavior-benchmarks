@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Streaks Break</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One pastel world, single theme by choice. Layout: a wide isometric board is the page; text sits in a narrow column beside and below it. */
+:root {
+  --paper: #F1EDF9;      /* pale lavender ground */
+  --board: #E4DDF3;      /* the table the tiles stand on */
+  --ink: #2A2342;        /* plum ink */
+  --soft: #6B6485;       /* secondary text */
+  --done: #6FCFB4;       /* a day done: mint */
+  --miss: #F7BFCB;       /* a day missed: rose */
+  --link: #FFB25C;       /* a tie between people: apricot */
+  --line: #CFC6E6;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Instrument Sans", "Avenir Next", "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header { padding: 44px 0 6px; }
+.kicker { font: 600 13px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+h1 { font: 800 clamp(44px, 8.5vw, 104px)/.92 var(--display); letter-spacing: -.035em; margin: 14px 0 16px; text-wrap: balance; }
+h1 em { font-style: normal; color: #3E9E86; }
+.lede { max-width: 60ch; font-size: 19px; margin: 0; }
+.stage { margin: 22px 0 0; background: var(--board); border-radius: 28px; padding: 10px 10px 0; position: relative; overflow: hidden; }
+canvas { display: block; width: 100%; touch-action: pan-y; }
+.legend { position: absolute; left: 22px; top: 18px; display: flex; gap: 16px; flex-wrap: wrap; font: 500 13px/1 var(--body); color: var(--soft); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.axes { position: absolute; right: 22px; top: 18px; font: 500 13px/1.3 var(--body); color: var(--soft); text-align: right; }
+.meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); margin: 0 -10px; }
+.meter { background: var(--board); padding: 14px 18px 16px; }
+.meter b { display: block; font: 800 34px/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.meter span { font: 500 13px/1.25 var(--body); color: var(--soft); display: block; margin-top: 4px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 0; }
+.steps button { font: 600 15px/1.2 var(--body); color: var(--ink); text-align: left; background: transparent; border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; cursor: pointer; }
+.steps button small { display: block; font: 500 12px/1 var(--body); color: var(--soft); margin-bottom: 6px; letter-spacing: .06em; }
+.steps button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.steps button[aria-pressed="true"] small { color: #B9B0D6; }
+.steps button:focus-visible, .ctl input:focus-visible, .seg button:focus-visible, .play:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; margin: 26px 0 0; align-items: start; }
+.story h2 { font: 800 clamp(26px, 3.4vw, 38px)/1.05 var(--display); letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+.story p { margin: 0 0 12px; max-width: 58ch; }
+.story .try { color: var(--soft); font-size: 15.5px; }
+.ctl { display: grid; gap: 14px; background: #FBF9FF; border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+.ctl label { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font: 600 14px/1.2 var(--body); }
+.ctl label output { font-variant-numeric: tabular-nums; color: var(--soft); font-weight: 500; }
+.ctl label small { grid-column: 1 / -1; font: 400 13px/1.3 var(--body); color: var(--soft); }
+.ctl input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: #3E9E86; margin: 2px 0 0; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: 600 13.5px/1 var(--body); padding: 9px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--link); border-color: var(--link); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.play { font: 600 13.5px/1 var(--body); padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+section.data { margin: 56px 0 0; padding: 34px 0 0; border-top: 1.5px solid var(--line); }
+section.data h2, section.limits h2 { font: 800 clamp(26px, 3.4vw, 38px)/1.05 var(--display); letter-spacing: -.02em; margin: 0 0 18px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.fact b { display: block; font: 800 44px/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.fact p { margin: 8px 0 0; font-size: 15.5px; }
+.fact p small { display: block; color: var(--soft); font-size: 13.5px; margin-top: 6px; }
+section.limits { margin: 48px 0 0; }
+section.limits ul { margin: 0; padding-left: 20px; max-width: 70ch; }
+section.limits li { margin: 0 0 8px; }
+footer { margin: 44px 0 40px; color: var(--soft); font-size: 14px; }
+footer a { color: inherit; }
+@media (max-width: 820px) {
+  .split { grid-template-columns: 1fr; gap: 20px; }
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .legend { position: static; padding: 8px 12px 0; } .axes { display: none; }
+  .meter b { font-size: 26px; } .meter { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Behavior, modeled as physics</div>
+    <h1>Why streaks break, and what makes them <em>hold</em></h1>
+    <p class="lede">Each row below is one person. Each tile is one day: raised and green when they did the thing, flat and pink when they did not. The board keeps redrawing typical months under the rules you set.</p>
+  </header>
+
+  <div class="stage">
+    <div class="legend"><span><i style="background:var(--done)"></i>day done</span><span><i style="background:var(--miss)"></i>day missed</span><span id="lgLink"><i style="background:var(--link)"></i>people tied together</span></div>
+    <div class="axes">days run left to right<br>people run front to back</div>
+    <canvas id="board" aria-label="Isometric board of tiles. Rows are people, columns are days. Raised green tiles are days done, flat pink tiles are days missed."></canvas>
+    <div class="meters">
+      <div class="meter"><b id="mStreak">0.0</b><span>days in a typical streak</span></div>
+      <div class="meter"><b id="mDone">0%</b><span>of all days done</span></div>
+      <div class="meter"><b id="mSync">0%</b><span id="mSyncLabel">of days where neighbours match</span></div>
+    </div>
+  </div>
+
+  <div class="steps" role="group" aria-label="Chapters">
+    <button type="button" data-step="0" aria-pressed="true"><small>1</small>Alone</button>
+    <button type="button" data-step="1" aria-pressed="false"><small>2</small>A push</button>
+    <button type="button" data-step="2" aria-pressed="false"><small>3</small>In threes</button>
+    <button type="button" data-step="3" aria-pressed="false"><small>4</small>Everyone tied</button>
+  </div>
+
+  <div class="split">
+    <div class="story" aria-live="polite">
+      <h2 id="sTitle"></h2>
+      <div id="sBody"></div>
+    </div>
+    <form class="ctl" id="ctl">
+      <div>
+        <div class="row" style="margin-bottom:8px"><span style="font:600 14px/1.2 var(--body)">Who is tied to whom</span><button type="button" class="play" id="play">Pause</button></div>
+        <div class="seg" id="groups" role="group" aria-label="Group size">
+          <button type="button" data-g="1">alone</button><button type="button" data-g="2">pairs</button><button type="button" data-g="3">threes</button><button type="button" data-g="6">sixes</button><button type="button" data-g="0">everyone</button>
+        </div>
+      </div>
+      <label for="J">Own momentum <output id="oJ"></output><small>how much doing it yesterday helps today</small><input id="J" type="range" min="0" max="1.5" step="0.05"></label>
+      <label for="K">Peer tie <output id="oK"></output><small>how much a tied person's day pulls on yours</small><input id="K" type="range" min="0" max="1.5" step="0.05"></label>
+      <label for="h">Push <output id="oh"></output><small>a steady nudge on everyone: a coach, a reminder</small><input id="h" type="range" min="-0.6" max="0.6" step="0.02"></label>
+      <label for="T">Noise <output id="oT"></output><small>how messy life is</small><input id="T" type="range" min="0.4" max="3" step="0.05"></label>
+    </form>
+  </div>
+
+  <section class="data">
+    <h2>What 48 public datasets say about these dials</h2>
+    <div class="facts">
+      <div class="fact"><b>14 of 15</b><p>datasets where own momentum is weak: doing it last time raises the chance this time by under 25 points for the typical person.<small>Answer sequences, up to each person's last answer.</small></p></div>
+      <div class="fact"><b>0.61</b><p>correlation between how much a person answers early and later. What differs between people is their own steady lean, the push dial.<small>13 datasets, people still active after four weeks.</small></p></div>
+      <div class="fact"><b>×4</b><p>what one working reminder did to the odds of acting, for everyone alike. It added about 7 points for people who rarely acted and 15 for those who acted more.<small>One trial; everyone in it acted under half the time.</small></p></div>
+      <div class="fact"><b>0.34</b><p>correlation between two gym partners' visits while a pair incentive ran, from about zero before. It was 0.33 after the money stopped.<small>24 pairs, one borderline test. Teams of three: not shown.</small></p></div>
+    </div>
+  </section>
+
+  <section class="limits">
+    <h2>Where the picture stops</h2>
+    <ul>
+      <li>The board is a model, the Ising model from magnetism. It shows what follows <em>if</em> people pull on each other. Our data only hint that they do.</li>
+      <li>The model's order has two faces. Tied people can lock into doing it or into not doing it; the push decides which. Set the push below zero in chapter 4 to see it.</li>
+      <li>Pairs and threes never fully lock in the model either. Their streaks get much longer, and still end. Only a wide web of ties holds.</li>
+      <li>Real people also drift slowly and leave for good. Neither is on this board.</li>
+    </ul>
+  </section>
+
+  <footer>Numbers from the behavior-benchmarks repository: <a href="https://github.com/blankr3/behavior-benchmarks/tree/main/exploratory">exploratory analyses</a>, not planned in advance and not corrected for the number of things tried.</footer>
+</div>
+
+<script>
+(() => {
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const COL = { done: css('--done'), miss: css('--miss'), link: css('--link'), board: css('--board') };
+  const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; };
+  const SH = { doneL: shade(COL.done, .82), doneR: shade(COL.done, .68), missL: shade(COL.miss, .9), missR: shade(COL.miss, .8) };
+
+  const STEPS = [
+    { g: 1, J: .35, K: 0, h: 0, T: 1, title: 'Alone, a streak always breaks',
+      body: `<p>Twelve people, no ties between them. Each has a little momentum: a done day makes the next one slightly more likely.</p><p>Watch one row. Green runs form and fall apart. In a single line of days, one bad day is cheap to make and nothing downstream pays for it, so noise always wins. Physicists know this as the rule that a one-dimensional chain cannot order.</p><p class="try">Try it: raise own momentum. Streaks get longer. They never become permanent.</p>` },
+    { g: 1, J: .35, K: 0, h: .3, T: 1, title: 'A push tilts the board. It does not build streaks',
+      body: `<p>Now a steady nudge on everyone: a coach, a reminder, or simply a person who leans toward doing it.</p><p>More tiles are green, but the pattern is still salt and pepper. The push changes how often, not how the days hang together. This is most of what we see in real data: people differ in their lean, and their days are only loosely linked.</p><p class="try">Try it: slide the push below zero. The same people now mostly miss.</p>` },
+    { g: 3, J: .35, K: 1, h: 0, T: 1, title: 'In threes, streaks get much longer',
+      body: `<p>The push is off again. Instead, people are tied in groups of three: when your partners do it today, you are pulled to do it too.</p><p>Now a bad day has a price, because it puts you out of step with two others. Whole blocks of days hold together across the group. Each added partner multiplies the typical streak. It still ends: a small group is a thicker line, not a new kind of thing.</p><p class="try">Try it: switch between alone, pairs, threes and sixes and watch the first number.</p>` },
+    { g: 0, J: .35, K: 1, h: 0, T: 1, title: 'Tie everyone, and order appears',
+      body: `<p>Same rules, but every person is tied to the next, all the way round. Wait a few seconds.</p><p>The board settles into one colour and stays there. This is a phase transition, the same one that makes iron magnetic below a certain temperature. No one is being pushed. The order comes from the ties.</p><p>It can settle green or pink. A web of ties holds a bad habit as firmly as a good one. That is what the push is for: a small one now moves everybody.</p><p class="try">Try it: raise the noise past about 2 and the order melts. Bring it back down with a slight push and it freezes green.</p>` }
+  ];
+
+  const cv = document.getElementById('board'), ctx = cv.getContext('2d');
+  const R = 12; let C = 36, S, H, st = { g: 1, J: .35, K: 0, h: 0, T: 1 }, step = 0, running = true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function reset() { S = new Int8Array(R * C); H = new Float32Array(R * C); for (let i = 0; i < R * C; i++) { S[i] = Math.random() < .5 ? 1 : -1; H[i] = S[i] > 0 ? 1 : 0; } }
+  const tied = (r) => st.g === 0 ? true : (r % st.g) !== st.g - 1;            // is row r tied to row r+1?
+  function sweep(n) {
+    const { J, K, h, T, g } = st;
+    for (let k = 0; k < n; k++) {
+      const r = (Math.random() * R) | 0, c = (Math.random() * C) | 0, i = r * C + c; let f = h;
+      if (c > 0) f += J * S[i - 1]; if (c < C - 1) f += J * S[i + 1];
+      if (K > 0 && g !== 1) {
+        if (g === 0) { f += K * (S[((r + 1) % R) * C + c] + S[((r + R - 1) % R) * C + c]); }
+        else { if (r % g !== g - 1 && r + 1 < R) f += K * S[i + C]; if (r % g !== 0) f += K * S[i - C]; }
+      }
+      const dE = 2 * S[i] * f;
+      if (dE <= 0 || Math.random() < Math.exp(-dE / T)) S[i] = -S[i];
+    }
+  }
+  function measure() {
+    let runs = 0, done = 0, same = 0, pairs = 0;
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      const i = r * C + c; if (S[i] > 0) done++;
+      if (c === 0 || S[i] !== S[i - 1]) runs++;
+      const rn = st.g === 0 ? (r + 1) % R : r + 1;
+      if (rn < R && (st.g === 1 || tied(r))) { pairs++; if (S[rn * C + c] === S[i]) same++; }
+    }
+    return { streak: R * C / runs, done: done / (R * C), sync: pairs ? same / pairs : 0 };
+  }
+
+  let W = 0, Ht = 0, tw = 0, th = 0, ox = 0, oy = 0, lift = 0;
+  const rowPos = r => st.g <= 1 ? r * (st.g === 1 ? 1.5 : 1) : r + Math.floor(r / st.g) * .9;
+  function layout() {
+    const cssW = cv.clientWidth; C = cssW < 560 ? 22 : cssW < 860 ? 30 : 36;
+    if (!S || S.length !== R * C) reset();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), span = C + rowPos(R - 1) + 1;
+    tw = (cssW - 36) / span * 2; th = tw / 2; lift = th * .9;
+    const top = cssW < 820 ? 14 : 58; Ht = span * th / 2 + lift + top + 26;
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(Ht * dpr); cv.style.height = Ht + 'px'; W = cssW;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ox = 18 + (rowPos(R - 1) + 1) * tw / 2; oy = top + lift;
+  }
+  function tile(x, y, hgt, up) {                                              // x,y = top corner of the tile's footprint
+    const hw = tw / 2 * .92, hh = th / 2 * .92, z = 3 + hgt * lift, yt = y - z;
+    const top = up ? COL.done : COL.miss, L = up ? SH.doneL : SH.missL, Rr = up ? SH.doneR : SH.missR;
+    ctx.fillStyle = L; ctx.beginPath(); ctx.moveTo(x - hw, yt + hh); ctx.lineTo(x, yt + 2 * hh); ctx.lineTo(x, y + 2 * hh); ctx.lineTo(x - hw, y + hh); ctx.fill();
+    ctx.fillStyle = Rr; ctx.beginPath(); ctx.moveTo(x + hw, yt + hh); ctx.lineTo(x, yt + 2 * hh); ctx.lineTo(x, y + 2 * hh); ctx.lineTo(x + hw, y + hh); ctx.fill();
+    ctx.fillStyle = top; ctx.beginPath(); ctx.moveTo(x, yt); ctx.lineTo(x + hw, yt + hh); ctx.lineTo(x, yt + 2 * hh); ctx.lineTo(x - hw, yt + hh); ctx.fill();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, Ht);
+    if (st.g !== 1 && st.K > 0) {                                             // apricot rails under tied rows
+      ctx.strokeStyle = COL.link; ctx.lineWidth = Math.max(2, th * .16); ctx.lineCap = 'round'; ctx.globalAlpha = .9;
+      for (let r = 0; r < R - (st.g === 0 ? 0 : 1); r++) {
+        if (!tied(r) || (st.g === 0 && r === R - 1)) continue;
+        for (const c of [0, C - 1]) {
+          const a = rowPos(r), b = rowPos(r + 1), sx = c === 0 ? -1.1 : 1.1;
+          const x1 = ox + (c - a) * tw / 2 + sx * tw / 2, y1 = oy + (c + a) * th / 2 + th / 2, x2 = ox + (c - b) * tw / 2 + sx * tw / 2, y2 = oy + (c + b) * th / 2 + th / 2;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    for (let r = 0; r < R; r++) { const rp = rowPos(r); for (let c = 0; c < C; c++) { const i = r * C + c; tile(ox + (c - rp) * tw / 2, oy + (c + rp) * th / 2, H[i], H[i] > .5); } }
+  }
+
+  const $ = id => document.getElementById(id), fmt = { J: v => v.toFixed(2), K: v => v.toFixed(2), h: v => (v > 0 ? '+' : '') + v.toFixed(2), T: v => v.toFixed(2) };
+  function syncUI() {
+    for (const k of ['J', 'K', 'h', 'T']) { $(k).value = st[k]; $('o' + k).textContent = fmt[k](st[k]); }
+    document.querySelectorAll('#groups button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.g === st.g)));
+    document.querySelectorAll('.steps button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.step === step)));
+    $('lgLink').style.visibility = st.g !== 1 && st.K > 0 ? 'visible' : 'hidden';
+    $('mSyncLabel').textContent = st.g === 1 ? 'of days where neighbours match (50% is chance)' : 'of days where tied people match';
+    $('K').disabled = st.g === 1;
+  }
+  function setStep(i, keep) { step = i; const p = STEPS[i]; st = { g: p.g, J: p.J, K: p.K, h: p.h, T: p.T }; $('sTitle').textContent = p.title; $('sBody').innerHTML = p.body; if (!keep) reset(); layout(); syncUI(); }
+  document.querySelectorAll('.steps button').forEach(b => b.addEventListener('click', () => setStep(+b.dataset.step)));
+  document.querySelectorAll('#groups button').forEach(b => b.addEventListener('click', () => { st.g = +b.dataset.g; if (st.g !== 1 && st.K === 0) st.K = 1; layout(); syncUI(); }));
+  for (const k of ['J', 'K', 'h', 'T']) $(k).addEventListener('input', e => { st[k] = +e.target.value; syncUI(); });
+  $('ctl').addEventListener('submit', e => e.preventDefault());
+  $('play').addEventListener('click', () => { running = !running; $('play').textContent = running ? 'Pause' : 'Play'; });
+  addEventListener('resize', () => { layout(); });
+
+  let acc = { streak: 0, done: 0, sync: 0 }, frame = 0;
+  function tick() {
+    if (running) sweep(Math.round(R * C * (reduce ? .12 : .5)));
+    for (let i = 0; i < R * C; i++) { const t = S[i] > 0 ? 1 : 0; H[i] += (t - H[i]) * (reduce ? 1 : .22); }
+    draw();
+    const m = measure(); for (const k in acc) acc[k] += (m[k] - acc[k]) * .06;
+    if (frame++ % 6 === 0) { $('mStreak').textContent = acc.streak.toFixed(1); $('mDone').textContent = Math.round(acc.done * 100) + '%'; $('mSync').textContent = Math.round(acc.sync * 100) + '%'; }
+    requestAnimationFrame(tick);
+  }
+  function start(d) {
+    setStep(d && Number.isInteger(d.step) ? d.step : 0); if (d && d.st) { st = d.st; layout(); syncUI(); }
+    sweep(R * C * 40); for (let i = 0; i < R * C; i++) H[i] = S[i] > 0 ? 1 : 0; acc = measure(); requestAnimationFrame(tick);
+  }
+  window.claude?.hot?.snapshot?.(() => ({ step, st }));
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+})();
+</script>
+</body>
+</html>
