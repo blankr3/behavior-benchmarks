@@ -8,8 +8,8 @@
 1. **A paramagnet in a random field.** Coupling is weak: the median person's λ is -0.033 to 0.396 across 15 datasets (middle 0.107; under 0.25 in 14 of 15). What differs is the field: 4 to 34% of all variance in answering lies between people. One miss says little about the next ask beyond what the person's usual rate already says.
 2. **No heavy tails while people are active.** Long runs of misses occur about as often as the chain predicts. Correlations at long lags mostly disappear once slow drift in a person's rate is removed (LifeSnaps is the exception): the field moves slowly; the coupling is not long-ranged.
 3. **The risk of going silent falls with time** in four of five datasets (Weibull shape under 1). Differences between people explain part of this, not all.
-4. **No slowing down before people go silent** in the one dataset that can show it. Persistence does not change; the level does, and it was already low 28 asks earlier.
-5. **Two channels, no leader.** Answering and sensed behavior are weakly locked together day to day; neither leads the other.
+4. **No slowing down detected before people go silent**, in the one dataset that can show it (52 people). The change in persistence is +0.02 with an interval from -0.12 to +0.14, so a moderate change is not ruled out. What clearly differs is the level, and it was already low 28 asks earlier.
+5. **Two channels, no leader detected.** Answering and sensed behavior are weakly locked together day to day. Which one leads is within about 0.06 of zero either way in each of four datasets: a strong lead is ruled out, a weak one is not.
 
 ## 1. Field and coupling
 
@@ -82,17 +82,17 @@ For each person-day: a = share of asks answered, b = log of the sensed behavior,
 
 | Dataset | Sensed behavior | People | Answering today → behavior tomorrow | Behavior today → answering tomorrow | Splitting (95%) | Which leads (95%) | Day-to-day persistence: charge / neutral |
 |---|---|---|---|---|---|---|---|
-| habitwalk | brisk_walk_minutes | 34 | +0.07 | +0.08 | +0.15 (0.082 to 0.229) | +0.01 (-0.053 to 0.065) | +0.13 / -0.01 |
-| lifesnaps | steps | 51 | +0.01 | +0.03 | +0.03 (-0.049 to 0.109) | +0.02 (-0.042 to 0.068) | +0.21 / +0.20 |
-| pmdata | steps | 16 | +0.05 | +0.03 | +0.08 (0.005 to 0.162) | -0.02 (-0.108 to 0.053) | +0.14 / +0.09 |
-| stress_r01 | exercise_30min | 79 | +0.03 | +0.02 | +0.05 (0.021 to 0.078) | -0.01 (-0.034 to 0.004) | +0.19 / +0.15 |
+| habitwalk | brisk_walk_minutes | 34 | +0.07 | +0.08 | +0.15 (0.09 to 0.236) | +0.01 (-0.051 to 0.073) | +0.13 / -0.01 |
+| lifesnaps | steps | 51 | +0.01 | +0.03 | +0.03 (-0.029 to 0.101) | +0.02 (-0.035 to 0.067) | +0.21 / +0.20 |
+| pmdata | steps | 16 | +0.05 | +0.03 | +0.08 (0.015 to 0.157) | -0.02 (-0.109 to 0.058) | +0.14 / +0.09 |
+| stress_r01 | exercise_30min | 79 | +0.03 | +0.02 | +0.05 (0.015 to 0.072) | -0.01 (-0.031 to 0.003) | +0.19 / +0.15 |
 
 ## What this adds, and what it does not
 
 - It restates the paper's main dataset finding in a sharper form: stability is in the field (who), not in the coupling (which day). That fits the within-person result in [REVISION.md](REVISION.md), where a person's past rate does not tell which day they follow through.
 - It gives the survival result that [GAPS.md](GAPS.md) item 6 left open, in a simple form: the risk of going silent is highest early.
 - For a coach: a single miss is weak evidence; a low or falling rate over two weeks is the signal. Streak mechanics would have to create persistence; they would not be building on persistence that is already there.
-- Not shown: any critical behavior, glassiness or a propagating neutral mode. The neutral mode here is a definition, and its content is two small cross-lag correlations.
+- Not detected: any critical behavior, glassiness or a propagating neutral mode. "Not detected" here means the samples would have shown a large effect and did not; small ones are open. The neutral mode here is a definition, and its content is two small cross-lag correlations.
 - Limits: drift and time-of-day rhythm are handled crudely; the chain ignores uneven gaps between asks; section 4 is one dataset; nothing is corrected for the number of things looked at.
 - One prediction worth testing next: in a chain like this the response to a small push is largest where the answer probability is near one half (susceptibility goes as p(1-p)). Tested in [SUSCEPTIBILITY.md](SUSCEPTIBILITY.md): it fits the one trial with a clear effect, where everyone is under one half; the other trials cannot test it.
 

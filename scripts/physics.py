@@ -238,8 +238,8 @@ INTRO = """# Answer sequences as spin chains: an exploratory reading
 1. **A paramagnet in a random field.** Coupling is weak: the median person's λ is {lo} to {hi} across {n} datasets (middle {mid}; under 0.25 in {weak} of {n}). What differs is the field: {blo} to {bhi}% of all variance in answering lies between people. One miss says little about the next ask beyond what the person's usual rate already says.
 2. **No heavy tails while people are active.** Long runs of misses occur about as often as the chain predicts. Correlations at long lags mostly disappear once slow drift in a person's rate is removed (LifeSnaps is the exception): the field moves slowly; the coupling is not long-ranged.
 3. **The risk of going silent falls with time** in four of five datasets (Weibull shape under 1). Differences between people explain part of this, not all.
-4. **No slowing down before people go silent** in the one dataset that can show it. Persistence does not change; the level does, and it was already low 28 asks earlier.
-5. **Two channels, no leader.** Answering and sensed behavior are weakly locked together day to day; neither leads the other.
+4. **No slowing down detected before people go silent**, in the one dataset that can show it (52 people). The change in persistence is +0.02 with an interval from -0.12 to +0.14, so a moderate change is not ruled out. What clearly differs is the level, and it was already low 28 asks earlier.
+5. **Two channels, no leader detected.** Answering and sensed behavior are weakly locked together day to day. Which one leads is within about 0.06 of zero either way in each of four datasets: a strong lead is ruled out, a weak one is not.
 
 ## 1. Field and coupling
 
@@ -271,7 +271,7 @@ END = """
 - It restates the paper's main dataset finding in a sharper form: stability is in the field (who), not in the coupling (which day). That fits the within-person result in [REVISION.md](REVISION.md), where a person's past rate does not tell which day they follow through.
 - It gives the survival result that [GAPS.md](GAPS.md) item 6 left open, in a simple form: the risk of going silent is highest early.
 - For a coach: a single miss is weak evidence; a low or falling rate over two weeks is the signal. Streak mechanics would have to create persistence; they would not be building on persistence that is already there.
-- Not shown: any critical behavior, glassiness or a propagating neutral mode. The neutral mode here is a definition, and its content is two small cross-lag correlations.
+- Not detected: any critical behavior, glassiness or a propagating neutral mode. "Not detected" here means the samples would have shown a large effect and did not; small ones are open. The neutral mode here is a definition, and its content is two small cross-lag correlations.
 - Limits: drift and time-of-day rhythm are handled crudely; the chain ignores uneven gaps between asks; section 4 is one dataset; nothing is corrected for the number of things looked at.
 - One prediction worth testing next: in a chain like this the response to a small push is largest where the answer probability is near one half (susceptibility goes as p(1-p)). Tested in [SUSCEPTIBILITY.md](SUSCEPTIBILITY.md): it fits the one trial with a clear effect, where everyone is under one half; the other trials cannot test it.
 """
