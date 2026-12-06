@@ -23,6 +23,7 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 Start here:
 
 - **[PHYSICS.md](PHYSICS.md)**: exploratory. Answer sequences read as spin chains (field, coupling, absorbing state, two-channel modes). Not part of the pre-specified analysis.
+- **[THERAPIES.md](THERAPIES.md)**: a second literature pass. What CBT, classical behavior therapy, ACT, DBT and recent AI delivery show about getting people to act, with each source marked as opened or not.
 - **[SUSCEPTIBILITY.md](SUSCEPTIBILITY.md)**: exploratory. Does a prompt move people most when they act about half the time? Tested on four micro-randomized trials.
 - **[PAPER.md](PAPER.md)**: the whole case in one paper with five figures: what works, what fades, what the datasets add, what AI coaches have shown so far. PDF: [paper/paper.pdf](paper/paper.pdf).
 - **[FOUNDATION.md](FOUNDATION.md)**: what is known to help people act on their goals, from the published literature and from this data, and what that means for building an AI coach.
