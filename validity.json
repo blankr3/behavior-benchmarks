@@ -1,0 +1,2787 @@
+{
+ "validity": [
+  {
+   "dataset": "drink_less_mrt",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 342,
+   "rho": 0.627,
+   "ci95": [
+    0.557,
+    0.691
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "drink_less_mrt",
+   "early": "report_early",
+   "later": "active_late",
+   "people": 348,
+   "rho": 0.603,
+   "ci95": [
+    0.522,
+    0.677
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "goodreads_toread",
+   "early": "enact_early",
+   "later": "enact_late",
+   "people": 454,
+   "rho": 0.469,
+   "ci95": [
+    0.368,
+    0.564
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "goodreads_toread",
+   "early": "recovery_early",
+   "later": "enact_late",
+   "people": 390,
+   "rho": 0.296,
+   "ci95": [
+    0.146,
+    0.44
+   ],
+   "beyond": "enact_early",
+   "partial_rho": 0.079,
+   "partial_ci95": [
+    -0.076,
+    0.235
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 40,
+   "rho": 0.743,
+   "ci95": [
+    0.517,
+    0.876
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "habitwalk",
+   "early": "report_early",
+   "later": "enact_late",
+   "people": 33,
+   "rho": 0.187,
+   "ci95": [
+    -0.212,
+    0.515
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "habitwalk",
+   "early": "enact_early",
+   "later": "enact_late",
+   "people": 33,
+   "rho": 0.605,
+   "ci95": [
+    0.317,
+    0.804
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "habitwalk",
+   "early": "recovery_early",
+   "later": "enact_late",
+   "people": 23,
+   "rho": 0.755,
+   "ci95": [
+    0.546,
+    0.907
+   ],
+   "beyond": "enact_early",
+   "partial_rho": 0.523,
+   "partial_ci95": [
+    0.14,
+    0.801
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "early": "report_early",
+   "later": "active_late",
+   "people": 40,
+   "rho": 0.495,
+   "ci95": [
+    0.271,
+    0.67
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "habitwalk",
+   "early": "enact_early",
+   "later": "active_late",
+   "people": 36,
+   "rho": 0.269,
+   "ci95": [
+    0.237,
+    0.481
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "habitwalk",
+   "early": "recovery_early",
+   "later": "active_late",
+   "people": 26,
+   "rho": 0.198,
+   "ci95": [
+    0.071,
+    0.485
+   ],
+   "beyond": "enact_early",
+   "partial_rho": -0.028,
+   "partial_ci95": [
+    -0.457,
+    0.257
+   ]
+  },
+  {
+   "dataset": "heartsteps",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 37,
+   "rho": 0.668,
+   "ci95": [
+    0.329,
+    0.861
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "leichter_leben",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 28,
+   "rho": 0.649,
+   "ci95": [
+    0.33,
+    0.83
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "leichter_leben",
+   "early": "report_early",
+   "later": "enact_late",
+   "people": 26,
+   "rho": -0.009,
+   "ci95": [
+    -0.394,
+    0.385
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "leichter_leben",
+   "early": "enact_early",
+   "later": "enact_late",
+   "people": 26,
+   "rho": 0.521,
+   "ci95": [
+    0.132,
+    0.749
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "leichter_leben",
+   "early": "recovery_early",
+   "later": "enact_late",
+   "people": 26,
+   "rho": 0.553,
+   "ci95": [
+    0.171,
+    0.819
+   ],
+   "beyond": "enact_early",
+   "partial_rho": 0.3,
+   "partial_ci95": [
+    -0.193,
+    0.682
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "early": "strength_early",
+   "later": "enact_late",
+   "people": 26,
+   "rho": -0.479,
+   "ci95": [
+    -0.75,
+    -0.116
+   ],
+   "beyond": "enact_early",
+   "partial_rho": -0.3,
+   "partial_ci95": [
+    -0.725,
+    0.142
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 71,
+   "rho": 0.805,
+   "ci95": [
+    0.69,
+    0.889
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "lifesnaps",
+   "early": "report_early",
+   "later": "enact_late",
+   "people": 31,
+   "rho": 0.19,
+   "ci95": [
+    -0.186,
+    0.538
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "lifesnaps",
+   "early": "enact_early",
+   "later": "enact_late",
+   "people": 23,
+   "rho": 0.597,
+   "ci95": [
+    0.182,
+    0.85
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "lifesnaps",
+   "early": "recovery_early",
+   "later": "enact_late",
+   "people": 15,
+   "rho": 0.065,
+   "ci95": [
+    -0.482,
+    0.705
+   ],
+   "beyond": "enact_early",
+   "partial_rho": -0.079,
+   "partial_ci95": [
+    -0.563,
+    0.556
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "early": "report_early",
+   "later": "active_late",
+   "people": 71,
+   "rho": 0.691,
+   "ci95": [
+    0.564,
+    0.791
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "openesm",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 734,
+   "rho": 0.821,
+   "ci95": [
+    0.79,
+    0.849
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "openesm",
+   "early": "report_early",
+   "later": "active_late",
+   "people": 740,
+   "rho": 0.159,
+   "ci95": [
+    0.088,
+    0.216
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "planning_studying",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 332,
+   "rho": 0.588,
+   "ci95": [
+    0.502,
+    0.657
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "planning_studying",
+   "early": "report_early",
+   "later": "enact_late",
+   "people": 300,
+   "rho": 0.365,
+   "ci95": [
+    0.26,
+    0.479
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "planning_studying",
+   "early": "enact_early",
+   "later": "enact_late",
+   "people": 299,
+   "rho": 0.558,
+   "ci95": [
+    0.445,
+    0.639
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "planning_studying",
+   "early": "recovery_early",
+   "later": "enact_late",
+   "people": 114,
+   "rho": 0.369,
+   "ci95": [
+    0.195,
+    0.541
+   ],
+   "beyond": "enact_early",
+   "partial_rho": 0.115,
+   "partial_ci95": [
+    -0.077,
+    0.311
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "early": "strength_early",
+   "later": "enact_late",
+   "people": 298,
+   "rho": 0.152,
+   "ci95": [
+    0.033,
+    0.266
+   ],
+   "beyond": "enact_early",
+   "partial_rho": 0.047,
+   "partial_ci95": [
+    -0.053,
+    0.181
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "early": "report_early",
+   "later": "active_late",
+   "people": 339,
+   "rho": 0.172,
+   "ci95": [
+    0.091,
+    0.252
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "planning_studying",
+   "early": "enact_early",
+   "later": "active_late",
+   "people": 328,
+   "rho": 0.09,
+   "ci95": [
+    0.042,
+    0.148
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "planning_studying",
+   "early": "recovery_early",
+   "later": "active_late",
+   "people": 137,
+   "rho": 0.078,
+   "ci95": [
+    -0.017,
+    0.186
+   ],
+   "beyond": "enact_early",
+   "partial_rho": 0.072,
+   "partial_ci95": [
+    -0.101,
+    0.271
+   ]
+  },
+  {
+   "dataset": "pmdata",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 16,
+   "rho": 0.529,
+   "ci95": [
+    0.103,
+    0.811
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 565,
+   "rho": 0.621,
+   "ci95": [
+    0.561,
+    0.679
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "early": "report_early",
+   "later": "enact_late",
+   "people": 327,
+   "rho": 0.321,
+   "ci95": [
+    0.228,
+    0.428
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "early": "enact_early",
+   "later": "enact_late",
+   "people": 327,
+   "rho": 0.751,
+   "ci95": [
+    0.699,
+    0.799
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "early": "recovery_early",
+   "later": "enact_late",
+   "people": 238,
+   "rho": 0.521,
+   "ci95": [
+    0.405,
+    0.607
+   ],
+   "beyond": "enact_early",
+   "partial_rho": 0.025,
+   "partial_ci95": [
+    -0.082,
+    0.157
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "early": "report_early",
+   "later": "active_late",
+   "people": 568,
+   "rho": 0.261,
+   "ci95": [
+    0.162,
+    0.343
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "early": "enact_early",
+   "later": "active_late",
+   "people": 334,
+   "rho": -0.001,
+   "ci95": [
+    -0.019,
+    0.017
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "early": "recovery_early",
+   "later": "active_late",
+   "people": 245,
+   "rho": -0.105,
+   "ci95": [
+    -0.174,
+    -0.071
+   ],
+   "beyond": "enact_early",
+   "partial_rho": -0.093,
+   "partial_ci95": [
+    -0.154,
+    -0.053
+   ]
+  },
+  {
+   "dataset": "procrastination_phone",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 203,
+   "rho": 0.733,
+   "ci95": [
+    0.648,
+    0.805
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "procrastination_phone",
+   "early": "report_early",
+   "later": "active_late",
+   "people": 209,
+   "rho": 0.048,
+   "ci95": [
+    -0.086,
+    0.2
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "smartpa",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 52,
+   "rho": 0.887,
+   "ci95": [
+    0.784,
+    0.939
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "smartpa",
+   "early": "report_early",
+   "later": "enact_late",
+   "people": 27,
+   "rho": 0.464,
+   "ci95": [
+    0.088,
+    0.74
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "smartpa",
+   "early": "enact_early",
+   "later": "enact_late",
+   "people": 27,
+   "rho": 0.545,
+   "ci95": [
+    0.227,
+    0.788
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "smartpa",
+   "early": "recovery_early",
+   "later": "enact_late",
+   "people": 26,
+   "rho": 0.305,
+   "ci95": [
+    -0.161,
+    0.662
+   ],
+   "beyond": "enact_early",
+   "partial_rho": 0.105,
+   "partial_ci95": [
+    -0.267,
+    0.458
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "early": "report_early",
+   "later": "active_late",
+   "people": 52,
+   "rho": 0.588,
+   "ci95": [
+    0.334,
+    0.709
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "smartpa",
+   "early": "enact_early",
+   "later": "active_late",
+   "people": 41,
+   "rho": 0.214,
+   "ci95": [
+    0.174,
+    0.428
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "smartpa",
+   "early": "recovery_early",
+   "later": "active_late",
+   "people": 38,
+   "rho": -0.06,
+   "ci95": [
+    -0.196,
+    0.015
+   ],
+   "beyond": "enact_early",
+   "partial_rho": -0.18,
+   "partial_ci95": [
+    -0.451,
+    -0.069
+   ]
+  },
+  {
+   "dataset": "staywell_mrt",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 810,
+   "rho": 0.725,
+   "ci95": [
+    0.68,
+    0.759
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "staywell_mrt",
+   "early": "report_early",
+   "later": "active_late",
+   "people": 813,
+   "rho": 0.652,
+   "ci95": [
+    0.614,
+    0.689
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "stress_r01",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 79,
+   "rho": 0.6,
+   "ci95": [
+    0.399,
+    0.744
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "stress_r01",
+   "early": "report_early",
+   "later": "enact_late",
+   "people": 71,
+   "rho": -0.019,
+   "ci95": [
+    -0.228,
+    0.201
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "stress_r01",
+   "early": "enact_early",
+   "later": "enact_late",
+   "people": 67,
+   "rho": 0.535,
+   "ci95": [
+    0.323,
+    0.703
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  },
+  {
+   "dataset": "stress_r01",
+   "early": "recovery_early",
+   "later": "enact_late",
+   "people": 61,
+   "rho": 0.376,
+   "ci95": [
+    0.162,
+    0.579
+   ],
+   "beyond": "enact_early",
+   "partial_rho": 0.137,
+   "partial_ci95": [
+    -0.21,
+    0.413
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "early": "strength_early",
+   "later": "enact_late",
+   "people": 67,
+   "rho": 0.153,
+   "ci95": [
+    -0.098,
+    0.384
+   ],
+   "beyond": "enact_early",
+   "partial_rho": -0.008,
+   "partial_ci95": [
+    -0.247,
+    0.26
+   ]
+  },
+  {
+   "dataset": "uic",
+   "early": "report_early",
+   "later": "report_late",
+   "people": 25,
+   "rho": 0.631,
+   "ci95": [
+    0.31,
+    0.866
+   ],
+   "beyond": null,
+   "partial_rho": null,
+   "partial_ci95": null
+  }
+ ],
+ "runs": [
+  {
+   "dataset": "college_goals",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 716,
+   "decisions": 951,
+   "next_done": 0.587,
+   "next_ci95": [
+    0.553,
+    0.614
+   ],
+   "never_again": 0.292,
+   "never_ci95": [
+    0.264,
+    0.319
+   ]
+  },
+  {
+   "dataset": "college_goals",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 908,
+   "decisions": 908,
+   "next_done": 0.363,
+   "next_ci95": [
+    0.33,
+    0.4
+   ],
+   "never_again": 0.523,
+   "never_ci95": [
+    0.488,
+    0.556
+   ]
+  },
+  {
+   "dataset": "college_goals",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 350,
+   "decisions": 350,
+   "next_done": 0.294,
+   "next_ci95": [
+    0.246,
+    0.34
+   ],
+   "never_again": 0.706,
+   "never_ci95": [
+    0.657,
+    0.749
+   ]
+  },
+  {
+   "dataset": "college_goals",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 2721,
+   "decisions": 4807,
+   "next_done": 0.922,
+   "next_ci95": [
+    0.914,
+    0.929
+   ],
+   "never_again": 0.036,
+   "never_ci95": [
+    0.031,
+    0.041
+   ]
+  },
+  {
+   "dataset": "college_goals",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 739,
+   "decisions": 739,
+   "next_done": 0.815,
+   "next_ci95": [
+    0.785,
+    0.843
+   ],
+   "never_again": 0.087,
+   "never_ci95": [
+    0.068,
+    0.108
+   ]
+  },
+  {
+   "dataset": "college_goals",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 104,
+   "decisions": 104,
+   "next_done": 0.702,
+   "next_ci95": [
+    0.615,
+    0.798
+   ],
+   "never_again": 0.298,
+   "never_ci95": [
+    0.212,
+    0.385
+   ]
+  },
+  {
+   "dataset": "drink_less_mrt",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 206,
+   "decisions": 768,
+   "next_done": 0.354,
+   "next_ci95": [
+    0.309,
+    0.401
+   ],
+   "never_again": 0.241,
+   "never_ci95": [
+    0.212,
+    0.276
+   ]
+  },
+  {
+   "dataset": "drink_less_mrt",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 349,
+   "decisions": 737,
+   "next_done": 0.212,
+   "next_ci95": [
+    0.181,
+    0.246
+   ],
+   "never_again": 0.419,
+   "never_ci95": [
+    0.381,
+    0.461
+   ]
+  },
+  {
+   "dataset": "drink_less_mrt",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 344,
+   "decisions": 563,
+   "next_done": 0.167,
+   "next_ci95": [
+    0.131,
+    0.2
+   ],
+   "never_again": 0.517,
+   "never_ci95": [
+    0.478,
+    0.557
+   ]
+  },
+  {
+   "dataset": "drink_less_mrt",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 336,
+   "decisions": 3841,
+   "next_done": 0.046,
+   "next_ci95": [
+    0.039,
+    0.056
+   ],
+   "never_again": 0.837,
+   "never_ci95": [
+    0.804,
+    0.865
+   ]
+  },
+  {
+   "dataset": "goodreads_toread",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 9545,
+   "decisions": 24481,
+   "next_done": 0.329,
+   "next_ci95": [
+    0.318,
+    0.341
+   ],
+   "never_again": 0.324,
+   "never_ci95": [
+    0.312,
+    0.339
+   ]
+  },
+  {
+   "dataset": "goodreads_toread",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 54070,
+   "decisions": 65678,
+   "next_done": 0.069,
+   "next_ci95": [
+    0.066,
+    0.072
+   ],
+   "never_again": 0.766,
+   "never_ci95": [
+    0.758,
+    0.773
+   ]
+  },
+  {
+   "dataset": "goodreads_toread",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 37675,
+   "decisions": 45357,
+   "next_done": 0.056,
+   "next_ci95": [
+    0.053,
+    0.059
+   ],
+   "never_again": 0.761,
+   "never_ci95": [
+    0.75,
+    0.769
+   ]
+  },
+  {
+   "dataset": "goodreads_toread",
+   "of": "intentions",
+   "misses_in_a_row": 3,
+   "people": 28496,
+   "decisions": 309486,
+   "next_done": 0.027,
+   "next_ci95": [
+    0.026,
+    0.028
+   ],
+   "never_again": 0.744,
+   "never_ci95": [
+    0.726,
+    0.76
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 39,
+   "decisions": 1558,
+   "next_done": 0.721,
+   "next_ci95": [
+    0.658,
+    0.764
+   ],
+   "never_again": 0.015,
+   "never_ci95": [
+    0.01,
+    0.023
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 37,
+   "decisions": 436,
+   "next_done": 0.585,
+   "next_ci95": [
+    0.508,
+    0.681
+   ],
+   "never_again": 0.041,
+   "never_ci95": [
+    0.027,
+    0.061
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 34,
+   "decisions": 177,
+   "next_done": 0.48,
+   "next_ci95": [
+    0.39,
+    0.574
+   ],
+   "never_again": 0.079,
+   "never_ci95": [
+    0.045,
+    0.12
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "of": "intentions",
+   "misses_in_a_row": 3,
+   "people": 26,
+   "decisions": 405,
+   "next_done": 0.193,
+   "next_ci95": [
+    0.141,
+    0.262
+   ],
+   "never_again": 0.314,
+   "never_ci95": [
+    0.125,
+    0.512
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 40,
+   "decisions": 2785,
+   "next_done": 0.684,
+   "next_ci95": [
+    0.594,
+    0.745
+   ],
+   "never_again": 0.008,
+   "never_ci95": [
+    0.005,
+    0.012
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 40,
+   "decisions": 889,
+   "next_done": 0.69,
+   "next_ci95": [
+    0.585,
+    0.772
+   ],
+   "never_again": 0.024,
+   "never_ci95": [
+    0.015,
+    0.036
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 37,
+   "decisions": 274,
+   "next_done": 0.361,
+   "next_ci95": [
+    0.298,
+    0.441
+   ],
+   "never_again": 0.069,
+   "never_ci95": [
+    0.046,
+    0.107
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 33,
+   "decisions": 2210,
+   "next_done": 0.071,
+   "next_ci95": [
+    0.042,
+    0.104
+   ],
+   "never_again": 0.682,
+   "never_ci95": [
+    0.514,
+    0.808
+   ]
+  },
+  {
+   "dataset": "heartsteps",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 37,
+   "decisions": 2007,
+   "next_done": 0.607,
+   "next_ci95": [
+    0.548,
+    0.655
+   ],
+   "never_again": 0.008,
+   "never_ci95": [
+    0.005,
+    0.012
+   ]
+  },
+  {
+   "dataset": "heartsteps",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 37,
+   "decisions": 791,
+   "next_done": 0.503,
+   "next_ci95": [
+    0.443,
+    0.557
+   ],
+   "never_again": 0.011,
+   "never_ci95": [
+    0.005,
+    0.018
+   ]
+  },
+  {
+   "dataset": "heartsteps",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 37,
+   "decisions": 392,
+   "next_done": 0.434,
+   "next_ci95": [
+    0.377,
+    0.488
+   ],
+   "never_again": 0.02,
+   "never_ci95": [
+    0.008,
+    0.033
+   ]
+  },
+  {
+   "dataset": "heartsteps",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 33,
+   "decisions": 688,
+   "next_done": 0.311,
+   "next_ci95": [
+    0.256,
+    0.382
+   ],
+   "never_again": 0.038,
+   "never_ci95": [
+    0.002,
+    0.089
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 28,
+   "decisions": 676,
+   "next_done": 0.425,
+   "next_ci95": [
+    0.357,
+    0.482
+   ],
+   "never_again": 0.028,
+   "never_ci95": [
+    0.018,
+    0.041
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 28,
+   "decisions": 397,
+   "next_done": 0.39,
+   "next_ci95": [
+    0.305,
+    0.481
+   ],
+   "never_again": 0.033,
+   "never_ci95": [
+    0.019,
+    0.053
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 28,
+   "decisions": 240,
+   "next_done": 0.283,
+   "next_ci95": [
+    0.202,
+    0.353
+   ],
+   "never_again": 0.046,
+   "never_ci95": [
+    0.025,
+    0.071
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "of": "intentions",
+   "misses_in_a_row": 3,
+   "people": 28,
+   "decisions": 508,
+   "next_done": 0.317,
+   "next_ci95": [
+    0.257,
+    0.406
+   ],
+   "never_again": 0.03,
+   "never_ci95": [
+    0.005,
+    0.067
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 28,
+   "decisions": 1077,
+   "next_done": 0.862,
+   "next_ci95": [
+    0.815,
+    0.901
+   ],
+   "never_again": 0.018,
+   "never_ci95": [
+    0.012,
+    0.024
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 26,
+   "decisions": 146,
+   "next_done": 0.596,
+   "next_ci95": [
+    0.507,
+    0.681
+   ],
+   "never_again": 0.062,
+   "never_ci95": [
+    0.032,
+    0.097
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 19,
+   "decisions": 58,
+   "next_done": 0.345,
+   "next_ci95": [
+    0.235,
+    0.444
+   ],
+   "never_again": 0.138,
+   "never_ci95": [
+    0.082,
+    0.196
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 17,
+   "decisions": 263,
+   "next_done": 0.114,
+   "next_ci95": [
+    0.07,
+    0.195
+   ],
+   "never_again": 0.696,
+   "never_ci95": [
+    0.514,
+    0.806
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 49,
+   "decisions": 1073,
+   "next_done": 0.807,
+   "next_ci95": [
+    0.761,
+    0.846
+   ],
+   "never_again": 0.016,
+   "never_ci95": [
+    0.01,
+    0.024
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 40,
+   "decisions": 214,
+   "next_done": 0.659,
+   "next_ci95": [
+    0.566,
+    0.743
+   ],
+   "never_again": 0.061,
+   "never_ci95": [
+    0.035,
+    0.09
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 25,
+   "decisions": 65,
+   "next_done": 0.662,
+   "next_ci95": [
+    0.535,
+    0.804
+   ],
+   "never_again": 0.077,
+   "never_ci95": [
+    0.027,
+    0.151
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 63,
+   "decisions": 2327,
+   "next_done": 0.893,
+   "next_ci95": [
+    0.856,
+    0.919
+   ],
+   "never_again": 0.021,
+   "never_ci95": [
+    0.016,
+    0.026
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 67,
+   "decisions": 285,
+   "next_done": 0.418,
+   "next_ci95": [
+    0.348,
+    0.5
+   ],
+   "never_again": 0.147,
+   "never_ci95": [
+    0.116,
+    0.191
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 58,
+   "decisions": 164,
+   "next_done": 0.244,
+   "next_ci95": [
+    0.173,
+    0.32
+   ],
+   "never_again": 0.244,
+   "never_ci95": [
+    0.192,
+    0.311
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 53,
+   "decisions": 2117,
+   "next_done": 0.04,
+   "next_ci95": [
+    0.028,
+    0.055
+   ],
+   "never_again": 0.64,
+   "never_ci95": [
+    0.508,
+    0.755
+   ]
+  },
+  {
+   "dataset": "openesm",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 4965,
+   "decisions": 249429,
+   "next_done": 0.859,
+   "next_ci95": [
+    0.856,
+    0.863
+   ],
+   "never_again": 0.006,
+   "never_ci95": [
+    0.006,
+    0.006
+   ]
+  },
+  {
+   "dataset": "openesm",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 4592,
+   "decisions": 35582,
+   "next_done": 0.633,
+   "next_ci95": [
+    0.626,
+    0.641
+   ],
+   "never_again": 0.022,
+   "never_ci95": [
+    0.021,
+    0.023
+   ]
+  },
+  {
+   "dataset": "openesm",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 3350,
+   "decisions": 12843,
+   "next_done": 0.514,
+   "next_ci95": [
+    0.503,
+    0.524
+   ],
+   "never_again": 0.046,
+   "never_ci95": [
+    0.042,
+    0.049
+   ]
+  },
+  {
+   "dataset": "openesm",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 2191,
+   "decisions": 33439,
+   "next_done": 0.169,
+   "next_ci95": [
+    0.16,
+    0.181
+   ],
+   "never_again": 0.338,
+   "never_ci95": [
+    0.313,
+    0.362
+   ]
+  },
+  {
+   "dataset": "oulad",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 23333,
+   "decisions": 108237,
+   "next_done": 0.687,
+   "next_ci95": [
+    0.682,
+    0.691
+   ],
+   "never_again": 0.128,
+   "never_ci95": [
+    0.126,
+    0.13
+   ]
+  },
+  {
+   "dataset": "oulad",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 25706,
+   "decisions": 42549,
+   "next_done": 0.467,
+   "next_ci95": [
+    0.46,
+    0.473
+   ],
+   "never_again": 0.417,
+   "never_ci95": [
+    0.411,
+    0.423
+   ]
+  },
+  {
+   "dataset": "oulad",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 19527,
+   "decisions": 21467,
+   "next_done": 0.074,
+   "next_ci95": [
+    0.07,
+    0.077
+   ],
+   "never_again": 0.769,
+   "never_ci95": [
+    0.763,
+    0.774
+   ]
+  },
+  {
+   "dataset": "oulad",
+   "of": "intentions",
+   "misses_in_a_row": 3,
+   "people": 17369,
+   "decisions": 82052,
+   "next_done": 0.041,
+   "next_ci95": [
+    0.04,
+    0.042
+   ],
+   "never_again": 0.93,
+   "never_ci95": [
+    0.926,
+    0.932
+   ]
+  },
+  {
+   "dataset": "persuasion_for_good",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 25,
+   "decisions": 25,
+   "next_done": 0.52,
+   "next_ci95": [
+    0.32,
+    0.72
+   ],
+   "never_again": 0.48,
+   "never_ci95": [
+    0.28,
+    0.68
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 348,
+   "decisions": 7498,
+   "next_done": 0.893,
+   "next_ci95": [
+    0.879,
+    0.901
+   ],
+   "never_again": 0.02,
+   "never_ci95": [
+    0.017,
+    0.023
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 289,
+   "decisions": 796,
+   "next_done": 0.656,
+   "next_ci95": [
+    0.617,
+    0.691
+   ],
+   "never_again": 0.116,
+   "never_ci95": [
+    0.096,
+    0.138
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 151,
+   "decisions": 246,
+   "next_done": 0.402,
+   "next_ci95": [
+    0.346,
+    0.471
+   ],
+   "never_again": 0.26,
+   "never_ci95": [
+    0.216,
+    0.307
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "of": "intentions",
+   "misses_in_a_row": 3,
+   "people": 93,
+   "decisions": 559,
+   "next_done": 0.148,
+   "next_ci95": [
+    0.115,
+    0.194
+   ],
+   "never_again": 0.542,
+   "never_ci95": [
+    0.411,
+    0.65
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 356,
+   "decisions": 9349,
+   "next_done": 0.825,
+   "next_ci95": [
+    0.807,
+    0.837
+   ],
+   "never_again": 0.016,
+   "never_ci95": [
+    0.014,
+    0.018
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 330,
+   "decisions": 1578,
+   "next_done": 0.646,
+   "next_ci95": [
+    0.619,
+    0.674
+   ],
+   "never_again": 0.016,
+   "never_ci95": [
+    0.01,
+    0.021
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 230,
+   "decisions": 545,
+   "next_done": 0.534,
+   "next_ci95": [
+    0.491,
+    0.579
+   ],
+   "never_again": 0.022,
+   "never_ci95": [
+    0.011,
+    0.034
+   ]
+  },
+  {
+   "dataset": "planning_studying",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 139,
+   "decisions": 763,
+   "next_done": 0.317,
+   "next_ci95": [
+    0.277,
+    0.371
+   ],
+   "never_again": 0.066,
+   "never_ci95": [
+    0.009,
+    0.126
+   ]
+  },
+  {
+   "dataset": "pmdata",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 16,
+   "decisions": 1723,
+   "next_done": 0.822,
+   "next_ci95": [
+    0.752,
+    0.879
+   ],
+   "never_again": 0.009,
+   "never_ci95": [
+    0.007,
+    0.01
+   ]
+  },
+  {
+   "dataset": "pmdata",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 16,
+   "decisions": 298,
+   "next_done": 0.654,
+   "next_ci95": [
+    0.582,
+    0.741
+   ],
+   "never_again": 0.023,
+   "never_ci95": [
+    0.011,
+    0.04
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 484,
+   "decisions": 7171,
+   "next_done": 0.75,
+   "next_ci95": [
+    0.73,
+    0.768
+   ],
+   "never_again": 0.024,
+   "never_ci95": [
+    0.02,
+    0.028
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 494,
+   "decisions": 1963,
+   "next_done": 0.501,
+   "next_ci95": [
+    0.473,
+    0.528
+   ],
+   "never_again": 0.066,
+   "never_ci95": [
+    0.056,
+    0.076
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 395,
+   "decisions": 935,
+   "next_done": 0.398,
+   "next_ci95": [
+    0.368,
+    0.431
+   ],
+   "never_again": 0.09,
+   "never_ci95": [
+    0.073,
+    0.106
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "of": "intentions",
+   "misses_in_a_row": 3,
+   "people": 319,
+   "decisions": 1934,
+   "next_done": 0.248,
+   "next_ci95": [
+    0.222,
+    0.283
+   ],
+   "never_again": 0.228,
+   "never_ci95": [
+    0.153,
+    0.302
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 789,
+   "decisions": 56736,
+   "next_done": 0.932,
+   "next_ci95": [
+    0.925,
+    0.937
+   ],
+   "never_again": 0.004,
+   "never_ci95": [
+    0.003,
+    0.004
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 581,
+   "decisions": 3884,
+   "next_done": 0.811,
+   "next_ci95": [
+    0.783,
+    0.835
+   ],
+   "never_again": 0.031,
+   "never_ci95": [
+    0.026,
+    0.038
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 242,
+   "decisions": 733,
+   "next_done": 0.452,
+   "next_ci95": [
+    0.398,
+    0.501
+   ],
+   "never_again": 0.162,
+   "never_ci95": [
+    0.135,
+    0.201
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 183,
+   "decisions": 4236,
+   "next_done": 0.067,
+   "next_ci95": [
+    0.049,
+    0.085
+   ],
+   "never_again": 0.611,
+   "never_ci95": [
+    0.493,
+    0.723
+   ]
+  },
+  {
+   "dataset": "procrastination_phone",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 251,
+   "decisions": 27858,
+   "next_done": 0.862,
+   "next_ci95": [
+    0.852,
+    0.871
+   ],
+   "never_again": 0.001,
+   "never_ci95": [
+    0.001,
+    0.002
+   ]
+  },
+  {
+   "dataset": "procrastination_phone",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 222,
+   "decisions": 3884,
+   "next_done": 0.777,
+   "next_ci95": [
+    0.752,
+    0.8
+   ],
+   "never_again": 0.004,
+   "never_ci95": [
+    0.002,
+    0.006
+   ]
+  },
+  {
+   "dataset": "procrastination_phone",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 176,
+   "decisions": 858,
+   "next_done": 0.617,
+   "next_ci95": [
+    0.559,
+    0.665
+   ],
+   "never_again": 0.012,
+   "never_ci95": [
+    0.005,
+    0.018
+   ]
+  },
+  {
+   "dataset": "procrastination_phone",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 99,
+   "decisions": 934,
+   "next_done": 0.342,
+   "next_ci95": [
+    0.291,
+    0.402
+   ],
+   "never_again": 0.101,
+   "never_ci95": [
+    0.031,
+    0.192
+   ]
+  },
+  {
+   "dataset": "sam_smoking",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 601,
+   "decisions": 1557,
+   "next_done": 0.922,
+   "next_ci95": [
+    0.906,
+    0.935
+   ],
+   "never_again": 0.04,
+   "never_ci95": [
+    0.031,
+    0.052
+   ]
+  },
+  {
+   "dataset": "sam_smoking",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 109,
+   "decisions": 113,
+   "next_done": 0.619,
+   "next_ci95": [
+    0.541,
+    0.703
+   ],
+   "never_again": 0.274,
+   "never_ci95": [
+    0.198,
+    0.355
+   ]
+  },
+  {
+   "dataset": "sam_smoking",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 22,
+   "decisions": 22,
+   "next_done": 0.5,
+   "next_ci95": [
+    0.273,
+    0.727
+   ],
+   "never_again": 0.455,
+   "never_ci95": [
+    0.227,
+    0.682
+   ]
+  },
+  {
+   "dataset": "sam_smoking",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 668,
+   "decisions": 1842,
+   "next_done": 0.92,
+   "next_ci95": [
+    0.908,
+    0.932
+   ],
+   "never_again": 0.08,
+   "never_ci95": [
+    0.068,
+    0.092
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 43,
+   "decisions": 492,
+   "next_done": 0.659,
+   "next_ci95": [
+    0.589,
+    0.713
+   ],
+   "never_again": 0.037,
+   "never_ci95": [
+    0.024,
+    0.056
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 44,
+   "decisions": 169,
+   "next_done": 0.568,
+   "next_ci95": [
+    0.482,
+    0.648
+   ],
+   "never_again": 0.036,
+   "never_ci95": [
+    0.011,
+    0.066
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 35,
+   "decisions": 70,
+   "next_done": 0.543,
+   "next_ci95": [
+    0.417,
+    0.662
+   ],
+   "never_again": 0.043,
+   "never_ci95": [
+    0.0,
+    0.095
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "of": "intentions",
+   "misses_in_a_row": 3,
+   "people": 21,
+   "decisions": 67,
+   "next_done": 0.433,
+   "next_ci95": [
+    0.314,
+    0.612
+   ],
+   "never_again": 0.06,
+   "never_ci95": [
+    0.0,
+    0.13
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 52,
+   "decisions": 2928,
+   "next_done": 0.811,
+   "next_ci95": [
+    0.772,
+    0.848
+   ],
+   "never_again": 0.009,
+   "never_ci95": [
+    0.006,
+    0.012
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 51,
+   "decisions": 558,
+   "next_done": 0.668,
+   "next_ci95": [
+    0.608,
+    0.725
+   ],
+   "never_again": 0.034,
+   "never_ci95": [
+    0.022,
+    0.047
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 42,
+   "decisions": 183,
+   "next_done": 0.568,
+   "next_ci95": [
+    0.476,
+    0.668
+   ],
+   "never_again": 0.093,
+   "never_ci95": [
+    0.057,
+    0.136
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 30,
+   "decisions": 647,
+   "next_done": 0.096,
+   "next_ci95": [
+    0.046,
+    0.193
+   ],
+   "never_again": 0.76,
+   "never_ci95": [
+    0.575,
+    0.876
+   ]
+  },
+  {
+   "dataset": "smoking_lapse_ema",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 33,
+   "decisions": 241,
+   "next_done": 0.913,
+   "next_ci95": [
+    0.858,
+    0.957
+   ],
+   "never_again": 0.033,
+   "never_ci95": [
+    0.015,
+    0.062
+   ]
+  },
+  {
+   "dataset": "smoking_lapse_ema",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 25,
+   "decisions": 35,
+   "next_done": 0.486,
+   "next_ci95": [
+    0.324,
+    0.667
+   ],
+   "never_again": 0.229,
+   "never_ci95": [
+    0.1,
+    0.343
+   ]
+  },
+  {
+   "dataset": "smoking_lapse_ema",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 38,
+   "decisions": 4657,
+   "next_done": 0.816,
+   "next_ci95": [
+    0.79,
+    0.841
+   ],
+   "never_again": 0.004,
+   "never_ci95": [
+    0.003,
+    0.005
+   ]
+  },
+  {
+   "dataset": "smoking_lapse_ema",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 38,
+   "decisions": 859,
+   "next_done": 0.679,
+   "next_ci95": [
+    0.64,
+    0.711
+   ],
+   "never_again": 0.014,
+   "never_ci95": [
+    0.008,
+    0.02
+   ]
+  },
+  {
+   "dataset": "smoking_lapse_ema",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 37,
+   "decisions": 267,
+   "next_done": 0.562,
+   "next_ci95": [
+    0.482,
+    0.629
+   ],
+   "never_again": 0.011,
+   "never_ci95": [
+    0.0,
+    0.024
+   ]
+  },
+  {
+   "dataset": "smoking_lapse_ema",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 33,
+   "decisions": 259,
+   "next_done": 0.44,
+   "next_ci95": [
+    0.365,
+    0.542
+   ],
+   "never_again": 0.093,
+   "never_ci95": [
+    0.0,
+    0.25
+   ]
+  },
+  {
+   "dataset": "staywell_mrt",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 782,
+   "decisions": 28158,
+   "next_done": 0.845,
+   "next_ci95": [
+    0.837,
+    0.854
+   ],
+   "never_again": 0.024,
+   "never_ci95": [
+    0.023,
+    0.025
+   ]
+  },
+  {
+   "dataset": "staywell_mrt",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 933,
+   "decisions": 4300,
+   "next_done": 0.481,
+   "next_ci95": [
+    0.464,
+    0.498
+   ],
+   "never_again": 0.119,
+   "never_ci95": [
+    0.11,
+    0.13
+   ]
+  },
+  {
+   "dataset": "staywell_mrt",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 829,
+   "decisions": 2136,
+   "next_done": 0.371,
+   "next_ci95": [
+    0.351,
+    0.392
+   ],
+   "never_again": 0.194,
+   "never_ci95": [
+    0.178,
+    0.209
+   ]
+  },
+  {
+   "dataset": "staywell_mrt",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 649,
+   "decisions": 13074,
+   "next_done": 0.071,
+   "next_ci95": [
+    0.062,
+    0.081
+   ],
+   "never_again": 0.703,
+   "never_ci95": [
+    0.664,
+    0.741
+   ]
+  },
+  {
+   "dataset": "steph_coach",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 91,
+   "decisions": 223,
+   "next_done": 0.731,
+   "next_ci95": [
+    0.657,
+    0.79
+   ],
+   "never_again": 0.126,
+   "never_ci95": [
+    0.084,
+    0.175
+   ]
+  },
+  {
+   "dataset": "steph_coach",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 68,
+   "decisions": 83,
+   "next_done": 0.614,
+   "next_ci95": [
+    0.512,
+    0.713
+   ],
+   "never_again": 0.205,
+   "never_ci95": [
+    0.122,
+    0.278
+   ]
+  },
+  {
+   "dataset": "steph_coach",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 23,
+   "decisions": 23,
+   "next_done": 0.478,
+   "next_ci95": [
+    0.304,
+    0.652
+   ],
+   "never_again": 0.348,
+   "never_ci95": [
+    0.174,
+    0.522
+   ]
+  },
+  {
+   "dataset": "steph_coach",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 117,
+   "decisions": 304,
+   "next_done": 0.868,
+   "next_ci95": [
+    0.828,
+    0.906
+   ],
+   "never_again": 0.132,
+   "never_ci95": [
+    0.095,
+    0.168
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "of": "intentions",
+   "misses_in_a_row": 0,
+   "people": 79,
+   "decisions": 6320,
+   "next_done": 0.625,
+   "next_ci95": [
+    0.582,
+    0.67
+   ],
+   "never_again": 0.006,
+   "never_ci95": [
+    0.005,
+    0.009
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "of": "intentions",
+   "misses_in_a_row": 1,
+   "people": 79,
+   "decisions": 2388,
+   "next_done": 0.502,
+   "next_ci95": [
+    0.468,
+    0.539
+   ],
+   "never_again": 0.01,
+   "never_ci95": [
+    0.007,
+    0.014
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "of": "intentions",
+   "misses_in_a_row": 2,
+   "people": 76,
+   "decisions": 1183,
+   "next_done": 0.46,
+   "next_ci95": [
+    0.412,
+    0.514
+   ],
+   "never_again": 0.015,
+   "never_ci95": [
+    0.009,
+    0.022
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "of": "intentions",
+   "misses_in_a_row": 3,
+   "people": 71,
+   "decisions": 2214,
+   "next_done": 0.28,
+   "next_ci95": [
+    0.241,
+    0.338
+   ],
+   "never_again": 0.048,
+   "never_ci95": [
+    0.019,
+    0.075
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 79,
+   "decisions": 84169,
+   "next_done": 0.762,
+   "next_ci95": [
+    0.739,
+    0.785
+   ],
+   "never_again": 0.0,
+   "never_ci95": [
+    0.0,
+    0.001
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 79,
+   "decisions": 20061,
+   "next_done": 0.639,
+   "next_ci95": [
+    0.608,
+    0.669
+   ],
+   "never_again": 0.001,
+   "never_ci95": [
+    0.001,
+    0.002
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 79,
+   "decisions": 7226,
+   "next_done": 0.529,
+   "next_ci95": [
+    0.492,
+    0.578
+   ],
+   "never_again": 0.002,
+   "never_ci95": [
+    0.002,
+    0.004
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 79,
+   "decisions": 16275,
+   "next_done": 0.208,
+   "next_ci95": [
+    0.169,
+    0.255
+   ],
+   "never_again": 0.031,
+   "never_ci95": [
+    0.005,
+    0.059
+   ]
+  },
+  {
+   "dataset": "uic",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 26,
+   "decisions": 1254,
+   "next_done": 0.603,
+   "next_ci95": [
+    0.542,
+    0.666
+   ],
+   "never_again": 0.014,
+   "never_ci95": [
+    0.009,
+    0.02
+   ]
+  },
+  {
+   "dataset": "uic",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 26,
+   "decisions": 509,
+   "next_done": 0.572,
+   "next_ci95": [
+    0.513,
+    0.636
+   ],
+   "never_again": 0.028,
+   "never_ci95": [
+    0.018,
+    0.037
+   ]
+  },
+  {
+   "dataset": "uic",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 26,
+   "decisions": 209,
+   "next_done": 0.622,
+   "next_ci95": [
+    0.549,
+    0.695
+   ],
+   "never_again": 0.024,
+   "never_ci95": [
+    0.005,
+    0.047
+   ]
+  },
+  {
+   "dataset": "uic",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 20,
+   "decisions": 133,
+   "next_done": 0.556,
+   "next_ci95": [
+    0.493,
+    0.641
+   ],
+   "never_again": 0.045,
+   "never_ci95": [
+    0.0,
+    0.115
+   ]
+  },
+  {
+   "dataset": "wealth_ema",
+   "of": "asks",
+   "misses_in_a_row": 0,
+   "people": 624,
+   "decisions": 31769,
+   "next_done": 0.726,
+   "next_ci95": [
+    0.715,
+    0.737
+   ],
+   "never_again": 0.006,
+   "never_ci95": [
+    0.005,
+    0.007
+   ]
+  },
+  {
+   "dataset": "wealth_ema",
+   "of": "asks",
+   "misses_in_a_row": 1,
+   "people": 626,
+   "decisions": 8813,
+   "next_done": 0.555,
+   "next_ci95": [
+    0.541,
+    0.569
+   ],
+   "never_again": 0.011,
+   "never_ci95": [
+    0.009,
+    0.013
+   ]
+  },
+  {
+   "dataset": "wealth_ema",
+   "of": "asks",
+   "misses_in_a_row": 2,
+   "people": 606,
+   "decisions": 3883,
+   "next_done": 0.483,
+   "next_ci95": [
+    0.467,
+    0.502
+   ],
+   "never_again": 0.015,
+   "never_ci95": [
+    0.011,
+    0.018
+   ]
+  },
+  {
+   "dataset": "wealth_ema",
+   "of": "asks",
+   "misses_in_a_row": 3,
+   "people": 522,
+   "decisions": 5461,
+   "next_done": 0.357,
+   "next_ci95": [
+    0.334,
+    0.385
+   ],
+   "never_again": 0.072,
+   "never_ci95": [
+    0.036,
+    0.117
+   ]
+  }
+ ]
+}

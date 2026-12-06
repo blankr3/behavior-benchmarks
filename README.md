@@ -23,6 +23,8 @@ Intention-behavior data across domains, treated the way machine learning treats 
 | T3 What does a prompt change? (3 micro-randomized trials) | Drink Less: +9.0 points app opens (base 3.6%), +10.4 then +5.9. HeartSteps: +40% steps in weeks 1-3, -6% in 4-6 | Prompts work, and wear off |
 | T4 What does a helper turn do? (8 coded corpora) | Bag of words in-domain kappa 0.36-0.77; trained on other corpora 0.24-0.55; LLM panel 0.77; experts 0.81 | Big domain gap for simple models |
 | T5 Tomorrow's behavior (21 datasets) | Best MASE 0.78-0.98 in 19 of 21 vs "same as yesterday" (1.0); nothing beats it in 2 | Day-to-day behavior is mostly noise |
+| T6 What works: randomized moves (11 trials) | Prompts near the moment: Drink Less +9 pts. Planning prompts: +4 pts next-day study app use; StepUp planning arms +0.10 to +0.16 gym visits a week. Team of three (with incentive): +100% while it ran, 0 after. Goal-setting, self-regulation prompts, persuasion messages, savings goals: no effect. Suggesting a slightly higher step goal: -7% steps | Small, reliable effects from prompting and planning; effects stop when the program stops. [T6.md](T6.md) |
+| Validity: do early metrics predict later ones? | Report rate days 0-13 predicts days 14-27: rho 0.53-0.89 (14 datasets). Enactment rate: 0.47-0.75. Return after a miss adds about nothing beyond enactment rate (partial rho about 0.0-0.14, 6 of 8 intervals cross 0). After 3+ misses in a row, 34-84% of people never answer again | [VALIDITY.md](VALIDITY.md) |
 
 | Metric | Reliability (signal share) | Read |
 |---|---|---|
@@ -77,6 +79,8 @@ python3 -I scripts/catalog.py           # -> DATASETS.md
 python3 -I scripts/derive.py            # -> splits.json (by person, hash-based)
 uv run --with numpy --with scikit-learn python -I scripts/tasks.py   # -> TASKS.md, tasks.json
 python3 -I scripts/cards.py             # -> CARDS.md, cards.json
+uv run --with numpy python -I scripts/t6.py   # -> T6.md, t6.json (randomized moves)
+python3 -I scripts/validity.py          # -> VALIDITY.md, validity.json
 python3 -I scripts/cross.py             # -> CROSS.md, cross.json, cross.svg (across datasets)
 uv run --with playwright python scripts/render_png.py   # -> cross.png, the chart as a picture for phones
 python3 -I tests/test_format.py         # every events.jsonl keeps to the format
