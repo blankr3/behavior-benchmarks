@@ -1,0 +1,98 @@
+# Answer sequences as spin chains: an exploratory reading
+
+*Exploratory. None of this was pre-specified ([PROTOCOL.md](PROTOCOL.md)), nothing is pooled or graded, and several tables rest on one to five datasets. Produced by `python3 -I scripts/physics.py` from the rebuilt datasets; numbers in [physics.json](physics.json).*
+
+**The mapping.** Each person is a chain in time. Every ask is a site: +1 if answered, -1 if not. A nearest-neighbour chain in a field (the 1D Ising model, which for two states is the same thing as a two-state Markov chain) has two parameters per person: a field *h*, the person's general propensity to answer, and a coupling *J*, how much one answer makes the next more likely. The persistence λ = P(answer | answered last time) - P(answer | missed last time) is the second eigenvalue of the transfer matrix; correlations decay as λ^lag. Going silent for good is an absorbing state, treated separately (section 3). Sections 1 and 2 use each person's sequence up to their last answer.
+
+**What it shows, in short.**
+1. **A paramagnet in a random field.** Coupling is weak: the median person's λ is -0.033 to 0.396 across 15 datasets (middle 0.107; under 0.25 in 14 of 15). What differs is the field: 4 to 34% of all variance in answering lies between people. One miss says little about the next ask beyond what the person's usual rate already says.
+2. **No heavy tails while people are active.** Long runs of misses occur about as often as the chain predicts. Correlations at long lags mostly disappear once slow drift in a person's rate is removed (LifeSnaps is the exception): the field moves slowly; the coupling is not long-ranged.
+3. **The risk of going silent falls with time** in four of five datasets (Weibull shape under 1). Differences between people explain part of this, not all.
+4. **No slowing down before people go silent** in the one dataset that can show it. Persistence does not change; the level does, and it was already low 28 asks earlier.
+5. **Two channels, no leader.** Answering and sensed behavior are weakly locked together day to day; neither leads the other.
+
+## 1. Field and coupling
+
+People with 30+ asks and at least 3 answers and 3 misses.
+
+| Dataset | People | Coupling J (95%) | Persistence λ | Share of people with J > 0 | Variance between people |
+|---|---|---|---|---|---|
+| habitwalk | 35 | -0.011 (-0.084 to 0.164) | -0.009 | 49% | 23% |
+| heartsteps | 37 | 0.051 (0.0 to 0.072) | 0.044 | 68% | 14% |
+| leichter_leben | 17 | 0.232 (0.133 to 0.379) | 0.226 | 88% | 13% |
+| lifesnaps | 36 | 0.538 (0.396 to 0.777) | 0.396 | 97% | 34% |
+| openesm | 3844 | 0.188 (0.17 to 0.198) | 0.115 | 77% | 17% |
+| planning_studying | 229 | 0.078 (0.071 to 0.12) | 0.056 | 66% | 15% |
+| pmdata | 16 | 0.289 (0.044 to 0.35) | 0.132 | 81% | 14% |
+| procrastination_diaries | 265 | 0.136 (0.104 to 0.186) | 0.051 | 70% | 18% |
+| procrastination_phone | 211 | 0.073 (0.041 to 0.104) | 0.038 | 62% | 10% |
+| smartpa | 43 | 0.057 (-0.002 to 0.118) | 0.044 | 63% | 15% |
+| smoking_lapse_ema | 38 | 0.174 (0.137 to 0.325) | 0.124 | 90% | 4% |
+| staywell_mrt | 558 | 0.302 (0.275 to 0.332) | 0.233 | 90% | 28% |
+| stress_r01 | 79 | 0.156 (0.145 to 0.194) | 0.117 | 99% | 17% |
+| uic | 25 | -0.036 (-0.134 to 0.078) | -0.033 | 44% | 7% |
+| wealth_ema | 619 | 0.129 (0.111 to 0.144) | 0.107 | 78% | 14% |
+
+## 2. Memory beyond the chain
+
+Within-person autocorrelation of answering (person mean removed, lag in asks). A chain predicts lag-1 raised to the power of the lag, so near zero by lag 4 for every dataset here. "Drift removed" recomputes it within thirds of each person's sequence (people with 90+ asks). Datasets with several asks a day carry a time-of-day rhythm in these lags. Runs of misses exclude the final run.
+
+| Dataset | Lag 1 | Lag 2 | Lag 4 | Lag 8 | Lag 16 | Lag 8, drift removed | Runs of 10+ misses: seen / expected from the chain |
+|---|---|---|---|---|---|---|---|
+| habitwalk | -0.02 | +0.10 | +0.05 | +0.01 | -0.01 | -0.03 | 20 / 22 |
+| heartsteps | +0.05 | +0.01 | +0.01 | -0.04 | +0.01 | -0.07 | 17 / 15 |
+| leichter_leben | +0.19 | +0.11 | -0.02 | -0.06 | -0.01 | - | 1 / 1 |
+| lifesnaps | +0.45 | +0.34 | +0.23 | +0.15 | +0.06 | +0.16 | 22 / 24 |
+| openesm | +0.17 | +0.07 | +0.01 | -0.02 | -0.01 | -0.06 | 429 / 575 |
+| planning_studying | +0.05 | +0.02 | -0.02 | -0.02 | -0.06 | - | 8 / 10 |
+| pmdata | +0.10 | +0.07 | +0.05 | +0.03 | +0.01 | -0.02 | 1 / 0 |
+| procrastination_diaries | +0.10 | +0.14 | +0.09 | +0.06 | +0.06 | +0.02 | 43 / 39 |
+| procrastination_phone | +0.04 | +0.02 | +0.01 | -0.01 | +0.02 | -0.04 | 17 / 10 |
+| smartpa | +0.02 | -0.05 | +0.07 | +0.07 | +0.04 | - | 3 / 3 |
+| smoking_lapse_ema | +0.15 | +0.06 | +0.03 | -0.01 | +0.13 | -0.04 | 1 / 1 |
+| staywell_mrt | +0.21 | +0.07 | +0.02 | -0.01 | -0.04 | - | 108 / 97 |
+| stress_r01 | +0.14 | +0.11 | +0.11 | +0.08 | +0.07 | +0.04 | 450 / 415 |
+| uic | -0.05 | -0.00 | +0.01 | +0.01 | +0.01 | -0.06 | 0 / 1 |
+| wealth_ema | +0.11 | +0.04 | -0.01 | -0.01 | -0.02 | -0.05 | 88 / 93 |
+
+## 3. Going silent as an absorbing state
+
+Time is days from the first ask to the last answer. "Went silent" means at least 14 more days of asks followed, none answered; everyone else is censored at their last answer. Shape k = 1 is a constant risk per day; k under 1 means the risk falls the longer a person has stayed. If a falling risk came only from mixing people with different constant risks (the fragile leave first), k would return to about 1 within groups of similar people. Thirds are by first-week answer rate, which uses part of the follow-up; a third with fewer than 10 events has no estimate.
+
+| Dataset | People | Went silent | Shape k (95%) | k in the low / middle / high third of first-week answering |
+|---|---|---|---|---|
+| college_goals | 2794 | 174 | 0.749 (0.638 to 0.871) | - |
+| drink_less_mrt | 208 | 91 | 0.649 (0.579 to 0.726) | 0.647 (0.536 to 0.813) / 0.652 (0.561 to 0.77) / 0.837 (0.72 to 0.988) |
+| lifesnaps | 63 | 22 | 1.038 (0.802 to 1.391) | - / - / - |
+| procrastination_diaries | 789 | 103 | 0.651 (0.562 to 0.769) | 0.489 (0.382 to 0.637) / - / - |
+| staywell_mrt | 793 | 153 | 0.805 (0.717 to 0.916) | 0.787 (0.688 to 0.905) / 1.303 (1.025 to 1.656) / 1.217 (0.893 to 2.198) |
+
+## 4. Is there a warning in the dynamics?
+
+Near a transition, systems often slow down: fluctuations last longer before the change. Here: persistence in the 14 asks before a person's last answer, against the 14 before those; for people who stayed, the same windows before a random answered ask. Only datasets with 15+ people in each group.
+
+| Dataset | Who | People | Answer rate, earlier → later window | Persistence λ, earlier → later | Change in λ (95%) |
+|---|---|---|---|---|---|
+| staywell_mrt | about to go silent | 52 | 0.36 → 0.246 | 0.352 → 0.374 | +0.02 (-0.121 to 0.142) |
+| staywell_mrt | stayed | 572 | 0.798 → 0.763 | 0.397 → 0.423 | +0.03 (-0.007 to 0.066) |
+
+## 5. Two channels: charge and neutral modes
+
+For each person-day: a = share of asks answered, b = log of the sensed behavior, each standardized within the person. The symmetric mode a + b ("charge": overall activity) and the antisymmetric mode a - b ("neutral": answering without doing, or doing without answering) have day-to-day autocorrelations whose numerators differ by exactly X_ab + X_ba, the two cross-lag correlations ("splitting"). X_ba - X_ab says which channel leads ("which leads": positive means behavior leads answering).
+
+| Dataset | Sensed behavior | People | Answering today → behavior tomorrow | Behavior today → answering tomorrow | Splitting (95%) | Which leads (95%) | Day-to-day persistence: charge / neutral |
+|---|---|---|---|---|---|---|---|
+| habitwalk | brisk_walk_minutes | 34 | +0.07 | +0.08 | +0.15 (0.094 to 0.216) | +0.01 (-0.05 to 0.064) | +0.13 / -0.01 |
+| lifesnaps | steps | 51 | +0.01 | +0.03 | +0.03 (-0.04 to 0.105) | +0.02 (-0.033 to 0.074) | +0.21 / +0.20 |
+| pmdata | steps | 16 | +0.05 | +0.03 | +0.08 (0.012 to 0.153) | -0.02 (-0.086 to 0.039) | +0.14 / +0.09 |
+| stress_r01 | exercise_30min | 79 | +0.03 | +0.02 | +0.05 (0.013 to 0.075) | -0.01 (-0.035 to 0.002) | +0.19 / +0.15 |
+
+## What this adds, and what it does not
+
+- It restates the paper's main dataset finding in a sharper form: stability is in the field (who), not in the coupling (which day). That fits the within-person result in [REVISION.md](REVISION.md), where a person's past rate does not tell which day they follow through.
+- It gives the survival result that [GAPS.md](GAPS.md) item 6 left open, in a simple form: the risk of going silent is highest early.
+- For a coach: a single miss is weak evidence; a low or falling rate over two weeks is the signal. Streak mechanics would have to create persistence; they would not be building on persistence that is already there.
+- Not shown: any critical behavior, glassiness or a propagating neutral mode. The neutral mode here is a definition, and its content is two small cross-lag correlations.
+- Limits: drift and time-of-day rhythm are handled crudely; the chain ignores uneven gaps between asks; section 4 is one dataset; nothing is corrected for the number of things looked at.
+- One prediction worth testing next: in a chain like this the response to a small push is largest where the answer probability is near one half (susceptibility goes as p(1-p)). The micro-randomized trials can test whether prompts move mid-rate people most.
+
