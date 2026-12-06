@@ -72,23 +72,6 @@ So the aim is not addiction. It is a practice people are glad to have, and that 
 2. **The outside test.** Count what people did in their lives, not sessions or minutes. If time in the app rises and completed actions do not, something is wrong.
 3. **The off-switch test.** After a pause, do people come back by choice and say they missed it, or feel relief?
 
-## The engagement layer for a coaching harness
-
-Derived from the table. Each line names its evidence.
-
-1. **The streak counts the real action, or the honest check-in about it.** Never app opens. (Structural finding: every lasting result tracked the real-world behavior.)
-2. **Build in slack and repair.** Two free misses a week; a broken streak can be restored by coming back. Never show a break as failure. (Emergency-reserves trial; broken-streak studies.)
-3. **Invite people back after a miss.** A specific, warm invitation to do the next small thing. This is a design judgment, not a finding: the megastudy arm often cited for it was a cash bonus, and what silence means differs by setting: after three unanswered asks, with two more weeks of asks to come, 0 to 2% never answer again in six studies and 41 to 77% in seven others ([REVISION.md](../results/REVISION.md)).
-4. **Put people in a small cohort that can see each other's progress.** Matched, opt-in, ranked on actions taken. Support alone is not enough; visibility is the active part. (STEP UP; exercise-class trial; goal-setting works better in public and in groups.)
-5. **One person sees the answers.** Internal to the organization where possible. (Guidance meta-analyses; workplace coaching.)
-6. **Few prompts, at times the person chose, batched.** Expect a response today, not loyalty. (Notification trials.)
-7. **The conversation makes the plan specific and makes the person feel seen. It is not the product.** (Next section.)
-8. **No lotteries, no surprise rewards, no feed.** (Lottery trials; social media experiments.)
-9. **Support the feeling of choosing.** The person sets the goal and can change it. More elaborate guidance lowered commitment in one trial. (Self-determination trials; the goal-setting chatbot trial.)
-10. **Steer by one number: the chance that someone who acted in each of the last two weeks acts again this week**, where "acted" means a real-world step. This is Duolingo's metric with the behavior moved outside the app.
-
-For a leadership cohort inside one organization, items 4 and 5 come nearly free, which is a reason the first business case is a good one.
-
 ## What nobody has shown
 
 - That a streak on a real-world growth behavior improves that behavior over months. Every streak result is from inside an app or from paid tasks.

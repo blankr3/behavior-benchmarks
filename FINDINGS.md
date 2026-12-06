@@ -1,8 +1,8 @@
 # Findings
 
-![The findings board](media/findings/board.png)
+![The findings board](visuals/findings/board.png)
 
-Every finding of this project in one place: 39 so far. The picture above is the same list as a board; open `media/findings/index.html` in a browser to filter it.
+Every finding of this project in one place: 39 so far. The picture above is the same list as a board; open `visuals/findings/index.html` in a browser to filter it.
 
 This page is written by `scripts/findings.py` from `findings.json`. To add a finding, add one record there, run the script, then `node scripts/findings_shot.js` to refresh the picture.
 
@@ -32,11 +32,11 @@ This page is written by `scripts/findings.py` from `findings.json`. To add a fin
 
 | Finding | Number | Status | Basis | Detail |
 |---|---|---|---|---|
-| People who answer a lot early keep answering a lot, also once dropouts are removed. **For a coach:** Read a person in their first two weeks. | **rho 0.61** | holds | [our data](results/REVISION.md) | 0.55 to 0.67; 13 datasets, 7 domains. |
+| People who answer a lot early keep answering a lot, also once dropouts are removed. | **rho 0.61** | holds | [our data](results/REVISION.md) | 0.55 to 0.67; 13 datasets, 7 domains. |
 | Week one tells who will answer under half the time in weeks two to four. | **AUROC 0.86** | holds | [our data](results/REVISION.md) | 0.81 to 0.90; 5 datasets, among people who stayed. |
 | A person's past follow-through tells whether their next self-set intention is carried out. | **AUROC 0.76** | holds | [our data](results/REVISION.md) | 0.66 to 0.83; 8 datasets. |
 | Within one person, the record does not tell which day they will follow through. | **AUROC 0.42** | not detected | [our data](results/REVISION.md) | 0.35 to 0.49; 6 datasets. Under 0.5 is expected by construction: read as no day-level signal. |
-| One answer says little about the next. What differs between people is a steady lean. **For a coach:** One miss is weak evidence. Watch the level over two weeks. | **14 of 15** | holds | [exploratory](exploratory/PHYSICS.md) | Datasets where the typical person's persistence is under 0.25. |
+| One answer says little about the next. What differs between people is a steady lean. | **14 of 15** | holds | [exploratory](exploratory/PHYSICS.md) | Datasets where the typical person's persistence is under 0.25. |
 | A person's level wanders slowly over many asks. | **6 of 6** | holds | [exploratory](exploratory/PREDICTIONS.md) | Low-frequency spectrum slopes -0.17 to -0.68; shuffled sequences give 0. Daily rhythm and disengagement not separated. |
 | Whether persistence grows as weeks pass, as a forming habit would show. | **3 up, 3 down** | mixed | [exploratory](exploratory/PREDICTIONS.md) | In the one habit study: -0.03 (-0.08 to +0.03), 27 people. |
 
@@ -44,7 +44,7 @@ This page is written by `scripts/findings.py` from `findings.json`. To add a fin
 
 | Finding | Number | Status | Basis | Detail |
 |---|---|---|---|---|
-| The risk of going silent is highest early and falls the longer someone stays. **For a coach:** Spend the care in the first weeks. | **4 of 5** | holds | [exploratory](exploratory/PHYSICS.md) | Weibull shape 0.65 to 0.80. A constant risk fits worst in four of five datasets. |
+| The risk of going silent is highest early and falls the longer someone stays. | **4 of 5** | holds | [exploratory](exploratory/PHYSICS.md) | Weibull shape 0.65 to 0.80. A constant risk fits worst in four of five datasets. |
 | After three misses in a row, whether people come back depends on the study. | **0–2% or 41–77%** | mixed | [our data](results/REVISION.md) | Never answer again: 0 to 2% in six studies, 41 to 77% in seven. |
 | The week-one answer rate tells who is gone by day 28. | **AUROC 0.85** | mixed | [our data](results/REVISION.md) | 0.72 to 0.92; 4 datasets. A new dataset could show much less. |
 | A change in rhythm just before people go silent. | **+0.02** | not detected | [exploratory](exploratory/PHYSICS.md) | -0.12 to +0.14; 52 people, one dataset. Their level was already low 28 asks earlier (0.36 against 0.80). |
@@ -55,32 +55,32 @@ This page is written by `scripts/findings.py` from `findings.json`. To add a fin
 | Finding | Number | Status | Basis | Detail |
 |---|---|---|---|---|
 | Few randomized moves survive a correction for how many were tried. | **18 of 84** | holds | [our data](results/SYNTHESIS.md) | 12 trials. 15 of the 18 are arms of one gym megastudy (the authors' own numbers). |
-| A working reminder multiplies the odds of acting by about four for everyone, so it adds least for people who rarely act. **For a coach:** A prompt amplifies. It does not rescue. | **×4 odds** | one study | [exploratory](exploratory/SUSCEPTIBILITY.md) | +7 points at a usual rate of 6 to 9%, +15 at 22%. One trial; everyone under one half. |
+| A working reminder multiplies the odds of acting by about four for everyone, so it adds least for people who rarely act. | **×4 odds** | one study | [exploratory](exploratory/SUSCEPTIBILITY.md) | +7 points at a usual rate of 6 to 9%, +15 at 22%. One trial; everyone under one half. |
 | An evening planning prompt and next-day study. | **+1.4 pts** | not detected | [our data](results/T6.md) | -0.7 to +3.6; 356 children. |
 | A prompt changing how variable behavior is, apart from its average. | **under 3%** | not detected | [exploratory](exploratory/PREDICTIONS.md) | HeartSteps: -3% to +2% in SD. Two other trials: wider intervals. |
 | Most programs stop working when they stop running. | **45% → 8%** | holds | [literature](literature/FOUNDATION.md) | 53 four-week gym programs, 61,293 members: 45% worked while running, 8% left a trace after. |
 | Incentives work while they are paid. | **0.46 → −0.09** | holds | [literature](literature/THERAPIES.md) | Prize incentives: d = 0.46 at the end, -0.09 at six months (18 studies). |
-| Tracking progress toward a goal helps, more so when it is recorded and reported to someone. **For a coach:** Make progress visible to a person. | **d 0.40** | holds | [literature](literature/FOUNDATION.md) | 0.32 to 0.48; 138 studies. Source seen in search results, not opened in the last pass. |
+| Tracking progress toward a goal helps, more so when it is recorded and reported to someone. | **d 0.40** | holds | [literature](literature/FOUNDATION.md) | 0.32 to 0.48; 138 studies. Source seen in search results, not opened in the last pass. |
 
 ## People together
 
 | Finding | Number | Status | Basis | Detail |
 |---|---|---|---|---|
-| Gym partners' visits moved together under a pair incentive, and still did after it ended. **For a coach:** Pairing people is the lead most worth a planned test. | **r 0.34** | one study | [exploratory](exploratory/PREDICTIONS.md) | From about 0 before; 0.33 after. 24 pairs, chance p = 0.047. Teams of three: not shown. |
+| Gym partners' visits moved together under a pair incentive, and still did after it ended. | **r 0.34** | one study | [exploratory](exploratory/PREDICTIONS.md) | From about 0 before; 0.33 after. 24 pairs, chance p = 0.047. Teams of three: not shown. |
 | A team-of-three incentive doubled gym visits while it ran, with no trace after. | **+0.68 / wk** | one study | [our data](results/T6.md) | 0.23 to 1.13 during; -0.02 (-0.45 to 0.39) in the three weeks after. |
-| A human guide keeps more people in a program. **For a coach:** Keep the human. | **76% vs 54%** | holds | [literature](literature/THERAPIES.md) | Adherence in guided against unguided internet CBT; 39 trials, 9,751 people. |
+| A human guide keeps more people in a program. | **76% vs 54%** | holds | [literature](literature/THERAPIES.md) | Adherence in guided against unguided internet CBT; 39 trials, 9,751 people. |
 | Unguided online skills training offered to people at risk raised self-harm. | **HR 1.29** | one study | [literature](literature/THERAPIES.md) | 1.02 to 1.64; 18,882 people (Simon et al. 2022, JAMA). |
 
 ## What therapy shows
 
 | Finding | Number | Status | Basis | Detail |
 |---|---|---|---|---|
-| Scheduling activities, delivered by junior workers, was not worse than full CBT from therapists. **For a coach:** Build around scheduled actions, not insight. | **8.4 vs 8.4** | holds | [literature](literature/THERAPIES.md) | Depression score at 12 months; 440 people (COBRA, Lancet 2016). |
+| Scheduling activities, delivered by junior workers, was not worse than full CBT from therapists. | **8.4 vs 8.4** | holds | [literature](literature/THERAPIES.md) | Depression score at 12 months; 440 people (COBRA, Lancet 2016). |
 | In internet CBT, activity scheduling is the one content part with a clear benefit. | **−1.8 pts** | holds | [literature](literature/THERAPIES.md) | -2.9 to -0.8; thought restructuring +0.3 (-0.9 to 1.4). 76 trials. |
 | CBT's headline effect shrinks once weak trials and waitlist comparisons are set aside. | **0.79 → 0.47** | holds | [literature](literature/THERAPIES.md) | Depression, 409 trials; 0.98 against waitlist, 0.55 against pill placebo. |
 | An ACT app helped people quit smoking. | **28% vs 21%** | one study | [literature](literature/THERAPIES.md) | Abstinent at 12 months, 2,415 people, self-reported. Pooled against active controls: OR 1.13 (0.86 to 1.48). |
 | ACT beating plain feedback or CBT at starting effortful action. | **p = .76** | not detected | [literature](literature/THERAPIES.md) | Accelerometer trial, 138 people. Procrastination: ACT 0.05 against CBT 0.55. |
-| Values affirmation raising school grades at scale. **For a coach:** Use values to choose the action, then move to the action. | **d −0.07** | not detected | [literature](literature/THERAPIES.md) | 11 schools; benefits above 0.10 ruled out. |
+| Values affirmation raising school grades at scale. | **d −0.07** | not detected | [literature](literature/THERAPIES.md) | 11 schools; benefits above 0.10 ruled out. |
 | In DBT, practising skills is the best-supported ingredient. | **3× skills** | mixed | [literature](literature/THERAPIES.md) | Skills use carried the effect in one trial of 108; a trial of 44 did not repeat it. |
 | What between-session coaching adds in DBT. | **untested** | open | [literature](literature/THERAPIES.md) | No controlled test found. |
 
@@ -92,4 +92,4 @@ This page is written by `scripts/findings.py` from `findings.json`. To add a fin
 | Against an active control, an AI CBT app got more use and the same outcomes. | **2.4× use** | one study | [literature](literature/THERAPIES.md) | 540 people, 6 weeks, against a digital workbook. |
 | A structured therapy bot doing better than plain ChatGPT. | **d 0.03** | not detected | [literature](literature/THERAPIES.md) | p = .87; 147 people, 3 weeks. |
 | A fully automated program did no worse than a human-led one at 12 months, and more people started and finished. | **31.7% vs 31.9%** | one study | [literature](literature/FOUNDATION.md) | 368 people, diabetes prevention (JAMA 2025). Not a language model. |
-| An AI getting people to complete assigned actions, measured objectively, in a randomized trial. **For a coach:** This is the test worth being first to run. | **untested** | open | [literature](literature/THERAPIES.md) | None found in the 2023 to 2026 literature. |
+| An AI getting people to complete assigned actions, measured objectively, in a randomized trial. | **untested** | open | [literature](literature/THERAPIES.md) | None found in the 2023 to 2026 literature. |

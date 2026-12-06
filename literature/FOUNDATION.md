@@ -1,6 +1,6 @@
 # Foundation: what is known to help people act on their goals
 
-Dec 6, 2026. For anyone deciding whether, and on what, to build an AI harness for behavior: first for leadership growth inside organizations, later for any personal goal.
+Dec 6, 2026. A review of what is known to help people act on their goals, for anyone building or studying support for behavior change.
 
 Two sources, kept apart throughout. **Our data**: the 49 public datasets in this repo, analyzed here ([SYNTHESIS.md](../results/SYNTHESIS.md), [T6.md](../results/T6.md), [VALIDITY.md](../results/VALIDITY.md)). **Literature**: published meta-analyses and trials. How each literature number was checked, and how far, is at the end and marked on every source.
 
@@ -86,30 +86,6 @@ What this adds up to:
 - **Not found:** any adequately powered, preregistered trial in which a language-model coach beat a structured non-conversational control on measured behavior beyond five weeks, any trial that randomizes system-initiated against user-initiated contact, or any retention curve from unpaid users.
 
 For the design, this moves weight from the conversation to what surrounds it: the plan it produces, the progress it shows, the follow-up it sends, and who else can see. How to make that surrounding structure something people return to is the subject of [ENGAGEMENT.md](ENGAGEMENT.md).
-
-## If the effects are small, should this be built?
-
-The effects are not all small. Sorting them:
-
-- **Small**: one-off messages to everyone (1.4 points), and anything measured after the intervention ended.
-- **Moderate, and replicated across hundreds of studies**: tracking, goal-setting and planning, at 0.3 to 0.4 SD. In medicine and education, effects of this size are routinely acted on.
-- **Largest**: sustained support by a person, on whether people stay at all.
-
-What this rules out is a product whose value is clever notifications. What it supports is a product that keeps the moderate techniques running for months at low cost and puts human attention where people are slipping. Three further reasons the averages understate the opportunity:
-
-1. **Averages hide people.** After correcting nudge studies for publication bias, the average effect is near zero but the spread between studies is very large: some combinations of person and intervention work well. Our data show who engages is predictable from week 1 (AUROC 0.91 across 10 datasets). Knowing where to spend effort is half the value.
-2. **Persistence compounds.** Every trial above ran for weeks. A system that stays on is a different thing from a four-week program, and it has not been tested at length because, until recently, it needed a paid human.
-3. **The market already pays for the weaker version.** Organizations buy coaching, delivered in sessions with nothing in between, on the strength of 0.4 to 0.7 SD in mostly self-rated outcomes. A harness adds the daily layer, and can measure behavior instead of opinion.
-
-The honest risk: no one has yet shown that a language-model coach changes measured behavior over months. That is the claim to test first, in our own users.
-
-## For leadership growth specifically
-
-- The supporting evidence is the workplace coaching literature (three meta-analyses above) plus the general techniques. None of the 49 datasets is from a workplace.
-- Internal coaches outperformed external ones, and remote did as well as in person. Both favor a tool that lives inside the organization.
-- Goal-directed self-regulation is the outcome coaching moves most (0.74). That is the outcome this harness is built around.
-- Group and public goals strengthen goal-setting. A leadership cohort provides both.
-- What is missing is behavioral measurement. Coaching trials ask people how they are doing. A harness that records what a leader committed to and did, week by week, would produce evidence the field lacks.
 
 ## What nobody knows yet
 

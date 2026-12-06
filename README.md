@@ -2,13 +2,13 @@
 
 > **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](docs/GAPS.md) before citing or acting on any result.
 
-[![60-second summary of the work so far (click for the version with sound)](media/research-summary-60s.gif)](https://github.com/blankr3/behavior-benchmarks/raw/main/media/research-summary-60s.mp4)
+[![60-second summary of the work so far (click for the version with sound)](visuals/video/research-summary-60s.gif)](https://github.com/blankr3/behavior-benchmarks/raw/main/visuals/video/research-summary-60s.mp4)
 
 *60-second summary, silent loop. Click it for the MP4 with narration.*
 
 Public data on what people meant to do, what they were asked, and what they then did, from 49 studies in 17 domains, in one format with one loader.
 
-It exists to answer one question with evidence instead of opinion: **how well can the gap between intention and behavior be predicted, and what closes it?** It is the data side of Cardinal, a harness for narrowing that gap.
+It exists to answer one question with evidence instead of opinion: **how well can the gap between intention and behavior be predicted, and what closes it?**
 
 | | |
 |---|---|
@@ -22,7 +22,7 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 
 **Start here: [FINDINGS.md](FINDINGS.md)**, every finding on one page (our data, the physics line, and the CBT, ACT, DBT and AI literature), each marked by how far it can be trusted. It is built from [`findings.json`](findings.json); add a record there to add a finding.
 
-[![The findings board](media/findings/board.png)](FINDINGS.md)
+[![The findings board](visuals/findings/board.png)](FINDINGS.md)
 
 ## Where things are
 
@@ -30,6 +30,7 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 |---|---|---|
 | [`datasets/`](datasets/README.md) | One page per dataset: source, license, how it fills the format, what it shows | [datasets/README.md](datasets/README.md) |
 | [`results/`](results/README.md) | What the datasets say, pooled across studies, with how far each result can be trusted | [SYNTHESIS.md](results/SYNTHESIS.md), [REVISION.md](results/REVISION.md) |
+| [`visuals/`](visuals/README.md) | The findings board, the interactive streaks model, the 60-second video | [visuals/README.md](visuals/README.md) |
 | [`literature/`](literature/README.md) | What published research says: behavior-change techniques, retention, therapy traditions, AI delivery | [FOUNDATION.md](literature/FOUNDATION.md) |
 | [`paper/`](paper/PAPER.md) | The working paper that joins the two, its figures and PDF | [PAPER.md](paper/PAPER.md), [paper.pdf](paper/paper.pdf) |
 | [`exploratory/`](exploratory/README.md) | Analyses that were not planned in advance and are not graded | [PHYSICS.md](exploratory/PHYSICS.md) |

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavior benchmarks: visuals</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fffdf9;--ink:#26231f;--soft:#6b655c;--line:#e3ddd2}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--card:#252320;--ink:#ece8e1;--soft:#a39c90;--line:#3a3732}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px}
+h1{font:600 32px/1.1 ui-serif,Georgia,serif;margin:0 0 8px}
+p.lede{color:var(--soft);margin:0 0 24px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:inherit;text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:var(--ink)}
+a.card b{display:block;font:600 20px/1.2 ui-serif,Georgia,serif;margin-bottom:6px}
+a.card span{color:var(--soft);font-size:14px}
+footer{margin-top:28px;font-size:14px;color:var(--soft)}footer a{color:inherit}
+</style></head><body><main>
+<h1>Behavior benchmarks: visuals</h1>
+<p class="lede">Pictures of what 48 public datasets and the published trials say about getting people to act on what they intend.</p>
+<div class="grid">
+<a class="card" href="findings/"><b>Findings board</b><span>Every finding as a card, with its number and how far it can be trusted.</span></a>
+<a class="card" href="streaks/"><b>Why streaks break</b><span>An interactive model of people as chains of days, alone and tied together.</span></a>
+<a class="card" href="video/research-summary-60s.mp4"><b>60-second summary</b><span>A narrated video of the main results.</span></a>
+</div>
+<footer>Data, methods and full accounts: <a href="https://github.com/blankr3/behavior-benchmarks">the repository</a>.</footer>
+</main></body></html>

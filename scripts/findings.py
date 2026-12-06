@@ -1,10 +1,10 @@
-"""Turn findings.json into FINDINGS.md and a visual board (media/findings/index.html).
+"""Turn findings.json into FINDINGS.md and a visual board (visuals/findings/index.html).
 
 To add a finding: add one record to findings.json, then run  python scripts/findings.py
 and  node scripts/findings_shot.js  (refreshes the picture)
 Fields: id, theme, claim, number, detail, basis (our data | exploratory | literature),
 status (holds | one study | mixed | not detected | open), source (path of the document
-with the full account), added (date), coach (optional: what it means for a coach).
+with the full account), added (date).
 """
 import collections
 import html
@@ -53,9 +53,9 @@ def themes(items):
 def md(items):
     n = collections.Counter(f['status'] for f in items)
     L = ['# Findings', '',
-         '![The findings board](media/findings/board.png)', '',
+         '![The findings board](visuals/findings/board.png)', '',
          'Every finding of this project in one place: %d so far. '
-         'The picture above is the same list as a board; open `media/findings/index.html` in a browser '
+         'The picture above is the same list as a board; open `visuals/findings/index.html` in a browser '
          'to filter it.' % len(items), '',
          'This page is written by `scripts/findings.py` from `findings.json`. To add a finding, add one '
          'record there, run the script, then `node scripts/findings_shot.js` to refresh the picture.', '',
@@ -68,7 +68,7 @@ def md(items):
     for t, fs in themes(items).items():
         L += ['', '## ' + t, '', '| Finding | Number | Status | Basis | Detail |', '|---|---|---|---|---|']
         for f in fs:
-            claim = f['claim'] + (' **For a coach:** ' + f['coach'] if f.get('coach') else '')
+            claim = f['claim']
             L.append('| %s | **%s** | %s | [%s](%s) | %s |' % (
                 claim, f['number'].replace('|', '/'), f['status'], f['basis'], f['source'], f['detail']))
     return '\n'.join(L) + '\n'
@@ -110,8 +110,6 @@ padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .num{font:600 26px/1.05 ui-serif,Georgia,serif;font-variant-numeric:tabular-nums}
 .claim{margin:0;font-size:15px}
 .detail{margin:0;color:var(--soft);font-size:13px}
-.coach{margin:0;font-size:13px;border-top:1px dashed var(--line);padding-top:8px}
-.coach b{font-weight:600}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;align-items:center}
 .chip{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--cb);color:var(--c)}
 .tag{font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
@@ -126,7 +124,8 @@ footer{margin-top:40px;color:var(--soft);font-size:13px;max-width:70ch}
 </style></head><body><main>
 <h1>What we know so far</h1>
 <p class="lede">__N__ findings on getting people to act on what they intend: from 48 rebuilt datasets, from a physics-style
-second look at them, and from the published trials on CBT, ACT, DBT and AI coaches. Each card says how far it can be trusted.</p>
+second look at them, and from the published trials on CBT, ACT, DBT and AI coaches.
+Each card says how far it can be trusted.</p>
 <div class="tiles" id="tiles"></div>
 <div class="bar" id="basis"><em>Where it comes from</em></div>
 <div id="board"></div>
@@ -154,7 +153,6 @@ function draw(){tiles();pills();const B=document.getElementById('board');B.textC
   const g=el('div','grid');
   fs.forEach(f=>{const c=el('article','card '+CLS[f.status]);
    c.append(el('div','num',f.number),el('p','claim',f.claim),el('p','detail',f.detail));
-   if(f.coach){const p=el('p','coach');p.append(el('b',null,'For a coach: '),f.coach);c.append(p)}
    const m=el('div','meta');m.append(el('span','chip',f.status),el('span','tag',f.basis),el('span','src',f.source));
    c.append(m);g.append(c)});
   B.append(h,g)});
@@ -177,7 +175,7 @@ def page(items):
 if __name__ == '__main__':
     items = load()
     open(os.path.join(R, 'FINDINGS.md'), 'w', encoding='utf-8').write(md(items))
-    out = os.path.join(R, 'media', 'findings', 'index.html')
+    out = os.path.join(R, 'visuals', 'findings', 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write(page(items))
-    print('%d findings -> FINDINGS.md, media/findings/index.html' % len(items))
+    print('%d findings -> FINDINGS.md, visuals/findings/index.html' % len(items))

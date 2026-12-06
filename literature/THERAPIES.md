@@ -89,19 +89,6 @@ No trial of DBT's commitment strategies (pros and cons, foot in the door) on att
 
 Not found: any LLM trial of ACT; any trial longer than 8 weeks with a positive result; any non-inferiority trial against therapists; any randomized study with objectively measured completion of assigned actions.
 
-## What this means for a coach
-
-Checked against the three rules ([RULES.md in Carter](https://github.com/blankr3/carter)): this pass mostly serves rule 2 (get people to do) and rule 3 (people are the product).
-
-- **Build around scheduled actions, not insight.** A specific activity, a time, a record that it happened. This is the part of CBT that survives component analysis, and it is what junior workers delivered as well as therapists did.
-- **Make progress visible and reported to a person.** It is the technique with the widest support, and it is where a founder's attention fits.
-- **Keep the human.** Guidance is what holds adherence, and the one large test of unguided skills for people at risk went the wrong way. An AI that raises engagement has not been shown to change outcomes.
-- **Use values to choose the action, then move to the action.** Values work alone has not held up at scale.
-- **Treat skills as things to practise between sessions,** and count the practice.
-- **Do not lean on incentives for lasting change.**
-- **Have the AI check feasibility.** The activity-scheduling bot failed exactly there, and the "follows advice without benefit" result suggests fluent advice is cheap.
-- **Open, and a place to contribute:** no one has randomized AI-supported completion of assigned actions with an objective measure. That is the test this repo's schema is built for.
-
 ## Limits
 
 One pass, one day. Sources were found by search and read by research agents; numbers marked [V] were read in the source by an agent, not re-checked. Several classic papers could not be opened. The 2026 items are recent and some are preprints. Effects are mostly on symptoms; behavior outcomes are the minority, and many are self-reported.
