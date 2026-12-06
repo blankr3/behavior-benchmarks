@@ -20,6 +20,10 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 | With requests for self-report | 23 |
 | With helping conversations | 11 |
 
+**Start here: [FINDINGS.md](FINDINGS.md)**, every finding on one page (our data, the physics line, and the CBT, ACT, DBT and AI literature), each marked by how far it can be trusted. It is built from [`findings.json`](findings.json); add a record there to add a finding.
+
+[![The findings board](media/findings/board.png)](FINDINGS.md)
+
 ## Where things are
 
 | Folder | What is in it | Start with |
