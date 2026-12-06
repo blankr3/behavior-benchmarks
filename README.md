@@ -23,11 +23,11 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 Start here:
 
 - **[PHYSICS.md](PHYSICS.md)**: exploratory. Answer sequences read as spin chains (field, coupling, absorbing state, two-channel modes). Not part of the pre-specified analysis.
-- **[THERAPIES.md](THERAPIES.md)**: a second literature pass. What CBT, classical behavior therapy, ACT, DBT and recent AI delivery show about getting people to act, with each source marked as opened or not.
+- **[THERAPIES.md](literature/THERAPIES.md)**: a second literature pass. What CBT, classical behavior therapy, ACT, DBT and recent AI delivery show about getting people to act, with each source marked as opened or not.
 - **[SUSCEPTIBILITY.md](SUSCEPTIBILITY.md)**: exploratory. Does a prompt move people most when they act about half the time? Tested on four micro-randomized trials.
 - **[PAPER.md](PAPER.md)**: the whole case in one paper with five figures: what works, what fades, what the datasets add, what AI coaches have shown so far. PDF: [paper/paper.pdf](paper/paper.pdf).
-- **[FOUNDATION.md](FOUNDATION.md)**: what is known to help people act on their goals, from the published literature and from this data, and what that means for building an AI coach.
-- **[ENGAGEMENT.md](ENGAGEMENT.md)**: what Duolingo, games and social media do to keep people, which of it has been shown to change real behavior, and how to use it in coaching.
+- **[FOUNDATION.md](literature/FOUNDATION.md)**: what is known to help people act on their goals, from the published literature and from this data, and what that means for building an AI coach.
+- **[ENGAGEMENT.md](literature/ENGAGEMENT.md)**: what Duolingo, games and social media do to keep people, which of it has been shown to change real behavior, and how to use it in coaching.
 - **[datasets/](datasets/README.md)**: one page per dataset. Source, license, how it fills the format, what it shows.
 - **[REVISION.md](REVISION.md)** and **[PROTOCOL.md](PROTOCOL.md)**: the analyses redone after review, and the questions and rules fixed in advance for the next full run.
 - **[SYNTHESIS.md](SYNTHESIS.md)**: what holds across datasets, with how far each result can be trusted.

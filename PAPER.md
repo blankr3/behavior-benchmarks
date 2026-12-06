@@ -49,7 +49,7 @@ Every number was compared with its source, as far as the source could be opened:
 | Abstract | Compared with the abstract | 13 | 8 |
 | Search text | Publisher site could not be opened; compared with abstract text returned by search | 13 | the rest |
 
-The tier of each source is marked in the reference lists of [FOUNDATION.md](FOUNDATION.md) and [ENGAGEMENT.md](ENGAGEMENT.md). The full-text pass changed eleven statements, mostly by narrowing them. An earlier version dropped "about half of people with an intention fail to act" as untraceable. It is traceable: In physical activity, 46% of people who intend to act do not (Rhodes & de Bruijn 2013, 10 studies, 3,899 people; checked against the abstract as returned by search). Sheeran 2002 is cited for a similar figure (47%) across health behaviors; that paper could not be opened from the review machine.
+The tier of each source is marked in the reference lists of [FOUNDATION.md](literature/FOUNDATION.md) and [ENGAGEMENT.md](literature/ENGAGEMENT.md). The full-text pass changed eleven statements, mostly by narrowing them. An earlier version dropped "about half of people with an intention fail to act" as untraceable. It is traceable: In physical activity, 46% of people who intend to act do not (Rhodes & de Bruijn 2013, 10 studies, 3,899 people; checked against the abstract as returned by search). Sheeran 2002 is cited for a similar figure (47%) across health behaviors; that paper could not be opened from the review machine.
 
 ### 2.2 The datasets
 
@@ -179,7 +179,7 @@ They fall into three groups. Small: one-off messages to everyone, and anything m
 
 ### 4.2 What this does not cover
 
-Product design principles and the leadership-growth case were removed from this paper: they go past the populations and designs tested here. None of the 49 datasets is from a workplace, and no trial shows a language-model coach beating a structured app on measured behavior. The reasoning is kept, as product notes and not as findings, in [FOUNDATION.md](FOUNDATION.md) and [ENGAGEMENT.md](ENGAGEMENT.md).
+Product design principles and the leadership-growth case were removed from this paper: they go past the populations and designs tested here. None of the 49 datasets is from a workplace, and no trial shows a language-model coach beating a structured app on measured behavior. The reasoning is kept, as product notes and not as findings, in [FOUNDATION.md](literature/FOUNDATION.md) and [ENGAGEMENT.md](literature/ENGAGEMENT.md).
 
 ### 4.3 Limitations
 
@@ -212,7 +212,7 @@ Within the populations and designs tested (mostly health and study, mostly weeks
 
 ## References and materials
 
-- Full source lists with verification tier per source: [FOUNDATION.md](FOUNDATION.md#sources) (53 sources) and [ENGAGEMENT.md](ENGAGEMENT.md#sources) (37 entries).
+- Full source lists with verification tier per source: [FOUNDATION.md](literature/FOUNDATION.md#sources) (53 sources) and [ENGAGEMENT.md](literature/ENGAGEMENT.md#sources) (37 entries).
 - Pooled results, grades and the 81 randomized comparisons: [SYNTHESIS.md](SYNTHESIS.md), `synthesis.json`.
 - Dataset pages, sources and licenses: [datasets/](datasets/README.md).
 - Known problems with the data and the plan to fix them: [REVIEW.md](REVIEW.md).
