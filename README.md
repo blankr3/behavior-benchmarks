@@ -17,6 +17,7 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 Start here:
 
 - **[FOUNDATION.md](FOUNDATION.md)**: what is known to help people act on their goals, from the published literature and from this data, and what that means for building an AI coach.
+- **[ENGAGEMENT.md](ENGAGEMENT.md)**: what Duolingo, games and social media do to keep people, which of it has been shown to change real behavior, and how to use it in coaching.
 - **[datasets/](datasets/README.md)**: one page per dataset. Source, license, how it fills the format, what it shows.
 - **[SYNTHESIS.md](SYNTHESIS.md)**: what holds across datasets, with how far each result can be trusted.
 - **[REVIEW.md](REVIEW.md)**: an honest review of this repo. What is solid, what is not, what comes next.
