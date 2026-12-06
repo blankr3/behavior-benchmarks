@@ -640,8 +640,304 @@
    }
   },
   {
+   "key": "rev_report_stay",
+   "question": "Among people who stayed: answer rate in days 0-13 vs days 14-27 (Spearman rho)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "Corrected for dropout: only people still active on day 28 or later.",
+   "k": 12,
+   "datasets": [
+    "drink_less_mrt",
+    "habitwalk",
+    "heartsteps",
+    "leichter_leben",
+    "lifesnaps",
+    "openesm",
+    "planning_studying",
+    "pmdata",
+    "procrastination_diaries",
+    "procrastination_phone",
+    "staywell_mrt",
+    "stress_r01"
+   ],
+   "pooled": 0.616,
+   "ci95": [
+    0.549,
+    0.676
+   ],
+   "i2": 0.55,
+   "prediction95": [
+    0.436,
+    0.749
+   ],
+   "range": [
+    0.339,
+    0.733
+   ],
+   "domains": [
+    "alcohol reduction",
+    "experience sampling (mixed)",
+    "mental health",
+    "physical activity",
+    "procrastination",
+    "study"
+   ],
+   "grade": "A",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.592,
+     "highest": 0.632,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.592,
+     "highest": 0.64,
+     "always_clear_of_no_effect": true
+    }
+   }
+  },
+  {
+   "key": "rev_enact_stay",
+   "question": "Among people who stayed: follow-through rate in days 0-13 vs days 14-27 (Spearman rho)",
+   "scale": "rho",
+   "null": 0.0,
+   "note": "",
+   "k": 6,
+   "datasets": [
+    "habitwalk",
+    "leichter_leben",
+    "lifesnaps",
+    "planning_studying",
+    "procrastination_diaries",
+    "stress_r01"
+   ],
+   "pooled": 0.614,
+   "ci95": [
+    0.411,
+    0.759
+   ],
+   "i2": 0.77,
+   "prediction95": [
+    0.058,
+    0.879
+   ],
+   "range": [
+    0.529,
+    0.755
+   ],
+   "domains": [
+    "physical activity",
+    "study"
+   ],
+   "grade": "B",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.539,
+     "highest": 0.644,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.56,
+     "highest": 0.657,
+     "always_clear_of_no_effect": false
+    }
+   }
+  },
+  {
+   "key": "rev_week1_stay",
+   "question": "Among people who stayed: does the week-1 answer rate tell who answers under half in weeks 2-4? (AUROC)",
+   "scale": "auroc",
+   "null": 0.5,
+   "note": "",
+   "k": 5,
+   "datasets": [
+    "heartsteps",
+    "lifesnaps",
+    "openesm",
+    "planning_studying",
+    "staywell_mrt"
+   ],
+   "pooled": 0.861,
+   "ci95": [
+    0.81,
+    0.9
+   ],
+   "i2": 0.01,
+   "prediction95": [
+    0.799,
+    0.906
+   ],
+   "range": [
+    0.729,
+    0.904
+   ],
+   "domains": [
+    "experience sampling (mixed)",
+    "mental health",
+    "physical activity",
+    "study"
+   ],
+   "grade": "A",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.855,
+     "highest": 0.869,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.855,
+     "highest": 0.869,
+     "always_clear_of_no_effect": true
+    }
+   }
+  },
+  {
+   "key": "rev_gone",
+   "question": "Does the week-1 answer rate tell who is gone by day 28, of people still being asked? (AUROC)",
+   "scale": "auroc",
+   "null": 0.5,
+   "note": "Partly mechanical: someone who answered nothing in week 1 has often already left.",
+   "k": 4,
+   "datasets": [
+    "drink_less_mrt",
+    "lifesnaps",
+    "procrastination_diaries",
+    "staywell_mrt"
+   ],
+   "pooled": 0.848,
+   "ci95": [
+    0.724,
+    0.922
+   ],
+   "i2": 0.54,
+   "prediction95": [
+    0.486,
+    0.97
+   ],
+   "range": [
+    0.779,
+    0.904
+   ],
+   "domains": [
+    "alcohol reduction",
+    "mental health",
+    "physical activity",
+    "study"
+   ],
+   "grade": "B",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.827,
+     "highest": 0.868,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.827,
+     "highest": 0.868,
+     "always_clear_of_no_effect": true
+    }
+   }
+  },
+  {
+   "key": "rev_past_across",
+   "question": "Self-set intentions only: does the past rate, from resolved intentions, tell whether the next is carried out? Across everyone (AUROC)",
+   "scale": "auroc",
+   "null": 0.5,
+   "note": "Mostly who follows through, not which day.",
+   "k": 8,
+   "datasets": [
+    "habitwalk",
+    "leichter_leben",
+    "lifesnaps",
+    "planning_studying",
+    "procrastination_diaries",
+    "smartpa",
+    "smoking_lapse_ema",
+    "stress_r01"
+   ],
+   "pooled": 0.757,
+   "ci95": [
+    0.662,
+    0.832
+   ],
+   "i2": 0.92,
+   "prediction95": [
+    0.52,
+    0.899
+   ],
+   "range": [
+    0.59,
+    0.927
+   ],
+   "domains": [
+    "physical activity",
+    "smoking cessation",
+    "study"
+   ],
+   "grade": "A",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.736,
+     "highest": 0.775,
+     "always_clear_of_no_effect": true
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.736,
+     "highest": 0.827,
+     "always_clear_of_no_effect": true
+    }
+   }
+  },
+  {
+   "key": "rev_past_within",
+   "question": "The same within each person: which day (mean per-person AUROC)",
+   "scale": "auroc",
+   "null": 0.5,
+   "note": "Below 0.5 is expected by construction (a run of successes raises the past rate just before a failure): read as no day-level signal.",
+   "k": 6,
+   "datasets": [
+    "habitwalk",
+    "leichter_leben",
+    "lifesnaps",
+    "planning_studying",
+    "procrastination_diaries",
+    "stress_r01"
+   ],
+   "pooled": 0.418,
+   "ci95": [
+    0.353,
+    0.487
+   ],
+   "i2": 0.93,
+   "prediction95": [
+    0.264,
+    0.591
+   ],
+   "range": [
+    0.36,
+    0.522
+   ],
+   "domains": [
+    "physical activity",
+    "study"
+   ],
+   "grade": "C",
+   "sensitivity": {
+    "leave_one_dataset_out": {
+     "lowest": 0.4,
+     "highest": 0.429,
+     "always_clear_of_no_effect": false
+    },
+    "leave_one_domain_out": {
+     "lowest": 0.396,
+     "highest": 0.43,
+     "always_clear_of_no_effect": false
+    }
+   }
+  },
+  {
    "key": "stepup_arms",
-   "question": "StepUp megastudy: the average program arm vs placebo (gym visits per week, change from the 8 weeks before)",
+   "question": "StepUp megastudy: the average program arm vs placebo (gym visits per week, the original authors' coefficients)",
    "scale": "raw",
    "null": 0.0,
    "note": "One trial, many arms: this is the spread across interventions in one population, not across datasets.",
@@ -649,19 +945,19 @@
    "datasets": [
     "stepup_gym"
    ],
-   "pooled": 0.111,
+   "pooled": 0.163,
    "ci95": [
-    0.094,
-    0.128
+    0.137,
+    0.19
    ],
-   "i2": 0.34,
+   "i2": 0.23,
    "prediction95": [
-    0.038,
-    0.184
+    0.07,
+    0.257
    ],
    "range": [
-    0.0,
-    0.269
+    -0.03,
+    0.403
    ],
    "domains": [
     "physical activity"
@@ -743,6 +1039,6 @@
   ]
  },
  "comparisons": 84,
- "nominal": 33,
- "after_fdr": 23
+ "nominal": 29,
+ "after_fdr": 18
 }

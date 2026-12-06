@@ -23,7 +23,36 @@ HabitWalk: micro-randomized trial of commitment and prompts for forming a daily 
 | behavior | 7,256 |
 | measure | 2,233 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 111.0 days. Intentions with a rated strength: 0%. Prompt rows where a prompt was sent: 48%. Asks answered: 45%.
+
+**measure: construct**
+
+- `habit_automaticity`: 2,195
+- `activity_level`: 38
+
+**intention: behavior, horizon, set by**
+
+- `physical_activity.brisk_walk_minutes, day, self`: 4,200
+
+**prompt: probability of prompting**
+
+- `0.5`: 8,400
+
+**prompt: arm**
+
+- `commitment`: 4,200
+- `prompts_and_cues`: 4,200
+
+**behavior: name, unit, source, window**
+
+- `physical_activity.brisk_walk_minutes, minutes, sensor, day`: 2,615
+- `physical_activity.steps, steps, sensor, day`: 2,445
+- `physical_activity.cue_walk_self, walked after the cue (1/0), self, day`: 2,196
+
+**report: asked by, counted as answered within**
+
+- `app, the evening (daily diary)`: 4,200
+- `app, the day (commitment task)`: 1,998
 
 ## What a reader must know
 
@@ -37,7 +66,7 @@ Swiss German-speaking adults (University of Bern, May-Oct 2023). 40 people have 
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.992 (40 people, first vs second two weeks 0.667); reply latency 0.869 (16 people); enactment rate 0.955 (37 people, first vs second two weeks 0.492); lapse recovery 0.967 (36 people, first vs second two weeks 0.768); prompt burden 0.0 (38 people, first vs second two weeks -0.228).
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.743 (0.517 to 0.876), 40 people; report rate → enactment rate: rho 0.187 (-0.212 to 0.515), 33 people; enactment rate → enactment rate: rho 0.605 (0.317 to 0.804), 33 people; return after a miss → enactment rate: rho 0.755 (0.546 to 0.907), 23 people; report rate → still active: rho 0.495 (0.271 to 0.67), 40 people; enactment rate → still active: rho 0.269 (0.237 to 0.481), 36 people; return after a miss → still active: rho 0.198 (0.071 to 0.485), 26 people.
 - **Randomized moves (T6)**: 2 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - commitment: yes vs commitment: no, brisk walking minutes that day: -2.13 (-8.041 to 2.24)
-  - prompts_and_cues: yes vs prompts_and_cues: no, brisk walking minutes that day: -2.592 (-9.703 to 1.961)
+  - commitment: yes vs commitment: no, brisk walking minutes that day: -2.097 (-7.676 to 3.482)
+  - prompts_and_cues: yes vs prompts_and_cues: no, brisk walking minutes that day: +0.115 (-4.125 to 4.355)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

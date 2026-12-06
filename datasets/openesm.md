@@ -21,7 +21,26 @@ openESM: 63 harmonized experience-sampling studies (prompts, answers, affect, so
 | behavior | 109,024 |
 | measure | 88,750 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 13 days. 76,701 events have no time (the source gives none). Asks answered: 90%.
+
+**measure: construct**
+
+- `negative_affect`: 60,097
+- `positive_affect`: 28,653
+
+**report: asked by, counted as answered within**
+
+- `app, prompt window`: 880,677
+
+**behavior: name, unit, source, window**
+
+- `gaming.played_24h, played (0/1), self, last 24 hours`: 16,075
+- `study.studied_self, studied (0/1), self, since the last prompt`: 11,491
+- `procrastination.occurred, occurred (0/1), self, the last hours (hour block)`: 8,665
+- `study.studied_self, occurred (0/1), self, the last hours (hour block)`: 8,665
+- `digital.phone_minutes, minutes, sensor, 60 min before the prompt`: 7,874
+- `digital.phone_minutes, minutes, sensor, 60 min after the prompt`: 7,874
+- `(other)`: 48,380
 
 ## What a reader must know
 

@@ -20,7 +20,21 @@ NetHealth: Fitbit activity and sleep of Notre Dame undergraduates, 2015-2019
 | behavior | 1,235,161 |
 | measure | 6,768 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 780 days. 657 events have no time (the source gives none). 
+
+**measure: construct**
+
+- `depressive_symptoms`: 1,942
+- `motivation_autonomy`: 1,801
+- `conscientiousness`: 1,587
+- `self_efficacy`: 1,438
+
+**behavior: name, unit, source, window**
+
+- `physical_activity.steps, steps, sensor, day`: 320,550
+- `physical_activity.mvpa_minutes, minutes, sensor, day`: 319,895
+- `sleep.minutes_asleep, minutes, sensor, night`: 297,358
+- `sleep.bedtime, hours from midnight, sensor, night`: 297,358
 
 ## What a reader must know
 

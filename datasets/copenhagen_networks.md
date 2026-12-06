@@ -19,7 +19,13 @@ The Copenhagen Networks Study interaction data (calls, SMS, Bluetooth proximity)
 |---|---|
 | behavior | 45,560 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 27 days. 
+
+**behavior: name, unit, source, window**
+
+- `social.proximity_contacts, people, sensor, day`: 18,371
+- `social.sms, messages, log, day`: 14,013
+- `social.calls, calls, log, day`: 13,176
 
 ## What a reader must know
 

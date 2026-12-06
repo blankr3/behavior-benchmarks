@@ -22,7 +22,32 @@ Leichter Leben: daily intentions, self-efficacy and self-rated activity and eati
 | behavior | 3,258 |
 | measure | 6,688 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 56 days. Asks answered: 69%. Intentions with a rated strength: 100%.
+
+**report: asked by, counted as answered within**
+
+- `app, the evening (21:00 push, reminder if unanswered)`: 1,572
+
+**behavior: name, unit, source, window**
+
+- `physical_activity.health_activity_rating, 0-100 rating, self, day`: 1,086
+- `diet.healthy_eating_rating, 0-100 rating, self, day`: 1,086
+- `sleep.hours, hours, self, night before`: 1,086
+
+**measure: construct**
+
+- `perceived_stress`: 2,172
+- `self_efficacy`: 2,163
+- `mood`: 1,086
+- `fatigue`: 1,086
+- `transfer_cognitions`: 42
+- `compensatory_health_beliefs`: 40
+- `(other)`: 99
+
+**intention: behavior, horizon, set by**
+
+- `physical_activity.health_activity_rating, day, self`: 1,086
+- `diet.healthy_eating_rating, day, self`: 1,086
 
 ## What a reader must know
 

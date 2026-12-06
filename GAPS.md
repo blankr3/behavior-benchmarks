@@ -1,6 +1,6 @@
 # Known gaps: read before using any result here
 
-> **Status, Dec 6, 2026: under revision.** Gaps 1 to 5 and 11 are fixed in the text; 6 to 10 are partly fixed (see the status line under each); 12 stands. Two independent reviews of [PAPER.md](PAPER.md) and the analyses behind it found problems serious enough that its headline claims should **not** be cited or acted on yet. One was a behavioral-science postdoc role run on Claude ("major revision"). The other was a journal-reviewer role run on Gemini ("reject"). The data, the format and the loader are fine to use. The conclusions are not settled.
+> **Status, Dec 6, 2026: under revision.** Gaps 1 to 5, 7 and 11 are fixed; 6, 8, 9 and 10 are fixed in the main and have a named remainder (see the status line under each); 12 stands. Two independent reviews of [PAPER.md](PAPER.md) and the analyses behind it found problems serious enough that its headline claims should **not** be cited or acted on yet. One was a behavioral-science postdoc role run on Claude ("major revision"). The other was a journal-reviewer role run on Gemini ("reject"). The data, the format and the loader are fine to use. The conclusions are not settled.
 
 Each gap below gives where it shows, what is wrong, and the fix planned. Most were found by both reviewers independently.
 
@@ -20,7 +20,7 @@ Each gap below gives where it shows, what is wrong, and the fix planned. Most we
    - That arm was a small cash bonus, not a prompt.
    - Our re-analysis ranks it about 23rd of 53, and the paper's authors warn that top arms in a megastudy are overestimated.
    - *Fix:* relabel it as an incentive, and report it as one noisy estimate.
-   - **Status (Dec 6):** fixed in PAPER.md and ENGAGEMENT.md. The come-back message in the product notes is now marked as a design judgment, not a finding.
+   - **Status (Dec 6):** fixed in PAPER.md and ENGAGEMENT.md: called a cash bonus and one estimate that is likely too high. Note that "ranks about 23rd in our re-analysis" was our error, not evidence against the arm: our re-analysis does not reproduce the authors' coefficients (gap 10), and in theirs it is the top arm.
 4. **"What does not hold up: wanting."**
    - Webb & Sheeran 2006 (intention change d = 0.66, behavior change d = 0.36) shows that intentions *do* matter causally.
    - *Fix:* reframe it as "intentions matter, but leave a gap".
@@ -36,12 +36,12 @@ Each gap below gives where it shows, what is wrong, and the fix planned. Most we
    - People who stop count as answering nothing later. That inflates "early predicts later" (report rate rho 0.71, week-1 AUROC 0.91), which is partly tautological.
    - "Never again after 3+ misses" mostly reflects how close a run is to the end of a person's data. It is descriptive, not a finding about lapses, and not a reason to act at a given miss.
    - *Fix:* compute everything up to each person's last activity; model dropout separately (survival analysis); for runs of misses, condition on the follow-up time left.
-   - **Status (Dec 6):** partly fixed. `scripts/revision.py` and [REVISION.md](REVISION.md) redo stability only among people still active after day 28, report dropout on its own, and condition runs of misses on 14+ more asks. On the datasets that could be rebuilt: the early-to-later answer-rate link falls from 0.81 to 0.64 in LifeSnaps and holds in two studies without dropout; "never again after three misses" falls from 64% and 75% to 57% and 55%. The affected rows in SYNTHESIS.md are marked and no longer graded A. Still open: only 3 or 4 of the 27 rebuilt datasets have what each question needs; the other 22 could not be rebuilt; no survival model yet (specified in PROTOCOL.md).
+   - **Status (Dec 6):** fixed for stability and runs of misses; survival model not done. `scripts/revision.py` ([REVISION.md](REVISION.md)) redoes the analyses on the 44 rebuilt datasets, only among people still active after day 28. Answer-rate stability: rho 0.62 (0.55 to 0.68) across 12 datasets in 6 domains, against 0.71 with dropouts counted as silent. Week-1 rate telling who answers under half later, among stayers: AUROC 0.86 (5 datasets), against 0.91. Both still grade A and hold with any dataset or domain left out. "Never again after three misses", with 14+ more asks to come: 0 to 2% in five studies, 41 to 77% in seven; reported as dependent on setting. The uncorrected rows stay in SYNTHESIS.md, marked, and are capped at grade B. Still open: dropout as a survival curve (specified in PROTOCOL.md).
 7. **"Intention" mixes different things.**
    - Self-set daily goals, course deadlines set by others, and books shelved on Goodreads are pooled (I² 99%).
    - The past-rate predictor may use outcomes not yet known at prediction time.
    - *Fix:* pool only self-set, dated intentions; compute the past rate only from intentions already resolved.
-   - **Status (Dec 6):** partly fixed. REVISION.md, section 4, does this for the three rebuilt datasets that qualify: AUROC 0.72, 0.72 and 0.93 across people, and no day-level signal within a person. The pooled mixed rows in SYNTHESIS.md are marked and no longer graded A. Still open: the remaining intention datasets could not be rebuilt.
+   - **Status (Dec 6):** fixed. On self-set day or week intentions only, with the past rate taken from resolved intentions: AUROC 0.76 (0.66 to 0.83) across 8 datasets in 3 domains, grade A; within a person there is no day-level signal. The mixed rows stay in SYNTHESIS.md, marked, capped at grade B.
 
 ## Methods
 
@@ -50,19 +50,19 @@ Each gap below gives where it shows, what is wrong, and the fix planned. Most we
    - There is no locked test set, and no leave-one-dataset-out or leave-one-domain-out results.
    - 22 of 49 datasets were not rebuilt on the checking machine.
    - *Fix:* register the questions and grading rules; rebuild all 49; add sensitivity analyses.
-   - **Status (Dec 6):** partly fixed. [PROTOCOL.md](PROTOCOL.md) fixes the questions, measures and grading rule for the next run (it cannot make the existing results pre-specified, and it is not yet lodged with a third party). SYNTHESIS.md now has leave-one-dataset-out and leave-one-domain-out for every pooled question; the graded results hold under both. Still open: the 22 datasets could not be rebuilt, because the review machine's network settings refuse their hosts; the test split is still unused.
+   - **Status (Dec 6):** mostly fixed. 44 of 49 datasets rebuilt (not reachable: two MOOC sets, Goodreads, StudentLife; one older fetch script is broken). Leave-one-dataset-out and leave-one-domain-out are in SYNTHESIS.md for every pooled question. [PROTOCOL.md](PROTOCOL.md) fixes questions, measures and grading for the next run; it cannot make these results pre-specified and is not yet lodged with a third party. Still open: `tasks.py`, `cards.py`, `validity.py` and `cross.py` were not rerun (they would drop the 5 missing datasets), and the test split is still unused.
 9. **The within-person trial estimator (T6) is non-standard.**
    - It ignores randomization probabilities and availability.
    - StayWell's outcome goes missing when people drop out.
    - StePH's 7-day windows overlap.
    - *Fix:* use the weighted, centered least-squares estimator (Boruvka et al. 2018), with standard errors robust to clustering by person.
-   - **Status (Dec 6):** fixed for the trials that could be rebuilt. `scripts/t6.py` now uses that estimator, with randomization probabilities, available decision points only, and person-clustered errors. Check: HeartSteps gives +0.15 log steps (-0.00 to 0.30) against the published 0.13 (p = .06). The smoking coach is restricted to its two randomized sessions. StePH keeps overlapping 7-day windows, which the clustered errors allow for. Still open: StayWell, Drink Less, HabitWalk, planning and the procrastination diary keep the earlier estimator and are marked so in T6.md; StayWell's missing-outcome problem is untouched.
+   - **Status (Dec 6):** fixed, except StayWell's missing outcomes. All within-person trials in `scripts/t6.py` use that estimator, with randomization probabilities, person-clustered errors, and only decision points that were actually randomized. Check: HeartSteps gives +0.15 log steps (-0.00 to 0.30) against the published 0.13. This changed one result: the evening planning prompt goes from +3.7 points to +1.4 (-0.7 to 3.6) once the non-randomized day and the days with unknown probabilities are left out. StePH keeps overlapping windows, which the clustered errors allow for. Still open: StayWell's outcome is missing when people stop answering.
 10. **The StepUp re-analysis is not Milkman et al.'s model.**
     - It lacks their fixed effects and their 52-week baseline.
     - Its multiple-comparison correction treats 53 arms that share one control as independent.
     - 19 of the "23 surviving" effects come from this one trial.
     - *Fix:* replicate their specification first; report results with and without StepUp.
-    - **Status (Dec 6):** partly fixed. SYNTHESIS.md and the paper now report with and without StepUp (4 of 31 survive without it) and say that the 53 arms share a control and are not independent findings. Not done: replicating the authors' specification, because the data could not be rebuilt on the review machine. PROTOCOL.md requires it.
+    - **Status (Dec 6):** attempted; replication failed, so the authors' numbers are used. `scripts/stepup_replication.py` computes each person's change from the 52-week baseline with cohort fixed effects from the raw file. It does not reproduce the authors' coefficients (correlation 0.52; their top arm ranks 14th in ours). Their own coefficient table ships in their archive (24 of 53 arms at p < .05, as in the paper), and T6.md, SYNTHESIS.md and Figure 6 now report those, with ours kept beside them in `stepup_replication.json`. Results are given with and without StepUp: 18 comparisons survive correction, 3 of them outside StepUp. Still open: why ours differs.
 
 ## Scope and framing
 

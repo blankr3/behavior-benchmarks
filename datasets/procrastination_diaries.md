@@ -23,7 +23,44 @@ Learning diaries of university students (4 studies): beliefs, procrastination, s
 | behavior | 66,876 |
 | measure | 89,993 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 39.5 days. Asks answered: 78%. Asks reconstructed from the protocol, not logged: 10%. Intentions with a rated strength: 0%. Prompt rows where a prompt was sent: 33%.
+
+**report: asked by, counted as answered within**
+
+- `app, learning diary before studying (same day)`: 35,102
+- `app, learning diary after studying (same day)`: 35,102
+- `app, weekly learning diary`: 3,762
+
+**measure: construct**
+
+- `self_efficacy`: 30,197
+- `task_value`: 30,191
+- `procrastination`: 29,605
+
+**behavior: name, unit, source, window**
+
+- `study.time, minutes, self, day`: 17,766
+- `study.goal_achievement_self, rating 1-6, self, day`: 14,567
+- `study.practice_questions, questions, log, day`: 10,500
+- `study.goal_achievement_self, rating 1-5, self, day`: 9,974
+- `study.time, minutes, log, day`: 9,627
+- `study.time, minutes, self, week`: 2,339
+- `(other)`: 2,103
+
+**intention: behavior, horizon, set by**
+
+- `study.practice_questions, day, self`: 10,503
+- `study.goal_achievement_self, week, self`: 2,103
+
+**prompt: probability of prompting**
+
+- `0.5`: 7,048
+- `0.0`: 3,518
+
+**prompt: arm**
+
+- `none`: 7,044
+- `self-regulation prompt`: 3,522
 
 ## What a reader must know
 
@@ -38,6 +75,6 @@ Four of the paper's five studies are shared (Study 1 is not on OSF). Units s<k>:
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.861 (772 people, first vs second two weeks 0.621); enactment rate 0.925 (458 people, first vs second two weeks 0.751); lapse recovery 0.889 (371 people, first vs second two weeks 0.657); prompt burden 0.0 (226 people, first vs second two weeks -0.141).
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.621 (0.561 to 0.679), 565 people; report rate → enactment rate: rho 0.321 (0.228 to 0.428), 327 people; enactment rate → enactment rate: rho 0.751 (0.699 to 0.799), 327 people; return after a miss → enactment rate: rho 0.521 (0.405 to 0.607), 238 people; report rate → still active: rho 0.261 (0.162 to 0.343), 568 people; enactment rate → still active: rho -0.001 (-0.019 to 0.017), 334 people; return after a miss → still active: rho -0.105 (-0.174 to -0.071), 245 people.
 - **Randomized moves (T6)**: 1 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - self-regulation prompt vs none, study time that day: +0.529 (-2.384 to 3.513)
+  - self-regulation prompt vs none, study time that day: -1.321 (-7.85 to 5.208)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

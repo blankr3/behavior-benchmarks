@@ -2839,5 +2839,980 @@
     "asked_index": 0
    }
   }
+ },
+ "drink_less_mrt": {
+  "units": 566,
+  "events": 65684,
+  "kinds": {
+   "opportunity": 10470,
+   "prompt": 10470,
+   "report": 6258,
+   "behavior": 37920,
+   "measure": 566
+  },
+  "median_days_observed": 30.8,
+  "events_without_time": 0,
+  "fields": {
+   "measure: construct": [
+    [
+     "alcohol_use_risk",
+     566
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "app_engagement.sessions, sessions, log, day",
+     16980
+    ],
+    [
+     "app_engagement.open, opened (0/1), log, app opened 8-9pm",
+     10470
+    ],
+    [
+     "app_engagement.open, opened (0/1), log, app opened 8pm to 8pm next day",
+     10470
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "0.6",
+     10470
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "none",
+     4212
+    ],
+    [
+     "new",
+     3146
+    ],
+    [
+     "standard",
+     3112
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, 1 hour (app opened 8-9pm)",
+     6258
+    ]
+   ]
+  },
+  "shares": {
+   "available": 1.0,
+   "prompted": 0.598,
+   "answered": 0.126,
+   "inferred": 0.0
+  }
+ },
+ "counsel_chat": {
+  "units": 940,
+  "events": 6490,
+  "kinds": {
+   "turn": 3715,
+   "outcome": 2775
+  },
+  "median_days_observed": null,
+  "events_without_time": 6490,
+  "fields": {
+   "turn: role": [
+    [
+     "helper",
+     2775
+    ],
+    [
+     "client",
+     940
+    ]
+   ],
+   "outcome: name": [
+    [
+     "upvotes",
+     2775
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "one_sec": {
+  "units": 280,
+  "events": 430268,
+  "kinds": {
+   "opportunity": 215134,
+   "behavior": 215134
+  },
+  "median_days_observed": 41.7,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "digital.app_open, attempt, log, attempt",
+     138762
+    ],
+    [
+     "digital.app_open_dismissed, attempt, log, attempt",
+     76372
+    ]
+   ]
+  },
+  "shares": {
+   "available": 1.0
+  }
+ },
+ "openesm": {
+  "units": 18265,
+  "events": 1078451,
+  "kinds": {
+   "report": 880677,
+   "behavior": 109024,
+   "measure": 88750
+  },
+  "median_days_observed": 13,
+  "events_without_time": 76701,
+  "fields": {
+   "measure: construct": [
+    [
+     "negative_affect",
+     60097
+    ],
+    [
+     "positive_affect",
+     28653
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, prompt window",
+     880677
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "gaming.played_24h, played (0/1), self, last 24 hours",
+     16075
+    ],
+    [
+     "study.studied_self, studied (0/1), self, since the last prompt",
+     11491
+    ],
+    [
+     "procrastination.occurred, occurred (0/1), self, the last hours (hour block)",
+     8665
+    ],
+    [
+     "study.studied_self, occurred (0/1), self, the last hours (hour block)",
+     8665
+    ],
+    [
+     "digital.phone_minutes, minutes, sensor, 60 min before the prompt",
+     7874
+    ],
+    [
+     "digital.phone_minutes, minutes, sensor, 60 min after the prompt",
+     7874
+    ],
+    [
+     "(other)",
+     48380
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.905,
+   "inferred": 0.0
+  }
+ },
+ "staywell_mrt": {
+  "units": 949,
+  "events": 125379,
+  "kinds": {
+   "prompt": 48617,
+   "report": 48617,
+   "measure": 28145
+  },
+  "median_days_observed": 60.3,
+  "events_without_time": 0,
+  "fields": {
+   "prompt: probability of prompting": [
+    [
+     "None",
+     24841
+    ],
+    [
+     "0.75",
+     15499
+    ],
+    [
+     "1.0",
+     8277
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "skills",
+     16342
+    ],
+    [
+     "ba",
+     16185
+    ],
+    [
+     "ss",
+     7983
+    ],
+    [
+     "none",
+     7980
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "bot, mood question 3 hours after the message (text reply)",
+     48617
+    ]
+   ],
+   "measure: construct": [
+    [
+     "mood",
+     28145
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 0.833,
+   "answered": 0.582,
+   "inferred": 0.0
+  }
+ },
+ "habitwalk": {
+  "units": 40,
+  "events": 28287,
+  "kinds": {
+   "intention": 4200,
+   "prompt": 8400,
+   "report": 6198,
+   "behavior": 7256,
+   "measure": 2233
+  },
+  "median_days_observed": 111.0,
+  "events_without_time": 0,
+  "fields": {
+   "measure: construct": [
+    [
+     "habit_automaticity",
+     2195
+    ],
+    [
+     "activity_level",
+     38
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "physical_activity.brisk_walk_minutes, day, self",
+     4200
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "0.5",
+     8400
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "commitment",
+     4200
+    ],
+    [
+     "prompts_and_cues",
+     4200
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.brisk_walk_minutes, minutes, sensor, day",
+     2615
+    ],
+    [
+     "physical_activity.steps, steps, sensor, day",
+     2445
+    ],
+    [
+     "physical_activity.cue_walk_self, walked after the cue (1/0), self, day",
+     2196
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, the evening (daily diary)",
+     4200
+    ],
+    [
+     "app, the day (commitment task)",
+     1998
+    ]
+   ]
+  },
+  "shares": {
+   "intention_strength": 0.0,
+   "prompted": 0.475,
+   "answered": 0.452,
+   "inferred": 0.0
+  }
+ },
+ "leichter_leben": {
+  "units": 28,
+  "events": 13690,
+  "kinds": {
+   "intention": 2172,
+   "report": 1572,
+   "behavior": 3258,
+   "measure": 6688
+  },
+  "median_days_observed": 56,
+  "events_without_time": 0,
+  "fields": {
+   "report: asked by, counted as answered within": [
+    [
+     "app, the evening (21:00 push, reminder if unanswered)",
+     1572
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.health_activity_rating, 0-100 rating, self, day",
+     1086
+    ],
+    [
+     "diet.healthy_eating_rating, 0-100 rating, self, day",
+     1086
+    ],
+    [
+     "sleep.hours, hours, self, night before",
+     1086
+    ]
+   ],
+   "measure: construct": [
+    [
+     "perceived_stress",
+     2172
+    ],
+    [
+     "self_efficacy",
+     2163
+    ],
+    [
+     "mood",
+     1086
+    ],
+    [
+     "fatigue",
+     1086
+    ],
+    [
+     "transfer_cognitions",
+     42
+    ],
+    [
+     "compensatory_health_beliefs",
+     40
+    ],
+    [
+     "(other)",
+     99
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "physical_activity.health_activity_rating, day, self",
+     1086
+    ],
+    [
+     "diet.healthy_eating_rating, day, self",
+     1086
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.691,
+   "inferred": 0.0,
+   "intention_strength": 1.0
+  }
+ },
+ "nethealth": {
+  "units": 665,
+  "events": 1241929,
+  "kinds": {
+   "behavior": 1235161,
+   "measure": 6768
+  },
+  "median_days_observed": 780,
+  "events_without_time": 657,
+  "fields": {
+   "measure: construct": [
+    [
+     "depressive_symptoms",
+     1942
+    ],
+    [
+     "motivation_autonomy",
+     1801
+    ],
+    [
+     "conscientiousness",
+     1587
+    ],
+    [
+     "self_efficacy",
+     1438
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.steps, steps, sensor, day",
+     320550
+    ],
+    [
+     "physical_activity.mvpa_minutes, minutes, sensor, day",
+     319895
+    ],
+    [
+     "sleep.minutes_asleep, minutes, sensor, night",
+     297358
+    ],
+    [
+     "sleep.bedtime, hours from midnight, sensor, night",
+     297358
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "nhanes_pax": {
+  "units": 14693,
+  "events": 130186,
+  "kinds": {
+   "behavior": 130186
+  },
+  "median_days_observed": 8,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.mims_daily, MIMS units, sensor, day",
+     130186
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "stepup_gym": {
+  "units": 61293,
+  "events": 1215206,
+  "kinds": {
+   "prompt": 61293,
+   "behavior": 1153913
+  },
+  "median_days_observed": 133,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.gym_visits, visits, log, week",
+     1153913
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "0.2079",
+     867
+    ],
+    [
+     "0.2012",
+     839
+    ],
+    [
+     "0.0101",
+     804
+    ],
+    [
+     "0.0095",
+     753
+    ],
+    [
+     "0.2031",
+     730
+    ],
+    [
+     "0.1042",
+     721
+    ],
+    [
+     "(other)",
+     56579
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "Placebo Control",
+     4992
+    ],
+    [
+     "Planning, Reminders & Micro-Incentives to Exercise",
+     3503
+    ],
+    [
+     "Higher Incentives b",
+     1910
+    ],
+    [
+     "Rigidity Rewarded b",
+     1850
+    ],
+    [
+     "Rigidity Rewarded a",
+     1816
+    ],
+    [
+     "Higher Incentives a",
+     1750
+    ],
+    [
+     "(other)",
+     45472
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 0.919
+  }
+ },
+ "stress_r01": {
+  "units": 79,
+  "events": 304794,
+  "kinds": {
+   "intention": 15954,
+   "report": 127810,
+   "behavior": 53033,
+   "measure": 107997
+  },
+  "median_days_observed": 363,
+  "events_without_time": 0,
+  "fields": {
+   "measure: construct": [
+    [
+     "perceived_stress",
+     70876
+    ],
+    [
+     "anticipated_stress",
+     33190
+    ],
+    [
+     "anxiety",
+     927
+    ],
+    [
+     "social_support",
+     927
+    ],
+    [
+     "activity_level",
+     926
+    ],
+    [
+     "life_events",
+     838
+    ],
+    [
+     "(other)",
+     313
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "physical_activity.exercise_30min, day, self",
+     15954
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, about 70 minutes (random text prompt)",
+     76692
+    ],
+    [
+     "app, the morning (on rising)",
+     25564
+    ],
+    [
+     "app, the evening",
+     25554
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.exercise_30min, day with a 30-min MVPA bout (1/0), sensor, day",
+     18043
+    ],
+    [
+     "physical_activity.mvpa_bout_minutes, minutes, sensor, day",
+     18043
+    ],
+    [
+     "physical_activity.exercise_30min_self, day with 30+ min MVPA (1/0), self, day",
+     16947
+    ]
+   ]
+  },
+  "shares": {
+   "intention_strength": 1.0,
+   "answered": 0.659,
+   "inferred": 0.0
+  }
+ },
+ "wealth_ema": {
+  "units": 626,
+  "events": 50552,
+  "kinds": {
+   "report": 50552
+  },
+  "median_days_observed": null,
+  "events_without_time": 50552,
+  "fields": {
+   "report: asked by, counted as answered within": [
+    [
+     "app, the survey window (length not given)",
+     50552
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.637,
+   "inferred": 0.0
+  }
+ },
+ "procrastination_phone": {
+  "units": 251,
+  "events": 321577,
+  "kinds": {
+   "report": 33785,
+   "behavior": 259824,
+   "measure": 27968
+  },
+  "median_days_observed": 29.4,
+  "events_without_time": 0,
+  "fields": {
+   "report: asked by, counted as answered within": [
+    [
+     "app, 50 minutes (ESM survey, reminder at 45)",
+     32860
+    ],
+    [
+     "app, ESM survey (pilot)",
+     925
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "digital.phone_use, minutes per hour, log, since the previous survey",
+     32860
+    ],
+    [
+     "digital.social_media, minutes per hour, log, since the previous survey",
+     32860
+    ],
+    [
+     "digital.messaging, minutes per hour, log, since the previous survey",
+     32860
+    ],
+    [
+     "digital.browsing, minutes per hour, log, since the previous survey",
+     32860
+    ],
+    [
+     "digital.games, minutes per hour, log, since the previous survey",
+     32860
+    ],
+    [
+     "digital.video_streaming, minutes per hour, log, since the previous survey",
+     32860
+    ],
+    [
+     "(other)",
+     62664
+    ]
+   ],
+   "measure: construct": [
+    [
+     "procrastination",
+     27968
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.831,
+   "inferred": 0.0
+  }
+ },
+ "copenhagen_networks": {
+  "units": 750,
+  "events": 45560,
+  "kinds": {
+   "behavior": 45560
+  },
+  "median_days_observed": 27,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "social.proximity_contacts, people, sensor, day",
+     18371
+    ],
+    [
+     "social.sms, messages, log, day",
+     14013
+    ],
+    [
+     "social.calls, calls, log, day",
+     13176
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "oulad": {
+  "units": 32593,
+  "events": 1120434,
+  "kinds": {
+   "intention": 286898,
+   "behavior": 800943,
+   "outcome": 32593
+  },
+  "median_days_observed": 262,
+  "events_without_time": 1909,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "study.vle_clicks, clicks, log, week",
+     627031
+    ],
+    [
+     "study.submission, submission, log, day",
+     173912
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "study.submission, deadline, course",
+     286898
+    ]
+   ],
+   "outcome: name": [
+    [
+     "course_passed",
+     32593
+    ]
+   ]
+  },
+  "shares": {
+   "intention_strength": 0.0
+  }
+ },
+ "planning_studying": {
+  "units": 357,
+  "events": 92488,
+  "kinds": {
+   "intention": 9911,
+   "prompt": 9911,
+   "report": 12592,
+   "behavior": 22126,
+   "measure": 37948
+  },
+  "median_days_observed": 41,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "study.vocab_app_day, studied (1/0), log, day",
+     13033
+    ],
+    [
+     "study.vocab_words, words, log, day",
+     9093
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "0.5",
+     5052
+    ],
+    [
+     "None",
+     4503
+    ],
+    [
+     "1.0",
+     356
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "none",
+     5095
+    ],
+    [
+     "planning_prompt",
+     4816
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "study.vocab_app_day, day, self",
+     9911
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, the evening (intervention app after 6 pm)",
+     12592
+    ]
+   ],
+   "measure: construct": [
+    [
+     "goal_importance",
+     9487
+    ],
+    [
+     "behavioral_expectation",
+     9487
+    ],
+    [
+     "self_efficacy",
+     9487
+    ],
+    [
+     "goal_commitment",
+     9487
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 0.486,
+   "intention_strength": 0.957,
+   "answered": 0.759,
+   "inferred": 0.0
+  }
+ },
+ "procrastination_diaries": {
+  "units": 789,
+  "events": 254007,
+  "kinds": {
+   "intention": 12606,
+   "prompt": 10566,
+   "report": 73966,
+   "behavior": 66876,
+   "measure": 89993
+  },
+  "median_days_observed": 39.5,
+  "events_without_time": 0,
+  "fields": {
+   "report: asked by, counted as answered within": [
+    [
+     "app, learning diary before studying (same day)",
+     35102
+    ],
+    [
+     "app, learning diary after studying (same day)",
+     35102
+    ],
+    [
+     "app, weekly learning diary",
+     3762
+    ]
+   ],
+   "measure: construct": [
+    [
+     "self_efficacy",
+     30197
+    ],
+    [
+     "task_value",
+     30191
+    ],
+    [
+     "procrastination",
+     29605
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "study.time, minutes, self, day",
+     17766
+    ],
+    [
+     "study.goal_achievement_self, rating 1-6, self, day",
+     14567
+    ],
+    [
+     "study.practice_questions, questions, log, day",
+     10500
+    ],
+    [
+     "study.goal_achievement_self, rating 1-5, self, day",
+     9974
+    ],
+    [
+     "study.time, minutes, log, day",
+     9627
+    ],
+    [
+     "study.time, minutes, self, week",
+     2339
+    ],
+    [
+     "(other)",
+     2103
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "study.practice_questions, day, self",
+     10503
+    ],
+    [
+     "study.goal_achievement_self, week, self",
+     2103
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "0.5",
+     7048
+    ],
+    [
+     "0.0",
+     3518
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "none",
+     7044
+    ],
+    [
+     "self-regulation prompt",
+     3522
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.775,
+   "inferred": 0.103,
+   "intention_strength": 0.0,
+   "prompted": 0.333
+  }
  }
 }

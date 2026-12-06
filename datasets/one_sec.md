@@ -20,7 +20,12 @@ one sec: six weeks of logged attempts to open target apps behind a friction self
 | opportunity | 215,134 |
 | behavior | 215,134 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 41.7 days. Moments the person was available: 100%.
+
+**behavior: name, unit, source, window**
+
+- `digital.app_open, attempt, log, attempt`: 138,762
+- `digital.app_open_dismissed, attempt, log, attempt`: 76,372
 
 ## What a reader must know
 

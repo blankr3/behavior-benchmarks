@@ -10,7 +10,7 @@ td { border-bottom: 0.5pt solid #d9d9d9; padding: 4pt 6pt; vertical-align: top; 
 img { max-width: 100%; max-height: 232mm; display: block; margin: 10pt auto 2pt; } p:has(> img) { break-inside: avoid; break-after: avoid; margin-bottom: 0; } p:has(> img) + p { color: #555; font-size: 9pt; margin-top: 2pt; }`;
 const COVER = `<div style="break-after: page; padding-top: 60mm"><h1 style="font-size: 30pt">Under revision</h1>
 <p style="font-size: 13pt">Dec 6, 2026. Two independent reviews of this working paper (a behavioral-science postdoc review run on Claude: major revision; a journal-reviewer review run on Gemini: reject) found serious problems in its claims and methods.</p>
-<p style="font-size: 13pt"><b>Do not cite or act on its headline conclusions yet.</b> The data and format are fine to use; the conclusions are not settled. Some wording has been corrected since; the analyses have not yet been redone.</p>
+<p style="font-size: 13pt"><b>Do not cite or act on its headline conclusions yet.</b> The data and format are fine to use; the conclusions are not settled. Most of them have since been fixed and the analyses redone on 44 of the 49 datasets; what remains open is listed in the link below.</p>
 <p style="font-size: 13pt">The full list of known gaps, what has been fixed and what is planned: <a href="${REPO}GAPS.md">github.com/blankr3/behavior-benchmarks/blob/main/GAPS.md</a></p></div>`;
 (async () => {
   let html = execFileSync('pandoc', ['-f', 'gfm', '-t', 'html', path.join(root, 'PAPER.md')]).toString();

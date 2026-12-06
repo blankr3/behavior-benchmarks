@@ -19,7 +19,11 @@ WEALTH: compliance with time- and event-based EMA prompts for physical behavior
 |---|---|
 | report | 50,552 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of None days. 50,552 events have no time (the source gives none). Asks answered: 64%.
+
+**report: asked by, counted as answered within**
+
+- `app, the survey window (length not given)`: 50,552
 
 ## What a reader must know
 

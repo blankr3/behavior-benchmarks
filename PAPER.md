@@ -19,7 +19,7 @@ Dec 6, 2026. Working paper, not peer reviewed.
 1. Intentions matter, and leave a gap. Raising intention by 0.66 standard deviations (SD) raises behavior by 0.36, and in physical activity 46% of people who intend to act do not.
 2. A small set of techniques works at 0.3 to 0.4 SD across hundreds of studies: a specific goal, a concrete plan, tracked progress, a prompt to act, and another person who sees.
 3. Nearly every effect shrinks or disappears when the mechanism is switched off.
-4. In our datasets, people who engage early tend to engage later. Part of that is dropout; with dropouts removed the link is smaller and still present in the three datasets where we could check. Whether rated intention strength predicts action is inconclusive in this data.
+4. In our datasets, engagement and follow-through are stable differences between people, also with dropouts removed (rho 0.62 across 12 datasets). The data tell who follows through, not which day. Whether rated intention strength predicts action is inconclusive.
 5. In the trials so far, a language-model coach has not beaten a well-built app with plans and reminders on measured behavior. Its measured contribution is sharper plans and a short-lived feeling of accountability.
 6. The mechanics of high-retention products change real behavior only when they are attached to the real-world action, and several should be left out.
 
@@ -79,7 +79,7 @@ It is a structured narrative review, not a systematic review: there was no regis
 |---|---|---|
 | Tracking progress | 0.40 SD on reaching goals (138 studies, 19,951 people). Stronger when progress is recorded or seen by others. | High |
 | A specific goal | 0.34 SD (141 papers). Stronger when difficult, public or shared by a group. In our data: Two experiments in one course, 3,971 students, reported separately. Asked to set a *task* goal (how many practice exams to complete): +0.48 practice exams completed (0.07 to 0.87, on a control mean of 8.6) and +0.7 course points (-0.2 to 1.7). Asked to set a *performance* goal (a grade or exam score): -0.2 course points (-1.2 to 0.7). | High in the literature; in our data only the task goal moved the work done |
-| A when-and-where plan | 0.27 to 0.66 SD across 642 tests, mostly laboratory. In the field: +4.2 points on a one-time action, nothing for repeated gym visits. In our data: +3.7 points of next-day study from an evening planning prompt. | High for one-time actions, modest for repeated |
+| A when-and-where plan | 0.27 to 0.66 SD across 642 tests, mostly laboratory. In the field: +4.2 points on a one-time action, nothing for repeated gym visits. In our data: +1.4 points of next-day study from an evening planning prompt (-0.7 to 3.6), on the days it was randomized. | High for one-time actions, modest for repeated |
 | Being asked | A notification multiplied app opening in the next hour by 3.5. Text-message programs: 0.33 SD across 19 trials. | High for today's response |
 | A person who sees | Odds of completing a program about 1.65 times higher with a guide (22 trials). Guides without clinical training did about as well as clinicians on results. | High for staying, moderate for outcomes |
 | Coaching at work | 0.36 to 0.74 SD across three meta-analyses, one restricted to 37 randomized trials. Mostly self-rated outcomes. The 0.36 figure covers professional coaches only (manager and peer coaching were left out), and coaching that used feedback from several raters showed smaller effects. | Moderate |
@@ -96,44 +96,38 @@ This is the most consistent finding in the review. It holds for incentives, game
 
 The reading we take from it: behavior needs a system that stays on. A program that ends is a different thing from a practice that continues, and nearly all trials test the first.
 
-### 3.3 What the 49 datasets add
+### 3.3 What the datasets add
 
-![What our 49 datasets say, pooled](paper/fig4_pooled.png)
+![What the datasets say, pooled](paper/fig4_pooled.png)
 
-*Figure 4. Pooled correlations across people. Blue: the pooled estimate and its 95% interval. Orange: the 95% prediction interval for a new dataset. Rows marked † count people who dropped out as answering nothing later, which inflates them.*
+*Figure 4. Pooled correlations across people. Blue: the pooled estimate and its 95% interval. Orange: the 95% prediction interval for a new dataset. The row marked † counts people who dropped out as answering nothing later, which inflates it.*
 
-Two flaws in the first version of this analysis change how these numbers should be read ([GAPS.md](GAPS.md), items 6 and 7). People who dropped out were counted as silent later, so "early engagement predicts later engagement" was partly a statement that people who leave stay gone. And "intention" pooled self-set goals with deadlines set by others and books shelved to read. Results with either flaw are no longer graded A.
+The first version of this analysis had two flaws ([GAPS.md](GAPS.md), items 6 and 7). People who dropped out were counted as silent later, so "early engagement predicts later engagement" was partly a statement that people who leave stay gone. And "intention" pooled self-set goals with deadlines set by others and books shelved to read. Both analyses were redone on the 44 datasets that could be rebuilt (of 49), with dropouts removed and only self-set intentions. Full tables: [REVISION.md](REVISION.md) and [SYNTHESIS.md](SYNTHESIS.md).
 
-| Grade | Finding | Pooled | Datasets (domains) |
-|---|---|---|---|
-| A | Follow-through in the first two weeks goes with follow-through in the next two | rho 0.59 (0.43 to 0.71) | 8 (3) |
-| B † | People who answer in the first two weeks answer in the next two | rho 0.71 (0.64 to 0.77) | 14 (7) |
-| B † | The week-1 answer rate tells who will answer under half in weeks 2 to 4 | AUROC 0.91 (0.87 to 0.94) | 10 (6) |
-| B ‡ | A person's past follow-through rate tells which intention they will carry out | AUROC 0.72 (0.66 to 0.78) | 13 (4) |
-| C | Rated intention strength tells which intention will be carried out | AUROC 0.60 (0.43 to 0.74) | 2 (2) |
+| Grade | Finding (corrected) | Pooled | Datasets (domains) | A new dataset would land |
+|---|---|---|---|---|
+| A | Among people who stayed, those who answer more in the first two weeks answer more in the next two | rho 0.62 (0.55 to 0.68) | 12 (6) | 0.44 to 0.75 |
+| A | Among people who stayed, the week-1 answer rate tells who answers under half in weeks 2 to 4 | AUROC 0.86 (0.81 to 0.90) | 5 (4) | 0.80 to 0.91 |
+| A | A person's past rate on self-set intentions tells whether the next one is carried out | AUROC 0.76 (0.66 to 0.83) | 8 (3) | 0.52 to 0.90 |
+| B | Among people who stayed, follow-through in the first two weeks goes with follow-through in the next two | rho 0.61 (0.41 to 0.76) | 6 (2) | 0.06 to 0.88 |
+| B | The week-1 answer rate tells who is gone by day 28 | AUROC 0.85 (0.72 to 0.92) | 4 (4) | 0.49 to 0.97 |
+| C | Within one person, the past rate tells which day they follow through | AUROC 0.42 (0.35 to 0.49) | 6 (2) | no signal |
+| C | Rated intention strength tells which intention will be carried out | AUROC 0.60 (0.43 to 0.74) | 2 (2) | too few |
 
-† inflated by dropout. ‡ mixes kinds of intention. Leaving out any one dataset or any one domain does not change which of the first four results clear "no effect" ([SYNTHESIS.md](SYNTHESIS.md)).
+The three A results keep clear of "no effect" when any one dataset or any one domain is left out. For comparison, the uncorrected answer-rate correlation was 0.71: dropout inflated it, by about 0.1.
 
-**Corrected versions.** We redid both analyses on the datasets we could rebuild (27 of 49; only 3 or 4 have what each question needs, so these are not pooled claims). Full tables: [REVISION.md](REVISION.md).
+What this says:
 
-| Question | Earlier method | Corrected | Datasets |
-|---|---|---|---|
-| Early vs later answer rate, only among people still active after day 28 | rho 0.81 (LifeSnaps) | rho 0.64 (0.44 to 0.81); unchanged in two studies with no dropout (0.67, 0.53) | 3 |
-| Week-1 answer rate tells who answers under half later, among people who stayed | AUROC 0.91 pooled, with dropouts | AUROC 0.73 and 0.86 | 2 |
-| Never answers again after three misses, only where 14+ more asks follow | 64% and 75% | 57% and 55%; near zero in two research studies (HeartSteps and a smoking-lapse study) | 4 |
-| Past rate predicts the next self-set intention, using only resolved intentions | AUROC 0.72 pooled, mixed kinds | AUROC 0.72, 0.72 and 0.93 across people; no day-level signal within a person | 3 |
-
-What survives:
-
-- **Engagement is partly a stable difference between people, not only dropout.** The correlation shrinks when dropouts are removed and does not vanish. Three datasets is too few to say how far this holds.
-- **The data say who, not when.** Across people the past rate predicts follow-through. Within one person it does not tell which day they will slip.
+- **Engagement is a stable difference between people, and not only because some leave.** With dropouts removed the correlation is 0.62 across 12 datasets in 6 domains.
+- **The data say who, not when.** Across people, the past rate predicts follow-through. Within one person it carries no day-level signal (the value below 0.5 is a by-product of the measure, not a reversed effect).
+- **Silence means different things in different studies.** After three unanswered asks in a row, with at least two more weeks of asks to come, the share who never answer again is 0 to 2% in five studies and 41 to 77% in the other seven. There is no general "three misses" rule; it depends on the setting.
 - **Intention strength: inconclusive.** With Leichter Leben removed (its strength rating is also its target), two datasets remain. In each, people who rate their intentions stronger carry out more of them (rho 0.33 and 0.28), the direction the published literature reports; pooled over two datasets the interval is too wide to conclude anything.
 
-**Randomized moves.** Of 84 arm-against-control comparisons in 12 trials, 23 survive correction for multiple testing, and 19 of those are arms of one gym megastudy that share a control group. Without that trial, 4 of 31 survive: two notification wordings (app opened in the next hour), a team-of-three gym incentive while it was paid, and an evening planning prompt. Within-person trials are now estimated with the weighted, centered least-squares method standard for such designs; on HeartSteps it gives +0.15 log steps (-0.00 to 0.30), close to the published 0.13. Six trials, the megastudy among them, could not be rebuilt and still carry the earlier estimates ([T6.md](T6.md)).
+**Randomized moves.** There are 84 arm-against-control comparisons in 12 trials. Within-person trials are estimated with the weighted, centered least-squares method standard for such designs, using only decision points that were actually randomized; on HeartSteps this gives +0.15 log steps (-0.00 to 0.30), close to the published 0.13. For the gym megastudy we report the original authors' own coefficients, because our re-analysis did not reproduce them (correlation 0.52; [T6.md](T6.md)). After correction for multiple testing 18 comparisons survive: 15 arms of the megastudy, which share one control group, and 3 others. The 3 are two notification wordings in an alcohol app (app opened in the next hour) and a team-of-three gym incentive while it was paid. The evening planning prompt, which cleared the bar in the first version, does not once only its randomized days are used.
 
 ![Every move, ranked by effect](paper/fig6_moves.png)
 
-*Figure 6. Every randomized move, as a standardized effect with its 95% interval; bigger dots mean more people. Three panels because the sources cannot be put in one ranking: published summaries, our estimates from each trial's public data, and the 53 arms of the gym megastudy. Most intervals in panel B include zero.*
+*Figure 6. Every randomized move, as a standardized effect with its 95% interval; bigger dots mean more people. Three panels because the sources cannot be put in one ranking: published summaries, our estimates from each trial's public data, and the 53 arms of the gym megastudy as estimated by its authors. Most intervals in panel B include zero.*
 
 ### 3.4 Language-model coaches
 
@@ -167,7 +161,7 @@ Some mechanics do have trial evidence on real behavior, when they count the real
 | Mechanism | Evidence on real behavior | Verdict |
 |---|---|---|
 | Streak with allowed misses | A 7-day goal with two skips: up to 20% more steps than a strict goal. Showing a broken streak lowers engagement unless it can be repaired. | Use, with slack and repair |
-| Small cash bonus for returning after a missed workout | One arm of 53 in the gym megastudy: +27% visits in the original paper, about +0.11 visits a week and mid-table in our re-analysis. Top arms in a megastudy are overestimated. It was an incentive, not a prompt. | One noisy estimate |
+| Small cash bonus for returning after a missed workout | One arm of 53 in the gym megastudy, and the top one in the original authors' analysis: +0.40 visits a week (+27%). It was an incentive, not a prompt, and the authors warn that top arms in a megastudy are overestimated. Our own re-analysis did not reproduce their coefficients, so we report theirs. | One estimate, likely too high |
 | Small-group competition | +920 steps a day over 24 weeks; the only arm still ahead after the game ended | Use, opt-in |
 | A person who sees your progress | Completion odds about 1.65 times higher | Use |
 | Points and badges | 0.42 SD while running, 0.15 fourteen weeks after | Keep thin |
@@ -181,7 +175,7 @@ Some mechanics do have trial evidence on real behavior, when they count the real
 
 ### 4.1 How large are the effects?
 
-They fall into three groups. Small: one-off messages to everyone, and anything measured after it ended. Moderate and replicated across hundreds of studies: tracking, goals and plans, at 0.3 to 0.4 SD in the published literature. Largest: a person's sustained attention, on whether people stay in a program at all. In our own trial data the pattern is similar and weaker: outside one megastudy, four moves clear correction, and three of them are measured within a day.
+They fall into three groups. Small: one-off messages to everyone, and anything measured after it ended. Moderate and replicated across hundreds of studies: tracking, goals and plans, at 0.3 to 0.4 SD in the published literature. Largest: a person's sustained attention, on whether people stay in a program at all. In our own trial data the pattern is similar and weaker: outside one megastudy, three moves clear correction, and two of them are measured within the hour.
 
 ### 4.2 What this does not cover
 
@@ -190,12 +184,12 @@ Product design principles and the leadership-growth case were removed from this 
 ### 4.3 Limitations
 
 - **Not a systematic review** (section 2.3). A different search could change details.
-- **Not pre-specified.** The pooled questions and the grading rule were chosen after seeing the data. [PROTOCOL.md](PROTOCOL.md) fixes them for the next run, when all 49 datasets are rebuilt.
-- **The megastudy re-analysis is not the original authors' model** (no person fixed effects, 8 baseline weeks instead of 52), and it could not be redone on the review machine.
+- **Not pre-specified.** The pooled questions and the grading rule were chosen after seeing the data. [PROTOCOL.md](PROTOCOL.md) fixes them for the next run.
+- **We could not reproduce the megastudy's coefficients.** With person-level change from a 52-week baseline and cohort fixed effects, ours correlate 0.52 with the authors'. We report theirs; the difference is unexplained.
 - **Verification is uneven.** Thirteen foundation sources and most engagement sources were checked only against search text. This includes the planning meta-analyses, nudges at scale, feedback, the original habit study and all workplace-coaching figures. Open the source before quoting them.
 - **Company figures** (retention ratios, streak experiments) are unaudited and were not seen at their original source.
 - **Several language-model trials are preprints**, with short follow-up and self-rated outcomes.
-- **The datasets**: 22 of 49 could not be rebuilt on the review machine, so their numbers are as computed the day before. "Intention" covers three different things across datasets (self-set daily goals, deadlines, items saved for later). Levels of follow-through are not comparable between datasets. More in [REVIEW.md](REVIEW.md).
+- **The datasets**: 5 of 49 could not be rebuilt on the review machine. The uncorrected rows in SYNTHESIS.md (marked there) are as computed on Dec 5. "Intention" covers three different things across datasets (self-set daily goals, deadlines, items saved for later). Levels of follow-through are not comparable between datasets. More in [REVIEW.md](REVIEW.md).
 - **Figures 2 and 3 put different outcomes on one axis.** They show the pattern, not a ranking.
 
 ### 4.4 Open questions

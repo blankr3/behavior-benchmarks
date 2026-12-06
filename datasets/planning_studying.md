@@ -23,7 +23,38 @@ Planning promotes studying: micro-randomized trial of evening if-then planning p
 | behavior | 22,126 |
 | measure | 37,948 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 41 days. Prompt rows where a prompt was sent: 49%. Intentions with a rated strength: 96%. Asks answered: 76%.
+
+**behavior: name, unit, source, window**
+
+- `study.vocab_app_day, studied (1/0), log, day`: 13,033
+- `study.vocab_words, words, log, day`: 9,093
+
+**prompt: probability of prompting**
+
+- `0.5`: 5,052
+- `None`: 4,503
+- `1.0`: 356
+
+**prompt: arm**
+
+- `none`: 5,095
+- `planning_prompt`: 4,816
+
+**intention: behavior, horizon, set by**
+
+- `study.vocab_app_day, day, self`: 9,911
+
+**report: asked by, counted as answered within**
+
+- `app, the evening (intervention app after 6 pm)`: 12,592
+
+**measure: construct**
+
+- `goal_importance`: 9,487
+- `behavioral_expectation`: 9,487
+- `self_efficacy`: 9,487
+- `goal_commitment`: 9,487
 
 ## What a reader must know
 
@@ -38,7 +69,7 @@ German-speaking 5th and 6th graders (mean age 11.6), spring 2023. t = study day 
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.909 (345 people, first vs second two weeks 0.578); enactment rate 0.877 (320 people, first vs second two weeks 0.566); lapse recovery 0.869 (117 people, first vs second two weeks 0.463); prompt burden 0.575 (332 people, first vs second two weeks 0.157).
 - **Rated intention vs doing it**: across people rho 0.328 (0.225 to 0.425); within a person 0.008; 18% of 8,643 strong intentions were not carried out.
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.588 (0.502 to 0.657), 332 people; report rate → enactment rate: rho 0.365 (0.26 to 0.479), 300 people; enactment rate → enactment rate: rho 0.558 (0.445 to 0.639), 299 people; return after a miss → enactment rate: rho 0.369 (0.195 to 0.541), 114 people; intention strength → enactment rate: rho 0.152 (0.033 to 0.266), 298 people; report rate → still active: rho 0.172 (0.091 to 0.252), 339 people; enactment rate → still active: rho 0.09 (0.042 to 0.148), 328 people; return after a miss → still active: rho 0.078 (-0.017 to 0.186), 137 people.
-- **Randomized moves (T6)**: 1 comparisons, 1 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - planning_prompt vs none, used the vocabulary app the next day (0/1): +0.037 (0.013 to 0.063)
+- **Randomized moves (T6)**: 1 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
+  - planning_prompt vs none, used the vocabulary app the next day (0/1): +0.014 (-0.007 to 0.036)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

@@ -20,7 +20,16 @@ CounselChat: therapist answers to posted questions, with upvotes
 | turn | 3,715 |
 | outcome | 2,775 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of None days. 6,490 events have no time (the source gives none). 
+
+**turn: role**
+
+- `helper`: 2,775
+- `client`: 940
+
+**outcome: name**
+
+- `upvotes`: 2,775
 
 ## What a reader must know
 

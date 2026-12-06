@@ -21,7 +21,20 @@ Open University Learning Analytics Dataset (OULAD)
 | behavior | 800,943 |
 | outcome | 32,593 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 262 days. 1,909 events have no time (the source gives none). Intentions with a rated strength: 0%.
+
+**behavior: name, unit, source, window**
+
+- `study.vle_clicks, clicks, log, week`: 627,031
+- `study.submission, submission, log, day`: 173,912
+
+**intention: behavior, horizon, set by**
+
+- `study.submission, deadline, course`: 286,898
+
+**outcome: name**
+
+- `course_passed`: 32,593
 
 ## What a reader must know
 

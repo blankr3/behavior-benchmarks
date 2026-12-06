@@ -20,7 +20,31 @@ StepUp megastudy: 54 four-week programs to build gym habits
 | prompt | 61,293 |
 | behavior | 1,153,913 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 133 days. Prompt rows where a prompt was sent: 92%.
+
+**behavior: name, unit, source, window**
+
+- `physical_activity.gym_visits, visits, log, week`: 1,153,913
+
+**prompt: probability of prompting**
+
+- `0.2079`: 867
+- `0.2012`: 839
+- `0.0101`: 804
+- `0.0095`: 753
+- `0.2031`: 730
+- `0.1042`: 721
+- `(other)`: 56,579
+
+**prompt: arm**
+
+- `Placebo Control`: 4,992
+- `Planning, Reminders & Micro-Incentives to Exercise`: 3,503
+- `Higher Incentives b`: 1,910
+- `Rigidity Rewarded b`: 1,850
+- `Rigidity Rewarded a`: 1,816
+- `Higher Incentives a`: 1,750
+- `(other)`: 45,472
 
 ## What a reader must know
 
@@ -28,6 +52,6 @@ Weekly gym check-ins (visits) of 24 Hour Fitness members who enrolled in StepUp,
 
 ## What it shows
 
-- **Randomized moves (T6)**: 53 comparisons, 27 with an interval that leaves out 0 (not adjusted for the number of comparisons). All in [T6.md](../T6.md).
+- **Randomized moves (T6)**: 53 comparisons, 24 with an interval that leaves out 0 (not adjusted for the number of comparisons). All in [T6.md](../T6.md).
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

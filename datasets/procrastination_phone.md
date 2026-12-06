@@ -21,7 +21,26 @@ Caught in the moment: momentary procrastination (ESM, 5 a day for 30 days) and p
 | behavior | 259,824 |
 | measure | 27,968 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 29.4 days. Asks answered: 83%.
+
+**report: asked by, counted as answered within**
+
+- `app, 50 minutes (ESM survey, reminder at 45)`: 32,860
+- `app, ESM survey (pilot)`: 925
+
+**behavior: name, unit, source, window**
+
+- `digital.phone_use, minutes per hour, log, since the previous survey`: 32,860
+- `digital.social_media, minutes per hour, log, since the previous survey`: 32,860
+- `digital.messaging, minutes per hour, log, since the previous survey`: 32,860
+- `digital.browsing, minutes per hour, log, since the previous survey`: 32,860
+- `digital.games, minutes per hour, log, since the previous survey`: 32,860
+- `digital.video_streaming, minutes per hour, log, since the previous survey`: 32,860
+- `(other)`: 62,664
+
+**measure: construct**
+
+- `procrastination`: 27,968
 
 ## What a reader must know
 

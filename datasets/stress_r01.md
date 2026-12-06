@@ -22,7 +22,33 @@ Ecological Link of Psychosocial Stress to Exercise (Stress R01): a year of daily
 | behavior | 53,033 |
 | measure | 107,997 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 363 days. Intentions with a rated strength: 100%. Asks answered: 66%.
+
+**measure: construct**
+
+- `perceived_stress`: 70,876
+- `anticipated_stress`: 33,190
+- `anxiety`: 927
+- `social_support`: 927
+- `activity_level`: 926
+- `life_events`: 838
+- `(other)`: 313
+
+**intention: behavior, horizon, set by**
+
+- `physical_activity.exercise_30min, day, self`: 15,954
+
+**report: asked by, counted as answered within**
+
+- `app, about 70 minutes (random text prompt)`: 76,692
+- `app, the morning (on rising)`: 25,564
+- `app, the evening`: 25,554
+
+**behavior: name, unit, source, window**
+
+- `physical_activity.exercise_30min, day with a 30-min MVPA bout (1/0), sensor, day`: 18,043
+- `physical_activity.mvpa_bout_minutes, minutes, sensor, day`: 18,043
+- `physical_activity.exercise_30min_self, day with 30+ min MVPA (1/0), self, day`: 16,947
 
 ## What a reader must know
 

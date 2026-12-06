@@ -19,7 +19,11 @@ NHANES 2011-2014 physical activity monitor, day summaries (PAXDAY_G, PAXDAY_H)
 |---|---|
 | behavior | 130,186 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 8 days. 
+
+**behavior: name, unit, source, window**
+
+- `physical_activity.mims_daily, MIMS units, sensor, day`: 130,186
 
 ## What a reader must know
 

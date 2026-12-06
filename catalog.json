@@ -52,11 +52,11 @@
   "units": 566,
   "rows": 65684,
   "kinds": {
-   "measure": 566,
-   "behavior": 37920,
    "opportunity": 10470,
    "prompt": 10470,
-   "report": 6258
+   "report": 6258,
+   "behavior": 37920,
+   "measure": 566
   }
  },
  "persuasion_for_good": {
@@ -2088,9 +2088,9 @@
   "units": 18265,
   "rows": 1078451,
   "kinds": {
-   "measure": 88750,
    "report": 880677,
-   "behavior": 109024
+   "behavior": 109024,
+   "measure": 88750
   }
  },
  "uic": {
@@ -2326,11 +2326,11 @@
   "units": 40,
   "rows": 28287,
   "kinds": {
-   "measure": 2233,
    "intention": 4200,
    "prompt": 8400,
+   "report": 6198,
    "behavior": 7256,
-   "report": 6198
+   "measure": 2233
   }
  },
  "haie_4": {
@@ -2465,10 +2465,10 @@
   "units": 28,
   "rows": 13690,
   "kinds": {
+   "intention": 2172,
    "report": 1572,
    "behavior": 3258,
-   "measure": 6688,
-   "intention": 2172
+   "measure": 6688
   }
  },
  "lifesnaps": {
@@ -2514,8 +2514,8 @@
   "units": 665,
   "rows": 1241929,
   "kinds": {
-   "measure": 6768,
-   "behavior": 1235161
+   "behavior": 1235161,
+   "measure": 6768
   }
  },
  "nhanes_pax": {
@@ -2654,8 +2654,8 @@
   "units": 61293,
   "rows": 1215206,
   "kinds": {
-   "behavior": 1153913,
-   "prompt": 61293
+   "prompt": 61293,
+   "behavior": 1153913
   }
  },
  "stress_r01": {
@@ -2681,10 +2681,10 @@
   "units": 79,
   "rows": 304794,
   "kinds": {
-   "measure": 107997,
    "intention": 15954,
    "report": 127810,
-   "behavior": 53033
+   "behavior": 53033,
+   "measure": 107997
   }
  },
  "wealth_ema": {
@@ -2968,8 +2968,8 @@
   "units": 32593,
   "rows": 1120434,
   "kinds": {
-   "behavior": 800943,
    "intention": 286898,
+   "behavior": 800943,
    "outcome": 32593
   }
  },
@@ -2996,10 +2996,10 @@
   "units": 357,
   "rows": 92488,
   "kinds": {
-   "behavior": 22126,
-   "prompt": 9911,
    "intention": 9911,
+   "prompt": 9911,
    "report": 12592,
+   "behavior": 22126,
    "measure": 37948
   }
  },
@@ -3026,11 +3026,11 @@
   "units": 789,
   "rows": 254007,
   "kinds": {
-   "report": 73966,
-   "measure": 89993,
-   "behavior": 66876,
    "intention": 12606,
-   "prompt": 10566
+   "prompt": 10566,
+   "report": 73966,
+   "behavior": 66876,
+   "measure": 89993
   }
  },
  "studentlife": {

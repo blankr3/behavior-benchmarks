@@ -23,7 +23,31 @@ Drink Less: micro-randomized trial of daily 8 pm notifications in an alcohol red
 | behavior | 37,920 |
 | measure | 566 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 30.8 days. Moments the person was available: 100%. Prompt rows where a prompt was sent: 60%. Asks answered: 13%.
+
+**measure: construct**
+
+- `alcohol_use_risk`: 566
+
+**behavior: name, unit, source, window**
+
+- `app_engagement.sessions, sessions, log, day`: 16,980
+- `app_engagement.open, opened (0/1), log, app opened 8-9pm`: 10,470
+- `app_engagement.open, opened (0/1), log, app opened 8pm to 8pm next day`: 10,470
+
+**prompt: probability of prompting**
+
+- `0.6`: 10,470
+
+**prompt: arm**
+
+- `none`: 4,212
+- `new`: 3,146
+- `standard`: 3,112
+
+**report: asked by, counted as answered within**
+
+- `app, 1 hour (app opened 8-9pm)`: 6,258
 
 ## What a reader must know
 
@@ -38,7 +62,7 @@ UK adults with AUDIT >= 8 who downloaded Drink Less in Jan-Mar 2020. Units: 566 
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.792 (340 people, first vs second two weeks 0.614); reply latency 0.446 (12 people, first vs second two weeks 0.273); prompt burden 0.0 (349 people, first vs second two weeks -0.019).
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.627 (0.557 to 0.691), 342 people; report rate → still active: rho 0.603 (0.522 to 0.677), 348 people.
 - **Randomized moves (T6)**: 2 comparisons, 2 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - new vs none, app opened in the hour after 8pm (0/1): +0.085 (0.068 to 0.105)
-  - standard vs none, app opened in the hour after 8pm (0/1): +0.097 (0.079 to 0.117)
+  - new vs none, app opened in the hour after 8pm (0/1): +0.086 (0.067 to 0.104)
+  - standard vs none, app opened in the hour after 8pm (0/1): +0.094 (0.076 to 0.113)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

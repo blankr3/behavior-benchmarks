@@ -21,7 +21,28 @@ StayWell at Home: daily CBT text messages, randomized or reinforcement-learned, 
 | report | 48,617 |
 | measure | 28,145 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 60.3 days. Prompt rows where a prompt was sent: 83%. Asks answered: 58%.
+
+**prompt: probability of prompting**
+
+- `None`: 24,841
+- `0.75`: 15,499
+- `1.0`: 8,277
+
+**prompt: arm**
+
+- `skills`: 16,342
+- `ba`: 16,185
+- `ss`: 7,983
+- `none`: 7,980
+
+**report: asked by, counted as answered within**
+
+- `bot, mood question 3 hours after the message (text reply)`: 48,617
+
+**measure: construct**
+
+- `mood`: 28,145
 
 ## What a reader must know
 
@@ -34,8 +55,8 @@ US adults (English or Spanish) in two phases of a 60-day text-message program: P
 - **How reliable each metric is here** (share of between-person differences that is signal; 0.7 to compare groups, 0.9 to act on one person): report rate 0.957 (824 people, first vs second two weeks 0.725); reply latency 0.836 (434 people, first vs second two weeks 0.525); prompt burden 0.733 (824 people, first vs second two weeks 0.58).
 - **Do the first two weeks predict the next two?** report rate → report rate: rho 0.725 (0.68 to 0.759), 810 people; report rate → still active: rho 0.652 (0.614 to 0.689), 813 people.
 - **Randomized moves (T6)**: 3 comparisons, 0 with an interval that leaves out 0 (not adjusted for the number of comparisons). 
-  - ba vs none, answered the next mood question (0/1): -0.004 (-0.017 to 0.008)
-  - skills vs none, answered the next mood question (0/1): -0.001 (-0.014 to 0.014)
-  - ss vs none, answered the next mood question (0/1): +0.001 (-0.012 to 0.013)
+  - ba vs none, answered the next mood question (0/1): -0.002 (-0.028 to 0.023)
+  - skills vs none, answered the next mood question (0/1): -0.007 (-0.032 to 0.019)
+  - ss vs none, answered the next mood question (0/1): +0.007 (-0.017 to 0.031)
 
 Intervals are 95%, by resampling people. Definitions and all datasets side by side: [TASKS.md](../TASKS.md), [CARDS.md](../CARDS.md), [CROSS.md](../CROSS.md), [VALIDITY.md](../VALIDITY.md).

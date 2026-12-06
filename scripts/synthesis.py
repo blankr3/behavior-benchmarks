@@ -81,9 +81,19 @@ def questions(C):
         [(v['dataset'], v['partial_rho'], v['partial_ci95']) for v in V['validity'] if (v['early'], v['later']) == ('recovery_early', 'enact_late')], 0.0)
     add('strength_between', 'Do people who rate their intentions stronger carry out more of them? (rho across people)', 'rho',
         [(v['dataset'], v['between_people_rho'], v.get('between_ci95')) for v in K['intention_behavior'] if v['dataset'] not in SAME_TARGET], 0.0)
+    if os.path.exists(os.path.join(R, 'revision.json')):                 # corrected measures (scripts/revision.py), on the datasets that could be rebuilt
+        X = J('revision.json'); rv = lambda an, who: [(x['dataset'], x['est'], x['ci95']) for x in X if x['analysis'] == an and x['who'] == who]
+        stay = 'still active on day 28 or later'; past = 'past rate tells whether the next self-set intention is carried out (AUROC)'
+        add('rev_report_stay', 'Among people who stayed: answer rate in days 0-13 vs days 14-27 (Spearman rho)', 'rho', rv('report rate, days 0-13 vs 14-27', stay), 0.0, 'Corrected for dropout: only people still active on day 28 or later.')
+        add('rev_enact_stay', 'Among people who stayed: follow-through rate in days 0-13 vs days 14-27 (Spearman rho)', 'rho', rv('enactment rate, days 0-13 vs 14-27', stay), 0.0)
+        add('rev_week1_stay', 'Among people who stayed: does the week-1 answer rate tell who answers under half in weeks 2-4? (AUROC)', 'auroc', rv('week-1 answer rate tells who answers under half in weeks 2-4 (AUROC)', stay), 0.5)
+        add('rev_gone', 'Does the week-1 answer rate tell who is gone by day 28, of people still being asked? (AUROC)', 'auroc', rv('week-1 answer rate tells who is gone by day 28 (AUROC)', 'asked on day 28 or later'), 0.5, 'Partly mechanical: someone who answered nothing in week 1 has often already left.')
+        add('rev_past_across', 'Self-set intentions only: does the past rate, from resolved intentions, tell whether the next is carried out? Across everyone (AUROC)', 'auroc', rv(past, 'across everyone: mostly who follows through'), 0.5, 'Mostly who follows through, not which day.')
+        add('rev_past_within', 'The same within each person: which day (mean per-person AUROC)', 'auroc', rv(past, 'within each person: which day'), 0.5,
+            'Below 0.5 is expected by construction (a run of successes raises the past rate just before a failure): read as no day-level signal.')
     step = [(t['arm'], t['effect'], t['effect_ci95']) for t in S if t['dataset'] == 'stepup_gym' and t.get('effect_ci95')]
     p = pool(step, 'raw')
-    if p: Q.append({'key': 'stepup_arms', 'question': 'StepUp megastudy: the average program arm vs placebo (gym visits per week, change from the 8 weeks before)', 'scale': 'raw', 'null': 0.0,
+    if p: Q.append({'key': 'stepup_arms', 'question': 'StepUp megastudy: the average program arm vs placebo (gym visits per week, the original authors\' coefficients)', 'scale': 'raw', 'null': 0.0,
                     'note': 'One trial, many arms: this is the spread across interventions in one population, not across datasets.', **{**p, 'datasets': ['stepup_gym']}, 'domains': ['physical activity']})
     return Q, S
 
@@ -100,6 +110,7 @@ def sensitivity(q, C):
 def grade(q):
     out = lambda c: c and (c[0] > q['null'] or c[1] < q['null'])
     if q['key'] == 'stepup_arms': return 'C'
+    if q['key'] == 'rev_past_within': return 'C'                           # an artifact of the measure, not a finding
     if q['key'] in DROPOUT | MIXED: return 'B' if q['k'] >= 3 and out(q['ci95']) else 'C'   # a known flaw in the measure: never A
     if q['k'] >= 5 and len(q['domains']) >= 3 and out(q['ci95']) and out(q['prediction95']): return 'A'
     if q['k'] >= 3 and out(q['ci95']): return 'B'
@@ -138,7 +149,7 @@ def md(Q, D, X, rows, keep):
          '‡ = "intention" mixes self-set goals, deadlines set by others and books shelved to read. The questions and the grading rule were set after seeing the data ([PROTOCOL.md](PROTOCOL.md) fixes them from here on).', '',
          '| Grade | Question | Datasets (domains) | Pooled (95%) | Range | Disagreement (I2) | A new dataset (95% prediction) |', '|---|---|---|---|---|---|---|']
     for q in sorted(Q, key=lambda q: (q['grade'], -q['k'])):
-        mark = ' †' if q['key'] in DROPOUT else ' ‡' if q['key'] in MIXED else ''
+        mark = ' †' if q['key'] in DROPOUT else ' ‡' if q['key'] in MIXED else ' (corrected)' if q['key'].startswith('rev_') else ''
         L.append(f'| {q["grade"]} | {q["question"]}{mark} | {q["k"]} ({len(q["domains"])}) | **{q["pooled"]}** ({f(q, q["ci95"])}) | {q["range"][0]} to {q["range"][1]} | {q["i2"] * 100:.0f}% | {f(q, q["prediction95"])} |')
     L += ['', '"No effect" is 0.5 for AUROC and 0 for rho. Notes:', ''] + [f'- {q["question"].split("?")[0].split(" (")[0]}: {q["note"]}' for q in Q if q['note']]
     L += ['', '## Does it depend on one dataset or one domain?', '', 'The pooled estimate recomputed with each dataset left out in turn, then each domain. "Holds" = the pooled interval leaves out "no effect" every time.', '',
@@ -165,7 +176,7 @@ def md(Q, D, X, rows, keep):
           + ('; '.join(f'{rest[i][0]["dataset"]}, {rest[i][0]["arm"]} ({rest[i][0]["effect"]:+})' for i in sorted(keep2, key=lambda i: rest[i][0]['dataset'])) or 'none') + '.', '',
           'Limits. The p-values come from the intervals under a normal approximation, so treat the cut as approximate. The 53 StepUp arms share one control group, so their estimates rise and fall together; '
           'the correction used here stays valid under that kind of positive dependence, but the count of "survivors" from one trial is not 19 independent findings. '
-          'The StepUp rows are our re-analysis, not the model of Milkman et al. 2021 (no person fixed effects, 8 baseline weeks, not 52).'
+          'The StepUp rows are the original authors\' coefficients from their archive; our own re-analysis did not reproduce them (correlation 0.52; see T6.md and stepup_replication.json).'
           + (f' Not recomputed on the last run, because the events were not on that machine: {", ".join(stale)}; their within-person rows still use the earlier estimator.' if stale else ''), '']
     return '\n'.join(L)
 

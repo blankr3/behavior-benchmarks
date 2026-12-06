@@ -110,7 +110,7 @@ def fig_moves():
     ours = sorted([r for r in rows if r['ds'] != 'stepup_gym'], key=lambda r: -r['d']); step = sorted([r for r in rows if r['ds'] == 'stepup_gym'], key=lambda r: -r['d'])
     w, x0, x1, lo_, hi_ = 1150, 490, 930, -0.6, 0.8; X = lambda v: x0 + (max(lo_, min(hi_, v)) - lo_) / (hi_ - lo_) * (x1 - x0); B = []; y = 96
     rad = lambda n: max(3.0, min(9.0, 2.5 + n ** .5 / 12))
-    B += [text(24, 78, 'Dot = effect in standard deviations. Line = 95% interval. Bigger dot = more people. * = computed with the earlier method (data not on the checking machine).', 12, MUTED)]
+    B += [text(24, 78, 'Dot = effect in standard deviations. Line = 95% interval. Bigger dot = more people. Our trial estimates use only decision points that were randomized.', 12, MUTED)]
     def panel(title, note, items, rh, kind):
         nonlocal y
         B.append(text(24, y + 14, title, 14, weight='600')); B.append(text(24, y + 32, note, 12, MUTED)); y += 46; top = y
@@ -129,16 +129,16 @@ def fig_moves():
         y = top + rh * len(items) + 40
     panel('A. Published literature (meta-analyses and one trial)', 'Effects as reported by the sources. Different outcomes and populations: read sizes roughly.', LIT, 24, 'lit')
     panel('B. Randomized moves in this collection, without the gym megastudy', 'Our own estimates from the public data of each trial. Most intervals include zero.', ours, 34, 'ours')
-    panel('C. The gym megastudy: 53 four-week programs against a placebo (61,293 members)', 'Gym visits per week during the program. Our re-analysis with the earlier method, not the original authors\' model; arms share one control group.', step, 20, 'step')
+    panel('C. The gym megastudy: 53 four-week programs against a placebo (61,293 members)', 'Gym visits per week during the program, the original authors\' own coefficients. Our re-analysis did not reproduce them. Arms share one control group.', step, 20, 'step')
     if left: B.append(text(24, y, 'Left out (no comparable standardized effect on this machine): ' + ', '.join(sorted(left)) + '.', 11.5, MUTED)); y += 20
     save('fig6_moves.svg', frame(w, y + 6, 'Every move, ranked by effect', 'Under revision: see GAPS.md. Three panels because the three sources cannot be put in one ranking.', B))
 
 def fig_pooled():
     Q = {q['key']: q for q in json.load(open(os.path.join(R, 'synthesis.json')))['questions']}
-    rows = [('report_early__report_late', 'Answering early vs answering later †'), ('week1_rho', 'Week-1 answering vs weeks 2 to 4 †'), ('enact_early__enact_late', 'Follow-through early vs later'),
-            ('report_early__active_late', 'Answering early vs still active later †'), ('report_early__enact_late', 'Answering early vs follow-through later †'),
+    rows = [('rev_report_stay', 'Answering early vs later, people who stayed'), ('report_early__report_late', 'The same with dropouts counted as silent †'),
+            ('rev_enact_stay', 'Follow-through early vs later, people who stayed'), ('enact_early__enact_late', 'The same, everyone'),
             ('recovery_partial', 'Return after a miss, beyond follow-through'), ('strength_early__enact_late', 'Rated intention strength vs follow-through')]
-    w, rh, x0, x1, y0 = 980, 40, 330, 800, 100; h = y0 + rh * len(rows) + 52
+    w, rh, x0, x1, y0 = 1040, 40, 390, 860, 100; h = y0 + rh * len(rows) + 52
     X, B = axis(x0, x1, y0 - 6, y0 + rh * len(rows), -1, 1, [-1, -0.5, 0, 0.5, 1], lambda t: f'{t:g}')
     B.append(f'<line x1="{X(0):.1f}" y1="{y0 - 6}" x2="{X(0):.1f}" y2="{y0 + rh * len(rows)}" stroke="{MUTED}" stroke-width="1"/>')
     lx = 24; ly = 78
@@ -153,7 +153,7 @@ def fig_pooled():
         B.append(f'<circle cx="{X(q["pooled"]):.1f}" cy="{y - 3}" r="5.5" fill="{BLUE}" stroke="{SURF}" stroke-width="2"/>')
         B.append(text(x1 + 14, y + 4, f'{q["pooled"]:.2f}', 13, weight='600')); B.append(text(x1 + 56, y + 4, f'{q["k"]} datasets', 12, MUTED))
     B.append(text((x0 + x1) / 2, h - 12, 'Correlation across people (Spearman rho), pooled over datasets with a random-effects model', 12, MUTED, 'middle'))
-    save('fig4_pooled.svg', frame(w, h, 'What our 49 datasets say, pooled', 'Rows marked † count dropouts as silent later, which inflates them. Intention strength: 2 datasets, inconclusive', B))
+    save('fig4_pooled.svg', frame(w, h, 'What the datasets say, pooled', 'Engagement and follow-through are stable between people, also with dropouts removed. † = inflated by dropout. Intention strength: inconclusive', B))
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); fig_loop(); fig_effects(); fig_fade(); fig_retention(); fig_pooled(); fig_moves()

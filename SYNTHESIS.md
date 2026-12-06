@@ -8,8 +8,11 @@ Grade: **A** = 5+ datasets from 3+ domains, and both intervals leave out "no eff
 
 | Grade | Question | Datasets (domains) | Pooled (95%) | Range | Disagreement (I2) | A new dataset (95% prediction) |
 |---|---|---|---|---|---|---|
+| A | Among people who stayed: answer rate in days 0-13 vs days 14-27 (Spearman rho) (corrected) | 12 (6) | **0.616** (0.549 to 0.676) | 0.339 to 0.733 | 55% | 0.436 to 0.749 |
 | A | Enactment rate in days 0-13 vs days 14-27 (Spearman rho across people) | 8 (3) | **0.585** (0.433 to 0.705) | 0.469 to 0.751 | 79% | 0.137 to 0.834 |
 | A | Early return-after-a-miss vs later enactment rate (Spearman rho across people) | 8 (3) | **0.427** (0.276 to 0.558) | 0.065 to 0.755 | 51% | 0.089 to 0.677 |
+| A | Self-set intentions only: does the past rate, from resolved intentions, tell whether the next is carried out? Across everyone (AUROC) (corrected) | 8 (3) | **0.757** (0.662 to 0.832) | 0.59 to 0.927 | 92% | 0.52 to 0.899 |
+| A | Among people who stayed: does the week-1 answer rate tell who answers under half in weeks 2-4? (AUROC) (corrected) | 5 (4) | **0.861** (0.81 to 0.9) | 0.729 to 0.904 | 1% | 0.799 to 0.906 |
 | B | How strongly does week-1 answering go with answering in weeks 2-4, across people? (Spearman rho) † | 15 (8) | **0.614** (0.53 to 0.686) | 0.097 to 0.821 | 87% | 0.292 to 0.811 |
 | B | Does a model trained only on other datasets do the same? (AUROC, logistic regression, none of the test dataset seen) ‡ | 14 (5) | **0.673** (0.582 to 0.753) | 0.299 to 0.872 | 99% | 0.344 to 0.89 |
 | B | Report rate in days 0-13 vs days 14-27 (Spearman rho across people) † | 14 (7) | **0.707** (0.635 to 0.767) | 0.529 to 0.887 | 84% | 0.428 to 0.863 |
@@ -17,8 +20,11 @@ Grade: **A** = 5+ datasets from 3+ domains, and both intervals leave out "no eff
 | B | Does the week-1 answer rate tell who will answer under half in weeks 2-4? (AUROC, no training; datasets with 10+ people in each class) † | 10 (6) | **0.907** (0.865 to 0.937) | 0.737 to 0.97 | 73% | 0.772 to 0.966 |
 | B | Early report rate vs still active later (Spearman rho across people) † | 9 (6) | **0.429** (0.203 to 0.611) | 0.048 to 0.691 | 97% | -0.321 to 0.848 |
 | B | Early report rate vs later enactment rate (Spearman rho across people) † | 7 (2) | **0.24** (0.073 to 0.394) | -0.019 to 0.464 | 56% | -0.123 to 0.547 |
-| C | StepUp megastudy: the average program arm vs placebo (gym visits per week, change from the 8 weeks before) | 53 (1) | **0.111** (0.094 to 0.128) | 0.0 to 0.269 | 34% | 0.038 to 0.184 |
+| B | Among people who stayed: follow-through rate in days 0-13 vs days 14-27 (Spearman rho) (corrected) | 6 (2) | **0.614** (0.411 to 0.759) | 0.529 to 0.755 | 77% | 0.058 to 0.879 |
+| B | Does the week-1 answer rate tell who is gone by day 28, of people still being asked? (AUROC) (corrected) | 4 (4) | **0.848** (0.724 to 0.922) | 0.779 to 0.904 | 54% | 0.486 to 0.97 |
+| C | StepUp megastudy: the average program arm vs placebo (gym visits per week, the original authors' coefficients) | 53 (1) | **0.163** (0.137 to 0.19) | -0.03 to 0.403 | 23% | 0.07 to 0.257 |
 | C | Does return-after-a-miss add anything beyond the enactment rate? (partial rho with later enactment) | 8 (3) | **0.082** (-0.012 to 0.176) | -0.079 to 0.523 | 0% | -0.016 to 0.179 |
+| C | The same within each person: which day (mean per-person AUROC) (corrected) | 6 (2) | **0.418** (0.353 to 0.487) | 0.36 to 0.522 | 93% | 0.264 to 0.591 |
 | C | Does rated intention strength alone tell which intention will be carried out? (AUROC) | 2 (2) | **0.598** (0.434 to 0.744) | 0.592 to 0.612 | 0% | - |
 | C | Early rated intention strength vs later enactment rate (Spearman rho across people) | 2 (2) | **0.152** (-0.499 to 0.693) | 0.152 to 0.153 | 0% | - |
 | C | Do people who rate their intentions stronger carry out more of them? (rho across people) | 2 (2) | **0.32** (-0.315 to 0.757) | 0.284 to 0.328 | 0% | - |
@@ -32,6 +38,10 @@ Grade: **A** = 5+ datasets from 3+ domains, and both intervals leave out "no eff
 - Report rate in days 0-13 vs days 14-27: People who stop entirely count as answering nothing later, so part of this is dropout, not a steady habit of answering.
 - Early report rate vs later enactment rate: People who stop entirely count as answering nothing later, so part of this is dropout, not a steady habit of answering.
 - Early return-after-a-miss vs later enactment rate: It predicts, but not beyond the plain enactment rate: see the partial rho below.
+- Among people who stayed: answer rate in days 0-13 vs days 14-27: Corrected for dropout: only people still active on day 28 or later.
+- Does the week-1 answer rate tell who is gone by day 28, of people still being asked: Partly mechanical: someone who answered nothing in week 1 has often already left.
+- Self-set intentions only: does the past rate, from resolved intentions, tell whether the next is carried out: Mostly who follows through, not which day.
+- The same within each person: which day: Below 0.5 is expected by construction (a run of successes raises the past rate just before a failure): read as no day-level signal.
 - StepUp megastudy: the average program arm vs placebo: One trial, many arms: this is the spread across interventions in one population, not across datasets.
 
 ## Does it depend on one dataset or one domain?
@@ -40,8 +50,11 @@ The pooled estimate recomputed with each dataset left out in turn, then each dom
 
 | Question | Pooled | Leaving out one dataset | Holds | Leaving out one domain | Holds |
 |---|---|---|---|---|---|
+| Among people who stayed: answer rate in days 0-13 vs days 14-27 | 0.616 | 0.592 to 0.632 | yes | 0.592 to 0.64 | yes |
 | Enactment rate in days 0-13 vs days 14-27 | 0.585 | 0.521 to 0.61 | yes | 0.501 to 0.61 | yes |
 | Early return-after-a-miss vs later enactment rate | 0.427 | 0.394 to 0.46 | yes | 0.405 to 0.46 | yes |
+| Self-set intentions only: does the past rate, from resolved intentions, tell whether the next is carried out? Across everyone | 0.757 | 0.736 to 0.775 | yes | 0.736 to 0.827 | yes |
+| Among people who stayed: does the week-1 answer rate tell who answers under half in weeks 2-4? | 0.861 | 0.855 to 0.869 | yes | 0.855 to 0.869 | yes |
 | How strongly does week-1 answering go with answering in weeks 2-4, across people? | 0.614 | 0.599 to 0.628 | yes | 0.599 to 0.628 | yes |
 | Does a model trained only on other datasets do the same? | 0.673 | 0.656 to 0.699 | yes | 0.639 to 0.699 | yes |
 | Report rate in days 0-13 vs days 14-27 | 0.707 | 0.686 to 0.718 | yes | 0.686 to 0.729 | yes |
@@ -49,7 +62,10 @@ The pooled estimate recomputed with each dataset left out in turn, then each dom
 | Does the week-1 answer rate tell who will answer under half in weeks 2-4? | 0.907 | 0.898 to 0.915 | yes | 0.898 to 0.922 | yes |
 | Early report rate vs still active later | 0.429 | 0.387 to 0.47 | yes | 0.341 to 0.487 | yes |
 | Early report rate vs later enactment rate | 0.24 | 0.195 to 0.322 | no | 0.125 to 0.34 | no |
+| Among people who stayed: follow-through rate in days 0-13 vs days 14-27 | 0.614 | 0.539 to 0.644 | yes | 0.56 to 0.657 | no |
+| Does the week-1 answer rate tell who is gone by day 28, of people still being asked? | 0.848 | 0.827 to 0.868 | yes | 0.827 to 0.868 | yes |
 | Does return-after-a-miss add anything beyond the enactment rate? | 0.082 | 0.069 to 0.125 | no | 0.058 to 0.129 | no |
+| The same within each person: which day | 0.418 | 0.4 to 0.429 | no | 0.396 to 0.43 | no |
 
 ## Shown as spread, not pooled
 
@@ -69,34 +85,29 @@ These have no interval per dataset yet, so only the middle and the range are giv
 
 ## Randomized moves: many comparisons
 
-84 arm-vs-control comparisons in 12 trials. 33 have a 95% interval that leaves out 0; about 4 would by chance alone. Holding the share of false discoveries to 5% (Benjamini-Hochberg), **23** remain:
+84 arm-vs-control comparisons in 12 trials. 29 have a 95% interval that leaves out 0; about 4 would by chance alone. Holding the share of false discoveries to 5% (Benjamini-Hochberg), **18** remain:
 
 | Trial | Move | vs | Outcome | Effect (95%) |
 |---|---|---|---|---|
-| drink_less_mrt | standard | none | app opened in the hour after 8pm (0/1) | +0.097 (0.079 to 0.117) |
-| drink_less_mrt | new | none | app opened in the hour after 8pm (0/1) | +0.085 (0.068 to 0.105) |
+| drink_less_mrt | standard | none | app opened in the hour after 8pm (0/1) | +0.094 (0.076 to 0.113) |
+| drink_less_mrt | new | none | app opened in the hour after 8pm (0/1) | +0.086 (0.067 to 0.104) |
 | gym_team | team of three | control | gym visits per week, 3 incentive weeks | +0.679 (0.226 to 1.128) |
-| planning_studying | planning_prompt | none | used the vocabulary app the next day (0/1) | +0.037 (0.013 to 0.063) |
-| stepup_gym | Rigidity Rewarded a | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.269 (0.2 to 0.357) |
-| stepup_gym | Choice of Gain- or Loss-Framed Micro-Incentives | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.259 (0.171 to 0.354) |
-| stepup_gym | Loss-Framed Micro-Incentives | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.249 (0.148 to 0.345) |
-| stepup_gym | Higher Incentives a | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.22 (0.143 to 0.289) |
-| stepup_gym | Higher Incentives b | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.187 (0.122 to 0.255) |
-| stepup_gym | Gain-Framed Micro-Incentives | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.174 (0.059 to 0.282) |
-| stepup_gym | Exercise Social Norms Shared (Low) | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.165 (0.054 to 0.284) |
-| stepup_gym | Planning Benefits Explained | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.153 (0.037 to 0.272) |
-| stepup_gym | Free Audiobook Provided, Temptation Bundling Explained | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.15 (0.042 to 0.246) |
-| stepup_gym | Exercise Encouraged with Typed Pledge | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.15 (0.029 to 0.255) |
-| stepup_gym | Fitness Questionnaire | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.145 (0.041 to 0.248) |
-| stepup_gym | Free Audiobook Provided | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.135 (0.029 to 0.234) |
-| stepup_gym | Reflecting on Workouts Encouraged | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.126 (0.031 to 0.226) |
-| stepup_gym | Exercise Commitment Contract Explained | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.126 (0.031 to 0.226) |
-| stepup_gym | Planning Workouts Rewarded | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.123 (0.034 to 0.221) |
-| stepup_gym | Rigidity Rewarded b | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.121 (0.046 to 0.19) |
-| stepup_gym | Planning, Reminders & Micro-Incentives to Exercise | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.117 (0.07 to 0.166) |
-| stepup_gym | Bonus for Returning after Missed Workouts b | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.114 (0.044 to 0.209) |
-| stepup_gym | Rigidity Rewarded c | Placebo Control | gym visits per week, 4 program weeks minus the 8 weeks before | +0.104 (0.031 to 0.183) |
+| stepup_gym | Bonus for Returning after Missed Workouts b | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.403 (0.211 to 0.595) |
+| stepup_gym | Higher Incentives a | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.365 (0.185 to 0.545) |
+| stepup_gym | Exercise Social Norms Shared (High and Increasing) | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.345 (0.182 to 0.508) |
+| stepup_gym | Free Audiobook Provided | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.343 (0.102 to 0.584) |
+| stepup_gym | Bonus for Returning after Missed Workouts a | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.336 (0.177 to 0.495) |
+| stepup_gym | Planning Fallacy Described and Planning Revision Encouraged | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.325 (0.086 to 0.564) |
+| stepup_gym | Choice of Gain- or Loss-Framed Micro-Incentives | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.284 (0.176 to 0.392) |
+| stepup_gym | Exercise Commitment Contract Explained | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.279 (0.093 to 0.465) |
+| stepup_gym | Free Audiobook Provided, Temptation Bundling Explained | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.278 (0.127 to 0.429) |
+| stepup_gym | Following Workout Plan Encouraged | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.268 (0.105 to 0.431) |
+| stepup_gym | Fitness Questionnaire with Decision Support & Cognitive Reappraisal Prompt | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.255 (0.096 to 0.414) |
+| stepup_gym | Values Affirmation | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.243 (0.057 to 0.429) |
+| stepup_gym | Rigidity Rewarded a | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.23 (0.073 to 0.387) |
+| stepup_gym | Fitness Questionnaire | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.206 (0.049 to 0.363) |
+| stepup_gym | Planning, Reminders & Micro-Incentives to Exercise | Placebo Control | gym visits per week during the 4-week program (authors' model) | +0.137 (0.041 to 0.233) |
 
-**Without the gym megastudy (StepUp):** 31 comparisons in 11 trials, 6 with an interval that leaves out 0, **4** after the same correction: drink_less_mrt, new (+0.085); drink_less_mrt, standard (+0.097); gym_team, team of three (+0.679); planning_studying, planning_prompt (+0.037).
+**Without the gym megastudy (StepUp):** 31 comparisons in 11 trials, 5 with an interval that leaves out 0, **3** after the same correction: drink_less_mrt, new (+0.086); drink_less_mrt, standard (+0.094); gym_team, team of three (+0.679).
 
-Limits. The p-values come from the intervals under a normal approximation, so treat the cut as approximate. The 53 StepUp arms share one control group, so their estimates rise and fall together; the correction used here stays valid under that kind of positive dependence, but the count of "survivors" from one trial is not 19 independent findings. The StepUp rows are our re-analysis, not the model of Milkman et al. 2021 (no person fixed effects, 8 baseline weeks, not 52). Not recomputed on the last run, because the events were not on that machine: drink_less_mrt, habitwalk, planning_studying, procrastination_diaries, staywell_mrt, stepup_gym; their within-person rows still use the earlier estimator.
+Limits. The p-values come from the intervals under a normal approximation, so treat the cut as approximate. The 53 StepUp arms share one control group, so their estimates rise and fall together; the correction used here stays valid under that kind of positive dependence, but the count of "survivors" from one trial is not 19 independent findings. The StepUp rows are the original authors' coefficients from their archive; our own re-analysis did not reproduce them (correlation 0.52; see T6.md and stepup_replication.json).
