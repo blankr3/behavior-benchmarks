@@ -1,6 +1,10 @@
 # Behavior benchmarks
 
-> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result. A 60-second summary of the work so far: [media/research-summary-60s.mp4](media/research-summary-60s.mp4).
+> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](GAPS.md) before citing or acting on any result.
+
+[![60-second summary of the work so far (click for the version with sound)](media/research-summary-60s.gif)](https://github.com/blankr3/behavior-benchmarks/raw/main/media/research-summary-60s.mp4)
+
+*60-second summary, silent loop. Click it for the MP4 with narration.*
 
 Public data on what people meant to do, what they were asked, and what they then did, from 49 studies in 17 domains, in one format with one loader.
 
