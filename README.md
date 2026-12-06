@@ -142,6 +142,7 @@ uv run --with numpy python -I scripts/stepup_replication.py   # -> results/stepu
 python3 -I scripts/revision.py          # -> results/REVISION.md (dropout and intention analyses, corrected)
 python3 -I scripts/physics.py           # -> exploratory/PHYSICS.md (exploratory: answer sequences as spin chains)
 uv run --with numpy python -I scripts/susceptibility.py   # -> exploratory/SUSCEPTIBILITY.md (exploratory: prompt effect by usual rate)
+uv run --with numpy python -I scripts/predictions.py      # -> exploratory/PREDICTIONS.md (exploratory: five follow-up tests)
 python3 -I scripts/synthesis.py         # -> results/SYNTHESIS.md
 python3 -I scripts/figures.py && node scripts/figures_png.js   # -> paper/fig*.svg, .png (PNG step needs Playwright)
 node scripts/paper_pdf.js               # -> paper/paper.pdf (needs pandoc and Playwright)

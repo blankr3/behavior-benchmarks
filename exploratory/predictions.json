@@ -1,0 +1,506 @@
+{
+ "noise": [
+  {
+   "dataset": "habitwalk",
+   "prompt": "commitment",
+   "outcome": "steps that day",
+   "people": 33,
+   "log_sd_ratio": 0.01,
+   "ci": [
+    -0.056,
+    0.086
+   ],
+   "mean_shift_sd": 0.061,
+   "mean_ci": [
+    -0.031,
+    0.155
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "prompt": "prompts_and_cues",
+   "outcome": "steps that day",
+   "people": 34,
+   "log_sd_ratio": 0.066,
+   "ci": [
+    -0.053,
+    0.187
+   ],
+   "mean_shift_sd": 0.018,
+   "mean_ci": [
+    -0.06,
+    0.104
+   ]
+  },
+  {
+   "dataset": "heartsteps",
+   "prompt": "walking suggestion",
+   "outcome": "log steps in the next 30 minutes",
+   "people": 37,
+   "log_sd_ratio": -0.004,
+   "ci": [
+    -0.033,
+    0.022
+   ],
+   "mean_shift_sd": 0.052,
+   "mean_ci": [
+    0.003,
+    0.101
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "prompt": "self-regulation prompt",
+   "outcome": "study time that day",
+   "people": 207,
+   "log_sd_ratio": -0.011,
+   "ci": [
+    -0.055,
+    0.038
+   ],
+   "mean_shift_sd": -0.019,
+   "mean_ci": [
+    -0.066,
+    0.026
+   ]
+  }
+ ],
+ "retention": [
+  {
+   "dataset": "college_goals",
+   "people": 2794,
+   "gone": 174,
+   "aic_exp": 2786.574,
+   "aic_weibull": 2772.291,
+   "aic_power": 2779.18,
+   "k": 0.749,
+   "theta": 0.094,
+   "t0": 71.722
+  },
+  {
+   "dataset": "drink_less_mrt",
+   "people": 208,
+   "gone": 91,
+   "aic_exp": 837.804,
+   "aic_weibull": 815.664,
+   "aic_power": 796.054,
+   "k": 0.649,
+   "theta": 0.278,
+   "t0": 3.244
+  },
+  {
+   "dataset": "lifesnaps",
+   "people": 63,
+   "gone": 22,
+   "aic_exp": 268.704,
+   "aic_weibull": 270.667,
+   "aic_power": 270.341,
+   "k": 1.038,
+   "theta": 1.261,
+   "t0": 168.035
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "people": 789,
+   "gone": 103,
+   "aic_exp": 1482.458,
+   "aic_weibull": 1455.817,
+   "aic_power": 1460.866,
+   "k": 0.651,
+   "theta": 0.11,
+   "t0": 22.462
+  },
+  {
+   "dataset": "staywell_mrt",
+   "people": 793,
+   "gone": 153,
+   "aic_exp": 2005.386,
+   "aic_weibull": 1998.853,
+   "aic_power": 1995.972,
+   "k": 0.805,
+   "theta": 0.245,
+   "t0": 38.614
+  }
+ ],
+ "memory": [
+  {
+   "dataset": "goodreads_toread",
+   "sequence": "follow-through",
+   "people": 1692,
+   "first": 0.323,
+   "second": 0.342,
+   "change": 0.018,
+   "ci": [
+    0.009,
+    0.028
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "sequence": "answering",
+   "people": 34,
+   "first": 0.01,
+   "second": -0.03,
+   "change": -0.04,
+   "ci": [
+    -0.113,
+    0.024
+   ]
+  },
+  {
+   "dataset": "habitwalk",
+   "sequence": "follow-through",
+   "people": 27,
+   "first": 0.061,
+   "second": 0.036,
+   "change": -0.025,
+   "ci": [
+    -0.079,
+    0.032
+   ]
+  },
+  {
+   "dataset": "heartsteps",
+   "sequence": "answering",
+   "people": 37,
+   "first": 0.033,
+   "second": 0.043,
+   "change": 0.009,
+   "ci": [
+    -0.05,
+    0.065
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "sequence": "answering",
+   "people": 20,
+   "first": 0.266,
+   "second": 0.227,
+   "change": -0.039,
+   "ci": [
+    -0.152,
+    0.098
+   ]
+  },
+  {
+   "dataset": "leichter_leben",
+   "sequence": "follow-through",
+   "people": 20,
+   "first": 0.014,
+   "second": 0.026,
+   "change": 0.012,
+   "ci": [
+    -0.064,
+    0.088
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "sequence": "answering",
+   "people": 47,
+   "first": 0.376,
+   "second": 0.313,
+   "change": -0.064,
+   "ci": [
+    -0.14,
+    0.011
+   ]
+  },
+  {
+   "dataset": "lifesnaps",
+   "sequence": "follow-through",
+   "people": 18,
+   "first": 0.101,
+   "second": 0.015,
+   "change": -0.085,
+   "ci": [
+    -0.203,
+    0.025
+   ]
+  },
+  {
+   "dataset": "openesm",
+   "sequence": "answering",
+   "people": 3347,
+   "first": 0.224,
+   "second": 0.214,
+   "change": -0.01,
+   "ci": [
+    -0.017,
+    -0.002
+   ]
+  },
+  {
+   "dataset": "pmdata",
+   "sequence": "answering",
+   "people": 16,
+   "first": 0.191,
+   "second": 0.043,
+   "change": -0.148,
+   "ci": [
+    -0.28,
+    -0.034
+   ]
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "sequence": "answering",
+   "people": 537,
+   "first": 0.247,
+   "second": 0.283,
+   "change": 0.036,
+   "ci": [
+    0.015,
+    0.056
+   ]
+  },
+  {
+   "dataset": "procrastination_phone",
+   "sequence": "answering",
+   "people": 218,
+   "first": 0.061,
+   "second": 0.069,
+   "change": 0.008,
+   "ci": [
+    -0.014,
+    0.032
+   ]
+  },
+  {
+   "dataset": "smartpa",
+   "sequence": "answering",
+   "people": 45,
+   "first": 0.082,
+   "second": 0.06,
+   "change": -0.022,
+   "ci": [
+    -0.082,
+    0.037
+   ]
+  },
+  {
+   "dataset": "smoking_lapse_ema",
+   "sequence": "answering",
+   "people": 38,
+   "first": 0.124,
+   "second": 0.148,
+   "change": 0.024,
+   "ci": [
+    -0.051,
+    0.096
+   ]
+  },
+  {
+   "dataset": "staywell_mrt",
+   "sequence": "answering",
+   "people": 613,
+   "first": 0.261,
+   "second": 0.186,
+   "change": -0.075,
+   "ci": [
+    -0.094,
+    -0.055
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "sequence": "answering",
+   "people": 79,
+   "first": 0.127,
+   "second": 0.108,
+   "change": -0.019,
+   "ci": [
+    -0.046,
+    0.009
+   ]
+  },
+  {
+   "dataset": "stress_r01",
+   "sequence": "follow-through",
+   "people": 72,
+   "first": 0.043,
+   "second": 0.076,
+   "change": 0.034,
+   "ci": [
+    -0.001,
+    0.07
+   ]
+  },
+  {
+   "dataset": "uic",
+   "sequence": "answering",
+   "people": 24,
+   "first": -0.016,
+   "second": -0.074,
+   "change": -0.058,
+   "ci": [
+    -0.145,
+    0.036
+   ]
+  },
+  {
+   "dataset": "wealth_ema",
+   "sequence": "answering",
+   "people": 622,
+   "first": 0.084,
+   "second": 0.111,
+   "change": 0.027,
+   "ci": [
+    0.008,
+    0.047
+   ]
+  }
+ ],
+ "spectrum": [
+  {
+   "dataset": "habitwalk",
+   "segments": 23,
+   "slope": -0.322,
+   "ci": [
+    -0.463,
+    -0.173
+   ],
+   "shuffled": -0.003
+  },
+  {
+   "dataset": "openesm",
+   "segments": 376,
+   "slope": -0.682,
+   "ci": [
+    -0.734,
+    -0.636
+   ],
+   "shuffled": 0.025
+  },
+  {
+   "dataset": "procrastination_diaries",
+   "segments": 197,
+   "slope": -0.42,
+   "ci": [
+    -0.507,
+    -0.327
+   ],
+   "shuffled": 0.04
+  },
+  {
+   "dataset": "procrastination_phone",
+   "segments": 188,
+   "slope": -0.245,
+   "ci": [
+    -0.327,
+    -0.163
+   ],
+   "shuffled": -0.004
+  },
+  {
+   "dataset": "smoking_lapse_ema",
+   "segments": 38,
+   "slope": -0.166,
+   "ci": [
+    -0.28,
+    -0.033
+   ],
+   "shuffled": 0.014
+  },
+  {
+   "dataset": "stress_r01",
+   "segments": 956,
+   "slope": -0.296,
+   "ci": [
+    -0.329,
+    -0.26
+   ],
+   "shuffled": -0.015
+  }
+ ],
+ "teams": [
+  {
+   "arm": "purple",
+   "teams": 19,
+   "people": 38,
+   "before": {
+    "r": 0.631,
+    "ci": [
+     0.124,
+     1.311
+    ],
+    "p_perm": 0.006
+   },
+   "incentive": {
+    "r": -0.028,
+    "ci": [
+     -0.555,
+     0.563
+    ],
+    "p_perm": 0.497
+   },
+   "after": {
+    "r": 0.271,
+    "ci": [
+     -0.125,
+     0.719
+    ],
+    "p_perm": 0.132
+   }
+  },
+  {
+   "arm": "team of three",
+   "teams": 18,
+   "people": 49,
+   "before": {
+    "r": 0.049,
+    "ci": [
+     -0.224,
+     0.299
+    ],
+    "p_perm": 0.286
+   },
+   "incentive": {
+    "r": 0.07,
+    "ci": [
+     -0.232,
+     0.379
+    ],
+    "p_perm": 0.244
+   },
+   "after": {
+    "r": -0.098,
+    "ci": [
+     -0.345,
+     0.105
+    ],
+    "p_perm": 0.674
+   }
+  },
+  {
+   "arm": "team of two",
+   "teams": 24,
+   "people": 48,
+   "before": {
+    "r": 0.033,
+    "ci": [
+     -0.299,
+     0.303
+    ],
+    "p_perm": 0.377
+   },
+   "incentive": {
+    "r": 0.341,
+    "ci": [
+     0.021,
+     0.685
+    ],
+    "p_perm": 0.047
+   },
+   "after": {
+    "r": 0.332,
+    "ci": [
+     -0.047,
+     0.892
+    ],
+    "p_perm": 0.051
+   }
+  }
+ ]
+}
