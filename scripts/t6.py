@@ -53,9 +53,10 @@ def first_report_after(u, t):
 # dataset: design, control arm, which prompts count, outcome(unit, prompt) -> number, outcome name, source
 SPECS = {
     'stepup_gym': dict(design='between', control='Placebo Control', strata='cohort', itt='intended_arm',  # randomized within cohort, unequal shares; arm as randomized
-                       caveat='Close to the paper\'s count: 24 to 27 of 53 arms raise visits here, depending on the resampling seed; the paper finds 24. Does not reproduce its ranking: the paper\'s top arm, '
-                              'a bonus for returning after a missed workout (+27%), ranks about 23rd here. The paper uses person fixed effects over 52 weeks before; '
-                              'this file keeps 8. Open: check the arm names and the outcome window against the paper\'s tables.',
+                       caveat='These rows are the original authors\' own coefficients, read from the table in their data archive (24 of 53 arms at p < .05, as in the paper). '
+                              'Our own re-analysis did not reproduce them: with person-level change from a 52-week baseline and cohort fixed effects the correlation with their coefficients is 0.52 '
+                              '(0.40 with the 8-week baseline), and their top arm, a bonus for returning after a missed workout, ranks 14th in ours. Both sets are in stepup_replication.json. '
+                              'Until the difference is explained, treat our megastudy estimates as wrong and theirs as the result.',
                        outcome=lambda u, p: diff(u.mean('physical_activity.gym_visits', 'week', p['t'], p['t'] + 28), u.mean('physical_activity.gym_visits', 'week', -1e9, p['t'])),
                        name='gym visits per week, 4 program weeks minus the 8 weeks before', paper='Milkman et al. 2021, Nature 600:478 (StepUp megastudy)'),
     'gym_team': dict(design='between', control='control', arms={'individual incentive', 'team of two', 'team of three', 'community group'},
@@ -70,9 +71,9 @@ SPECS = {
                           name='daily spending after the start (lower = spent less)'),
     'habitwalk': dict(design='within', factorial=True, outcome=lambda u, p: u.day('physical_activity.brisk_walk_minutes', 'day', int(p['t'])),
                       name='brisk walking minutes that day'),
-    'planning_studying': dict(design='within', control='none', outcome=lambda u, p: u.day('study.vocab_app_day', 'day', int(p['t']) + 1),
+    'planning_studying': dict(design='within', control='none', caveat='Only days 1 to 19, where the prompt was randomized with probability 0.5. Day 0 (everyone prompted) and days 21 to 40 (a per-child probability that is not in the data) are left out.', outcome=lambda u, p: u.day('study.vocab_app_day', 'day', int(p['t']) + 1),
                               name='used the vocabulary app the next day (0/1)'),
-    'procrastination_diaries': dict(design='within', control='none', outcome=lambda u, p: u.day('study.time', 'day', int(p['t'])),
+    'procrastination_diaries': dict(design='within', control='none', caveat='Randomization probabilities are not in the data; a constant one is assumed.', outcome=lambda u, p: u.day('study.time', 'day', int(p['t'])),
                                     name='study time that day'),
     'heartsteps': dict(design='within', control='none', binary=True,
                        outcome=lambda u, p: (lambda e: None if e is None else float(np.log(e['value'] + 0.5)))(u.rows.get(('physical_activity.walk_after_prompt', '30 min after the decision point', p['t']))),
@@ -87,7 +88,7 @@ SPECS = {
                         name='effort on the preparation activity, next session'),
     'drink_less_mrt': dict(design='within', control='none', outcome=lambda u, p: u.at('app_engagement.open', 'app opened 8-9pm', p['t']),
                            name='app opened in the hour after 8pm (0/1)'),
-    'staywell_mrt': dict(design='within', control='none', outcome=lambda u, p: first_report_after(u, p['t']), name='answered the next mood question (0/1)'),
+    'staywell_mrt': dict(design='within', control='none', caveat='Only decision points where the message type and no message were both possible with a recorded probability. Outcome is missing when people stop answering, which this does not correct.', outcome=lambda u, p: first_report_after(u, p['t']), name='answered the next mood question (0/1)'),
 }
 
 def ci(diffs_fn, groups, B):
@@ -173,18 +174,20 @@ def within(ds, spec, units):
         for u, y, arm, probs, pp, c in D:
             if arm not in (a1, a0): continue
             if spec.get('factorial'): pr = pp if pp is not None else 0.5
-            elif probs and probs.get(a1) is not None and probs.get(a0) is not None: pr = probs[a1] / (probs[a1] + probs[a0])
+            elif probs and probs.get(a1) and probs.get(a0): pr = probs[a1] / (probs[a1] + probs[a0])   # both arms possible at this decision point
             else: pr = None
             rows.append((u, y, float(arm == a1), pr, c))
-        if any(r[3] is None for r in rows):                              # probabilities not recorded: use the observed share
-            sh = np.mean([r[2] for r in rows]); rows = [(u, y, a, sh, c) for u, y, a, _, c in rows]
+        known = [r for r in rows if r[3] is not None and 0 < r[3] < 1]; assumed = False
+        if len(known) >= 50: rows = known                                # only decision points randomized between these two arms with a recorded probability
+        else:                                                            # no probabilities recorded anywhere: assume a constant one, the observed share
+            sh = np.mean([r[2] for r in rows]); rows = [(u, y, a, sh, c) for u, y, a, _, c in rows]; assumed = True
         both = {u for u in {r[0] for r in rows} if len({r[2] for r in rows if r[0] == u}) == 2}
         if len({r[0] for r in rows}) < 8 or len({r[2] for r in rows}) < 2: continue
         beta, se, df, n, m = wcls(rows, 1 if 'covar' in spec else 0); t = T975(max(df, 1))
         y0 = np.array([r[1] for r in rows if r[2] == 0]); base = y0.mean(); sd = np.std([r[1] for r in rows], ddof=1)
         arm = f'{a1[0]}: yes' if spec.get('factorial') else a1; ctl = f'{a0[0]}: no' if spec.get('factorial') else a0
         out.append({'dataset': ds, 'design': 'within people', 'method': 'weighted centered least squares, SE clustered by person', 'arm': arm, 'control': ctl, 'outcome': spec['name'],
-                    'n_arm': n, 'n_control': n, 'decision_points': m, 'people_with_both': len(both), 'control_mean': r3(base), 'effect': r3(beta), 'effect_ci95': [r3(beta - t * se), r3(beta + t * se)],
+                    'n_arm': n, 'n_control': n, 'decision_points': m, 'probabilities_assumed': assumed, 'people_with_both': len(both), 'control_mean': r3(base), 'effect': r3(beta), 'effect_ci95': [r3(beta - t * se), r3(beta + t * se)],
                     'relative': r3(beta / base) if base and 'covar' not in spec else None, 'd': r3(beta / sd) if sd else None})
     return out
 
@@ -198,6 +201,13 @@ def run():
         if spec['design'] != 'between': rows = within(ds, spec, units)
         elif 'by' in spec: rows = [r for g_ in ('task goals', 'performance goals') for r in between(ds, spec, units, g_)]
         else: rows = between(ds, spec, units)
+        if ds == 'stepup_gym' and os.path.exists(os.path.join(R, 'stepup_replication.json')):   # report the authors' own coefficients; ours did not reproduce them
+            rep = json.load(open(os.path.join(R, 'stepup_replication.json'))); mine = {r['arm']: r for r in rows}
+            k = float(np.median([r['d'] / r['effect'] for r in rows if r['effect'] and r['d']]))   # visits per week -> standard deviations, from our pooled SD
+            rows = [{'dataset': ds, 'design': 'between people, within cohort', 'method': "the original authors' coefficients (main_coef.csv in their archive)", 'arm': a['arm'], 'control': 'Placebo Control',
+                     'outcome': 'gym visits per week during the 4-week program (authors\' model)', 'n_arm': mine[a['arm']]['n_arm'] if a['arm'] in mine else None, 'n_control': mine[a['arm']]['n_control'] if a['arm'] in mine else None,
+                     'control_mean': rep['52']['placebo_mean_visits_program_weeks'], 'effect': a['effect'], 'effect_ci95': a['ci95'], 'p': a['p'], 'relative': r3(a['effect'] / rep['52']['placebo_mean_visits_program_weeks']),
+                     'd': r3(a['effect'] * k), 'our_estimate': mine[a['arm']]['effect'] if a['arm'] in mine else None} for a in rep['authors']]
         print(ds, len(rows), 'comparisons', flush=True); out += rows
     p = os.path.join(R, 't6.json'); done = {r['dataset'] for r in out}
     if os.path.exists(p):                                                # events not on this machine: keep the earlier rows, marked

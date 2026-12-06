@@ -54,6 +54,48 @@
   "d": -0.024
  },
  {
+  "dataset": "drink_less_mrt",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "new",
+  "control": "none",
+  "outcome": "app opened in the hour after 8pm (0/1)",
+  "n_arm": 349,
+  "n_control": 349,
+  "decision_points": 7358,
+  "probabilities_assumed": false,
+  "people_with_both": 349,
+  "control_mean": 0.036,
+  "effect": 0.086,
+  "effect_ci95": [
+   0.067,
+   0.104
+  ],
+  "relative": 2.36,
+  "d": 0.33
+ },
+ {
+  "dataset": "drink_less_mrt",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "standard",
+  "control": "none",
+  "outcome": "app opened in the hour after 8pm (0/1)",
+  "n_arm": 349,
+  "n_control": 349,
+  "decision_points": 7324,
+  "probabilities_assumed": false,
+  "people_with_both": 349,
+  "control_mean": 0.036,
+  "effect": 0.094,
+  "effect_ci95": [
+   0.076,
+   0.113
+  ],
+  "relative": 2.6,
+  "d": 0.355
+ },
+ {
   "dataset": "gym_team",
   "design": "between people",
   "arm": "community group",
@@ -198,6 +240,48 @@
   "d": 0.076
  },
  {
+  "dataset": "habitwalk",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "commitment: yes",
+  "control": "commitment: no",
+  "outcome": "brisk walking minutes that day",
+  "n_arm": 39,
+  "n_control": 39,
+  "decision_points": 2615,
+  "probabilities_assumed": false,
+  "people_with_both": 37,
+  "control_mean": 26.177,
+  "effect": -2.097,
+  "effect_ci95": [
+   -7.676,
+   3.482
+  ],
+  "relative": -0.08,
+  "d": -0.022
+ },
+ {
+  "dataset": "habitwalk",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "prompts_and_cues: yes",
+  "control": "prompts_and_cues: no",
+  "outcome": "brisk walking minutes that day",
+  "n_arm": 39,
+  "n_control": 39,
+  "decision_points": 2615,
+  "probabilities_assumed": false,
+  "people_with_both": 36,
+  "control_mean": 25.087,
+  "effect": 0.115,
+  "effect_ci95": [
+   -4.125,
+   4.355
+  ],
+  "relative": 0.005,
+  "d": 0.001
+ },
+ {
   "dataset": "heartsteps",
   "design": "within people",
   "method": "weighted centered least squares, SE clustered by person",
@@ -207,6 +291,7 @@
   "n_arm": 37,
   "n_control": 37,
   "decision_points": 5599,
+  "probabilities_assumed": false,
   "people_with_both": 37,
   "control_mean": 3.252,
   "effect": 0.151,
@@ -218,6 +303,48 @@
   "d": 0.052
  },
  {
+  "dataset": "planning_studying",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "planning_prompt",
+  "control": "none",
+  "outcome": "used the vocabulary app the next day (0/1)",
+  "n_arm": 356,
+  "n_control": 356,
+  "decision_points": 4799,
+  "probabilities_assumed": false,
+  "people_with_both": 341,
+  "control_mean": 0.825,
+  "effect": 0.014,
+  "effect_ci95": [
+   -0.007,
+   0.036
+  ],
+  "relative": 0.017,
+  "d": 0.038
+ },
+ {
+  "dataset": "procrastination_diaries",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "self-regulation prompt",
+  "control": "none",
+  "outcome": "study time that day",
+  "n_arm": 351,
+  "n_control": 351,
+  "decision_points": 9627,
+  "probabilities_assumed": true,
+  "people_with_both": 227,
+  "control_mean": 119.062,
+  "effect": -1.321,
+  "effect_ci95": [
+   -7.85,
+   5.208
+  ],
+  "relative": -0.011,
+  "d": -0.017
+ },
+ {
   "dataset": "sam_smoking",
   "design": "within people",
   "method": "weighted centered least squares, SE clustered by person",
@@ -227,6 +354,7 @@
   "n_arm": 415,
   "n_control": 415,
   "decision_points": 527,
+  "probabilities_assumed": false,
   "people_with_both": 63,
   "control_mean": 5.523,
   "effect": -0.222,
@@ -247,6 +375,7 @@
   "n_arm": 413,
   "n_control": 413,
   "decision_points": 529,
+  "probabilities_assumed": false,
   "people_with_both": 55,
   "control_mean": 5.523,
   "effect": -0.43,
@@ -267,6 +396,7 @@
   "n_arm": 444,
   "n_control": 444,
   "decision_points": 548,
+  "probabilities_assumed": false,
   "people_with_both": 46,
   "control_mean": 5.523,
   "effect": 0.129,
@@ -287,6 +417,7 @@
   "n_arm": 417,
   "n_control": 417,
   "decision_points": 520,
+  "probabilities_assumed": false,
   "people_with_both": 46,
   "control_mean": 5.523,
   "effect": -0.088,
@@ -334,6 +465,69 @@
   "d": 0.127
  },
  {
+  "dataset": "staywell_mrt",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "ba",
+  "control": "none",
+  "outcome": "answered the next mood question (0/1)",
+  "n_arm": 265,
+  "n_control": 265,
+  "decision_points": 7707,
+  "probabilities_assumed": false,
+  "people_with_both": 265,
+  "control_mean": 0.603,
+  "effect": -0.002,
+  "effect_ci95": [
+   -0.028,
+   0.023
+  ],
+  "relative": -0.004,
+  "d": -0.005
+ },
+ {
+  "dataset": "staywell_mrt",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "skills",
+  "control": "none",
+  "outcome": "answered the next mood question (0/1)",
+  "n_arm": 266,
+  "n_control": 266,
+  "decision_points": 7697,
+  "probabilities_assumed": false,
+  "people_with_both": 264,
+  "control_mean": 0.603,
+  "effect": -0.007,
+  "effect_ci95": [
+   -0.032,
+   0.019
+  ],
+  "relative": -0.011,
+  "d": -0.014
+ },
+ {
+  "dataset": "staywell_mrt",
+  "design": "within people",
+  "method": "weighted centered least squares, SE clustered by person",
+  "arm": "ss",
+  "control": "none",
+  "outcome": "answered the next mood question (0/1)",
+  "n_arm": 266,
+  "n_control": 266,
+  "decision_points": 7778,
+  "probabilities_assumed": false,
+  "people_with_both": 264,
+  "control_mean": 0.603,
+  "effect": 0.007,
+  "effect_ci95": [
+   -0.017,
+   0.031
+  ],
+  "relative": 0.012,
+  "d": 0.014
+ },
+ {
   "dataset": "steph_coach",
   "design": "within people",
   "method": "weighted centered least squares, SE clustered by person",
@@ -343,6 +537,7 @@
   "n_arm": 96,
   "n_control": 96,
   "decision_points": 183,
+  "probabilities_assumed": false,
   "people_with_both": 34,
   "control_mean": 5836.683,
   "effect": -608.367,
@@ -363,6 +558,7 @@
   "n_arm": 86,
   "n_control": 86,
   "decision_points": 180,
+  "probabilities_assumed": false,
   "people_with_both": 37,
   "control_mean": 5836.683,
   "effect": -612.031,
@@ -383,6 +579,7 @@
   "n_arm": 94,
   "n_control": 94,
   "decision_points": 182,
+  "probabilities_assumed": false,
   "people_with_both": 34,
   "control_mean": 5836.683,
   "effect": -183.93,
@@ -403,6 +600,7 @@
   "n_arm": 91,
   "n_control": 91,
   "decision_points": 178,
+  "probabilities_assumed": false,
   "people_with_both": 33,
   "control_mean": 5836.683,
   "effect": -671.782,
@@ -414,1119 +612,1063 @@
   "d": -0.218
  },
  {
-  "dataset": "drink_less_mrt",
-  "design": "within people",
-  "arm": "new",
-  "control": "none",
-  "outcome": "app opened in the hour after 8pm (0/1)",
-  "n_arm": 349,
-  "n_control": 349,
-  "control_mean": 0.036,
-  "effect": 0.085,
-  "effect_ci95": [
-   0.068,
-   0.105
-  ],
-  "relative": 2.363,
-  "d": 0.506,
-  "stale": true
- },
- {
-  "dataset": "drink_less_mrt",
-  "design": "within people",
-  "arm": "standard",
-  "control": "none",
-  "outcome": "app opened in the hour after 8pm (0/1)",
-  "n_arm": 349,
-  "n_control": 349,
-  "control_mean": 0.036,
-  "effect": 0.097,
-  "effect_ci95": [
-   0.079,
-   0.117
-  ],
-  "relative": 2.701,
-  "d": 0.54,
-  "stale": true
- },
- {
-  "dataset": "habitwalk",
-  "design": "within people",
-  "arm": "commitment: yes",
-  "control": "commitment: no",
-  "outcome": "brisk walking minutes that day",
-  "n_arm": 37,
-  "n_control": 37,
-  "control_mean": 22.585,
-  "effect": -2.13,
-  "effect_ci95": [
-   -8.041,
-   2.24
-  ],
-  "relative": -0.094,
-  "d": -0.125,
-  "stale": true
- },
- {
-  "dataset": "habitwalk",
-  "design": "within people",
-  "arm": "prompts_and_cues: yes",
-  "control": "prompts_and_cues: no",
-  "outcome": "brisk walking minutes that day",
-  "n_arm": 36,
-  "n_control": 36,
-  "control_mean": 23.386,
-  "effect": -2.592,
-  "effect_ci95": [
-   -9.703,
-   1.961
-  ],
-  "relative": -0.111,
-  "d": -0.147,
-  "stale": true
- },
- {
-  "dataset": "planning_studying",
-  "design": "within people",
-  "arm": "planning_prompt",
-  "control": "none",
-  "outcome": "used the vocabulary app the next day (0/1)",
-  "n_arm": 353,
-  "n_control": 353,
-  "control_mean": 0.734,
-  "effect": 0.037,
-  "effect_ci95": [
-   0.013,
-   0.063
-  ],
-  "relative": 0.05,
-  "d": 0.158,
-  "stale": true
- },
- {
-  "dataset": "procrastination_diaries",
-  "design": "within people",
-  "arm": "self-regulation prompt",
-  "control": "none",
-  "outcome": "study time that day",
-  "n_arm": 227,
-  "n_control": 227,
-  "control_mean": 115.871,
-  "effect": 0.529,
-  "effect_ci95": [
-   -2.384,
-   3.513
-  ],
-  "relative": 0.005,
-  "d": 0.024,
-  "stale": true
- },
- {
-  "dataset": "staywell_mrt",
-  "design": "within people",
-  "arm": "ba",
-  "control": "none",
-  "outcome": "answered the next mood question (0/1)",
-  "n_arm": 549,
-  "n_control": 549,
-  "control_mean": 0.607,
-  "effect": -0.004,
-  "effect_ci95": [
-   -0.017,
-   0.008
-  ],
-  "relative": -0.007,
-  "d": -0.029,
-  "stale": true
- },
- {
-  "dataset": "staywell_mrt",
-  "design": "within people",
-  "arm": "skills",
-  "control": "none",
-  "outcome": "answered the next mood question (0/1)",
-  "n_arm": 549,
-  "n_control": 549,
-  "control_mean": 0.605,
-  "effect": -0.001,
-  "effect_ci95": [
-   -0.014,
-   0.014
-  ],
-  "relative": -0.002,
-  "d": -0.006,
-  "stale": true
- },
- {
-  "dataset": "staywell_mrt",
-  "design": "within people",
-  "arm": "ss",
-  "control": "none",
-  "outcome": "answered the next mood question (0/1)",
-  "n_arm": 548,
-  "n_control": 548,
-  "control_mean": 0.608,
-  "effect": 0.001,
-  "effect_ci95": [
-   -0.012,
-   0.013
-  ],
-  "relative": 0.001,
-  "d": 0.004,
-  "stale": true
- },
- {
   "dataset": "stepup_gym",
   "design": "between people, within cohort",
-  "arm": "Asked Questions about Workouts",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1094,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.065,
-  "effect_ci95": [
-   -0.027,
-   0.145
-  ],
-  "relative": null,
-  "d": 0.063,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Bonus for Consistent Exercise Schedule",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 735,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.126,
-  "effect_ci95": [
-   0.013,
-   0.253
-  ],
-  "relative": null,
-  "d": 0.123,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Bonus for Returning after Missed Workouts a",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1567,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.085,
-  "effect_ci95": [
-   0.015,
-   0.163
-  ],
-  "relative": null,
-  "d": 0.083,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
   "arm": "Bonus for Returning after Missed Workouts b",
   "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
   "n_arm": 1498,
   "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.114,
+  "control_mean": 1.479,
+  "effect": 0.403,
   "effect_ci95": [
-   0.044,
-   0.209
+   0.211,
+   0.595
   ],
-  "relative": null,
-  "d": 0.111,
-  "stale": true
+  "p": 0.0,
+  "relative": 0.272,
+  "d": 0.393,
+  "our_estimate": 0.114
  },
  {
   "dataset": "stepup_gym",
   "design": "between people, within cohort",
-  "arm": "Bonus for Variable Exercise Schedule",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 771,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.049,
-  "effect_ci95": [
-   -0.082,
-   0.175
-  ],
-  "relative": null,
-  "d": 0.048,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Choice of Gain- or Loss-Framed Micro-Incentives",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1444,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.259,
-  "effect_ci95": [
-   0.171,
-   0.354
-  ],
-  "relative": null,
-  "d": 0.243,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Defaulted into 1 Weekly Workout",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 415,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.054,
-  "effect_ci95": [
-   -0.043,
-   0.156
-  ],
-  "relative": null,
-  "d": 0.054,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Defaulted into 3 Weekly Workouts",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 428,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.111,
-  "effect_ci95": [
-   0.012,
-   0.229
-  ],
-  "relative": null,
-  "d": 0.109,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Effective Workouts Encouraged",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 754,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.03,
-  "effect_ci95": [
-   -0.13,
-   0.179
-  ],
-  "relative": null,
-  "d": 0.029,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Advice Solicited",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 789,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.068,
-  "effect_ci95": [
-   -0.052,
-   0.186
-  ],
-  "relative": null,
-  "d": 0.067,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Advice Solicited, Shared with Others",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 703,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.107,
-  "effect_ci95": [
-   -0.018,
-   0.227
-  ],
-  "relative": null,
-  "d": 0.105,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Commitment Contract Encouraged",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 773,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.031,
-  "effect_ci95": [
-   -0.07,
-   0.119
-  ],
-  "relative": null,
-  "d": 0.03,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Commitment Contract Explained",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 762,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.126,
-  "effect_ci95": [
-   0.031,
-   0.226
-  ],
-  "relative": null,
-  "d": 0.123,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Commitment Contract Explained Post-Intervention",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 776,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.103,
-  "effect_ci95": [
-   0.002,
-   0.204
-  ],
-  "relative": null,
-  "d": 0.102,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Encouraged",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 745,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.077,
-  "effect_ci95": [
-   -0.018,
-   0.182
-  ],
-  "relative": null,
-  "d": 0.075,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Encouraged with E-Signed Pledge",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 803,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.037,
-  "effect_ci95": [
-   -0.093,
-   0.151
-  ],
-  "relative": null,
-  "d": 0.036,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Encouraged with Signed Pledge",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 721,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.042,
-  "effect_ci95": [
-   -0.064,
-   0.139
-  ],
-  "relative": null,
-  "d": 0.041,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Encouraged with Typed Pledge",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 775,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.15,
-  "effect_ci95": [
-   0.029,
-   0.255
-  ],
-  "relative": null,
-  "d": 0.144,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Fun Facts Shared",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 771,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.116,
-  "effect_ci95": [
-   -0.004,
-   0.219
-  ],
-  "relative": null,
-  "d": 0.113,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Social Norms Shared (High and Increasing)",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 722,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.115,
-  "effect_ci95": [
-   -0.001,
-   0.241
-  ],
-  "relative": null,
-  "d": 0.112,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Social Norms Shared (High)",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 777,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.121,
-  "effect_ci95": [
-   0.008,
-   0.23
-  ],
-  "relative": null,
-  "d": 0.117,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Social Norms Shared (Low but Increasing)",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 769,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.086,
-  "effect_ci95": [
-   -0.024,
-   0.201
-  ],
-  "relative": null,
-  "d": 0.085,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Exercise Social Norms Shared (Low)",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 773,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.165,
-  "effect_ci95": [
-   0.054,
-   0.284
-  ],
-  "relative": null,
-  "d": 0.161,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Fitness Questionnaire",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 726,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.145,
-  "effect_ci95": [
-   0.041,
-   0.248
-  ],
-  "relative": null,
-  "d": 0.143,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Fitness Questionnaire with Cognitive Reappraisal Prompt",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 799,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.058,
-  "effect_ci95": [
-   -0.043,
-   0.157
-  ],
-  "relative": null,
-  "d": 0.057,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Fitness Questionnaire with Decision Support",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 806,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.088,
-  "effect_ci95": [
-   -0.011,
-   0.193
-  ],
-  "relative": null,
-  "d": 0.087,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Fitness Questionnaire with Decision Support & Cognitive Reappraisal Prompt",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 773,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.104,
-  "effect_ci95": [
-   -0.002,
-   0.198
-  ],
-  "relative": null,
-  "d": 0.102,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Following Workout Plan Encouraged",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 691,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.131,
-  "effect_ci95": [
-   0.02,
-   0.257
-  ],
-  "relative": null,
-  "d": 0.128,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Free Audiobook Provided",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1495,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.135,
-  "effect_ci95": [
-   0.029,
-   0.234
-  ],
-  "relative": null,
-  "d": 0.13,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Free Audiobook Provided, Temptation Bundling Explained",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1565,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.15,
-  "effect_ci95": [
-   0.042,
-   0.246
-  ],
-  "relative": null,
-  "d": 0.145,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Fun Workouts Encouraged",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 699,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.031,
-  "effect_ci95": [
-   -0.11,
-   0.162
-  ],
-  "relative": null,
-  "d": 0.03,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Gain-Framed Micro-Incentives",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 699,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.174,
-  "effect_ci95": [
-   0.059,
-   0.282
-  ],
-  "relative": null,
-  "d": 0.167,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Gym Routine Encouraged",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 749,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.063,
-  "effect_ci95": [
-   -0.052,
-   0.19
-  ],
-  "relative": null,
-  "d": 0.062,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
   "arm": "Higher Incentives a",
   "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
   "n_arm": 1621,
   "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.22,
+  "control_mean": 1.479,
+  "effect": 0.365,
   "effect_ci95": [
-   0.143,
-   0.289
+   0.185,
+   0.545
   ],
-  "relative": null,
-  "d": 0.21,
-  "stale": true
+  "p": 0.0,
+  "relative": 0.247,
+  "d": 0.356,
+  "our_estimate": 0.22
  },
  {
   "dataset": "stepup_gym",
   "design": "between people, within cohort",
-  "arm": "Higher Incentives b",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Social Norms Shared (High and Increasing)",
   "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1760,
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 722,
   "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.187,
+  "control_mean": 1.479,
+  "effect": 0.345,
   "effect_ci95": [
-   0.122,
-   0.255
+   0.182,
+   0.508
   ],
-  "relative": null,
-  "d": 0.179,
-  "stale": true
+  "p": 0.0,
+  "relative": 0.233,
+  "d": 0.337,
+  "our_estimate": 0.115
  },
  {
   "dataset": "stepup_gym",
   "design": "between people, within cohort",
-  "arm": "Loss-Framed Micro-Incentives",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Free Audiobook Provided",
   "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 776,
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1495,
   "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.249,
+  "control_mean": 1.479,
+  "effect": 0.343,
   "effect_ci95": [
-   0.148,
-   0.345
+   0.102,
+   0.584
   ],
-  "relative": null,
-  "d": 0.239,
-  "stale": true
+  "p": 0.005,
+  "relative": 0.232,
+  "d": 0.335,
+  "our_estimate": 0.135
  },
  {
   "dataset": "stepup_gym",
   "design": "between people, within cohort",
-  "arm": "Mon-Fri Consistency Rewarded, Sat-Sun Consistency Rewarded",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Bonus for Returning after Missed Workouts a",
   "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 503,
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1567,
   "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.049,
+  "control_mean": 1.479,
+  "effect": 0.336,
   "effect_ci95": [
-   -0.043,
-   0.145
+   0.177,
+   0.495
   ],
-  "relative": null,
-  "d": 0.048,
-  "stale": true
+  "p": 0.0,
+  "relative": 0.227,
+  "d": 0.328,
+  "our_estimate": 0.085
  },
  {
   "dataset": "stepup_gym",
   "design": "between people, within cohort",
-  "arm": "Planning Benefits Explained",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 749,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.153,
-  "effect_ci95": [
-   0.037,
-   0.272
-  ],
-  "relative": null,
-  "d": 0.149,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
   "arm": "Planning Fallacy Described and Planning Revision Encouraged",
   "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
   "n_arm": 759,
   "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.044,
+  "control_mean": 1.479,
+  "effect": 0.325,
   "effect_ci95": [
-   -0.068,
-   0.146
+   0.086,
+   0.564
   ],
-  "relative": null,
-  "d": 0.043,
-  "stale": true
+  "p": 0.008,
+  "relative": 0.22,
+  "d": 0.317,
+  "our_estimate": 0.044
  },
  {
   "dataset": "stepup_gym",
   "design": "between people, within cohort",
-  "arm": "Planning Revision Encouraged",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Choice of Gain- or Loss-Framed Micro-Incentives",
   "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 799,
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1444,
   "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.075,
+  "control_mean": 1.479,
+  "effect": 0.284,
   "effect_ci95": [
-   -0.036,
-   0.188
+   0.176,
+   0.392
   ],
-  "relative": null,
-  "d": 0.074,
-  "stale": true
+  "p": 0.0,
+  "relative": 0.192,
+  "d": 0.277,
+  "our_estimate": 0.259
  },
  {
   "dataset": "stepup_gym",
   "design": "between people, within cohort",
-  "arm": "Planning Workouts Encouraged",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Commitment Contract Explained",
   "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1397,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.102,
-  "effect_ci95": [
-   0.011,
-   0.201
-  ],
-  "relative": null,
-  "d": 0.101,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Planning Workouts Rewarded",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1348,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.123,
-  "effect_ci95": [
-   0.034,
-   0.221
-  ],
-  "relative": null,
-  "d": 0.12,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Planning, Reminders & Micro-Incentives to Exercise",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 3202,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.117,
-  "effect_ci95": [
-   0.07,
-   0.166
-  ],
-  "relative": null,
-  "d": 0.112,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Reflecting on Workouts Encouraged",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 465,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.126,
-  "effect_ci95": [
-   0.031,
-   0.226
-  ],
-  "relative": null,
-  "d": 0.125,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Reflecting on Workouts Rewarded",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 437,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.0,
-  "effect_ci95": [
-   -0.096,
-   0.102
-  ],
-  "relative": null,
-  "d": 0.0,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Rewarded for Responding to Questions about Workouts",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1068,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.046,
-  "effect_ci95": [
-   -0.044,
-   0.123
-  ],
-  "relative": null,
-  "d": 0.045,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Rigidity Rewarded a",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1664,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.269,
-  "effect_ci95": [
-   0.2,
-   0.357
-  ],
-  "relative": null,
-  "d": 0.254,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Rigidity Rewarded b",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1707,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.121,
-  "effect_ci95": [
-   0.046,
-   0.19
-  ],
-  "relative": null,
-  "d": 0.116,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Rigidity Rewarded c",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1571,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.104,
-  "effect_ci95": [
-   0.031,
-   0.183
-  ],
-  "relative": null,
-  "d": 0.101,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Rigidity Rewarded d",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 1471,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.095,
-  "effect_ci95": [
-   0.017,
-   0.179
-  ],
-  "relative": null,
-  "d": 0.092,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Rigidity Rewarded e",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
-  "n_arm": 489,
-  "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.06,
-  "effect_ci95": [
-   -0.023,
-   0.14
-  ],
-  "relative": null,
-  "d": 0.06,
-  "stale": true
- },
- {
-  "dataset": "stepup_gym",
-  "design": "between people, within cohort",
-  "arm": "Values Affirmation",
-  "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
   "n_arm": 762,
   "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.093,
+  "control_mean": 1.479,
+  "effect": 0.279,
   "effect_ci95": [
-   -0.029,
-   0.217
+   0.093,
+   0.465
   ],
-  "relative": null,
-  "d": 0.091,
-  "stale": true
+  "p": 0.003,
+  "relative": 0.189,
+  "d": 0.272,
+  "our_estimate": 0.126
  },
  {
   "dataset": "stepup_gym",
   "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Free Audiobook Provided, Temptation Bundling Explained",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1565,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.278,
+  "effect_ci95": [
+   0.127,
+   0.429
+  ],
+  "p": 0.0,
+  "relative": 0.188,
+  "d": 0.271,
+  "our_estimate": 0.15
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Following Workout Plan Encouraged",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 691,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.268,
+  "effect_ci95": [
+   0.105,
+   0.431
+  ],
+  "p": 0.001,
+  "relative": 0.181,
+  "d": 0.262,
+  "our_estimate": 0.131
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Fitness Questionnaire with Decision Support & Cognitive Reappraisal Prompt",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 773,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.255,
+  "effect_ci95": [
+   0.096,
+   0.414
+  ],
+  "p": 0.002,
+  "relative": 0.172,
+  "d": 0.249,
+  "our_estimate": 0.104
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Values Affirmation",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 762,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.243,
+  "effect_ci95": [
+   0.057,
+   0.429
+  ],
+  "p": 0.011,
+  "relative": 0.164,
+  "d": 0.237,
+  "our_estimate": 0.093
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Asked Questions about Workouts",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1094,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.236,
+  "effect_ci95": [
+   0.016,
+   0.456
+  ],
+  "p": 0.036,
+  "relative": 0.16,
+  "d": 0.23,
+  "our_estimate": 0.065
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Rigidity Rewarded a",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1664,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.23,
+  "effect_ci95": [
+   0.073,
+   0.387
+  ],
+  "p": 0.004,
+  "relative": 0.156,
+  "d": 0.224,
+  "our_estimate": 0.269
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Defaulted into 3 Weekly Workouts",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 428,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.213,
+  "effect_ci95": [
+   0.046,
+   0.38
+  ],
+  "p": 0.012,
+  "relative": 0.144,
+  "d": 0.208,
+  "our_estimate": 0.111
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Advice Solicited",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 789,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.207,
+  "effect_ci95": [
+   0.042,
+   0.372
+  ],
+  "p": 0.014,
+  "relative": 0.14,
+  "d": 0.202,
+  "our_estimate": 0.068
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Fun Facts Shared",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 771,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.207,
+  "effect_ci95": [
+   0.042,
+   0.372
+  ],
+  "p": 0.013,
+  "relative": 0.14,
+  "d": 0.202,
+  "our_estimate": 0.116
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Fitness Questionnaire",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 726,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.206,
+  "effect_ci95": [
+   0.049,
+   0.363
+  ],
+  "p": 0.009,
+  "relative": 0.139,
+  "d": 0.201,
+  "our_estimate": 0.145
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Planning Revision Encouraged",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 799,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.196,
+  "effect_ci95": [
+   0.025,
+   0.367
+  ],
+  "p": 0.025,
+  "relative": 0.133,
+  "d": 0.191,
+  "our_estimate": 0.075
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Social Norms Shared (Low)",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 773,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.193,
+  "effect_ci95": [
+   0.042,
+   0.344
+  ],
+  "p": 0.012,
+  "relative": 0.13,
+  "d": 0.188,
+  "our_estimate": 0.165
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Encouraged with Typed Pledge",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 775,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.191,
+  "effect_ci95": [
+   -0.021,
+   0.403
+  ],
+  "p": 0.076,
+  "relative": 0.129,
+  "d": 0.186,
+  "our_estimate": 0.15
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Gain-Framed Micro-Incentives",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 699,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.18,
+  "effect_ci95": [
+   0.004,
+   0.356
+  ],
+  "p": 0.045,
+  "relative": 0.122,
+  "d": 0.176,
+  "our_estimate": 0.174
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Higher Incentives b",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1760,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.175,
+  "effect_ci95": [
+   0.022,
+   0.328
+  ],
+  "p": 0.025,
+  "relative": 0.118,
+  "d": 0.171,
+  "our_estimate": 0.187
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Rigidity Rewarded e",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 489,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.167,
+  "effect_ci95": [
+   0.004,
+   0.33
+  ],
+  "p": 0.043,
+  "relative": 0.113,
+  "d": 0.163,
+  "our_estimate": 0.06
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Encouraged with Signed Pledge",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 721,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.156,
+  "effect_ci95": [
+   -0.038,
+   0.35
+  ],
+  "p": 0.115,
+  "relative": 0.105,
+  "d": 0.152,
+  "our_estimate": 0.042
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
   "arm": "Values Affirmation Followed by Diagnosis as Gritty",
   "control": "Placebo Control",
-  "outcome": "gym visits per week, 4 program weeks minus the 8 weeks before",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
   "n_arm": 778,
   "n_control": 4599,
-  "control_mean": 0.044,
-  "effect": 0.108,
+  "control_mean": 1.479,
+  "effect": 0.155,
   "effect_ci95": [
-   -0.01,
-   0.228
+   -0.006,
+   0.316
   ],
-  "relative": null,
+  "p": 0.06,
+  "relative": 0.105,
+  "d": 0.151,
+  "our_estimate": 0.108
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Bonus for Consistent Exercise Schedule",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 735,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.151,
+  "effect_ci95": [
+   -0.021,
+   0.323
+  ],
+  "p": 0.087,
+  "relative": 0.102,
+  "d": 0.147,
+  "our_estimate": 0.126
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Rigidity Rewarded c",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1571,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.142,
+  "effect_ci95": [
+   -0.007,
+   0.291
+  ],
+  "p": 0.06,
+  "relative": 0.096,
+  "d": 0.139,
+  "our_estimate": 0.104
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Loss-Framed Micro-Incentives",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 776,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.139,
+  "effect_ci95": [
+   -0.012,
+   0.29
+  ],
+  "p": 0.071,
+  "relative": 0.094,
+  "d": 0.136,
+  "our_estimate": 0.249
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Planning, Reminders & Micro-Incentives to Exercise",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 3202,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.137,
+  "effect_ci95": [
+   0.041,
+   0.233
+  ],
+  "p": 0.006,
+  "relative": 0.093,
+  "d": 0.134,
+  "our_estimate": 0.117
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Fitness Questionnaire with Cognitive Reappraisal Prompt",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 799,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.134,
+  "effect_ci95": [
+   -0.021,
+   0.289
+  ],
+  "p": 0.088,
+  "relative": 0.091,
+  "d": 0.131,
+  "our_estimate": 0.058
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Encouraged",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 745,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.132,
+  "effect_ci95": [
+   -0.04,
+   0.304
+  ],
+  "p": 0.135,
+  "relative": 0.089,
+  "d": 0.129,
+  "our_estimate": 0.077
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Planning Workouts Encouraged",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1397,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.131,
+  "effect_ci95": [
+   -0.008,
+   0.27
+  ],
+  "p": 0.064,
+  "relative": 0.089,
+  "d": 0.128,
+  "our_estimate": 0.102
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Gym Routine Encouraged",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 749,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.129,
+  "effect_ci95": [
+   -0.04,
+   0.298
+  ],
+  "p": 0.134,
+  "relative": 0.087,
+  "d": 0.126,
+  "our_estimate": 0.063
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Reflecting on Workouts Encouraged",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 465,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.122,
+  "effect_ci95": [
+   -0.043,
+   0.287
+  ],
+  "p": 0.146,
+  "relative": 0.082,
+  "d": 0.119,
+  "our_estimate": 0.126
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Planning Workouts Rewarded",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1348,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.118,
+  "effect_ci95": [
+   -0.035,
+   0.271
+  ],
+  "p": 0.129,
+  "relative": 0.08,
+  "d": 0.115,
+  "our_estimate": 0.123
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Effective Workouts Encouraged",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 754,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.112,
+  "effect_ci95": [
+   -0.023,
+   0.247
+  ],
+  "p": 0.104,
+  "relative": 0.076,
+  "d": 0.109,
+  "our_estimate": 0.03
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Planning Benefits Explained",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 749,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.111,
+  "effect_ci95": [
+   -0.077,
+   0.299
+  ],
+  "p": 0.249,
+  "relative": 0.075,
+  "d": 0.108,
+  "our_estimate": 0.153
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Reflecting on Workouts Rewarded",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 437,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.109,
+  "effect_ci95": [
+   -0.054,
+   0.272
+  ],
+  "p": 0.19,
+  "relative": 0.074,
   "d": 0.106,
-  "stale": true
+  "our_estimate": 0.0
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Fun Workouts Encouraged",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 699,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.1,
+  "effect_ci95": [
+   -0.041,
+   0.241
+  ],
+  "p": 0.167,
+  "relative": 0.068,
+  "d": 0.098,
+  "our_estimate": 0.031
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Mon-Fri Consistency Rewarded, Sat-Sun Consistency Rewarded",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 503,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.095,
+  "effect_ci95": [
+   -0.052,
+   0.242
+  ],
+  "p": 0.203,
+  "relative": 0.064,
+  "d": 0.093,
+  "our_estimate": 0.049
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Encouraged with E-Signed Pledge",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 803,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.088,
+  "effect_ci95": [
+   -0.086,
+   0.262
+  ],
+  "p": 0.321,
+  "relative": 0.059,
+  "d": 0.086,
+  "our_estimate": 0.037
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Bonus for Variable Exercise Schedule",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 771,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.083,
+  "effect_ci95": [
+   -0.099,
+   0.265
+  ],
+  "p": 0.373,
+  "relative": 0.056,
+  "d": 0.081,
+  "our_estimate": 0.049
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Commitment Contract Explained Post-Intervention",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 776,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.076,
+  "effect_ci95": [
+   -0.083,
+   0.235
+  ],
+  "p": 0.346,
+  "relative": 0.051,
+  "d": 0.074,
+  "our_estimate": 0.103
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Rewarded for Responding to Questions about Workouts",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1068,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.065,
+  "effect_ci95": [
+   -0.1,
+   0.23
+  ],
+  "p": 0.442,
+  "relative": 0.044,
+  "d": 0.063,
+  "our_estimate": 0.046
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Defaulted into 1 Weekly Workout",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 415,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.062,
+  "effect_ci95": [
+   -0.122,
+   0.246
+  ],
+  "p": 0.51,
+  "relative": 0.042,
+  "d": 0.061,
+  "our_estimate": 0.054
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Social Norms Shared (Low but Increasing)",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 769,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.052,
+  "effect_ci95": [
+   -0.101,
+   0.205
+  ],
+  "p": 0.509,
+  "relative": 0.035,
+  "d": 0.051,
+  "our_estimate": 0.086
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Rigidity Rewarded d",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1471,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.045,
+  "effect_ci95": [
+   -0.11,
+   0.2
+  ],
+  "p": 0.568,
+  "relative": 0.03,
+  "d": 0.044,
+  "our_estimate": 0.095
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Commitment Contract Encouraged",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 773,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.035,
+  "effect_ci95": [
+   -0.128,
+   0.198
+  ],
+  "p": 0.671,
+  "relative": 0.024,
+  "d": 0.034,
+  "our_estimate": 0.031
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Fitness Questionnaire with Decision Support",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 806,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.025,
+  "effect_ci95": [
+   -0.132,
+   0.182
+  ],
+  "p": 0.756,
+  "relative": 0.017,
+  "d": 0.024,
+  "our_estimate": 0.088
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Rigidity Rewarded b",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 1707,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.004,
+  "effect_ci95": [
+   -0.159,
+   0.167
+  ],
+  "p": 0.966,
+  "relative": 0.003,
+  "d": 0.004,
+  "our_estimate": 0.121
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Advice Solicited, Shared with Others",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 703,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": 0.001,
+  "effect_ci95": [
+   -0.173,
+   0.175
+  ],
+  "p": 0.987,
+  "relative": 0.001,
+  "d": 0.001,
+  "our_estimate": 0.107
+ },
+ {
+  "dataset": "stepup_gym",
+  "design": "between people, within cohort",
+  "method": "the original authors' coefficients (main_coef.csv in their archive)",
+  "arm": "Exercise Social Norms Shared (High)",
+  "control": "Placebo Control",
+  "outcome": "gym visits per week during the 4-week program (authors' model)",
+  "n_arm": 777,
+  "n_control": 4599,
+  "control_mean": 1.479,
+  "effect": -0.03,
+  "effect_ci95": [
+   -0.299,
+   0.239
+  ],
+  "p": 0.827,
+  "relative": -0.02,
+  "d": -0.029,
+  "our_estimate": 0.121
  }
 ]

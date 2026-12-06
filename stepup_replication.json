@@ -1,0 +1,1611 @@
+{
+ "52": {
+  "baseline_weeks": 52,
+  "people": 56292,
+  "placebo_mean_visits_program_weeks": 1.479,
+  "weeks_per_person_most_common": [
+   [
+    [
+     52,
+     4
+    ],
+    31984
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    1750
+   ],
+   [
+    [
+     2,
+     4
+    ],
+    1208
+   ]
+  ],
+  "arms_above_zero": 33,
+  "arms": [
+   {
+    "arm": "Fitness Questionnaire",
+    "effect": 0.232,
+    "ci95": [
+     0.141,
+     0.323
+    ],
+    "people": 726
+   },
+   {
+    "arm": "Rigidity Rewarded a",
+    "effect": 0.229,
+    "ci95": [
+     0.158,
+     0.299
+    ],
+    "people": 1664
+   },
+   {
+    "arm": "Higher Incentives a",
+    "effect": 0.227,
+    "ci95": [
+     0.158,
+     0.295
+    ],
+    "people": 1621
+   },
+   {
+    "arm": "Choice of Gain- or Loss-Framed Micro-Incentives",
+    "effect": 0.213,
+    "ci95": [
+     0.138,
+     0.289
+    ],
+    "people": 1444
+   },
+   {
+    "arm": "Loss-Framed Micro-Incentives",
+    "effect": 0.189,
+    "ci95": [
+     0.093,
+     0.284
+    ],
+    "people": 776
+   },
+   {
+    "arm": "Higher Incentives b",
+    "effect": 0.157,
+    "ci95": [
+     0.091,
+     0.224
+    ],
+    "people": 1760
+   },
+   {
+    "arm": "Free Audiobook Provided, Temptation Bundling Explained",
+    "effect": 0.15,
+    "ci95": [
+     0.079,
+     0.22
+    ],
+    "people": 1565
+   },
+   {
+    "arm": "Exercise Social Norms Shared (Low)",
+    "effect": 0.147,
+    "ci95": [
+     0.058,
+     0.236
+    ],
+    "people": 773
+   },
+   {
+    "arm": "Values Affirmation",
+    "effect": 0.141,
+    "ci95": [
+     0.047,
+     0.235
+    ],
+    "people": 762
+   },
+   {
+    "arm": "Fitness Questionnaire with Decision Support & Cognitive Reappraisal Prompt",
+    "effect": 0.139,
+    "ci95": [
+     0.052,
+     0.226
+    ],
+    "people": 773
+   },
+   {
+    "arm": "Exercise Social Norms Shared (High and Increasing)",
+    "effect": 0.136,
+    "ci95": [
+     0.043,
+     0.228
+    ],
+    "people": 722
+   },
+   {
+    "arm": "Free Audiobook Provided",
+    "effect": 0.136,
+    "ci95": [
+     0.065,
+     0.208
+    ],
+    "people": 1495
+   },
+   {
+    "arm": "Rigidity Rewarded c",
+    "effect": 0.135,
+    "ci95": [
+     0.069,
+     0.2
+    ],
+    "people": 1571
+   },
+   {
+    "arm": "Bonus for Returning after Missed Workouts b",
+    "effect": 0.134,
+    "ci95": [
+     0.065,
+     0.202
+    ],
+    "people": 1498
+   },
+   {
+    "arm": "Planning Revision Encouraged",
+    "effect": 0.133,
+    "ci95": [
+     0.04,
+     0.226
+    ],
+    "people": 799
+   },
+   {
+    "arm": "Rigidity Rewarded d",
+    "effect": 0.131,
+    "ci95": [
+     0.062,
+     0.199
+    ],
+    "people": 1471
+   },
+   {
+    "arm": "Gain-Framed Micro-Incentives",
+    "effect": 0.13,
+    "ci95": [
+     0.028,
+     0.232
+    ],
+    "people": 699
+   },
+   {
+    "arm": "Planning Workouts Rewarded",
+    "effect": 0.128,
+    "ci95": [
+     0.053,
+     0.202
+    ],
+    "people": 1348
+   },
+   {
+    "arm": "Planning Fallacy Described and Planning Revision Encouraged",
+    "effect": 0.127,
+    "ci95": [
+     0.036,
+     0.218
+    ],
+    "people": 759
+   },
+   {
+    "arm": "Exercise Encouraged with Typed Pledge",
+    "effect": 0.125,
+    "ci95": [
+     0.032,
+     0.218
+    ],
+    "people": 775
+   },
+   {
+    "arm": "Exercise Encouraged",
+    "effect": 0.119,
+    "ci95": [
+     0.027,
+     0.21
+    ],
+    "people": 745
+   },
+   {
+    "arm": "Planning Benefits Explained",
+    "effect": 0.118,
+    "ci95": [
+     0.024,
+     0.211
+    ],
+    "people": 749
+   },
+   {
+    "arm": "Planning Workouts Encouraged",
+    "effect": 0.116,
+    "ci95": [
+     0.046,
+     0.187
+    ],
+    "people": 1397
+   },
+   {
+    "arm": "Values Affirmation Followed by Diagnosis as Gritty",
+    "effect": 0.113,
+    "ci95": [
+     0.022,
+     0.204
+    ],
+    "people": 778
+   },
+   {
+    "arm": "Bonus for Returning after Missed Workouts a",
+    "effect": 0.107,
+    "ci95": [
+     0.042,
+     0.173
+    ],
+    "people": 1567
+   },
+   {
+    "arm": "Exercise Fun Facts Shared",
+    "effect": 0.105,
+    "ci95": [
+     0.012,
+     0.198
+    ],
+    "people": 771
+   },
+   {
+    "arm": "Exercise Social Norms Shared (High)",
+    "effect": 0.104,
+    "ci95": [
+     0.015,
+     0.192
+    ],
+    "people": 777
+   },
+   {
+    "arm": "Bonus for Variable Exercise Schedule",
+    "effect": 0.101,
+    "ci95": [
+     0.011,
+     0.191
+    ],
+    "people": 771
+   },
+   {
+    "arm": "Exercise Commitment Contract Explained Post-Intervention",
+    "effect": 0.101,
+    "ci95": [
+     0.013,
+     0.19
+    ],
+    "people": 776
+   },
+   {
+    "arm": "Planning, Reminders & Micro-Incentives to Exercise",
+    "effect": 0.1,
+    "ci95": [
+     0.048,
+     0.152
+    ],
+    "people": 3202
+   },
+   {
+    "arm": "Defaulted into 3 Weekly Workouts",
+    "effect": 0.098,
+    "ci95": [
+     -0.021,
+     0.216
+    ],
+    "people": 428
+   },
+   {
+    "arm": "Bonus for Consistent Exercise Schedule",
+    "effect": 0.096,
+    "ci95": [
+     0.004,
+     0.188
+    ],
+    "people": 735
+   },
+   {
+    "arm": "Gym Routine Encouraged",
+    "effect": 0.094,
+    "ci95": [
+     0.0,
+     0.187
+    ],
+    "people": 749
+   },
+   {
+    "arm": "Rigidity Rewarded b",
+    "effect": 0.094,
+    "ci95": [
+     0.028,
+     0.16
+    ],
+    "people": 1707
+   },
+   {
+    "arm": "Asked Questions about Workouts",
+    "effect": 0.088,
+    "ci95": [
+     0.004,
+     0.171
+    ],
+    "people": 1094
+   },
+   {
+    "arm": "Following Workout Plan Encouraged",
+    "effect": 0.087,
+    "ci95": [
+     -0.013,
+     0.186
+    ],
+    "people": 691
+   },
+   {
+    "arm": "Exercise Advice Solicited",
+    "effect": 0.078,
+    "ci95": [
+     -0.011,
+     0.167
+    ],
+    "people": 789
+   },
+   {
+    "arm": "Exercise Encouraged with E-Signed Pledge",
+    "effect": 0.078,
+    "ci95": [
+     -0.015,
+     0.171
+    ],
+    "people": 803
+   },
+   {
+    "arm": "Exercise Encouraged with Signed Pledge",
+    "effect": 0.078,
+    "ci95": [
+     -0.018,
+     0.174
+    ],
+    "people": 721
+   },
+   {
+    "arm": "Exercise Social Norms Shared (Low but Increasing)",
+    "effect": 0.078,
+    "ci95": [
+     -0.011,
+     0.167
+    ],
+    "people": 769
+   },
+   {
+    "arm": "Exercise Commitment Contract Explained",
+    "effect": 0.077,
+    "ci95": [
+     -0.012,
+     0.167
+    ],
+    "people": 762
+   },
+   {
+    "arm": "Fun Workouts Encouraged",
+    "effect": 0.077,
+    "ci95": [
+     -0.017,
+     0.171
+    ],
+    "people": 699
+   },
+   {
+    "arm": "Fitness Questionnaire with Cognitive Reappraisal Prompt",
+    "effect": 0.067,
+    "ci95": [
+     -0.02,
+     0.155
+    ],
+    "people": 799
+   },
+   {
+    "arm": "Reflecting on Workouts Encouraged",
+    "effect": 0.065,
+    "ci95": [
+     -0.043,
+     0.173
+    ],
+    "people": 465
+   },
+   {
+    "arm": "Rewarded for Responding to Questions about Workouts",
+    "effect": 0.064,
+    "ci95": [
+     -0.017,
+     0.145
+    ],
+    "people": 1068
+   },
+   {
+    "arm": "Rigidity Rewarded e",
+    "effect": 0.061,
+    "ci95": [
+     -0.037,
+     0.159
+    ],
+    "people": 489
+   },
+   {
+    "arm": "Defaulted into 1 Weekly Workout",
+    "effect": 0.06,
+    "ci95": [
+     -0.048,
+     0.168
+    ],
+    "people": 415
+   },
+   {
+    "arm": "Fitness Questionnaire with Decision Support",
+    "effect": 0.055,
+    "ci95": [
+     -0.032,
+     0.141
+    ],
+    "people": 806
+   },
+   {
+    "arm": "Effective Workouts Encouraged",
+    "effect": 0.049,
+    "ci95": [
+     -0.043,
+     0.14
+    ],
+    "people": 754
+   },
+   {
+    "arm": "Mon-Fri Consistency Rewarded, Sat-Sun Consistency Rewarded",
+    "effect": 0.045,
+    "ci95": [
+     -0.056,
+     0.146
+    ],
+    "people": 503
+   },
+   {
+    "arm": "Exercise Advice Solicited, Shared with Others",
+    "effect": 0.044,
+    "ci95": [
+     -0.048,
+     0.135
+    ],
+    "people": 703
+   },
+   {
+    "arm": "Exercise Commitment Contract Encouraged",
+    "effect": 0.027,
+    "ci95": [
+     -0.06,
+     0.115
+    ],
+    "people": 773
+   },
+   {
+    "arm": "Reflecting on Workouts Rewarded",
+    "effect": 0.017,
+    "ci95": [
+     -0.09,
+     0.124
+    ],
+    "people": 437
+   }
+  ],
+  "correlation_with_authors": 0.52
+ },
+ "8": {
+  "baseline_weeks": 8,
+  "people": 56292,
+  "placebo_mean_visits_program_weeks": 1.479,
+  "weeks_per_person_most_common": [
+   [
+    [
+     8,
+     4
+    ],
+    49406
+   ],
+   [
+    [
+     1,
+     4
+    ],
+    1750
+   ],
+   [
+    [
+     2,
+     4
+    ],
+    1208
+   ]
+  ],
+  "arms_above_zero": 37,
+  "arms": [
+   {
+    "arm": "Rigidity Rewarded a",
+    "effect": 0.244,
+    "ci95": [
+     0.178,
+     0.311
+    ],
+    "people": 1664
+   },
+   {
+    "arm": "Choice of Gain- or Loss-Framed Micro-Incentives",
+    "effect": 0.236,
+    "ci95": [
+     0.164,
+     0.309
+    ],
+    "people": 1444
+   },
+   {
+    "arm": "Loss-Framed Micro-Incentives",
+    "effect": 0.227,
+    "ci95": [
+     0.135,
+     0.319
+    ],
+    "people": 776
+   },
+   {
+    "arm": "Higher Incentives a",
+    "effect": 0.196,
+    "ci95": [
+     0.131,
+     0.261
+    ],
+    "people": 1621
+   },
+   {
+    "arm": "Exercise Encouraged with Typed Pledge",
+    "effect": 0.194,
+    "ci95": [
+     0.102,
+     0.286
+    ],
+    "people": 775
+   },
+   {
+    "arm": "Exercise Social Norms Shared (Low)",
+    "effect": 0.18,
+    "ci95": [
+     0.096,
+     0.265
+    ],
+    "people": 773
+   },
+   {
+    "arm": "Higher Incentives b",
+    "effect": 0.161,
+    "ci95": [
+     0.098,
+     0.224
+    ],
+    "people": 1760
+   },
+   {
+    "arm": "Free Audiobook Provided, Temptation Bundling Explained",
+    "effect": 0.153,
+    "ci95": [
+     0.085,
+     0.22
+    ],
+    "people": 1565
+   },
+   {
+    "arm": "Gain-Framed Micro-Incentives",
+    "effect": 0.153,
+    "ci95": [
+     0.056,
+     0.25
+    ],
+    "people": 699
+   },
+   {
+    "arm": "Fitness Questionnaire",
+    "effect": 0.14,
+    "ci95": [
+     0.056,
+     0.223
+    ],
+    "people": 726
+   },
+   {
+    "arm": "Free Audiobook Provided",
+    "effect": 0.136,
+    "ci95": [
+     0.067,
+     0.205
+    ],
+    "people": 1495
+   },
+   {
+    "arm": "Exercise Social Norms Shared (High)",
+    "effect": 0.132,
+    "ci95": [
+     0.047,
+     0.218
+    ],
+    "people": 777
+   },
+   {
+    "arm": "Planning Workouts Rewarded",
+    "effect": 0.131,
+    "ci95": [
+     0.061,
+     0.2
+    ],
+    "people": 1348
+   },
+   {
+    "arm": "Exercise Fun Facts Shared",
+    "effect": 0.129,
+    "ci95": [
+     0.042,
+     0.215
+    ],
+    "people": 771
+   },
+   {
+    "arm": "Bonus for Consistent Exercise Schedule",
+    "effect": 0.128,
+    "ci95": [
+     0.041,
+     0.214
+    ],
+    "people": 735
+   },
+   {
+    "arm": "Exercise Social Norms Shared (High and Increasing)",
+    "effect": 0.128,
+    "ci95": [
+     0.039,
+     0.216
+    ],
+    "people": 722
+   },
+   {
+    "arm": "Planning Revision Encouraged",
+    "effect": 0.127,
+    "ci95": [
+     0.041,
+     0.212
+    ],
+    "people": 799
+   },
+   {
+    "arm": "Values Affirmation Followed by Diagnosis as Gritty",
+    "effect": 0.127,
+    "ci95": [
+     0.045,
+     0.209
+    ],
+    "people": 778
+   },
+   {
+    "arm": "Bonus for Returning after Missed Workouts b",
+    "effect": 0.125,
+    "ci95": [
+     0.061,
+     0.189
+    ],
+    "people": 1498
+   },
+   {
+    "arm": "Reflecting on Workouts Encouraged",
+    "effect": 0.122,
+    "ci95": [
+     0.022,
+     0.222
+    ],
+    "people": 465
+   },
+   {
+    "arm": "Exercise Encouraged",
+    "effect": 0.117,
+    "ci95": [
+     0.031,
+     0.203
+    ],
+    "people": 745
+   },
+   {
+    "arm": "Rigidity Rewarded c",
+    "effect": 0.115,
+    "ci95": [
+     0.052,
+     0.177
+    ],
+    "people": 1571
+   },
+   {
+    "arm": "Values Affirmation",
+    "effect": 0.115,
+    "ci95": [
+     0.025,
+     0.206
+    ],
+    "people": 762
+   },
+   {
+    "arm": "Exercise Commitment Contract Explained",
+    "effect": 0.114,
+    "ci95": [
+     0.03,
+     0.198
+    ],
+    "people": 762
+   },
+   {
+    "arm": "Planning Workouts Encouraged",
+    "effect": 0.113,
+    "ci95": [
+     0.047,
+     0.18
+    ],
+    "people": 1397
+   },
+   {
+    "arm": "Planning Benefits Explained",
+    "effect": 0.107,
+    "ci95": [
+     0.021,
+     0.193
+    ],
+    "people": 749
+   },
+   {
+    "arm": "Defaulted into 3 Weekly Workouts",
+    "effect": 0.106,
+    "ci95": [
+     -0.004,
+     0.215
+    ],
+    "people": 428
+   },
+   {
+    "arm": "Rigidity Rewarded d",
+    "effect": 0.106,
+    "ci95": [
+     0.041,
+     0.171
+    ],
+    "people": 1471
+   },
+   {
+    "arm": "Planning, Reminders & Micro-Incentives to Exercise",
+    "effect": 0.101,
+    "ci95": [
+     0.053,
+     0.15
+    ],
+    "people": 3202
+   },
+   {
+    "arm": "Exercise Social Norms Shared (Low but Increasing)",
+    "effect": 0.099,
+    "ci95": [
+     0.017,
+     0.181
+    ],
+    "people": 769
+   },
+   {
+    "arm": "Fitness Questionnaire with Decision Support & Cognitive Reappraisal Prompt",
+    "effect": 0.099,
+    "ci95": [
+     0.016,
+     0.183
+    ],
+    "people": 773
+   },
+   {
+    "arm": "Bonus for Returning after Missed Workouts a",
+    "effect": 0.096,
+    "ci95": [
+     0.034,
+     0.158
+    ],
+    "people": 1567
+   },
+   {
+    "arm": "Rigidity Rewarded b",
+    "effect": 0.096,
+    "ci95": [
+     0.033,
+     0.158
+    ],
+    "people": 1707
+   },
+   {
+    "arm": "Exercise Commitment Contract Explained Post-Intervention",
+    "effect": 0.095,
+    "ci95": [
+     0.016,
+     0.174
+    ],
+    "people": 776
+   },
+   {
+    "arm": "Planning Fallacy Described and Planning Revision Encouraged",
+    "effect": 0.095,
+    "ci95": [
+     0.009,
+     0.181
+    ],
+    "people": 759
+   },
+   {
+    "arm": "Exercise Advice Solicited, Shared with Others",
+    "effect": 0.09,
+    "ci95": [
+     0.006,
+     0.174
+    ],
+    "people": 703
+   },
+   {
+    "arm": "Fitness Questionnaire with Decision Support",
+    "effect": 0.088,
+    "ci95": [
+     0.007,
+     0.17
+    ],
+    "people": 806
+   },
+   {
+    "arm": "Following Workout Plan Encouraged",
+    "effect": 0.087,
+    "ci95": [
+     -0.003,
+     0.177
+    ],
+    "people": 691
+   },
+   {
+    "arm": "Asked Questions about Workouts",
+    "effect": 0.085,
+    "ci95": [
+     0.008,
+     0.162
+    ],
+    "people": 1094
+   },
+   {
+    "arm": "Exercise Encouraged with E-Signed Pledge",
+    "effect": 0.083,
+    "ci95": [
+     -0.006,
+     0.173
+    ],
+    "people": 803
+   },
+   {
+    "arm": "Exercise Encouraged with Signed Pledge",
+    "effect": 0.083,
+    "ci95": [
+     -0.004,
+     0.171
+    ],
+    "people": 721
+   },
+   {
+    "arm": "Effective Workouts Encouraged",
+    "effect": 0.068,
+    "ci95": [
+     -0.02,
+     0.155
+    ],
+    "people": 754
+   },
+   {
+    "arm": "Fun Workouts Encouraged",
+    "effect": 0.068,
+    "ci95": [
+     -0.023,
+     0.159
+    ],
+    "people": 699
+   },
+   {
+    "arm": "Gym Routine Encouraged",
+    "effect": 0.063,
+    "ci95": [
+     -0.024,
+     0.149
+    ],
+    "people": 749
+   },
+   {
+    "arm": "Rewarded for Responding to Questions about Workouts",
+    "effect": 0.063,
+    "ci95": [
+     -0.012,
+     0.138
+    ],
+    "people": 1068
+   },
+   {
+    "arm": "Fitness Questionnaire with Cognitive Reappraisal Prompt",
+    "effect": 0.056,
+    "ci95": [
+     -0.027,
+     0.14
+    ],
+    "people": 799
+   },
+   {
+    "arm": "Rigidity Rewarded e",
+    "effect": 0.056,
+    "ci95": [
+     -0.035,
+     0.147
+    ],
+    "people": 489
+   },
+   {
+    "arm": "Bonus for Variable Exercise Schedule",
+    "effect": 0.052,
+    "ci95": [
+     -0.034,
+     0.137
+    ],
+    "people": 771
+   },
+   {
+    "arm": "Exercise Advice Solicited",
+    "effect": 0.051,
+    "ci95": [
+     -0.033,
+     0.134
+    ],
+    "people": 789
+   },
+   {
+    "arm": "Defaulted into 1 Weekly Workout",
+    "effect": 0.05,
+    "ci95": [
+     -0.052,
+     0.151
+    ],
+    "people": 415
+   },
+   {
+    "arm": "Mon-Fri Consistency Rewarded, Sat-Sun Consistency Rewarded",
+    "effect": 0.048,
+    "ci95": [
+     -0.048,
+     0.145
+    ],
+    "people": 503
+   },
+   {
+    "arm": "Exercise Commitment Contract Encouraged",
+    "effect": 0.02,
+    "ci95": [
+     -0.063,
+     0.103
+    ],
+    "people": 773
+   },
+   {
+    "arm": "Reflecting on Workouts Rewarded",
+    "effect": -0.002,
+    "ci95": [
+     -0.097,
+     0.093
+    ],
+    "people": 437
+   }
+  ],
+  "correlation_with_authors": 0.397
+ },
+ "authors": [
+  {
+   "arm": "Bonus for Returning after Missed Workouts b",
+   "effect": 0.403,
+   "se": 0.098,
+   "ci95": [
+    0.211,
+    0.595
+   ],
+   "p": 0.0,
+   "rank": 1
+  },
+  {
+   "arm": "Higher Incentives a",
+   "effect": 0.365,
+   "se": 0.092,
+   "ci95": [
+    0.185,
+    0.545
+   ],
+   "p": 0.0,
+   "rank": 2
+  },
+  {
+   "arm": "Exercise Social Norms Shared (High and Increasing)",
+   "effect": 0.345,
+   "se": 0.083,
+   "ci95": [
+    0.182,
+    0.508
+   ],
+   "p": 0.0,
+   "rank": 3
+  },
+  {
+   "arm": "Free Audiobook Provided",
+   "effect": 0.343,
+   "se": 0.123,
+   "ci95": [
+    0.102,
+    0.584
+   ],
+   "p": 0.005,
+   "rank": 4
+  },
+  {
+   "arm": "Bonus for Returning after Missed Workouts a",
+   "effect": 0.336,
+   "se": 0.081,
+   "ci95": [
+    0.177,
+    0.495
+   ],
+   "p": 0.0,
+   "rank": 5
+  },
+  {
+   "arm": "Planning Fallacy Described and Planning Revision Encouraged",
+   "effect": 0.325,
+   "se": 0.122,
+   "ci95": [
+    0.086,
+    0.564
+   ],
+   "p": 0.008,
+   "rank": 6
+  },
+  {
+   "arm": "Choice of Gain- or Loss-Framed Micro-Incentives",
+   "effect": 0.284,
+   "se": 0.055,
+   "ci95": [
+    0.176,
+    0.392
+   ],
+   "p": 0.0,
+   "rank": 7
+  },
+  {
+   "arm": "Exercise Commitment Contract Explained",
+   "effect": 0.279,
+   "se": 0.095,
+   "ci95": [
+    0.093,
+    0.465
+   ],
+   "p": 0.003,
+   "rank": 8
+  },
+  {
+   "arm": "Free Audiobook Provided, Temptation Bundling Explained",
+   "effect": 0.278,
+   "se": 0.077,
+   "ci95": [
+    0.127,
+    0.429
+   ],
+   "p": 0.0,
+   "rank": 9
+  },
+  {
+   "arm": "Following Workout Plan Encouraged",
+   "effect": 0.268,
+   "se": 0.083,
+   "ci95": [
+    0.105,
+    0.431
+   ],
+   "p": 0.001,
+   "rank": 10
+  },
+  {
+   "arm": "Fitness Questionnaire with Decision Support & Cognitive Reappraisal Prompt",
+   "effect": 0.255,
+   "se": 0.081,
+   "ci95": [
+    0.096,
+    0.414
+   ],
+   "p": 0.002,
+   "rank": 11
+  },
+  {
+   "arm": "Values Affirmation",
+   "effect": 0.243,
+   "se": 0.095,
+   "ci95": [
+    0.057,
+    0.429
+   ],
+   "p": 0.011,
+   "rank": 12
+  },
+  {
+   "arm": "Asked Questions about Workouts",
+   "effect": 0.236,
+   "se": 0.112,
+   "ci95": [
+    0.016,
+    0.456
+   ],
+   "p": 0.036,
+   "rank": 13
+  },
+  {
+   "arm": "Rigidity Rewarded a",
+   "effect": 0.23,
+   "se": 0.08,
+   "ci95": [
+    0.073,
+    0.387
+   ],
+   "p": 0.004,
+   "rank": 14
+  },
+  {
+   "arm": "Defaulted into 3 Weekly Workouts",
+   "effect": 0.213,
+   "se": 0.085,
+   "ci95": [
+    0.046,
+    0.38
+   ],
+   "p": 0.012,
+   "rank": 15
+  },
+  {
+   "arm": "Exercise Advice Solicited",
+   "effect": 0.207,
+   "se": 0.084,
+   "ci95": [
+    0.042,
+    0.372
+   ],
+   "p": 0.014,
+   "rank": 16
+  },
+  {
+   "arm": "Exercise Fun Facts Shared",
+   "effect": 0.207,
+   "se": 0.084,
+   "ci95": [
+    0.042,
+    0.372
+   ],
+   "p": 0.013,
+   "rank": 17
+  },
+  {
+   "arm": "Fitness Questionnaire",
+   "effect": 0.206,
+   "se": 0.08,
+   "ci95": [
+    0.049,
+    0.363
+   ],
+   "p": 0.009,
+   "rank": 18
+  },
+  {
+   "arm": "Planning Revision Encouraged",
+   "effect": 0.196,
+   "se": 0.087,
+   "ci95": [
+    0.025,
+    0.367
+   ],
+   "p": 0.025,
+   "rank": 19
+  },
+  {
+   "arm": "Exercise Social Norms Shared (Low)",
+   "effect": 0.193,
+   "se": 0.077,
+   "ci95": [
+    0.042,
+    0.344
+   ],
+   "p": 0.012,
+   "rank": 20
+  },
+  {
+   "arm": "Exercise Encouraged with Typed Pledge",
+   "effect": 0.191,
+   "se": 0.108,
+   "ci95": [
+    -0.021,
+    0.403
+   ],
+   "p": 0.076,
+   "rank": 21
+  },
+  {
+   "arm": "Gain-Framed Micro-Incentives",
+   "effect": 0.18,
+   "se": 0.09,
+   "ci95": [
+    0.004,
+    0.356
+   ],
+   "p": 0.045,
+   "rank": 22
+  },
+  {
+   "arm": "Higher Incentives b",
+   "effect": 0.175,
+   "se": 0.078,
+   "ci95": [
+    0.022,
+    0.328
+   ],
+   "p": 0.025,
+   "rank": 23
+  },
+  {
+   "arm": "Rigidity Rewarded e",
+   "effect": 0.167,
+   "se": 0.083,
+   "ci95": [
+    0.004,
+    0.33
+   ],
+   "p": 0.043,
+   "rank": 24
+  },
+  {
+   "arm": "Exercise Encouraged with Signed Pledge",
+   "effect": 0.156,
+   "se": 0.099,
+   "ci95": [
+    -0.038,
+    0.35
+   ],
+   "p": 0.115,
+   "rank": 25
+  },
+  {
+   "arm": "Values Affirmation Followed by Diagnosis as Gritty",
+   "effect": 0.155,
+   "se": 0.082,
+   "ci95": [
+    -0.006,
+    0.316
+   ],
+   "p": 0.06,
+   "rank": 26
+  },
+  {
+   "arm": "Bonus for Consistent Exercise Schedule",
+   "effect": 0.151,
+   "se": 0.088,
+   "ci95": [
+    -0.021,
+    0.323
+   ],
+   "p": 0.087,
+   "rank": 27
+  },
+  {
+   "arm": "Rigidity Rewarded c",
+   "effect": 0.142,
+   "se": 0.076,
+   "ci95": [
+    -0.007,
+    0.291
+   ],
+   "p": 0.06,
+   "rank": 28
+  },
+  {
+   "arm": "Loss-Framed Micro-Incentives",
+   "effect": 0.139,
+   "se": 0.077,
+   "ci95": [
+    -0.012,
+    0.29
+   ],
+   "p": 0.071,
+   "rank": 29
+  },
+  {
+   "arm": "Planning, Reminders & Micro-Incentives to Exercise",
+   "effect": 0.137,
+   "se": 0.049,
+   "ci95": [
+    0.041,
+    0.233
+   ],
+   "p": 0.006,
+   "rank": 30
+  },
+  {
+   "arm": "Fitness Questionnaire with Cognitive Reappraisal Prompt",
+   "effect": 0.134,
+   "se": 0.079,
+   "ci95": [
+    -0.021,
+    0.289
+   ],
+   "p": 0.088,
+   "rank": 31
+  },
+  {
+   "arm": "Exercise Encouraged",
+   "effect": 0.132,
+   "se": 0.088,
+   "ci95": [
+    -0.04,
+    0.304
+   ],
+   "p": 0.135,
+   "rank": 32
+  },
+  {
+   "arm": "Planning Workouts Encouraged",
+   "effect": 0.131,
+   "se": 0.071,
+   "ci95": [
+    -0.008,
+    0.27
+   ],
+   "p": 0.064,
+   "rank": 33
+  },
+  {
+   "arm": "Gym Routine Encouraged",
+   "effect": 0.129,
+   "se": 0.086,
+   "ci95": [
+    -0.04,
+    0.298
+   ],
+   "p": 0.134,
+   "rank": 34
+  },
+  {
+   "arm": "Reflecting on Workouts Encouraged",
+   "effect": 0.122,
+   "se": 0.084,
+   "ci95": [
+    -0.043,
+    0.287
+   ],
+   "p": 0.146,
+   "rank": 35
+  },
+  {
+   "arm": "Planning Workouts Rewarded",
+   "effect": 0.118,
+   "se": 0.078,
+   "ci95": [
+    -0.035,
+    0.271
+   ],
+   "p": 0.129,
+   "rank": 36
+  },
+  {
+   "arm": "Effective Workouts Encouraged",
+   "effect": 0.112,
+   "se": 0.069,
+   "ci95": [
+    -0.023,
+    0.247
+   ],
+   "p": 0.104,
+   "rank": 37
+  },
+  {
+   "arm": "Planning Benefits Explained",
+   "effect": 0.111,
+   "se": 0.096,
+   "ci95": [
+    -0.077,
+    0.299
+   ],
+   "p": 0.249,
+   "rank": 38
+  },
+  {
+   "arm": "Reflecting on Workouts Rewarded",
+   "effect": 0.109,
+   "se": 0.083,
+   "ci95": [
+    -0.054,
+    0.272
+   ],
+   "p": 0.19,
+   "rank": 39
+  },
+  {
+   "arm": "Fun Workouts Encouraged",
+   "effect": 0.1,
+   "se": 0.072,
+   "ci95": [
+    -0.041,
+    0.241
+   ],
+   "p": 0.167,
+   "rank": 40
+  },
+  {
+   "arm": "Mon-Fri Consistency Rewarded, Sat-Sun Consistency Rewarded",
+   "effect": 0.095,
+   "se": 0.075,
+   "ci95": [
+    -0.052,
+    0.242
+   ],
+   "p": 0.203,
+   "rank": 41
+  },
+  {
+   "arm": "Exercise Encouraged with E-Signed Pledge",
+   "effect": 0.088,
+   "se": 0.089,
+   "ci95": [
+    -0.086,
+    0.262
+   ],
+   "p": 0.321,
+   "rank": 42
+  },
+  {
+   "arm": "Bonus for Variable Exercise Schedule",
+   "effect": 0.083,
+   "se": 0.093,
+   "ci95": [
+    -0.099,
+    0.265
+   ],
+   "p": 0.373,
+   "rank": 43
+  },
+  {
+   "arm": "Exercise Commitment Contract Explained Post-Intervention",
+   "effect": 0.076,
+   "se": 0.081,
+   "ci95": [
+    -0.083,
+    0.235
+   ],
+   "p": 0.346,
+   "rank": 44
+  },
+  {
+   "arm": "Rewarded for Responding to Questions about Workouts",
+   "effect": 0.065,
+   "se": 0.084,
+   "ci95": [
+    -0.1,
+    0.23
+   ],
+   "p": 0.442,
+   "rank": 45
+  },
+  {
+   "arm": "Defaulted into 1 Weekly Workout",
+   "effect": 0.062,
+   "se": 0.094,
+   "ci95": [
+    -0.122,
+    0.246
+   ],
+   "p": 0.51,
+   "rank": 46
+  },
+  {
+   "arm": "Exercise Social Norms Shared (Low but Increasing)",
+   "effect": 0.052,
+   "se": 0.078,
+   "ci95": [
+    -0.101,
+    0.205
+   ],
+   "p": 0.509,
+   "rank": 47
+  },
+  {
+   "arm": "Rigidity Rewarded d",
+   "effect": 0.045,
+   "se": 0.079,
+   "ci95": [
+    -0.11,
+    0.2
+   ],
+   "p": 0.568,
+   "rank": 48
+  },
+  {
+   "arm": "Exercise Commitment Contract Encouraged",
+   "effect": 0.035,
+   "se": 0.083,
+   "ci95": [
+    -0.128,
+    0.198
+   ],
+   "p": 0.671,
+   "rank": 49
+  },
+  {
+   "arm": "Fitness Questionnaire with Decision Support",
+   "effect": 0.025,
+   "se": 0.08,
+   "ci95": [
+    -0.132,
+    0.182
+   ],
+   "p": 0.756,
+   "rank": 50
+  },
+  {
+   "arm": "Rigidity Rewarded b",
+   "effect": 0.004,
+   "se": 0.083,
+   "ci95": [
+    -0.159,
+    0.167
+   ],
+   "p": 0.966,
+   "rank": 51
+  },
+  {
+   "arm": "Exercise Advice Solicited, Shared with Others",
+   "effect": 0.001,
+   "se": 0.089,
+   "ci95": [
+    -0.173,
+    0.175
+   ],
+   "p": 0.987,
+   "rank": 52
+  },
+  {
+   "arm": "Exercise Social Norms Shared (High)",
+   "effect": -0.03,
+   "se": 0.137,
+   "ci95": [
+    -0.299,
+    0.239
+   ],
+   "p": 0.827,
+   "rank": 53
+  }
+ ],
+ "authors_summary": {
+  "arms": 53,
+  "p_below_05": 24,
+  "mean_effect": 0.166,
+  "largest": 0.403
+ }
+}
