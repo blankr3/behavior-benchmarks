@@ -8,7 +8,7 @@ MIBot: a fully generative motivational-interviewing chatbot for smokers (v6.3A),
 | Design | single-arm pre/post study: one chatbot conversation, surveys before, right after and one week later |
 | Size | 106 units (people or conversations), 10,039 events |
 | Source | https://github.com/cimhasgithub/MIBOT_ACL2025 |
-| License | CC-BY-SA-4.0 |
+| License | CC-BY-SA-4.0 (commercial_ok: `True`) |
 | Access | open download (GitHub) |
 | In this repo | yes: `data/mibot/events.jsonl` |
 | Cite | Mahmood Z, Ali S, Zhu J, et al., Rose J. A Fully Generative Motivational Interviewing Counsellor Chatbot for Moving Smokers Towards the Decision to Quit. Findings of ACL 2025, 25008-25043. doi:10.18653/v1/2025.findings-acl.1283 |

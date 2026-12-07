@@ -19,23 +19,15 @@ import derive as dv, physics as ph, revision as rev, schema, taxonomy
 r3 = lambda x: None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), 3)
 
 def validate_rows(rows, strict_taxonomy=False):
-    """Validate event rows against the 8-kind schema. Returns (errors, custom_terms)."""
+    """Validate event rows against Schema v2 (11 kinds). Returns (errors, custom_terms)."""
     B, C, A = taxonomy.all_behaviors(), taxonomy.all_constructs(), set(taxonomy.ACTS)
     errs, custom = collections.Counter(), {'behaviors': set(), 'constructs': set()}
     for r in rows:
-        if not schema.CORE <= set(r):
-            errs[f'missing core {sorted(schema.CORE - set(r))}'] += 1; continue
+        p = schema.check(r, B, C, A, strict_taxonomy=False)
+        if p:
+            errs[p] += 1
+            continue
         kd = r['kind']
-        if kd not in schema.REQUIRED:
-            errs[f'unknown kind {kd}'] += 1; continue
-        miss = schema.REQUIRED[kd] - set(r)
-        if miss: errs[f'{kd} missing {sorted(miss)}'] += 1
-        if not str(r['unit']).startswith(str(r['dataset']) + ':'):
-            errs['unit must start with dataset:'] += 1
-        if kd == 'report' and not isinstance(r['answered'], bool):
-            errs['report.answered must be bool'] += 1
-        if kd == 'turn' and r['act'] is not None and r['act'] not in A:
-            errs[f'unknown turn.act {r["act"]}'] += 1
         if kd in ('intention', 'behavior') and r.get('behavior') not in B:
             custom['behaviors'].add(r.get('behavior'))
             if strict_taxonomy: errs[f'behavior {r.get("behavior")} not in taxonomy'] += 1
@@ -111,7 +103,7 @@ def analyze(rows, name='study', strict_taxonomy=False):
         p_all = sum(sum(c['s']) for c in C) / max(1, tot_n)
         between = 1.0 - sum(c['rate'] * (1 - c['rate']) * len(c['s']) for c in C) / max(1e-9, p_all * (1 - p_all) * tot_n)
         xi = -1.0 / math.log(lam) if lam and 0 < lam < 1 else None
-        regime = 'disordered paramagnet (xi < 1 ask)' if lam is not None and lam < 0.25 else ('streak-locking (xi > 2 asks)' if lam is not None and lam >= 0.6 else 'intermediate coupling')
+        regime = 'weak-memory regime (xi < 1 ask)' if lam is not None and lam < 0.25 else ('self-reinforcing regime (xi > 2 asks)' if lam is not None and lam >= 0.6 else 'intermediate persistence')
         out['spin_chain'] = {
             'people': len(C), 'J': r3(ph.med([c['J'] for c in C])),
             'J_ci95': ph.boot(C, lambda cs: ph.med([c['J'] for c in cs])),

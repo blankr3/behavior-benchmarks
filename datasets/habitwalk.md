@@ -8,7 +8,7 @@ HabitWalk: micro-randomized trial of commitment and prompts for forming a daily 
 | Design | micro-randomized trial (daily, two BCTs each with p = 0.5, 2x2) over 105 days after a 7-day preparatory phase |
 | Size | 40 units (people or conversations), 28,287 events |
 | Source | https://osf.io/58pbr/ |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (OSF) |
 | In this repo | no (license or size): `python3 -I scripts/build.py habitwalk` fetches and builds it |
 | Cite | Baretta D, Gillmann N, Edgren R, Inauen J. HabitWalk: A micro-randomized trial to understand and promote habit formation in physical activity. Applied Psychology: Health and Well-Being 17(1), e12607 (2025). doi:10.1111/aphw.12607. Data: OSF https://osf.io/58pbr/ |

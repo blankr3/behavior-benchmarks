@@ -1,5 +1,7 @@
 # What the therapy traditions show about getting people to act
 
+> **WIP (Living Evidence Companion):** Unregistered working literature notes; kept separate from the Track A benchmark & empirical paper ([PROTOCOL.md](../docs/PROTOCOL.md)).
+
 *A second literature pass, Dec 6, 2026: CBT, classical behavior therapy, ACT, DBT, and 2023 to 2026 work on AI delivery. It asks one question of each: what gets a person to carry out a behavior, and which part carries the effect. Not a systematic review.*
 
 **How to read the marks.** **[V]** the source was opened (PMC full text or arXiv) by a research agent and the number was read there. **[S]** seen only in a search result; treat as a pointer. PubMed and publisher sites blocked automated reading during this pass, so several well-known papers stay [S]. No number here has been checked a second time by a person. A result described as "not shown" or "no difference" means the trial could not tell the effect from zero; the interval is given where the source had one.

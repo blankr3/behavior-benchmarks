@@ -8,7 +8,7 @@ FitBit Fitness Tracker Data (Amazon Mechanical Turk respondents, Mar-May 2016)
 | Design | observational (consumer wearable exports from an online survey) |
 | Size | 35 units (people or conversations), 4,951 events |
 | Source | https://zenodo.org/records/53894 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
 | In this repo | yes: `data/fitbit_mturk/events.jsonl` |
 | Cite | Furberg R, Brinton J, Keating M, Ortiz A. Crowd-sourced Fitbit datasets 03.12.2016-05.12.2016. Zenodo (2016). doi:10.5281/zenodo.53894 |

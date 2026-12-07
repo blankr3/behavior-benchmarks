@@ -8,7 +8,7 @@ NetHealth: Fitbit activity and sleep of Notre Dame undergraduates, 2015-2019
 | Design | observational cohort (Fitbit + surveys each semester) |
 | Size | 665 units (people or conversations), 1,241,929 events |
 | Source | https://doi.org/10.5281/zenodo.21904040 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
 | In this repo | no (license or size): `python3 -I scripts/build.py nethealth` fetches and builds it |
 | Cite | Purta R, Mattingly S, Song L, et al. Experiences measuring sleep and physical activity patterns across a large college cohort with fitbits. ISWC 2016. Data: NetHealth Project Data, Zenodo 10.5281/zenodo.21904040. |

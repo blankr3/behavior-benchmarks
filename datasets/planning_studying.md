@@ -8,7 +8,7 @@ Planning promotes studying: micro-randomized trial of evening if-then planning p
 | Design | micro-randomized trial (daily evening planning prompt; p = 0.5 days 1-19, per-child 0.25-0.75 days 21-40) |
 | Size | 357 units (people or conversations), 92,488 events |
 | Source | https://osf.io/bhmjx/ |
-| License | CC-BY-4.0 (preprint; the OSF data project states no license) |
+| License | CC-BY-4.0 (preprint; the OSF data project states no license) (commercial_ok: `unknown`) |
 | Access | open download (OSF) |
 | In this repo | no (license or size): `python3 -I scripts/build.py planning_studying` fetches and builds it |
 | Cite | Schaaf M, Brod G, Breitwieser J. Planning promotes studying - the higher the plan quality the better: a micro-randomized trial. PsyArXiv preprint (2025), doi:10.31234/osf.io/jsmq4_v2. Data: OSF https://osf.io/bhmjx/ |

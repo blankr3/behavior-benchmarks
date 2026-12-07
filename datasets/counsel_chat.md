@@ -8,7 +8,7 @@ CounselChat: therapist answers to posted questions, with upvotes
 | Design | observational corpus (scraped Q&A forum) |
 | Size | 940 units (people or conversations), 6,490 events |
 | Source | https://huggingface.co/datasets/nbertagnolli/counsel-chat |
-| License | MIT (scraper's; text owned by site users) |
+| License | MIT (scraper's; text owned by site users) (commercial_ok: `unknown`) |
 | Access | open download (Hugging Face, no login) |
 | In this repo | no (license or size): `python3 -I scripts/build.py counsel_chat` fetches and builds it |
 | Cite | Bertagnolli N. Counsel Chat: Bootstrapping High-Quality Therapy Data. Towards Data Science (2020); github.com/nbertagnolli/counsel-chat. |

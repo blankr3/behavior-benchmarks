@@ -8,7 +8,7 @@ Jody: goal-setting dialogue for running or walking with a virtual coach, generic
 | Design | RCT, 2 arms (generic vs personalized examples), single session, Prolific, March 2022 |
 | Size | 39 units (people or conversations), 273 events |
 | Source | https://doi.org/10.4121/0460c5c2-0935-4ba3-9f07-4689eed37cd9 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (4TU.ResearchData) |
 | In this repo | yes: `data/jody_coach/events.jsonl` |
 | Cite | Albers N, Hizli B, Scheltinga BL, Meijer E, Brinkman W-P. Setting Physical Activity Goals with a Virtual Coach: Vicarious Experiences, Personalization and Acceptance. Journal of Medical Systems 47, 15 (2023). Data: 4TU.ResearchData doi:10.4121/0460c5c2-0935-4ba3-9f07-4689eed37cd9 and doi:10.4121/20047328.v1 (Hizli thesis data, the chat logs). |

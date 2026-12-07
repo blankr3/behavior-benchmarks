@@ -8,7 +8,7 @@ StepUp megastudy: 54 four-week programs to build gym habits
 | Design | RCT (megastudy: 54 arms, randomized within cohort) |
 | Size | 61,293 units (people or conversations), 1,215,206 events |
 | Source | https://osf.io/9av87/?view_only=8bb9282111c24f81a19c2237e7d7eba3 |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | view-only link (OSF, no login) |
 | In this repo | no (license or size): `python3 -I scripts/build.py stepup_gym` fetches and builds it |
 | Cite | Milkman KL, Gromet D, Ho H, et al. Megastudies improve the impact of applied behavioural science. Nature 600, 478-483 (2021). |

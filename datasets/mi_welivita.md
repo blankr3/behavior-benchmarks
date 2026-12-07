@@ -8,7 +8,7 @@ MI dataset from peer support forums (Welivita & Pu 2022): listener sentences cod
 | Design | observational corpus (online forum dialogues), sentence-level annotation |
 | Size | 2,000 units (people or conversations), 20,462 events |
 | Source | https://github.com/anuradha1992/Motivational-Interviewing-Dataset |
-| License | CC-BY-NC-SA-3.0 |
+| License | CC-BY-NC-SA-3.0 (commercial_ok: `False`) |
 | Access | open download (GitHub) |
 | In this repo | no (license or size): `python3 -I scripts/build.py mi_welivita` fetches and builds it |
 | Cite | Welivita A, Pu P. Curating a Large-Scale Motivational Interviewing Dataset Using Peer Support Forums. COLING 2022, 3315-3330. |

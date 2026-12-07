@@ -8,7 +8,7 @@ KDD Cup 2015: MOOC dropout prediction (XuetangX)
 | Design | observational (online-course click logs) |
 | Size | 200,904 units (people or conversations), 736,952 events |
 | Source | http://moocdata.cn/challenges/kdd-cup-2015 |
-| License | none stated (research use via MOOCdata) |
+| License | none stated (research use via MOOCdata) (commercial_ok: `False`) |
 | Access | open download (MOOCdata.cn) |
 | In this repo | no (license or size): `python3 -I scripts/build.py kddcup15_mooc` fetches and builds it |
 | Cite | KDD Cup 2015 (XuetangX, organised with Tsinghua University). Data via MOOCdata.cn: Feng W, Tang J, Liu TX. Understanding Dropouts in MOOCs. AAAI 2019. |
@@ -20,7 +20,15 @@ KDD Cup 2015: MOOC dropout prediction (XuetangX)
 | behavior | 536,048 |
 | outcome | 200,904 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 32 days. 
+
+**behavior: name, unit, source, window**
+
+- `study.mooc_events, events, log, day`: 536,048
+
+**outcome: name**
+
+- `dropout`: 200,904
 
 ## What a reader must know
 

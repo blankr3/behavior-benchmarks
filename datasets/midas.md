@@ -8,7 +8,7 @@ MIDAS: Spanish motivational-interviewing sessions with question and reflection a
 | Design | observational corpus (transcribed counselling videos), span-level annotation |
 | Size | 74 units (people or conversations), 2,974 events |
 | Source | https://github.com/MichiganNLP/MIDAS |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (GitHub) |
 | In this repo | no (license or size): `python3 -I scripts/build.py midas` fetches and builds it |
 | Cite | Gunal A, Yi B, Piette J, Mihalcea R, Perez-Rosas V. Examining Spanish Counseling with MIDAS: a Motivational Interviewing Dataset in Spanish. NAACL 2025 (arXiv:2502.08458). |

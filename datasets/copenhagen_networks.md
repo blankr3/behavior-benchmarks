@@ -8,7 +8,7 @@ The Copenhagen Networks Study interaction data (calls, SMS, Bluetooth proximity)
 | Design | observational (smartphone sensing of a university student cohort) |
 | Size | 750 units (people or conversations), 45,560 events |
 | Source | https://doi.org/10.6084/m9.figshare.7267433 |
-| License | none stated on figshare |
+| License | none stated on figshare (commercial_ok: `unknown`) |
 | Access | open download (figshare) |
 | In this repo | no (license or size): `python3 -I scripts/build.py copenhagen_networks` fetches and builds it |
 | Cite | Sapiezynski P, Stopczynski A, Lassen DD, Lehmann S. Interaction data from the Copenhagen Networks Study. Scientific Data 6, 315 (2019). doi:10.1038/s41597-019-0325-x |

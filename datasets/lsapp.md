@@ -8,7 +8,7 @@ LSApp: Large dataset of Sequential mobile App usage
 | Design | observational (Android app-usage log during a mobile-search diary study) |
 | Size | 292 units (people or conversations), 5,898 events |
 | Source | https://github.com/aliannejadi/LSApp |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (GitHub) |
 | In this repo | no (license or size): `python3 -I scripts/build.py lsapp` fetches and builds it |
 | Cite | Aliannejadi M, Zamani H, Crestani F, Croft WB. Context-Aware Target Apps Selection and Recommendation for Enhancing Personal Mobile Assistants. ACM Transactions on Information Systems 39(3), 29 (2021). |

@@ -8,7 +8,7 @@ LifeSnaps: Fitbit, daily surveys, self-set step goals
 | Design | observational (wearable plus daily surveys, about 4 months) |
 | Size | 71 units (people or conversations), 12,460 events |
 | Source | https://doi.org/10.5281/zenodo.7229547 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
 | In this repo | yes: `data/lifesnaps/events.jsonl` |
 | Cite | Yfantidou S, Karagianni C, Efstathiou S, Vakali A, Palotti J, Giakatos DP, Marchioro T, Kazlouski A, Ferrari E, Girdzijauskas S. LifeSnaps, a 4-month multi-modal dataset capturing unobtrusive snapshots of our lives in the wild. Sci Data 9:663 (2022). |

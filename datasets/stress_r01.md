@@ -8,7 +8,7 @@ Ecological Link of Psychosocial Stress to Exercise (Stress R01): a year of daily
 | Design | observational EMA cohort (12 months) with a randomized feedback arm from month 6 |
 | Size | 79 units (people or conversations), 304,794 events |
 | Source | https://osf.io/kmszn |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download |
 | In this repo | no (license or size): `python3 -I scripts/build.py stress_r01` fetches and builds it |
 | Cite | Burg MM, Schwartz JE, Kronish IM, Diaz KM, Alcantara C, Duer-Hefele J, Davidson KW (2017). Does stress result in you exercising less? Or does exercising result in you being less stressed? Or is it both? Testing the bi-directional stress-exercise association at the group and person (N of 1) level. Annals of Behavioral Medicine 51(6):799-809. Data: OSF https://osf.io/kmszn (node ym9sr). NHLBI R01 HL115941. |

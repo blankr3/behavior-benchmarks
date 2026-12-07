@@ -8,7 +8,7 @@ Caught in the moment: momentary procrastination (ESM, 5 a day for 30 days) and p
 | Design | observational ESM (5 pseudo-random prompts a day, 30 days) with passive smartphone logging; plus a 30-person ESM pilot |
 | Size | 251 units (people or conversations), 321,577 events |
 | Source | https://osf.io/r4jtc/ |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (OSF) |
 | In this repo | no (license or size): `python3 -I scripts/build.py procrastination_phone` fetches and builds it |
 | Cite | Aalbers G, vanden Abeele MMP, Hendrickson AT, de Marez L, Keijsers L. Caught in the moment: Are there person-specific associations between momentary procrastination and passively measured smartphone use? Mobile Media & Communication 10(1), 115-135 (2022). Data: OSF https://osf.io/r4jtc/ ; pilot: Aalbers G, Keijsers L, Hendrickson AT, vanden Abeele MMP, Experience Sampling Measures of Stress (StrESS-2), Fatigue (tirednESS-3), and Procrastination (GPS-ESM-3): A Validation Study, OSF https://osf.io/qvj8g/. |

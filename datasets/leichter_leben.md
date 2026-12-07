@@ -8,7 +8,7 @@ Leichter Leben: daily intentions, self-efficacy and self-rated activity and eati
 | Design | observational EMA (one evening prompt a day) during a group health promotion course |
 | Size | 28 units (people or conversations), 13,690 events |
 | Source | https://osf.io/ubvn5/ |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download |
 | In this repo | no (license or size): `python3 -I scripts/build.py leichter_leben` fetches and builds it |
 | Cite | Aulbach MB, Blechert J (2024). Positive associations between day-level physical activity and healthy eating in participants of a health promotion course: an exploratory study. Preprint; data and materials: OSF https://osf.io/ubvn5/. |

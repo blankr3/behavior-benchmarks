@@ -8,7 +8,7 @@ CoVidAffect: app-prompted valence and arousal ratings in Spain after the COVID-1
 | Design | observational citizen-science EMA (app notifications several times a day, plus self-initiated web ratings) |
 | Size | 999 units (people or conversations), 62,669 events |
 | Source | https://doi.org/10.5281/zenodo.4024141 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Zenodo) |
 | In this repo | yes: `data/covidaffect/events.jsonl` |
 | Cite | Bailon C, Goicoechea C, Baños O, Damas M, Pomares H, Correa A, Sanabria D, Perakakis P. CoVidAffect, real-time monitoring of mood variations following the COVID-19 outbreak in Spain. Scientific Data 7, 365 (2020). Data: Zenodo doi:10.5281/zenodo.4024141 (version date_11.10.2020). |

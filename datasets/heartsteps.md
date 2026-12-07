@@ -8,7 +8,7 @@ HeartSteps V1: micro-randomized walking prompts
 | Design | micro-randomized trial (5 decision points a day, 42 days, prompt with probability 0.6 when available) |
 | Size | 37 units (people or conversations), 26,186 events |
 | Source | https://github.com/klasnja/HeartStepsV1 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
 | In this repo | yes: `data/heartsteps/events.jsonl` |
 | Cite | Klasnja P, Smith S, Seewald NJ, Lee A, Hall K, Luers B, Hekler EB, Murphy SA. Efficacy of contextually tailored suggestions for physical activity: a micro-randomized optimization trial of HeartSteps. Ann Behav Med 53:573 (2019). |

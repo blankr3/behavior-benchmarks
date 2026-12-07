@@ -8,7 +8,7 @@ EMASENS: 16 hourly EMAs a day for 10 days during a quit attempt (lapses, craving
 | Design | observational EMA (16 hourly prompts a day for 10 days, plus a lapse button) during a quit attempt |
 | Size | 38 units (people or conversations), 67,705 events |
 | Source | https://doi.org/10.5281/zenodo.12532026 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Zenodo) |
 | In this repo | yes: `data/smoking_lapse_ema/events.jsonl` |
 | Cite | Perski O, Li K, Pontikos N, Simons D, Goldstein SP, Naughton F, Brown J. Supervised machine learning to predict smoking lapses from Ecological Momentary Assessments and sensor data: Implications for just-in-time adaptive intervention development. PLOS Digital Health 3(8), e0000594 (2024). Data and code: Zenodo doi:10.5281/zenodo.12532026 |

@@ -3814,5 +3814,248 @@
    "intention_strength": 0.0,
    "prompted": 0.333
   }
+ },
+ "uic": {
+  "units": 26,
+  "events": 5796,
+  "kinds": {
+   "report": 2131,
+   "turn": 3665
+  },
+  "median_days_observed": 55.9,
+  "events_without_time": 0,
+  "fields": {
+   "report: asked by, counted as answered within": [
+    [
+     "person, 24 hours",
+     2131
+    ]
+   ],
+   "turn: role": [
+    [
+     "helper",
+     2131
+    ],
+    [
+     "client",
+     1534
+    ]
+   ],
+   "turn: helper act (shared vocabulary)": [
+    [
+     "advice_or_information",
+     1108
+    ],
+    [
+     "question",
+     687
+    ],
+    [
+     "other",
+     190
+    ],
+    [
+     "affirmation",
+     146
+    ]
+   ],
+   "turn: act coded by": [
+    [
+     "model",
+     2131
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.592,
+   "inferred": 0.0
+  }
+ },
+ "goodreads_toread": {
+  "units": 113064,
+  "events": 861538,
+  "kinds": {
+   "intention": 538193,
+   "behavior": 323345
+  },
+  "median_days_observed": 44.5,
+  "events_without_time": 0,
+  "fields": {
+   "intention: behavior, horizon, set by": [
+    [
+     "reading.book_finished, deadline, self",
+     538193
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "reading.book_finished, book, log, event",
+     181177
+    ],
+    [
+     "reading.book_started, book, log, event",
+     142168
+    ]
+   ]
+  },
+  "shares": {
+   "intention_strength": 0.0
+  }
+ },
+ "kddcup15_mooc": {
+  "units": 200904,
+  "events": 736952,
+  "kinds": {
+   "behavior": 536048,
+   "outcome": 200904
+  },
+  "median_days_observed": 32,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "study.mooc_events, events, log, day",
+     536048
+    ]
+   ],
+   "outcome: name": [
+    [
+     "dropout",
+     200904
+    ]
+   ]
+  },
+  "shares": {}
+ },
+ "studentlife": {
+  "units": 49,
+  "events": 39722,
+  "kinds": {
+   "intention": 644,
+   "report": 21371,
+   "behavior": 13485,
+   "measure": 4132,
+   "outcome": 90
+  },
+  "median_days_observed": 68.9,
+  "events_without_time": 0,
+  "fields": {
+   "measure: construct": [
+    [
+     "perceived_stress",
+     2250
+    ],
+    [
+     "sleep_quality",
+     1390
+    ],
+    [
+     "depressive_symptoms",
+     84
+    ],
+    [
+     "loneliness",
+     83
+    ],
+    [
+     "positive_affect",
+     83
+    ],
+    [
+     "negative_affect",
+     82
+    ],
+    [
+     "(other)",
+     160
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, until dismissed",
+     21371
+    ]
+   ],
+   "behavior: name, unit, source, window": [
+    [
+     "digital.phone_long_lock_minutes, minutes, sensor, day",
+     2928
+    ],
+    [
+     "social.conversation_minutes, minutes, model-read, day",
+     2919
+    ],
+    [
+     "physical_activity.moving_share_inferred, share of activity inferences (0-1), model-read, day",
+     2853
+    ],
+    [
+     "sleep.phone_dark_night_minutes, minutes, sensor, night ending that day",
+     1556
+    ],
+    [
+     "sleep.hours, hours (answer option; 1 = under 3), self, last night",
+     1378
+    ],
+    [
+     "study.time, hours (12 = more than 10), self, since the last class",
+     1097
+    ],
+    [
+     "(other)",
+     754
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "study.submission, deadline, course",
+     644
+    ]
+   ],
+   "outcome: name": [
+    [
+     "gpa_cumulative",
+     30
+    ],
+    [
+     "gpa_term",
+     30
+    ],
+    [
+     "cs65_grade",
+     30
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 0.926,
+   "inferred": 0.0,
+   "intention_strength": 0.0
+  }
+ },
+ "xuetangx_mooc": {
+  "units": 225642,
+  "events": 898802,
+  "kinds": {
+   "behavior": 673160,
+   "outcome": 225642
+  },
+  "median_days_observed": 27,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "study.mooc_events, events, log, day",
+     673160
+    ]
+   ],
+   "outcome: name": [
+    [
+     "dropout",
+     225642
+    ]
+   ]
+  },
+  "shares": {}
  }
 }

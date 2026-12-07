@@ -8,7 +8,7 @@ PMData: a sports logging dataset (daily wellness reports, training sessions, Fit
 | Design | observational self-tracking cohort (5 months) |
 | Size | 16 units (people or conversations), 21,847 events |
 | Source | https://datasets.simula.no/pmdata/ |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
 | In this repo | yes: `data/pmdata/events.jsonl` |
 | Cite | Thambawita V, Hicks SA, Borgli H, Stensland HK, Jha D, Svensen MK, Pettersen SA, Johansen D, Johansen HD, Pettersen SD, Nordvang S, Pedersen S, Gjerdrum A, Grønli TM, Fredriksen PM, Eg R, Hansen K, Fagernes S, Claudi C, Biørn-Hansen A, Nguyen DTD, Kupka T, Hammer HL, Jain R, Riegler MA, Halvorsen P. PMData: a sports logging dataset. Proceedings of the 11th ACM Multimedia Systems Conference (MMSys 2020), 231-236. doi:10.1145/3339825.3394926 |

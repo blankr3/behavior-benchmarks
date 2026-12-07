@@ -8,7 +8,7 @@ Jamie: dyadic walking-plan dialogue with a virtual coach using persuasive strate
 | Design | observational single-session study (data collection for a reinforcement-learning policy), Prolific, June-July 2023 |
 | Size | 114 units (people or conversations), 2,874 events |
 | Source | https://doi.org/10.4121/2796f502-0610-4a7d-a8ee-ebc36639e0b1 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (4TU.ResearchData) |
 | In this repo | yes: `data/jamie_coach/events.jsonl` |
 | Cite | Stefan A, Albers N, Brinkman W-P. Data and analysis code for the Masters thesis "Dyadic Physical Activity Planning with a Virtual Coach: Using Reinforcement Learning to Select Persuasive Strategies". 4TU.ResearchData (2023). doi:10.4121/2796f502-0610-4a7d-a8ee-ebc36639e0b1 |

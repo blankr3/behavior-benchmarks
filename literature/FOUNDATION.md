@@ -1,5 +1,7 @@
 # Foundation: what is known to help people act on their goals
 
+> **WIP (Living Evidence Companion):** Unregistered working literature notes; kept separate from the Track A benchmark & empirical paper ([PROTOCOL.md](../docs/PROTOCOL.md)).
+
 Dec 6, 2026. A review of what is known to help people act on their goals, for anyone building or studying support for behavior change.
 
 Two sources, kept apart throughout. **Our data**: the 49 public datasets in this repo, analyzed here ([SYNTHESIS.md](../results/SYNTHESIS.md), [T6.md](../results/T6.md), [VALIDITY.md](../results/VALIDITY.md)). **Literature**: published meta-analyses and trials. How each literature number was checked, and how far, is at the end and marked on every source.

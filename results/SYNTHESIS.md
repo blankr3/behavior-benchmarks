@@ -8,12 +8,11 @@ Grade: **A** = 5+ datasets from 3+ domains, and both intervals leave out "no eff
 
 | Grade | Question | Datasets (domains) | Pooled (95%) | Range | Disagreement (I2) | A new dataset (95% prediction) |
 |---|---|---|---|---|---|---|
-| A | Among people who stayed: answer rate in days 0-13 vs days 14-27 (Spearman rho) (corrected) | 13 (7) | **0.614** (0.552 to 0.67) | 0.339 to 0.733 | 50% | 0.45 to 0.739 |
+| A | Among people who stayed: answer rate in days 0-13 vs days 14-27 (Spearman rho) (corrected) | 13 (7) | **0.615** (0.551 to 0.671) | 0.339 to 0.733 | 50% | 0.448 to 0.74 |
 | A | Enactment rate in days 0-13 vs days 14-27 (Spearman rho across people) | 8 (3) | **0.585** (0.433 to 0.705) | 0.469 to 0.751 | 79% | 0.137 to 0.834 |
 | A | Early return-after-a-miss vs later enactment rate (Spearman rho across people) | 8 (3) | **0.427** (0.276 to 0.558) | 0.065 to 0.755 | 51% | 0.089 to 0.677 |
-| A | Self-set intentions only: does the past rate, from resolved intentions, tell whether the next is carried out? Across everyone (AUROC) (corrected) | 8 (3) | **0.758** (0.662 to 0.834) | 0.59 to 0.927 | 93% | 0.52 to 0.901 |
-| A | Among people who stayed: follow-through rate in days 0-13 vs days 14-27 (Spearman rho) (corrected) | 7 (3) | **0.59** (0.409 to 0.726) | 0.471 to 0.755 | 81% | 0.068 to 0.858 |
-| A | Among people who stayed: does the week-1 answer rate tell who answers under half in weeks 2-4? (AUROC) (corrected) | 5 (4) | **0.862** (0.814 to 0.899) | 0.729 to 0.904 | 0% | 0.806 to 0.903 |
+| A | Self-set intentions only: does the past rate, from resolved intentions, tell whether the next is carried out? Across everyone (AUROC) (corrected) | 8 (3) | **0.758** (0.661 to 0.833) | 0.59 to 0.927 | 93% | 0.512 to 0.903 |
+| A | Among people who stayed: does the week-1 answer rate tell who answers under half in weeks 2-4? (AUROC) (corrected) | 5 (4) | **0.861** (0.81 to 0.9) | 0.729 to 0.904 | 0% | 0.802 to 0.905 |
 | B | How strongly does week-1 answering go with answering in weeks 2-4, across people? (Spearman rho) † | 15 (8) | **0.614** (0.53 to 0.686) | 0.097 to 0.821 | 87% | 0.292 to 0.811 |
 | B | Does a model trained only on other datasets do the same? (AUROC, logistic regression, none of the test dataset seen) ‡ | 14 (5) | **0.673** (0.582 to 0.753) | 0.299 to 0.872 | 99% | 0.344 to 0.89 |
 | B | Report rate in days 0-13 vs days 14-27 (Spearman rho across people) † | 14 (7) | **0.707** (0.635 to 0.767) | 0.529 to 0.887 | 84% | 0.428 to 0.863 |
@@ -21,10 +20,11 @@ Grade: **A** = 5+ datasets from 3+ domains, and both intervals leave out "no eff
 | B | Does the week-1 answer rate tell who will answer under half in weeks 2-4? (AUROC, no training; datasets with 10+ people in each class) † | 10 (6) | **0.907** (0.865 to 0.937) | 0.737 to 0.97 | 73% | 0.772 to 0.966 |
 | B | Early report rate vs still active later (Spearman rho across people) † | 9 (6) | **0.429** (0.203 to 0.611) | 0.048 to 0.691 | 97% | -0.321 to 0.848 |
 | B | Early report rate vs later enactment rate (Spearman rho across people) † | 7 (2) | **0.24** (0.073 to 0.394) | -0.019 to 0.464 | 56% | -0.123 to 0.547 |
-| B | Does the week-1 answer rate tell who is gone by day 28, of people still being asked? (AUROC) (corrected) | 4 (4) | **0.844** (0.717 to 0.921) | 0.779 to 0.904 | 61% | 0.451 to 0.973 |
+| B | Among people who stayed: follow-through rate in days 0-13 vs days 14-27 (Spearman rho) (corrected) | 6 (2) | **0.614** (0.414 to 0.758) | 0.529 to 0.755 | 76% | 0.071 to 0.877 |
+| B | Does the week-1 answer rate tell who is gone by day 28, of people still being asked? (AUROC) (corrected) | 4 (4) | **0.843** (0.717 to 0.919) | 0.779 to 0.904 | 57% | 0.465 to 0.971 |
 | C | StepUp megastudy: the average program arm vs placebo (gym visits per week, the original authors' coefficients) | 53 (1) | **0.163** (0.137 to 0.19) | -0.03 to 0.403 | 23% | 0.07 to 0.257 |
 | C | Does return-after-a-miss add anything beyond the enactment rate? (partial rho with later enactment) | 8 (3) | **0.082** (-0.012 to 0.176) | -0.079 to 0.523 | 0% | -0.016 to 0.179 |
-| C | The same within each person: which day (mean per-person AUROC) (corrected) | 6 (2) | **0.418** (0.353 to 0.486) | 0.36 to 0.522 | 93% | 0.268 to 0.585 |
+| C | The same within each person: which day (mean per-person AUROC) (corrected) | 6 (2) | **0.417** (0.352 to 0.484) | 0.36 to 0.522 | 92% | 0.268 to 0.582 |
 | C | Does rated intention strength alone tell which intention will be carried out? (AUROC) | 2 (2) | **0.598** (0.434 to 0.744) | 0.592 to 0.612 | 0% | - |
 | C | Early rated intention strength vs later enactment rate (Spearman rho across people) | 2 (2) | **0.152** (-0.499 to 0.693) | 0.152 to 0.153 | 0% | - |
 | C | Do people who rate their intentions stronger carry out more of them? (rho across people) | 2 (2) | **0.32** (-0.315 to 0.757) | 0.284 to 0.328 | 0% | - |
@@ -50,12 +50,11 @@ The pooled estimate recomputed with each dataset left out in turn, then each dom
 
 | Question | Pooled | Leaving out one dataset | Holds | Leaving out one domain | Holds |
 |---|---|---|---|---|---|
-| Among people who stayed: answer rate in days 0-13 vs days 14-27 | 0.614 | 0.587 to 0.63 | yes | 0.587 to 0.637 | yes |
+| Among people who stayed: answer rate in days 0-13 vs days 14-27 | 0.615 | 0.588 to 0.63 | yes | 0.588 to 0.638 | yes |
 | Enactment rate in days 0-13 vs days 14-27 | 0.585 | 0.521 to 0.61 | yes | 0.501 to 0.61 | yes |
 | Early return-after-a-miss vs later enactment rate | 0.427 | 0.394 to 0.46 | yes | 0.405 to 0.46 | yes |
-| Self-set intentions only: does the past rate, from resolved intentions, tell whether the next is carried out? Across everyone | 0.758 | 0.736 to 0.777 | yes | 0.736 to 0.828 | yes |
-| Among people who stayed: follow-through rate in days 0-13 vs days 14-27 | 0.59 | 0.517 to 0.615 | yes | 0.507 to 0.615 | yes |
-| Among people who stayed: does the week-1 answer rate tell who answers under half in weeks 2-4? | 0.862 | 0.856 to 0.868 | yes | 0.856 to 0.868 | yes |
+| Self-set intentions only: does the past rate, from resolved intentions, tell whether the next is carried out? Across everyone | 0.758 | 0.735 to 0.775 | yes | 0.735 to 0.827 | yes |
+| Among people who stayed: does the week-1 answer rate tell who answers under half in weeks 2-4? | 0.861 | 0.855 to 0.869 | yes | 0.855 to 0.869 | yes |
 | How strongly does week-1 answering go with answering in weeks 2-4, across people? | 0.614 | 0.599 to 0.628 | yes | 0.599 to 0.628 | yes |
 | Does a model trained only on other datasets do the same? | 0.673 | 0.656 to 0.699 | yes | 0.639 to 0.699 | yes |
 | Report rate in days 0-13 vs days 14-27 | 0.707 | 0.686 to 0.718 | yes | 0.686 to 0.729 | yes |
@@ -63,9 +62,10 @@ The pooled estimate recomputed with each dataset left out in turn, then each dom
 | Does the week-1 answer rate tell who will answer under half in weeks 2-4? | 0.907 | 0.898 to 0.915 | yes | 0.898 to 0.922 | yes |
 | Early report rate vs still active later | 0.429 | 0.387 to 0.47 | yes | 0.341 to 0.487 | yes |
 | Early report rate vs later enactment rate | 0.24 | 0.195 to 0.322 | no | 0.125 to 0.34 | no |
-| Does the week-1 answer rate tell who is gone by day 28, of people still being asked? | 0.844 | 0.823 to 0.866 | yes | 0.823 to 0.866 | yes |
+| Among people who stayed: follow-through rate in days 0-13 vs days 14-27 | 0.614 | 0.539 to 0.646 | yes | 0.562 to 0.657 | no |
+| Does the week-1 answer rate tell who is gone by day 28, of people still being asked? | 0.843 | 0.819 to 0.861 | yes | 0.819 to 0.861 | yes |
 | Does return-after-a-miss add anything beyond the enactment rate? | 0.082 | 0.069 to 0.125 | no | 0.058 to 0.129 | no |
-| The same within each person: which day | 0.418 | 0.4 to 0.429 | no | 0.396 to 0.429 | no |
+| The same within each person: which day | 0.417 | 0.4 to 0.428 | no | 0.396 to 0.428 | no |
 
 ## Shown as spread, not pooled
 

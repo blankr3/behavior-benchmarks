@@ -8,7 +8,7 @@ Goodreads book shelves, poetry subset (UCSD Book Graph): shelved-to-read vs read
 | Design | observational (public book-shelf records, crawled late 2017) |
 | Size | 113,064 units (people or conversations), 861,538 events |
 | Source | https://mengtingwan.github.io/data/goodreads |
-| License | academic use only (UCSD Book Graph terms) |
+| License | academic use only (UCSD Book Graph terms) (commercial_ok: `False`) |
 | Access | open download (UCSD McAuley lab) |
 | In this repo | no (license or size): `python3 -I scripts/build.py goodreads_toread` fetches and builds it |
 | Cite | Wan M, McAuley J. Item recommendation on monotonic behavior chains. RecSys 2018. Wan M, Misra R, Nakashole N, McAuley J. Fine-grained spoiler detection from large-scale review corpora. ACL 2019. |
@@ -20,7 +20,16 @@ Goodreads book shelves, poetry subset (UCSD Book Graph): shelved-to-read vs read
 | intention | 538,193 |
 | behavior | 323,345 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 44.5 days. Intentions with a rated strength: 0%.
+
+**intention: behavior, horizon, set by**
+
+- `reading.book_finished, deadline, self`: 538,193
+
+**behavior: name, unit, source, window**
+
+- `reading.book_finished, book, log, event`: 181,177
+- `reading.book_started, book, log, event`: 142,168
 
 ## What a reader must know
 

@@ -8,7 +8,7 @@ Drink Less: micro-randomized trial of daily 8 pm notifications in an alcohol red
 | Design | micro-randomized trial (daily, 3 options) with two parallel arms (fixed standard notification; none) |
 | Size | 566 units (people or conversations), 65,684 events |
 | Source | https://osf.io/w3szp/ |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (OSF) |
 | In this repo | no (license or size): `python3 -I scripts/build.py drink_less_mrt` fetches and builds it |
 | Cite | Bell L, Garnett C, Bao Y, Cheng Z, Qian T, Perski O, Potts HWW, Williamson E. How Notifications Affect Engagement With a Behavior Change App: Results From a Micro-Randomized Trial. JMIR mHealth and uHealth 11, e38342 (2023). |

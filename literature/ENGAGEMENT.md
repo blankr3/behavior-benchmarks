@@ -1,5 +1,7 @@
 # Hooked on the good stuff: what high-retention products know, and what transfers to coaching
 
+> **WIP (Living Evidence Companion):** Unregistered working literature notes; kept separate from the Track A benchmark & empirical paper ([PROTOCOL.md](../docs/PROTOCOL.md)).
+
 Dec 6, 2026. Companion to [FOUNDATION.md](FOUNDATION.md). The question: behavior-change programs lose most of their users, while Duolingo, games, social media and gambling keep theirs. Can the second group's methods be put to work for the first?
 
 Each claim carries a label. **Trial** = peer-reviewed randomized trial or meta-analysis. **Observational** = peer-reviewed, not randomized. **Company** = the company's own test or filing, unaudited. **Theory** = popular idea with no test found. How the sources were read is at the end.

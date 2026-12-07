@@ -8,7 +8,7 @@ HLQC: high- and low-quality MI counselling demonstrations, utterance-level, 10 s
 | Design | observational corpus (transcribed demonstration videos, labelled high or low quality) |
 | Size | 257 units (people or conversations), 30,867 events |
 | Source | https://github.com/cimhasgithub/AutoMISC |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (GitHub) |
 | In this repo | no (license or size): `python3 -I scripts/build.py hlqc` fetches and builds it |
 | Cite | Perez-Rosas V, Wu X, Resnicow K, Mihalcea R. What Makes a Good Counselor? Learning to Distinguish between High-quality and Low-quality Counseling Conversations. ACL 2019. Utterance split and hand codes: Ali S et al., AutoMISC (github.com/cimhasgithub/AutoMISC), 2025. |

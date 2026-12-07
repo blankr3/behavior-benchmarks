@@ -1,0 +1,45 @@
+{
+  "protocol_version": "2.0",
+  "track": "Track A: Benchmark + Empirical Behavioral Dynamics Paper",
+  "schema_version": "2.0",
+  "date_locked": "2026-12-07",
+  "split_rule": "sha256(unit)[:8] as int % 100: <60 train, <80 val, else test (splits.json)",
+  "development_corpus_size": 49,
+  "prospective_holdout_v2_1": [
+    {
+      "name": "sense2stop_mrt",
+      "gap": "mrt_and_abstinence",
+      "url": "https://github.com/StatisticalReinforcementLearningLab/S2S_primary_analysis",
+      "primary_test": "Within-person MRT prompt effect and stress-context JITAI prediction (note: oralytics_pilot n=9 is already in v2.0; full NCT05624489 main trial tracked for v2.1+)"
+    },
+    {
+      "name": "adarp_alcohol_ema",
+      "gap": "abstinence_reduction",
+      "url": "https://doi.org/10.5281/zenodo.6640290",
+      "license": "CC-BY-4.0",
+      "primary_test": "Abstinence enactment (op='<=', target=0) and wearable-context within-person JITAI T1"
+    },
+    {
+      "name": "dailysense_remote_work",
+      "gap": "workplace_longitudinal",
+      "url": "https://zenodo.org/record/8334460",
+      "primary_test": "Workplace out-of-domain generalization of check-in persistence (lambda) and stability (rho)"
+    },
+    {
+      "name": "digital_disconnection_work",
+      "gap": "workplace_longitudinal",
+      "url": "https://osf.io/dfq5a/",
+      "primary_test": "Workplace self-regulation and procrastination enactment stability and persistence"
+    }
+  ],
+  "confirmatory_endpoints": [
+    "P1: Dropout-conditioned answer-rate stability (days 0-13 vs 14-27, stayers >= day 28) + joint survival sensitivity",
+    "P2: Dropout-conditioned self-set daily/weekly enactment stability (excluding wishlists & external deadlines)",
+    "P3: Week-1 answer rate predicting quiet weeks 2-4 among stayers (AUROC)",
+    "P4: Resolved past rate predicting next self-set intention across people (AUROC)",
+    "P5: Within-person JITAI time-varying baseline (weekday, lags, prior measures) on self-set intentions (mean per-person AUROC)",
+    "P6: Intention strength vs enactment across people (excluding strength==target studies)",
+    "P7: Step-to-step Markov persistence lambda on self-set behavioral enactments vs EMA check-in asks"
+  ],
+  "literature_review_status": "WIP (living evidence companion; excluded from Track A confirmatory paper)"
+}

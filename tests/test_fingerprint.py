@@ -21,7 +21,7 @@ class Fingerprint(unittest.TestCase):
         self.assertTrue(res['valid'])
         self.assertIsNotNone(res['spin_chain'])
         self.assertLess(res['spin_chain']['lam'], 0.25)
-        self.assertIn('paramagnet', res['spin_chain']['regime'])
+        self.assertIn('weak-memory', res['spin_chain']['regime'])
         self.assertIsNotNone(res['stability_stayers'])
         self.assertGreater(res['stability_stayers']['rho'], 0.3)
         self.assertGreaterEqual(res['benchmarks']['n_physics_studies'], 15)

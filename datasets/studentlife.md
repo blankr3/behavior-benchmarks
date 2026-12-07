@@ -8,7 +8,7 @@ StudentLife: 10 weeks of EMA, phone sensing, deadlines and grades of 49 Dartmout
 | Design | observational cohort (one 10-week term) |
 | Size | 49 units (people or conversations), 39,722 events |
 | Source | https://studentlife.cs.dartmouth.edu/dataset.html |
-| License | none stated (free for research use on the original site) |
+| License | none stated (free for research use on the original site) (commercial_ok: `False`) |
 | Access | open download (Internet Archive copy) |
 | In this repo | no (license or size): `python3 -I scripts/build.py studentlife` fetches and builds it |
 | Cite | Wang R, Chen F, Chen Z, Li T, Harari G, Tignor S, Zhou X, Ben-Zeev D, Campbell AT. StudentLife: Assessing Mental Health, Academic Performance and Behavioral Trends of College Students using Smartphones. UbiComp 2014, 3-14. doi:10.1145/2632048.2632054. Data: the original site is offline; fetched from the Internet Archive copy (2022-02-07). |
@@ -23,7 +23,41 @@ StudentLife: 10 weeks of EMA, phone sensing, deadlines and grades of 49 Dartmout
 | measure | 4,132 |
 | outcome | 90 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 68.9 days. Asks answered: 93%. Intentions with a rated strength: 0%.
+
+**measure: construct**
+
+- `perceived_stress`: 2,250
+- `sleep_quality`: 1,390
+- `depressive_symptoms`: 84
+- `loneliness`: 83
+- `positive_affect`: 83
+- `negative_affect`: 82
+- `(other)`: 160
+
+**report: asked by, counted as answered within**
+
+- `app, until dismissed`: 21,371
+
+**behavior: name, unit, source, window**
+
+- `digital.phone_long_lock_minutes, minutes, sensor, day`: 2,928
+- `social.conversation_minutes, minutes, model-read, day`: 2,919
+- `physical_activity.moving_share_inferred, share of activity inferences (0-1), model-read, day`: 2,853
+- `sleep.phone_dark_night_minutes, minutes, sensor, night ending that day`: 1,556
+- `sleep.hours, hours (answer option; 1 = under 3), self, last night`: 1,378
+- `study.time, hours (12 = more than 10), self, since the last class`: 1,097
+- `(other)`: 754
+
+**intention: behavior, horizon, set by**
+
+- `study.submission, deadline, course`: 644
+
+**outcome: name**
+
+- `gpa_cumulative`: 30
+- `gpa_term`: 30
+- `cs65_grade`: 30
 
 ## What a reader must know
 

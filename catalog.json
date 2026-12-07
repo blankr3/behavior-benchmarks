@@ -27,7 +27,8 @@
    "report": 3072,
    "behavior": 41,
    "measure": 12113
-  }
+  },
+  "commercial_ok": true
  },
  "drink_less_mrt": {
   "name": "drink_less_mrt",
@@ -57,7 +58,8 @@
    "report": 6258,
    "behavior": 37920,
    "measure": 566
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "persuasion_for_good": {
   "name": "persuasion_for_good",
@@ -86,7 +88,8 @@
    "behavior": 2034,
    "measure": 10135,
    "turn": 25657
-  }
+  },
+  "commercial_ok": true
  },
  "annomi": {
   "name": "annomi",
@@ -104,7 +107,21 @@
   "redistribute": false,
   "design": "observational corpus (staged demonstrations of high- and low-quality MI, transcribed from video)",
   "citation": "Wu Z, Balloccu S, Kumar V, Helaoui R, Reiter E, Reforgiato Recupero D, Riboni D. Anno-MI: a dataset of expert-annotated counselling dialogues. ICASSP 2022; Future Internet 15:110 (2023).",
-  "notes": "Demonstrations chosen to contrast good and poor practice, not real sessions. No affirmation code: affirmations sit in \"other\". Seven conversations were coded by 10 experts each."
+  "notes": "Demonstrations chosen to contrast good and poor practice, not real sessions. No affirmation code: affirmations sit in \"other\". Seven conversations were coded by 10 experts each.",
+  "people": 133,
+  "has": {
+   "intention": false,
+   "behavior": false,
+   "report": false,
+   "prompt": false,
+   "measure": false,
+   "turn": true,
+   "outcome": true
+  },
+  "cannot_code": [
+   "affirmation"
+  ],
+  "commercial_ok": "unknown"
  },
  "counsel_chat": {
   "name": "counsel_chat",
@@ -139,7 +156,8 @@
   "kinds": {
    "turn": 3715,
    "outcome": 2775
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "hlqc": {
   "name": "hlqc",
@@ -168,7 +186,8 @@
   "kinds": {
    "turn": 30610,
    "outcome": 257
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "kmi": {
   "name": "kmi",
@@ -195,7 +214,8 @@
   "rows": 18116,
   "kinds": {
    "turn": 18116
-  }
+  },
+  "commercial_ok": true
  },
  "mi_welivita": {
   "name": "mi_welivita",
@@ -222,7 +242,8 @@
   "rows": 20462,
   "kinds": {
    "turn": 20462
-  }
+  },
+  "commercial_ok": false
  },
  "midas": {
   "name": "midas",
@@ -252,7 +273,8 @@
   "rows": 2974,
   "kinds": {
    "turn": 2974
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "lsapp": {
   "name": "lsapp",
@@ -278,7 +300,8 @@
   "rows": 5898,
   "kinds": {
    "behavior": 5898
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "one_sec": {
   "name": "one_sec",
@@ -305,7 +328,8 @@
   "kinds": {
    "opportunity": 215134,
    "behavior": 215134
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "esconv": {
   "name": "esconv",
@@ -323,7 +347,17 @@
   "redistribute": false,
   "design": "observational corpus (crowd workers as helper and seeker; the helper marks each turn's strategy)",
   "citation": "Liu S, Zheng C, Demasi O, Sabour S, Li Y, Yu Z, Jiang Y, Huang M. Towards emotional support dialog systems. ACL 2021.",
-  "notes": "Strategy labels are the helper's own. Distress is rated by the seeker before and right after the chat. Observational: helpers choose strategies in response to the seeker."
+  "notes": "Strategy labels are the helper's own. Distress is rated by the seeker before and right after the chat. Observational: helpers choose strategies in response to the seeker.",
+  "people": 1300,
+  "has": {
+   "intention": false,
+   "behavior": false,
+   "report": false,
+   "prompt": false,
+   "measure": true,
+   "turn": true
+  },
+  "commercial_ok": false
  },
  "openesm": {
   "name": "openesm",
@@ -2091,7 +2125,8 @@
    "report": 880677,
    "behavior": 109024,
    "measure": 88750
-  }
+  },
+  "commercial_ok": false
  },
  "uic": {
   "name": "uic",
@@ -2103,13 +2138,26 @@
   "license": "CC-BY-NC-4.0",
   "access": "open download",
   "kinds": {
-   "report": null,
-   "turn": null
+   "report": 2131,
+   "turn": 3665
   },
   "redistribute": false,
   "design": "observational corpus (a human coach and a patient text for 8 weeks about a weekly walking goal)",
   "citation": "Gupta I, Di Eugenio B, Ziebart B, Baiju A, Liu B, Gerber B, Sharp L, Nabulsi N, Smart M. Human-human health coaching via text messages: corpus, annotation, and analysis. SIGDIAL 2020.",
-  "notes": "Helper acts are a model's labels, not hand-coded, and the scheme has no reflection label. A report row is a coach text; answered = the patient replied within 24 hours."
+  "notes": "Helper acts are a model's labels, not hand-coded, and the scheme has no reflection label. A report row is a coach text; answered = the patient replied within 24 hours.",
+  "people": 26,
+  "has": {
+   "intention": false,
+   "behavior": false,
+   "report": true,
+   "prompt": false,
+   "measure": false,
+   "turn": true
+  },
+  "cannot_code": [
+   "reflection"
+  ],
+  "commercial_ok": false
  },
  "badas_ema": {
   "name": "badas_ema",
@@ -2137,7 +2185,8 @@
    "report": 14584,
    "behavior": 14059,
    "measure": 23889
-  }
+  },
+  "commercial_ok": true
  },
  "covidaffect": {
   "name": "covidaffect",
@@ -2165,7 +2214,8 @@
    "report": 26995,
    "behavior": 387,
    "measure": 35287
-  }
+  },
+  "commercial_ok": true
  },
  "staywell_mrt": {
   "name": "staywell_mrt",
@@ -2193,7 +2243,8 @@
    "prompt": 48617,
    "report": 48617,
    "measure": 28145
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "oralytics_pilot": {
   "name": "oralytics_pilot",
@@ -2221,7 +2272,8 @@
    "opportunity": 707,
    "prompt": 707,
    "behavior": 1056
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "savings_trial": {
   "name": "savings_trial",
@@ -2248,7 +2300,8 @@
   "kinds": {
    "prompt": 224,
    "behavior": 54669
-  }
+  },
+  "commercial_ok": true
  },
  "fitbit_mturk": {
   "name": "fitbit_mturk",
@@ -2274,7 +2327,8 @@
   "rows": 4951,
   "kinds": {
    "behavior": 4951
-  }
+  },
+  "commercial_ok": true
  },
  "gym_team": {
   "name": "gym_team",
@@ -2301,7 +2355,8 @@
   "kinds": {
    "prompt": 389,
    "behavior": 3501
-  }
+  },
+  "commercial_ok": true
  },
  "habitwalk": {
   "name": "habitwalk",
@@ -2331,7 +2386,8 @@
    "report": 6198,
    "behavior": 7256,
    "measure": 2233
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "haie_4": {
   "name": "haie_4",
@@ -2358,7 +2414,8 @@
   "kinds": {
    "behavior": 34231,
    "measure": 34231
-  }
+  },
+  "commercial_ok": true
  },
  "heartsteps": {
   "name": "heartsteps",
@@ -2379,7 +2436,18 @@
   "redistribute": true,
   "design": "micro-randomized trial (5 decision points a day, 42 days, prompt with probability 0.6 when available)",
   "citation": "Klasnja P, Smith S, Seewald NJ, Lee A, Hall K, Luers B, Hekler EB, Murphy SA. Efficacy of contextually tailored suggestions for physical activity: a micro-randomized optimization trial of HeartSteps. Ann Behav Med 53:573 (2019).",
-  "notes": "Walking, not a behavior the person chose to work on. The behavior row is steps in the 30 minutes after the decision point, with the 30 minutes before in `before`. A report row exists only when a prompt was sent (thumbs up or down before the next prompt)."
+  "notes": "Walking, not a behavior the person chose to work on. The behavior row is steps in the 30 minutes after the decision point, with the 30 minutes before in `before`. A report row exists only when a prompt was sent (thumbs up or down before the next prompt).",
+  "people": 37,
+  "has": {
+   "intention": false,
+   "opportunity": true,
+   "prompt": true,
+   "report": true,
+   "behavior": true,
+   "measure": true,
+   "turn": false
+  },
+  "commercial_ok": true
  },
  "jamie_coach": {
   "name": "jamie_coach",
@@ -2410,7 +2478,8 @@
    "prompt": 519,
    "measure": 2013,
    "outcome": 114
-  }
+  },
+  "commercial_ok": true
  },
  "jody_coach": {
   "name": "jody_coach",
@@ -2440,7 +2509,8 @@
    "intention": 39,
    "prompt": 39,
    "measure": 195
-  }
+  },
+  "commercial_ok": true
  },
  "leichter_leben": {
   "name": "leichter_leben",
@@ -2469,7 +2539,8 @@
    "report": 1572,
    "behavior": 3258,
    "measure": 6688
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "lifesnaps": {
   "name": "lifesnaps",
@@ -2489,7 +2560,17 @@
   "redistribute": true,
   "design": "observational (wearable plus daily surveys, about 4 months)",
   "citation": "Yfantidou S, Karagianni C, Efstathiou S, Vakali A, Palotti J, Giakatos DP, Marchioro T, Kazlouski A, Ferrari E, Girdzijauskas S. LifeSnaps, a 4-month multi-modal dataset capturing unobtrusive snapshots of our lives in the wild. Sci Data 9:663 (2022).",
-  "notes": "Daily surveys ran in two rounds with a pause of about three months: a day counts as an ask only when the survey was running. The step goal is the one the person chose that day (a range; the lower end is the target)."
+  "notes": "Daily surveys ran in two rounds with a pause of about three months: a day counts as an ask only when the survey was running. The step goal is the one the person chose that day (a range; the lower end is the target).",
+  "people": 71,
+  "has": {
+   "intention": true,
+   "behavior": true,
+   "report": true,
+   "prompt": false,
+   "measure": true,
+   "turn": false
+  },
+  "commercial_ok": true
  },
  "nethealth": {
   "name": "nethealth",
@@ -2516,7 +2597,8 @@
   "kinds": {
    "behavior": 1235161,
    "measure": 6768
-  }
+  },
+  "commercial_ok": true
  },
  "nhanes_pax": {
   "name": "nhanes_pax",
@@ -2542,7 +2624,8 @@
   "rows": 130186,
   "kinds": {
    "behavior": 130186
-  }
+  },
+  "commercial_ok": true
  },
  "pmdata": {
   "name": "pmdata",
@@ -2570,7 +2653,8 @@
    "report": 2299,
    "behavior": 9204,
    "measure": 10344
-  }
+  },
+  "commercial_ok": true
  },
  "smartpa": {
   "name": "smartpa",
@@ -2599,7 +2683,8 @@
    "report": 4368,
    "behavior": 5845,
    "measure": 21401
-  }
+  },
+  "commercial_ok": true
  },
  "steph_coach": {
   "name": "steph_coach",
@@ -2629,7 +2714,8 @@
    "report": 421,
    "behavior": 1509,
    "measure": 2226
-  }
+  },
+  "commercial_ok": true
  },
  "stepup_gym": {
   "name": "stepup_gym",
@@ -2656,7 +2742,8 @@
   "kinds": {
    "prompt": 61293,
    "behavior": 1153913
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "stress_r01": {
   "name": "stress_r01",
@@ -2685,7 +2772,8 @@
    "report": 127810,
    "behavior": 53033,
    "measure": 107997
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "wealth_ema": {
   "name": "wealth_ema",
@@ -2711,7 +2799,8 @@
   "rows": 50552,
   "kinds": {
    "report": 50552
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "procrastination_phone": {
   "name": "procrastination_phone",
@@ -2739,7 +2828,8 @@
    "report": 33785,
    "behavior": 259824,
    "measure": 27968
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "goodreads_toread": {
   "name": "goodreads_toread",
@@ -2766,7 +2856,8 @@
   "kinds": {
    "intention": 538193,
    "behavior": 323345
-  }
+  },
+  "commercial_ok": false
  },
  "mibot": {
   "name": "mibot",
@@ -2799,7 +2890,8 @@
    "measure": 1166,
    "turn": 8555,
    "outcome": 212
-  }
+  },
+  "commercial_ok": true
  },
  "sam_smoking": {
   "name": "sam_smoking",
@@ -2831,7 +2923,8 @@
    "measure": 11894,
    "turn": 2629,
    "outcome": 500
-  }
+  },
+  "commercial_ok": true
  },
  "smoking_lapse_ema": {
   "name": "smoking_lapse_ema",
@@ -2860,7 +2953,8 @@
    "report": 6080,
    "behavior": 5105,
    "measure": 56136
-  }
+  },
+  "commercial_ok": true
  },
  "copenhagen_networks": {
   "name": "copenhagen_networks",
@@ -2886,7 +2980,8 @@
   "rows": 45560,
   "kinds": {
    "behavior": 45560
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "college_goals": {
   "name": "college_goals",
@@ -2916,7 +3011,8 @@
    "report": 8475,
    "behavior": 21896,
    "outcome": 3971
-  }
+  },
+  "commercial_ok": true
  },
  "kddcup15_mooc": {
   "name": "kddcup15_mooc",
@@ -2943,7 +3039,8 @@
   "kinds": {
    "behavior": 536048,
    "outcome": 200904
-  }
+  },
+  "commercial_ok": false
  },
  "oulad": {
   "name": "oulad",
@@ -2971,7 +3068,8 @@
    "intention": 286898,
    "behavior": 800943,
    "outcome": 32593
-  }
+  },
+  "commercial_ok": true
  },
  "planning_studying": {
   "name": "planning_studying",
@@ -3001,7 +3099,8 @@
    "report": 12592,
    "behavior": 22126,
    "measure": 37948
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "procrastination_diaries": {
   "name": "procrastination_diaries",
@@ -3031,7 +3130,8 @@
    "report": 73966,
    "behavior": 66876,
    "measure": 89993
-  }
+  },
+  "commercial_ok": "unknown"
  },
  "studentlife": {
   "asks_logged": false,
@@ -3058,12 +3158,13 @@
   "units": 49,
   "rows": 39722,
   "kinds": {
-   "measure": 4132,
+   "intention": 644,
    "report": 21371,
    "behavior": 13485,
-   "intention": 644,
+   "measure": 4132,
    "outcome": 90
-  }
+  },
+  "commercial_ok": false
  },
  "xuetangx_mooc": {
   "name": "xuetangx_mooc",
@@ -3090,6 +3191,7 @@
   "kinds": {
    "behavior": 673160,
    "outcome": 225642
-  }
+  },
+  "commercial_ok": false
  }
 }

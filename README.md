@@ -1,6 +1,6 @@
 # Behavior benchmarks
 
-> **Status (v0.2, Dec 2026):** Revised after two independent audits ([GAPS.md](docs/GAPS.md)); confirmatory rules for the next full run are fixed in [PROTOCOL.md](docs/PROTOCOL.md). Live interactive visuals on GitHub Pages: **[Why streaks break](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/)** · **[Behavioral phase diagram](https://blankr3.github.io/behavior-benchmarks/visuals/physics/)** · **[Findings board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)**.
+> **Status (v2.0, Dec 2026 — Track A):** Schema v2 (11 event kinds, abstinence targets, exact timestamps, `commercial_ok` license flags), installable Python package & `bb` CLI (`pyproject.toml`), all 49 datasets unified under `scripts/adapters/`, and Track A protocol + locked v2.1 prospective holdout manifest ([PROTOCOL.md](docs/PROTOCOL.md), [benchmark_protocol.json](benchmark_protocol.json), [CANDIDATE_DATASETS.md](docs/CANDIDATE_DATASETS.md)). Literature notes in `literature/` are parked as WIP. Live interactive visuals on GitHub Pages: **[Why streaks break](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/)** · **[Behavioral persistence map](https://blankr3.github.io/behavior-benchmarks/visuals/physics/)** · **[Findings board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)**.
 
 [![60-second summary of the work so far (click for the version with sound)](visuals/video/research-summary-60s.gif)](https://github.com/blankr3/behavior-benchmarks/raw/main/visuals/video/research-summary-60s.mp4)
 
@@ -33,29 +33,32 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 | [`datasets/`](datasets/README.md) | One page per dataset: source, license, how it fills the format, what it shows | [datasets/README.md](datasets/README.md) |
 | [`results/`](results/README.md) | What the datasets say, pooled across studies, with how far each result can be trusted | [SYNTHESIS.md](results/SYNTHESIS.md), [REVISION.md](results/REVISION.md) |
 | [`visuals/`](visuals/README.md) | Live on GitHub Pages: findings board, interactive streaks model, behavioral phase diagram &amp; susceptibility, 60-second video | [visuals/README.md](visuals/README.md) |
-| [`literature/`](literature/README.md) | What published research says: behavior-change techniques, retention, therapy traditions, AI delivery | [FOUNDATION.md](literature/FOUNDATION.md) |
-| [`paper/`](paper/PAPER.md) | The working paper that joins the two, its figures and PDF | [PAPER.md](paper/PAPER.md), [paper.pdf](paper/paper.pdf) |
+| [`literature/`](literature/README.md) | **WIP (living evidence companion):** working notes on behavior-change techniques, retention, therapy traditions, AI delivery | [literature/README.md](literature/README.md) |
+| [`paper/`](paper/PAPER.md) | The working paper (Track A benchmark + empirical dynamics) | [PAPER.md](paper/PAPER.md), [paper.pdf](paper/paper.pdf) |
 | [`exploratory/`](exploratory/README.md) | Analyses that were not planned in advance and are not graded | [PHYSICS.md](exploratory/PHYSICS.md) |
-| [`docs/`](docs/README.md) | How the format and tasks are designed, the protocol for the next run, the reviews and known gaps | [GAPS.md](docs/GAPS.md), [PROTOCOL.md](docs/PROTOCOL.md) |
-| `scripts/`, `tests/` | Adapters (one per dataset), the loader, every analysis, the tests | [scripts/adapters/README.md](scripts/adapters/README.md) |
+| [`docs/`](docs/README.md) | Format design, Track A protocol, candidate dataset roadmap, reviews and known gaps | [GAPS.md](docs/GAPS.md), [PROTOCOL.md](docs/PROTOCOL.md), [CANDIDATE_DATASETS.md](docs/CANDIDATE_DATASETS.md) |
+| `behavior_benchmarks/`, `scripts/`, `tests/` | Installable zero-dependency Schema v2 package + `bb` CLI, all 49 dataset adapters, analyses, unit tests | [scripts/adapters/README.md](scripts/adapters/README.md) |
 | `data/`, `raw/` | Built events and downloaded sources. Mostly not stored here: see Rebuild | |
 
 At the top level: `catalog.json` (every dataset's card), `datasets.json` (what is built on this machine), `splits.json` (train, validation and test people).
 
-## One format
+## One format (Schema v2)
 
-Every source arrives different: a Fitbit export, a bank statement, a counselling transcript, a university's click log. Each is turned into a list of events of eight kinds:
+Every source arrives different: a Fitbit export, a bank statement, a counselling transcript, a university's click log. Each is turned into a list of events across 11 kinds (8 core v1 kinds used across all 49 studies, plus 3 Schema v2 kinds for baseline traits, explicit social graphs, and censoring/wear intervals):
 
 | Kind | What it is | Main fields |
 |---|---|---|
-| `intention` | a goal or plan the person holds | behavior, target, horizon (day, week, deadline), who set it, rated strength |
+| `intention` | a goal or plan the person holds | behavior, target, optional `op` (`>=`, `<=`, `==` for abstinence), horizon, who set it, rated strength |
 | `opportunity` | a moment the behavior or a prompt could happen | available, planned |
-| `prompt` | something delivered to the person, randomized or not | prompted, probability of prompting, content, arm |
+| `prompt` | something delivered to the person, randomized or not | prompted, probability of prompting (`[0, 1]`), content, arm |
 | `report` | a request for self-report, and whether an answer came | asked by, answered, latency, value |
 | `behavior` | what was done, measured or reported | behavior, value, unit, source (sensor, log, self), window |
 | `measure` | a scored scale | construct (self-efficacy, craving, mood...), instrument, value |
 | `turn` | a turn in a helping conversation | role, act (question, reflection, advice or information, affirmation, other), text |
 | `outcome` | a result for the whole person or conversation | name, value |
+| `person` *(v2)* | static baseline demographics / traits | traits (dict), optional cohort / arm |
+| `edge` *(v2)* | explicit peer, buddy, or group tie | target_unit or group_id, relation, optional weight |
+| `observation` *(v2)* | explicit active, wear, pause, or censoring window | status (`active`, `censored`, `paused`, `wear`), optional start_t / end_t |
 
 Every event also has `dataset`, `domain`, `unit` (the person, or the conversation), `t` (days since that unit's first event) and `seq`.
 
@@ -71,16 +74,24 @@ The same kind of event from three domains, as stored:
 
 Because the format is shared, one piece of code works on all of them:
 
-```python
-import sys; sys.path.insert(0, 'scripts')
-import load
+```bash
+pip install -e .                          # stdlib-only core + `bb` CLI (no heavy deps required)
+bb list --commercial-only                 # filter to unambiguous commercial-use licenses
+bb validate lifesnaps --strict            # validate every row against Schema v2
+bb fingerprint path/to/my_study.jsonl     # plug in any external study in 60 seconds
+```
 
-load.names()                              # datasets built on this machine
-load.card('lifesnaps')                    # source, citation, license, design, caveats
-for e in load.events('lifesnaps', 'intention'): ...
-done = load.enactments('lifesnaps')       # each intention joined to the behavior over its horizon
+```python
+import behavior_benchmarks as bb
+
+bb.names(commercial_only=True)            # built datasets cleared for commercial use
+bb.card('lifesnaps')                      # source, citation, license, commercial_ok, design
+for e in bb.events('lifesnaps', 'intention'): ...
+done = bb.enactments(list(bb.events('lifesnaps', ('intention', 'behavior'))))
 sum(d['enacted'] for d in done) / len(done)   # 0.77: step goals met
 ```
+
+*(Backward-compatible `scripts/load.py` and `python3 -I scripts/...` continue to work without installing.)*
 
 Change `'lifesnaps'` to `'smoking_lapse_ema'` or `'college_goals'` and nothing else changes. Three things are derived from events and never stored by hand: **enactment** (an intention met by the behavior within its horizon), **lapse** (one not met), **disengagement** (answers stop).
 

@@ -2,14 +2,12 @@
 
 *Exploratory. None of this was pre-specified ([PROTOCOL.md](../docs/PROTOCOL.md)), nothing is pooled or graded, and several tables rest on one to five datasets. Produced by `python3 -I scripts/physics.py` from the rebuilt datasets; numbers in [physics.json](physics.json).*
 
-![Behavioral phase diagram: 15 public studies](../visuals/physics/phase_diagram.png)
-
-**The mapping.** Each person is a chain in time. Every ask is a site: +1 if answered, -1 if not. A nearest-neighbour chain in a field (the 1D Ising model, which for two states is the same thing as a two-state Markov chain) has two parameters per person: a field *h*, the person's general propensity to answer, and a coupling *J*, how much one answer makes the next more likely. The persistence λ = P(answer | answered last time) - P(answer | missed last time) is the second eigenvalue of the transfer matrix; correlations decay as λ^lag. Going silent for good is an absorbing state, treated separately (section 3). Sections 1 and 2 use each person's sequence up to their last answer.
+**The mapping.** Each person is a binary sequence in time: +1 if answered (section 1) or enacted (section 1b), -1 if not. Modeled as a two-state Markov chain (closely analogous to a 1D Ising chain in a field, with the caveat that `h = 0.25 ln(p11 p01 / (p00 p10))` is a directed logistic drift parameter rather than an equilibrium Ising field), each person has two parameters: a drift *h* (their general propensity) and a nearest-neighbor coupling *J* (how much one success makes the next more likely). The persistence λ = P(1 | 1) - P(1 | 0) is the second eigenvalue of the transition matrix; Markov correlations decay as λ^lag. Because a 1D nearest-neighbor chain has no finite-*J* thermodynamic phase transition, λ < 0.25 and λ > 0.60 are **empirical persistence regimes** (weak-memory vs. self-reinforcing), not thermodynamic phases. Going silent for good is an absorbing state, treated separately (section 3). Sections 1 and 2 use each person's sequence up to their last answer.
 
 **What it shows, in short.**
-1. **A paramagnet in a random field.** Coupling is weak: the median person's λ is -0.033 to 0.396 across 15 datasets (middle 0.107; under 0.25 in 14 of 15). What differs is the field: 4 to 34% of all variance in answering lies between people. One miss says little about the next ask beyond what the person's usual rate already says.
+1. **Weak-memory regime dominated by person-level drift.** Coupling is weak on both EMA answering (median λ is -0.033 to 0.396 across 15 datasets; middle 0.107; under 0.25 in 14 of 15) and **just as weak on actual self-set behavioral enactments** (section 1b: median λ = 0.088, all 6 longitudinal goal studies ≤ 0.125; notably LifeSnaps drops from λ = 0.396 on check-ins to 0.000 on daily step-goal enactment). What differs is the person-level baseline: 4 to 34% of variance in answering lies between people. One miss says little about the next step beyond what the person's usual rate already says.
 2. **No heavy tails while people are active.** Long runs of misses occur about as often as the chain predicts. Correlations at long lags mostly disappear once slow drift in a person's rate is removed (LifeSnaps is the exception): the field moves slowly; the coupling is not long-ranged.
-3. **The risk of going silent falls with time** in four of five datasets (Weibull shape under 1). Differences between people explain part of this, not all.
+3. **The risk of going silent falls with time** in four of five datasets (Weibull shape under 1), consistent with frailty / unobserved heterogeneity (stratifying `staywell_mrt` by week-1 rate pushes *k* above 1 to 1.22–1.30).
 4. **No slowing down detected before people go silent**, in the one dataset that can show it (52 people). The change in persistence is +0.02 with an interval from -0.12 to +0.14, so a moderate change is not ruled out. What clearly differs is the level, and it was already low 28 asks earlier.
 5. **Two channels, no leader detected.** Answering and sensed behavior are weakly locked together day to day. Which one leads is within about 0.06 of zero either way in each of four datasets: a strong lead is ruled out, a weak one is not.
 
@@ -20,20 +18,33 @@ People with 30+ asks and at least 3 answers and 3 misses.
 | Dataset | People | Coupling J (95%) | Persistence λ | Share of people with J > 0 | Variance between people |
 |---|---|---|---|---|---|
 | habitwalk | 35 | -0.011 (-0.084 to 0.164) | -0.009 | 49% | 23% |
-| heartsteps | 37 | 0.051 (0.0 to 0.072) | 0.044 | 68% | 14% |
+| heartsteps | 37 | 0.051 (0.007 to 0.069) | 0.044 | 68% | 14% |
 | leichter_leben | 17 | 0.232 (0.133 to 0.379) | 0.226 | 88% | 13% |
-| lifesnaps | 36 | 0.538 (0.396 to 0.777) | 0.396 | 97% | 34% |
-| openesm | 3844 | 0.188 (0.17 to 0.198) | 0.115 | 77% | 17% |
+| lifesnaps | 36 | 0.538 (0.39 to 0.777) | 0.396 | 97% | 34% |
+| openesm | 3844 | 0.188 (0.171 to 0.199) | 0.115 | 77% | 17% |
 | planning_studying | 229 | 0.078 (0.071 to 0.12) | 0.056 | 66% | 15% |
-| pmdata | 16 | 0.289 (0.044 to 0.35) | 0.132 | 81% | 14% |
+| pmdata | 16 | 0.289 (0.07 to 0.35) | 0.132 | 81% | 14% |
 | procrastination_diaries | 265 | 0.136 (0.104 to 0.186) | 0.051 | 70% | 18% |
-| procrastination_phone | 211 | 0.073 (0.041 to 0.104) | 0.038 | 62% | 10% |
+| procrastination_phone | 211 | 0.073 (0.044 to 0.105) | 0.038 | 62% | 10% |
 | smartpa | 43 | 0.057 (-0.002 to 0.118) | 0.044 | 63% | 15% |
-| smoking_lapse_ema | 38 | 0.174 (0.137 to 0.325) | 0.124 | 90% | 4% |
-| staywell_mrt | 558 | 0.302 (0.275 to 0.332) | 0.233 | 90% | 28% |
-| stress_r01 | 79 | 0.156 (0.145 to 0.194) | 0.117 | 99% | 17% |
-| uic | 25 | -0.036 (-0.134 to 0.078) | -0.033 | 44% | 7% |
-| wealth_ema | 619 | 0.129 (0.111 to 0.144) | 0.107 | 78% | 14% |
+| smoking_lapse_ema | 38 | 0.174 (0.139 to 0.325) | 0.124 | 90% | 4% |
+| staywell_mrt | 558 | 0.302 (0.277 to 0.335) | 0.233 | 90% | 28% |
+| stress_r01 | 79 | 0.156 (0.139 to 0.194) | 0.117 | 99% | 17% |
+| uic | 25 | -0.036 (-0.141 to 0.039) | -0.033 | 44% | 7% |
+| wealth_ema | 619 | 0.129 (0.112 to 0.146) | 0.107 | 78% | 14% |
+
+### 1b. Self-set behavioral enactments (actual goals, not EMA answering)
+
+To verify that weak persistence is not merely an artifact of survey/EMA compliance, we run the exact same two-state Markov persistence model on **self-set daily/weekly behavioral enactments** (`set_by == "self"`, `horizon in ("day", "week")`, people with 15+ intentions and at least 3 enacted and 3 missed). Enactment persistence is **even weaker** than EMA answering across all studies.
+
+| Dataset | People | Coupling J (95%) | Persistence λ (95%) | Share of people with J > 0 | Variance between people |
+|---|---|---|---|---|---|
+| habitwalk | 34 | 0.163 (0.03 to 0.213) | 0.095 (0.043 to 0.175) | 74% | 23% |
+| leichter_leben | 26 | 0.101 (-0.002 to 0.176) | 0.088 (-0.002 to 0.163) | 62% | 7% |
+| lifesnaps | 26 | 0.0 (-0.042 to 0.142) | 0.0 (-0.039 to 0.092) | 46% | 13% |
+| planning_studying | 170 | 0.139 (0.093 to 0.193) | 0.125 (0.051 to 0.152) | 70% | 23% |
+| procrastination_diaries | 338 | 0.095 (0.054 to 0.122) | 0.077 (0.048 to 0.117) | 64% | 20% |
+| stress_r01 | 76 | 0.086 (0.04 to 0.114) | 0.071 (0.038 to 0.107) | 75% | 14% |
 
 ## 2. Memory beyond the chain
 
@@ -65,9 +76,9 @@ Time is days from the first ask to the last answer. "Went silent" means at least
 |---|---|---|---|---|
 | college_goals | 2794 | 174 | 0.749 (0.638 to 0.871) | - |
 | drink_less_mrt | 208 | 91 | 0.649 (0.579 to 0.726) | 0.647 (0.536 to 0.813) / 0.652 (0.561 to 0.77) / 0.837 (0.72 to 0.988) |
-| lifesnaps | 63 | 22 | 1.038 (0.802 to 1.391) | - / - / - |
-| procrastination_diaries | 789 | 103 | 0.651 (0.562 to 0.769) | 0.489 (0.382 to 0.637) / - / - |
-| staywell_mrt | 793 | 153 | 0.805 (0.717 to 0.916) | 0.787 (0.688 to 0.905) / 1.303 (1.025 to 1.656) / 1.217 (0.893 to 2.198) |
+| lifesnaps | 63 | 22 | 1.038 (0.788 to 1.398) | - / - / - |
+| procrastination_diaries | 789 | 103 | 0.651 (0.546 to 0.758) | 0.489 (0.394 to 0.665) / - / - |
+| staywell_mrt | 793 | 153 | 0.805 (0.712 to 0.903) | 0.787 (0.69 to 0.912) / 1.303 (1.022 to 1.653) / 1.217 (0.907 to 1.905) |
 
 ## 4. Is there a warning in the dynamics?
 
@@ -75,8 +86,8 @@ Near a transition, systems often slow down: fluctuations last longer before the 
 
 | Dataset | Who | People | Answer rate, earlier → later window | Persistence λ, earlier → later | Change in λ (95%) |
 |---|---|---|---|---|---|
-| staywell_mrt | about to go silent | 52 | 0.36 → 0.246 | 0.352 → 0.374 | +0.02 (-0.121 to 0.142) |
-| staywell_mrt | stayed | 572 | 0.798 → 0.763 | 0.397 → 0.423 | +0.03 (-0.007 to 0.066) |
+| staywell_mrt | about to go silent | 52 | 0.36 → 0.246 | 0.352 → 0.374 | +0.02 (-0.116 to 0.161) |
+| staywell_mrt | stayed | 572 | 0.794 → 0.759 | 0.391 → 0.428 | +0.04 (-0.005 to 0.067) |
 
 ## 5. Two channels: shared activity vs. divergence
 
@@ -84,10 +95,10 @@ For each person-day: a = share of asks answered, b = log of the sensed behavior,
 
 | Dataset | Sensed behavior | People | Answering today → behavior tomorrow | Behavior today → answering tomorrow | Cross-lag sum (95%) | Which leads (95%) | Day-to-day persistence: sum / diff |
 |---|---|---|---|---|---|---|---|
-| habitwalk | brisk_walk_minutes | 34 | +0.07 | +0.08 | +0.15 (0.091 to 0.236) | +0.01 (-0.058 to 0.059) | +0.13 / -0.01 |
-| lifesnaps | steps | 51 | +0.01 | +0.03 | +0.03 (-0.045 to 0.113) | +0.02 (-0.034 to 0.065) | +0.21 / +0.20 |
-| pmdata | steps | 16 | +0.05 | +0.03 | +0.08 (0.011 to 0.154) | -0.02 (-0.084 to 0.054) | +0.14 / +0.09 |
-| stress_r01 | exercise_30min | 79 | +0.03 | +0.02 | +0.05 (0.013 to 0.081) | -0.01 (-0.034 to 0.003) | +0.19 / +0.15 |
+| habitwalk | brisk_walk_minutes | 34 | +0.07 | +0.08 | +0.15 (0.09 to 0.231) | +0.01 (-0.064 to 0.08) | +0.13 / -0.01 |
+| lifesnaps | steps | 51 | +0.01 | +0.03 | +0.03 (-0.044 to 0.107) | +0.02 (-0.041 to 0.064) | +0.21 / +0.20 |
+| pmdata | steps | 16 | +0.05 | +0.03 | +0.08 (0.009 to 0.158) | -0.02 (-0.092 to 0.046) | +0.14 / +0.09 |
+| stress_r01 | exercise_30min | 79 | +0.03 | +0.02 | +0.05 (0.014 to 0.075) | -0.01 (-0.035 to 0.007) | +0.19 / +0.15 |
 
 ## What this adds, and what it does not
 

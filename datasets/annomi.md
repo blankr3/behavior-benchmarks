@@ -8,7 +8,7 @@ AnnoMI: expert-coded motivational interviewing
 | Design | observational corpus (staged demonstrations of high- and low-quality MI, transcribed from video) |
 | Size | 133 units (people or conversations), 9,832 events |
 | Source | https://github.com/uccollab/AnnoMI |
-| License | public domain per the paper; no license file |
+| License | public domain per the paper; no license file (commercial_ok: `unknown`) |
 | Access | open download |
 | In this repo | no (license or size): `python3 -I scripts/build.py annomi` fetches and builds it |
 | Cite | Wu Z, Balloccu S, Kumar V, Helaoui R, Reiter E, Reforgiato Recupero D, Riboni D. Anno-MI: a dataset of expert-annotated counselling dialogues. ICASSP 2022; Future Internet 15:110 (2023). |

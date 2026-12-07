@@ -8,7 +8,7 @@ UIC health-coaching SMS
 | Design | observational corpus (a human coach and a patient text for 8 weeks about a weekly walking goal) |
 | Size | 26 units (people or conversations), 5,796 events |
 | Source | https://github.com/uic-nlp-lab/virtualcoachdata |
-| License | CC-BY-NC-4.0 |
+| License | CC-BY-NC-4.0 (commercial_ok: `False`) |
 | Access | open download |
 | In this repo | no (license or size): `python3 -I scripts/build.py uic` fetches and builds it |
 | Cite | Gupta I, Di Eugenio B, Ziebart B, Baiju A, Liu B, Gerber B, Sharp L, Nabulsi N, Smart M. Human-human health coaching via text messages: corpus, annotation, and analysis. SIGDIAL 2020. |
@@ -17,10 +17,30 @@ UIC health-coaching SMS
 
 | Kind | Events |
 |---|---|
-| report | yes |
-| turn | yes |
+| report | 2,131 |
+| turn | 3,665 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 55.9 days. Asks answered: 59%.
+
+**report: asked by, counted as answered within**
+
+- `person, 24 hours`: 2,131
+
+**turn: role**
+
+- `helper`: 2,131
+- `client`: 1,534
+
+**turn: helper act (shared vocabulary)**
+
+- `advice_or_information`: 1,108
+- `question`: 687
+- `other`: 190
+- `affirmation`: 146
+
+**turn: act coded by**
+
+- `model`: 2,131
 
 ## What a reader must know
 

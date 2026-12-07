@@ -8,7 +8,7 @@ Steph: collaboratively setting daily step goals with a virtual coach (randomized
 | Design | randomized goal proposals within sessions (5 options, p = 0.2 each), up to 5 daily sessions |
 | Size | 117 units (people or conversations), 5,152 events |
 | Source | https://doi.org/10.4121/53f2d238-77fc-4045-89a9-fb7fa2871f1d.v1 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (4TU.ResearchData) |
 | In this repo | yes: `data/steph_coach/events.jsonl` |
 | Cite | Dierikx M, Albers N, Scheltinga BL, Brinkman W-P. Collaboratively Setting Daily Step Goals with a Virtual Coach: Using Reinforcement Learning to Personalize Initial Proposals. Persuasive Technology (2024). Data and code: 4TU.ResearchData, doi:10.4121/53f2d238-77fc-4045-89a9-fb7fa2871f1d.v1 |

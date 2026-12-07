@@ -8,7 +8,7 @@ Alcohol-dependent outpatients trying to stay abstinent: 4 weeks of random and te
 | Design | observational EMA (3 random prompts a day for 4 weeks, plus event-contingent temptation entries) |
 | Size | 43 units (people or conversations), 15,419 events |
 | Source | https://data.mendeley.com/datasets/x4dwgtnmny/1 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Mendeley Data) |
 | In this repo | yes: `data/alcohol_abstinence_ema/events.jsonl` |
 | Cite | Waters AJ, Schoenmakers TM, Snelleman M, Szeto EH, Franken IHA, Hendriks VM, van de Mheen D. Affect, motivation, temptation, and drinking among alcohol-dependent outpatients trying to maintain abstinence: An Ecological Momentary Assessment study. Drug and Alcohol Dependence 206, 107626 (2020). Data: Mendeley Data doi:10.17632/x4dwgtnmny.1 |

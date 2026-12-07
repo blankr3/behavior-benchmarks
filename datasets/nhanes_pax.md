@@ -8,7 +8,7 @@ NHANES 2011-2014 physical activity monitor, day summaries (PAXDAY_G, PAXDAY_H)
 | Design | observational (national survey, wrist accelerometer worn 24 h for ~7 days) |
 | Size | 14,693 units (people or conversations), 130,186 events |
 | Source | https://wwwn.cdc.gov/Nchs/Nhanes/2011-2012/PAXDAY_G.htm |
-| License | public domain (US government work) |
+| License | public domain (US government work) (commercial_ok: `True`) |
 | Access | open download |
 | In this repo | no (license or size): `python3 -I scripts/build.py nhanes_pax` fetches and builds it |
 | Cite | National Center for Health Statistics. National Health and Nutrition Examination Survey Data, 2011-2012 and 2013-2014: Physical Activity Monitor - Day (PAXDAY_G, PAXDAY_H). Hyattsville, MD: CDC, 2020. Device and MIMS: John D, Tang Q, Albinali F, Intille S. An open-source monitor-independent movement summary for accelerometer data processing. J Meas Phys Behav 2, 268-281 (2019). |

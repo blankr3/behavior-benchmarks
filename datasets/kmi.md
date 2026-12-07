@@ -8,7 +8,7 @@ KMI: synthetic Korean motivational-interviewing dialogues with MI labels (Englis
 | Design | synthetic corpus (LLM-generated sessions guided by expert-informed MI behavior prediction) |
 | Size | 1,000 units (people or conversations), 18,116 events |
 | Source | https://github.com/hjkim811/KMI |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (GitHub) |
 | In this repo | yes: `data/kmi/events.jsonl` |
 | Cite | Kim H, Lee S, Cho Y, Ryu E, Jo Y, Seong S, Cho S. KMI: A Dataset of Korean Motivational Interviewing Dialogues for Psychotherapy. NAACL 2025, 10803-10828. |

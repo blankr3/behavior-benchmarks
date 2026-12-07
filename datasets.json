@@ -2996,5 +2996,153 @@
    "behavior": 673160,
    "outcome": 225642
   }
+ },
+ "heartsteps": {
+  "name": "heartsteps",
+  "title": "HeartSteps V1: micro-randomized walking prompts",
+  "domain": "physical activity",
+  "url": "https://github.com/klasnja/HeartStepsV1",
+  "citation": "Klasnja P, Smith S, Seewald NJ, Lee A, Hall K, Luers B, Hekler EB, Murphy SA. Efficacy of contextually tailored suggestions for physical activity: a micro-randomized optimization trial of HeartSteps. Ann Behav Med 53:573 (2019).",
+  "license": "CC-BY-4.0",
+  "redistribute": true,
+  "access": "open download",
+  "people": 37,
+  "design": "micro-randomized trial (5 decision points a day, 42 days, prompt with probability 0.6 when available)",
+  "has": {
+   "intention": false,
+   "opportunity": true,
+   "prompt": true,
+   "report": true,
+   "behavior": true,
+   "measure": true,
+   "turn": false
+  },
+  "notes": "Walking, not a behavior the person chose to work on. The behavior row is steps in the 30 minutes after the decision point, with the 30 minutes before in `before`. A report row exists only when a prompt was sent (thumbs up or down before the next prompt).",
+  "units": 37,
+  "rows": 26186,
+  "kinds": {
+   "opportunity": 8274,
+   "prompt": 6590,
+   "report": 3915,
+   "behavior": 7233,
+   "measure": 174
+  }
+ },
+ "lifesnaps": {
+  "name": "lifesnaps",
+  "title": "LifeSnaps: Fitbit, daily surveys, self-set step goals",
+  "domain": "physical activity",
+  "url": "https://doi.org/10.5281/zenodo.7229547",
+  "citation": "Yfantidou S, Karagianni C, Efstathiou S, Vakali A, Palotti J, Giakatos DP, Marchioro T, Kazlouski A, Ferrari E, Girdzijauskas S. LifeSnaps, a 4-month multi-modal dataset capturing unobtrusive snapshots of our lives in the wild. Sci Data 9:663 (2022).",
+  "license": "CC-BY-4.0",
+  "redistribute": true,
+  "access": "open download",
+  "people": 71,
+  "design": "observational (wearable plus daily surveys, about 4 months)",
+  "has": {
+   "intention": true,
+   "behavior": true,
+   "report": true,
+   "prompt": false,
+   "measure": true,
+   "turn": false
+  },
+  "notes": "Daily surveys ran in two rounds with a pause of about three months: a day counts as an ask only when the survey was running. The step goal is the one the person chose that day (a range; the lower end is the target).",
+  "units": 71,
+  "rows": 12460,
+  "kinds": {
+   "report": 4964,
+   "behavior": 4777,
+   "intention": 1668,
+   "measure": 1051
+  }
+ },
+ "uic": {
+  "name": "uic",
+  "title": "UIC health-coaching SMS",
+  "domain": "health coaching",
+  "url": "https://github.com/uic-nlp-lab/virtualcoachdata",
+  "citation": "Gupta I, Di Eugenio B, Ziebart B, Baiju A, Liu B, Gerber B, Sharp L, Nabulsi N, Smart M. Human-human health coaching via text messages: corpus, annotation, and analysis. SIGDIAL 2020.",
+  "license": "CC-BY-NC-4.0",
+  "redistribute": false,
+  "access": "open download",
+  "people": 26,
+  "design": "observational corpus (a human coach and a patient text for 8 weeks about a weekly walking goal)",
+  "has": {
+   "intention": false,
+   "behavior": false,
+   "report": true,
+   "prompt": false,
+   "measure": false,
+   "turn": true
+  },
+  "cannot_code": [
+   "reflection"
+  ],
+  "notes": "Helper acts are a model's labels, not hand-coded, and the scheme has no reflection label. A report row is a coach text; answered = the patient replied within 24 hours.",
+  "units": 26,
+  "rows": 5796,
+  "kinds": {
+   "report": 2131,
+   "turn": 3665
+  }
+ },
+ "annomi": {
+  "name": "annomi",
+  "title": "AnnoMI: expert-coded motivational interviewing",
+  "domain": "counselling",
+  "url": "https://github.com/uccollab/AnnoMI",
+  "citation": "Wu Z, Balloccu S, Kumar V, Helaoui R, Reiter E, Reforgiato Recupero D, Riboni D. Anno-MI: a dataset of expert-annotated counselling dialogues. ICASSP 2022; Future Internet 15:110 (2023).",
+  "license": "public domain per the paper; no license file",
+  "redistribute": false,
+  "access": "open download",
+  "people": 133,
+  "design": "observational corpus (staged demonstrations of high- and low-quality MI, transcribed from video)",
+  "has": {
+   "intention": false,
+   "behavior": false,
+   "report": false,
+   "prompt": false,
+   "measure": false,
+   "turn": true,
+   "outcome": true
+  },
+  "cannot_code": [
+   "affirmation"
+  ],
+  "notes": "Demonstrations chosen to contrast good and poor practice, not real sessions. No affirmation code: affirmations sit in \"other\". Seven conversations were coded by 10 experts each.",
+  "units": 133,
+  "rows": 9832,
+  "kinds": {
+   "turn": 9699,
+   "outcome": 133
+  }
+ },
+ "esconv": {
+  "name": "esconv",
+  "title": "ESConv: emotional-support chats with strategies",
+  "domain": "emotional support",
+  "url": "https://github.com/thu-coai/Emotional-Support-Conversation",
+  "citation": "Liu S, Zheng C, Demasi O, Sabour S, Li Y, Yu Z, Jiang Y, Huang M. Towards emotional support dialog systems. ACL 2021.",
+  "license": "CC-BY-NC-4.0",
+  "redistribute": false,
+  "access": "open download",
+  "people": 1300,
+  "design": "observational corpus (crowd workers as helper and seeker; the helper marks each turn's strategy)",
+  "has": {
+   "intention": false,
+   "behavior": false,
+   "report": false,
+   "prompt": false,
+   "measure": true,
+   "turn": true
+  },
+  "notes": "Strategy labels are the helper's own. Distress is rated by the seeker before and right after the chat. Observational: helpers choose strategies in response to the seeker.",
+  "units": 1300,
+  "rows": 39515,
+  "kinds": {
+   "turn": 38365,
+   "measure": 1150
+  }
  }
 }

@@ -8,7 +8,7 @@ XuetangX MOOC dropout prediction (MOOCCube user-activity data)
 | Design | observational (online-course click logs) |
 | Size | 225,642 units (people or conversations), 898,802 events |
 | Source | http://moocdata.cn/data/user-activity |
-| License | none stated (research use via MOOCdata) |
+| License | none stated (research use via MOOCdata) (commercial_ok: `False`) |
 | Access | open download (MOOCdata.cn) |
 | In this repo | no (license or size): `python3 -I scripts/build.py xuetangx_mooc` fetches and builds it |
 | Cite | Feng W, Tang J, Liu TX. Understanding Dropouts in MOOCs. Proceedings of the AAAI Conference on Artificial Intelligence 33, 517-524 (2019). |
@@ -20,7 +20,15 @@ XuetangX MOOC dropout prediction (MOOCCube user-activity data)
 | behavior | 673,160 |
 | outcome | 225,642 |
 
-Not built on the machine that wrote this page, so the field summary is missing. Build it and rerun `scripts/profiles.py`.
+Each unit is observed for a median of 27 days. 
+
+**behavior: name, unit, source, window**
+
+- `study.mooc_events, events, log, day`: 673,160
+
+**outcome: name**
+
+- `dropout`: 225,642
 
 ## What a reader must know
 

@@ -8,7 +8,7 @@ one sec: six weeks of logged attempts to open target apps behind a friction self
 | Design | observational app log (6 weeks after installing a friction intervention) |
 | Size | 280 units (people or conversations), 430,268 events |
 | Source | https://osf.io/p4wy6/ |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (OSF) |
 | In this repo | no (license or size): `python3 -I scripts/build.py one_sec` fetches and builds it |
 | Cite | Grüning DJ, Riedel F, Lorenz-Spreen P. Directing smartphone use through the self-nudge app one sec. Proceedings of the National Academy of Sciences 120(8), e2213114120 (2023). Data: OSF https://osf.io/p4wy6/. |

@@ -8,7 +8,7 @@ SAVINGS trial: goal-setting vs habit intervention vs control on students' spendi
 | Design | RCT, 3 arms (goal-setting, habit, control), 1:1:1 blocked randomization, 12 weeks |
 | Size | 224 units (people or conversations), 54,893 events |
 | Source | https://data.mendeley.com/datasets/3knnrb8x6d/1 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Mendeley Data) |
 | In this repo | yes: `data/savings_trial/events.jsonl` |
 | Cite | Patel K, Rotaru K, Schmidtke K, Judah G, Melkonyan T, Vlaev I. SAVINGS Trial. Mendeley Data, v1 (2023). doi:10.17632/3knnrb8x6d.1 |

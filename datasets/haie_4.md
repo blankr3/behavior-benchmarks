@@ -8,7 +8,7 @@
 | Design | observational: repeated measurement bursts (Fitbit + daily survey) |
 | Size | 1,264 units (people or conversations), 68,462 events |
 | Source | https://doi.org/10.5281/zenodo.20829133 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
 | In this repo | yes: `data/haie_4/events.jsonl` |
 | Cite | Physical Activity and Life Satisfaction Data from the 4HAIE Study for Modelling Nonlinear Dynamics. Zenodo, 10.5281/zenodo.20829133. |

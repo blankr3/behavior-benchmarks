@@ -8,7 +8,7 @@ Oralytics pilot: RL-chosen engagement prompts and sensor-measured toothbrushing
 | Design | micro-randomized trial with an online RL policy (pilot, phase 1 of NCT05624489) |
 | Size | 9 units (people or conversations), 2,470 events |
 | Source | https://github.com/StatisticalReinforcementLearningLab/oralytics_pilot_data |
-| License | GPL-3.0 (repository license; the data file is in the repository, no separate data license) |
+| License | GPL-3.0 (repository license; the data file is in the repository, no separate data license) (commercial_ok: `unknown`) |
 | Access | open download (GitHub, pinned to commit 932e35500075) |
 | In this repo | no (license or size): `python3 -I scripts/build.py oralytics_pilot` fetches and builds it |
 | Cite | Nahum-Shani I, Greer ZM, Trella AL, Zhang KW, Carpenter SM, Ruenger D, Elashoff D, Murphy SA, Shetty V. Optimizing an adaptive digital oral health intervention for promoting oral self-care behaviors: Micro-randomized trial protocol. Contemporary Clinical Trials 139, 107464 (2024). Trella AL et al. Oralytics Reinforcement Learning Algorithm. arXiv:2406.13127 (2024). |

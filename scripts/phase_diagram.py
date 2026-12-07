@@ -40,10 +40,10 @@ NUDGE = {
     'habitwalk': (10, -7, 'start', False),
     'openesm': (16, -20, 'start', True),
     'stress_r01': (48, -4, 'start', True),
-    'procrastination_diaries': (-12, -8, 'end', False),
-    'planning_studying': (-14, -22, 'end', True),
-    'smartpa': (-12, 0, 'end', False),
-    'heartsteps': (-12, 16, 'end', False),
+    'procrastination_diaries': (-12, -10, 'end', False),
+    'planning_studying': (-14, -20, 'end', True),
+    'smartpa': (-14, -1, 'end', False),
+    'heartsteps': (-54, 11, 'end', True),
     'pmdata': (46, 12, 'start', True),
     'wealth_ema': (13, 18, 'start', False),
     'leichter_leben': (10, 4, 'start', False),
@@ -126,18 +126,22 @@ def phase_diagram():
     C = json.load(open(os.path.join(R, 'catalog.json')))
     pts = [(k, v['A']['lam'], 100 * v['A']['between_share'], v['A']['people'], C[k]['domain'])
            for k, v in sorted(P.items()) if 'A' in v]
+    en_pts = [(k, v['A_enact']['lam'], 100 * v['A_enact']['between_share'], v['A_enact']['people'], C[k]['domain'])
+              for k, v in sorted(P.items()) if 'A_enact' in v]
     med_lam = sorted(x[1] for x in pts)[len(pts) // 2]
+    med_en = sorted(x[1] for x in en_pts)[len(en_pts) // 2] if en_pts else None
+    max_en = max(x[1] for x in en_pts) if en_pts else None
 
     W, H_ = 1080, 680
     x0, x1, y0, y1 = 96, 1036, 134, 526
-    xmin, xmax, ymin, ymax = -0.08, 0.85, 0.0, 42.0
+    xmin, xmax, ymin, ymax = -0.08, 0.85, 0.0, 48.0
     X = lambda v: x0 + (v - xmin) / (xmax - xmin) * (x1 - x0)
     Y = lambda v: y1 - (v - ymin) / (ymax - ymin) * (y1 - y0)
 
     B = [
         f'<rect width="{W}" height="{H_}" fill="{BG}"/>',
-        txt(36, 40, 'Why solo streaks rarely lock in: 15 real studies on one map', 22.5, INK, 'start', '700'),
-        txt(36, 65, 'In 14 of 15 datasets, yesterday barely predicts today (memory < 1 ask). What stays stable is who the person is, not their streak.', 13.5, MUTED),
+        txt(36, 40, 'Why solo streaks rarely lock in: check-ins AND self-set goals', 22.5, INK, 'start', '700'),
+        txt(36, 65, 'Across 15 check-in studies (●) and 6 self-set goal studies (◆), yesterday barely predicts today (memory < 1 step). Stability is in the person, not the streak.', 13.2, MUTED),
         f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="8" fill="{PANEL}" stroke="{GRID}" stroke-width="1"/>',
         f'<rect x="{X(xmin):.1f}" y="{y0}" width="{X(0.25) - X(xmin):.1f}" height="{y1 - y0}" fill="#6FCFB4" fill-opacity="0.13"/>',
         f'<rect x="{X(0.60):.1f}" y="{y0}" width="{X(xmax) - X(0.60):.1f}" height="{y1 - y0}" fill="#F7BFCB" fill-opacity="0.20"/>',
@@ -154,35 +158,43 @@ def phase_diagram():
     B.append(f'<line x1="{X(0):.1f}" y1="{y0}" x2="{X(0):.1f}" y2="{y1}" stroke="{AXIS}" stroke-width="1.2"/>')
 
     mx = X(med_lam)
+    en_line = f'Self-set goals (◆): median λ = {med_en:.2f} (all ≤ {max_en:.3f})' if med_en is not None else 'Locked into the interactive streaks model'
     B += [
         f'<line x1="{mx:.1f}" y1="{y0 + 52}" x2="{mx:.1f}" y2="{y1}" stroke="{TEAL_DK}" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.55"/>',
-        f'<rect x="{mx + 12:.1f}" y="{Y(36.2):.1f}" width="224" height="44" rx="8" fill="{PANEL}" stroke="{TEAL}" stroke-width="1.2"/>',
-        txt(mx + 22, Y(36.2) + 18, f'Median study: λ = {med_lam:.2f} (ξ = 0.45 asks)', 11.5, TEAL_DK, 'start', '700'),
-        txt(mx + 22, Y(36.2) + 34, 'Locked into the interactive streaks model', 11, MUTED, 'start'),
-        f'<line x1="{mx:.1f}" y1="{Y(33.8):.1f}" x2="{mx + 12:.1f}" y2="{Y(33.8):.1f}" stroke="{TEAL}" stroke-width="1.2"/>',
+        f'<rect x="{mx + 12:.1f}" y="{Y(42.5):.1f}" width="268" height="46" rx="8" fill="{PANEL}" stroke="{TEAL}" stroke-width="1.2"/>',
+        txt(mx + 22, Y(42.5) + 18, f'Check-in median (●): λ = {med_lam:.2f} (ξ = 0.45)', 11.5, TEAL_DK, 'start', '700'),
+        txt(mx + 22, Y(42.5) + 35, en_line, 11, INK, 'start', '600'),
+        f'<line x1="{mx:.1f}" y1="{Y(40.0):.1f}" x2="{mx + 12:.1f}" y2="{Y(40.0):.1f}" stroke="{TEAL}" stroke-width="1.2"/>',
     ]
 
-    B.append(txt((x0 + x1) / 2, y0 - 32, 'How long a streak remembers itself: correlation length ξ = −1 / ln(λ), in asks', 12, MUTED, 'middle', '600'))
+    B.append(txt((x0 + x1) / 2, y0 - 32, 'How long a streak remembers itself: correlation length ξ = −1 / ln(λ), in steps', 12, MUTED, 'middle', '600'))
     for lam_t, lbl in [(0.10, '0.4'), (0.25, '0.7'), (0.50, '1.4'), (0.75, '3.5')]:
         B.append(f'<line x1="{X(lam_t):.1f}" y1="{y0 - 6}" x2="{X(lam_t):.1f}" y2="{y0}" stroke="{AXIS}" stroke-width="1.2"/>')
         B.append(txt(X(lam_t), y0 - 11, f'ξ = {lbl}', 11.5, MUTED, 'middle'))
 
     B += [
-        txt(X(0.085), y0 + 24, 'DISORDERED PARAMAGNET', 11.5, TEAL_DK, 'middle', '700'),
-        txt(X(0.085), y0 + 40, '14 of 15 studies (ξ < 1 ask)', 11.5, TEAL_DK, 'middle'),
-        txt(X(0.725), y0 + 24, 'SELF-REINFORCING STREAKS', 11.5, '#9F3B61', 'middle', '700'),
-        txt(X(0.725), y0 + 40, '0 of 15 studies (ξ > 2 asks)', 11.5, '#9F3B61', 'middle'),
-        txt(X(0.725), Y(22.5), 'Empty region', 16, '#9F3B61', 'middle', '700'),
-        txt(X(0.725), Y(18.5), 'No solo study sits where doing it', 12, '#965A71', 'middle'),
-        txt(X(0.725), Y(15.8), 'yesterday reliably locks in tomorrow.', 12, '#965A71', 'middle'),
-        txt(X(0.725), Y(11.5), 'Sustained streaks must be built', 12, '#965A71', 'middle', '600'),
-        txt(X(0.725), Y(8.8), 'by a system—not assumed.', 12, '#965A71', 'middle', '600'),
+        txt(X(0.085), y0 + 24, 'WEAK-MEMORY REGIME', 11.5, TEAL_DK, 'middle', '700'),
+        txt(X(0.085), y0 + 40, '14/15 check-ins & 6/6 goal studies', 11.5, TEAL_DK, 'middle'),
+        txt(X(0.725), y0 + 24, 'SELF-REINFORCING REGIME', 11.5, '#9F3B61', 'middle', '700'),
+        txt(X(0.725), y0 + 40, '0 of 21 series (ξ > 2 steps)', 11.5, '#9F3B61', 'middle'),
+        txt(X(0.725), Y(26.5), 'Empty region', 16, '#9F3B61', 'middle', '700'),
+        txt(X(0.725), Y(22.0), 'Neither check-ins nor self-set goals', 12, '#965A71', 'middle'),
+        txt(X(0.725), Y(19.0), 'sit where yesterday locks in tomorrow.', 12, '#965A71', 'middle'),
+        txt(X(0.725), Y(14.0), 'Sustained streaks must be engineered', 12, '#965A71', 'middle', '600'),
+        txt(X(0.725), Y(11.0), 'by an external system—not assumed.', 12, '#965A71', 'middle', '600'),
     ]
 
     for k, lam, bt, n, dom in sorted(pts, key=lambda q: -q[3]):
         _, col = DOM_GROUP[dom]
         rad = 4.8 + 3.2 * math.log10(max(n, 10))
-        B.append(f'<circle cx="{X(lam):.1f}" cy="{Y(bt):.1f}" r="{rad:.1f}" fill="{col}" fill-opacity="0.88" stroke="{PANEL}" stroke-width="1.8"/>')
+        B.append(f'<circle cx="{X(lam):.1f}" cy="{Y(bt):.1f}" r="{rad:.1f}" fill="{col}" fill-opacity="0.86" stroke="{PANEL}" stroke-width="1.8"/>')
+
+    # Overlay self-set behavioral enactments as crisp diamonds (with dark ink border so they stand out)
+    for k, lam, bt, n, dom in sorted(en_pts, key=lambda q: -q[3]):
+        _, col = DOM_GROUP[dom]
+        cx, cy = X(lam), Y(bt)
+        s = 7.2
+        B.append(f'<polygon points="{cx:.1f},{cy - s:.1f} {cx + s:.1f},{cy:.1f} {cx:.1f},{cy + s:.1f} {cx - s:.1f},{cy:.1f}" fill="{col}" stroke="{INK}" stroke-width="1.8"/>')
 
     for k, lam, bt, n, dom in pts:
         cx, cy = X(lam), Y(bt)
@@ -192,7 +204,7 @@ def phase_diagram():
         B.append(txt(cx + dx, cy + dy, NICE.get(k, k), 11.5, INK, anch, '600' if k in ('openesm', 'staywell_mrt', 'lifesnaps') else '400'))
 
     B += [
-        txt((x0 + x1) / 2, y1 + 44, 'Day-to-day temporal persistence λ = P(answer | answered) − P(answer | missed)', 13, INK, 'middle', '600'),
+        txt((x0 + x1) / 2, y1 + 44, 'Step-to-step Markov persistence λ = P(1 | 1) − P(1 | 0)   [empirical regimes, not thermodynamic phases]', 12.8, INK, 'middle', '600'),
         txt(x0, y1 + 64, '← Coin-flip days (yesterday tells little)', 11.5, MUTED, 'start'),
         txt(x1, y1 + 64, 'Streak locks in (yesterday predicts tomorrow) →', 11.5, MUTED, 'end'),
         f'<text x="26" y="{(y0 + y1) / 2:.1f}" font-size="13" fill="{INK}" text-anchor="middle" font-weight="600" transform="rotate(-90 26 {(y0 + y1) / 2:.1f})" {FONT}>Between-person differences (% of total variance)</text>',
@@ -202,9 +214,12 @@ def phase_diagram():
         if grp in seen: continue
         seen.append(grp)
         B.append(f'<circle cx="{lx + 6}" cy="{H_ - 46}" r="5.5" fill="{col}"/>')
-        B.append(txt(lx + 17, H_ - 42, grp, 12, MUTED))
-        lx += 205
-    B.append(txt(x0, H_ - 18, 'Circle size = log₁₀(people) · Active sequences up to each person\'s last answer · All 14 paramagnetic studies\' upper 95% CIs stay well below streak-locking · Source: exploratory/physics.json', 11, MUTED))
+        B.append(txt(lx + 17, H_ - 42, grp, 11.5, MUTED))
+        lx += 185
+    # Marker shape legend on right
+    B.append(f'<polygon points="{lx + 6},{H_ - 52} {lx + 12},{H_ - 46} {lx + 6},{H_ - 40} {lx},{H_ - 46}" fill="{PANEL}" stroke="{INK}" stroke-width="1.8"/>')
+    B.append(txt(lx + 17, H_ - 42, 'Self-set goals (◆)', 11.5, INK, 'start', '600'))
+    B.append(txt(x0, H_ - 18, f'Circle ● = EMA/check-in asks (15 studies, size = log₁₀ n) · Diamond ◆ = actual self-set daily/weekly goal enactments (6 studies, all λ ≤ {max_en:.3f}) · Source: exploratory/physics.json', 10.8, MUTED))
 
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H_}" viewBox="0 0 {W} {H_}" role="img" aria-label="Behavioral phase diagram of 15 studies">\n' + '\n'.join(B) + '\n</svg>\n'
     open(os.path.join(OUT, 'phase_diagram.svg'), 'w').write(svg)

@@ -50,7 +50,7 @@ def row(ds, analysis, who, n, est, ci, **k): return {'dataset': ds, 'analysis': 
 def stability(P, ds):
     out = []
     for name, get in (('report rate, days 0-13 vs 14-27', lambda p, lo, hi: [x for d, x in p['a'] if lo <= d < hi]),
-                      ('enactment rate, days 0-13 vs 14-27', lambda p, lo, hi: [x for d, x, *_ in p['e'] if lo <= d < hi])):
+                      ('enactment rate, days 0-13 vs 14-27', lambda p, lo, hi: [x for d, x, h, s in p['e'] if s == 'self' and h in ('day', 'week') and lo <= d < hi])):
         need = 5 if name.startswith('report') else 4
         for who, keep in (('everyone', lambda p: True), ('still active on day 28 or later', lambda p: p['last_active'] >= 28)):
             rows = [(rate(get(p, 0, 14)), rate(get(p, 14, 28))) for p in P.values() if keep(p) and len(get(p, 0, 14)) >= need and len(get(p, 14, 28)) >= need]
@@ -132,7 +132,7 @@ def md(X, C):
                 if p: pooled.append(f'| {a} | {who} | {p["k"]} | **{p["pooled"]}** ({p["ci95"][0]} to {p["ci95"][1]}) | {"-" if not p["prediction95"] else str(p["prediction95"][0]) + " to " + str(p["prediction95"][1])} |')
         if pooled: L.extend(['', 'Pooled (random effects):', '', '| What | Who | Datasets | Pooled (95%) | A new dataset (95% prediction) |', '|---|---|---|---|---|'] + pooled)
         L.append('')
-    table('1. Is engagement stable, once dropout is taken out?', 'Spearman rho across people. "Everyone" repeats the earlier method on the same datasets, for comparison.',
+    table('1. Is engagement stable, once dropout is taken out?', 'Spearman rho across people. "Everyone" repeats the earlier method on the same datasets, for comparison. Enactment rate includes only self-set daily or weekly intentions (excluding course deadlines and Goodreads wishlists).',
           ['report rate, days 0-13 vs 14-27', 'enactment rate, days 0-13 vs 14-27'])
     table('2. Dropout on its own', 'AUROC: 0.5 = the week-1 rate tells nothing. The first AUROC is still partly mechanical: someone who answered nothing in week 1 has often already left.',
           ['share with no answer from day 28 on, of people still being asked', 'week-1 answer rate tells who is gone by day 28 (AUROC)', 'week-1 answer rate tells who answers under half in weeks 2-4 (AUROC)'])

@@ -8,7 +8,7 @@ openESM: 63 harmonized experience-sampling studies (prompts, answers, affect, so
 | Design | observational experience sampling (63 studies; a few with experimental arms, not converted) |
 | Size | 18,265 units (people or conversations), 1,078,451 events |
 | Source | https://openesmdata.org |
-| License | per study: CC-BY-4.0, CC0, MIT, GPL-3.0, CC-BY-NC-4.0, CC-BY-NC-SA-4.0 (see licenses) |
+| License | per study: CC-BY-4.0, CC0, MIT, GPL-3.0, CC-BY-NC-4.0, CC-BY-NC-SA-4.0 (see licenses) (commercial_ok: `False`) |
 | Access | open download (Zenodo, one record per study) |
 | In this repo | no (license or size): `python3 -I scripts/build.py openesm` fetches and builds it |
 | Cite | Siepe BS, Kloft M, Fried EI, Heck DW et al. openESM: an open database of harmonized experience sampling datasets (openesmdata.org, 2025-2026); metadata: Zenodo 10.5281/zenodo.24711879. Cite the original study of each dataset (reference in the openESM metadata; study id on every row). |

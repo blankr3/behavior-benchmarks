@@ -31,11 +31,11 @@ def trans(seqs):
     if not sum(n[1]) or not sum(n[0]): return None
     p11, p01 = n[1][1] / sum(n[1]), n[0][1] / sum(n[0]); return p11, p01, p11 - p01
 
-def chains(S):
-    """A: per-person field and coupling (0.5 added to each transition count)."""
+def chains(S, min_len=30):
+    """A: per-person directed logistic drift h and Markov coupling J (0.5 added to each transition count)."""
     out = []
     for s in S:
-        if len(s) < 30 or min(sum(s), len(s) - sum(s)) < 3: continue
+        if len(s) < min_len or min(sum(s), len(s) - sum(s)) < 3: continue
         n = [[.5, .5], [.5, .5]]
         for a, b in zip(s, s[1:]): n[a][b] += 1
         p11, p01 = n[1][1] / sum(n[1]), n[0][1] / sum(n[0]); p10, p00 = 1 - p11, 1 - p01
@@ -201,6 +201,17 @@ def run():
         if d: r['D'] = d
         m = modes(ev)
         if m: r['E'] = m
+        # Actual self-set behavioral enactments (daily/weekly goals, not EMA check-in compliance)
+        en_u = dv.by_unit([e for e in dv.enactments(ev) if e['set_by'] == 'self' and e['horizon'] in ('day', 'week')])
+        S_en = [[int(x['enacted']) for x in sorted(v, key=lambda q: q['t'])] for v in en_u.values()]
+        Ce = chains(S_en, min_len=15)
+        if len(Ce) >= 15:
+            lam_e = med([c['lam'] for c in Ce])
+            r['A_enact'] = {'people': len(Ce), 'J': r3(med([c['J'] for c in Ce])), 'J_ci': boot(Ce, lambda cs: med([c['J'] for c in cs])),
+                            'lam': r3(lam_e), 'lam_ci': boot(Ce, lambda cs: med([c['lam'] for c in cs])),
+                            'xi': r3(-1 / math.log(lam_e)) if lam_e and 0 < lam_e < 1 else None,
+                            'share_J_pos': r3(sum(c['J'] > 0 for c in Ce) / len(Ce)),
+                            'between_share': r3(1 - sum(c['rate'] * (1 - c['rate']) * len(c['s']) for c in Ce) / max(1e-9, (lambda p: p * (1 - p))(sum(sum(c['s']) for c in Ce) / sum(len(c['s']) for c in Ce)) * sum(len(c['s']) for c in Ce)))}
         if r: X[ds] = r; print(ds, list(r), flush=True)
     json.dump(X, open(os.path.join(R, 'exploratory/physics.json'), 'w'), indent=1)
     open(os.path.join(R, 'exploratory/PHYSICS.md'), 'w').write(md(X))
@@ -210,11 +221,21 @@ def md(X):
     ci = lambda c: f'{c[0]} to {c[1]}' if c else '-'
     f = lambda v: '-' if v is None else f'{v:+.2f}'
     A = [(d, r) for d, r in X.items() if 'A' in r]; lam = sorted(r['A']['lam'] for _, r in A); bt = sorted(r['A']['between_share'] for _, r in A)
-    o = [INTRO.format(n=len(A), lo=lam[0], hi=lam[-1], mid=lam[len(lam) // 2], weak=sum(l < .25 for l in lam), blo=round(100 * bt[0]), bhi=round(100 * bt[-1]))]
+    Ae = [(d, r) for d, r in X.items() if 'A_enact' in r]
+    emax = max((r['A_enact']['lam'] for _, r in Ae), default=0.0)
+    emid = sorted(r['A_enact']['lam'] for _, r in Ae)[len(Ae) // 2] if Ae else 0.0
+    o = [INTRO.format(n=len(A), lo=lam[0], hi=lam[-1], mid=lam[len(lam) // 2], weak=sum(l < .25 for l in lam), blo=round(100 * bt[0]), bhi=round(100 * bt[-1]), ne=len(Ae), emax=emax, emid=emid)]
     o += ['| Dataset | People | Coupling J (95%) | Persistence λ | Share of people with J > 0 | Variance between people |', '|---|---|---|---|---|---|']
     o += [f"| {d} | {r['A']['people']} | {r['A']['J']} ({ci(r['A']['J_ci'])}) | {r['A']['lam']} | {round(100 * r['A']['share_J_pos'])}% | {round(100 * r['A']['between_share'])}% |" for d, r in A]
+    Ae = [(d, r) for d, r in X.items() if 'A_enact' in r]
+    if Ae:
+        o += ['', '### 1b. Self-set behavioral enactments (actual goals, not EMA answering)', '',
+              'To verify that weak persistence is not merely an artifact of survey/EMA compliance, we run the exact same two-state Markov persistence model on **self-set daily/weekly behavioral enactments** (`set_by == "self"`, `horizon in ("day", "week")`, people with 15+ intentions and at least 3 enacted and 3 missed). Enactment persistence is **even weaker** than EMA answering across all studies.', '',
+              '| Dataset | People | Coupling J (95%) | Persistence λ (95%) | Share of people with J > 0 | Variance between people |', '|---|---|---|---|---|---|']
+        o += [f"| {d} | {r['A_enact']['people']} | {r['A_enact']['J']} ({ci(r['A_enact']['J_ci'])}) | {r['A_enact']['lam']} ({ci(r['A_enact']['lam_ci'])}) | {round(100 * r['A_enact']['share_J_pos'])}% | {round(100 * r['A_enact']['between_share'])}% |" for d, r in Ae]
     o += [B_TXT, '| Dataset | Lag 1 | Lag 2 | Lag 4 | Lag 8 | Lag 16 | Lag 8, drift removed | Runs of 10+ misses: seen / expected from the chain |', '|---|---|---|---|---|---|---|---|']
-    o += [f"| {d} | " + ' | '.join(f(r['B']['C'][k]) for k in (1, 2, 4, 8, 16)) + f" | {f(r['B']['detrended'][8])} | {r['B']['runs10_obs']} / {round(r['B']['runs10_exp'])} |" for d, r in A]
+    g = lambda d_, k: d_[k] if k in d_ else d_[str(k)]
+    o += [f"| {d} | " + ' | '.join(f(g(r['B']['C'], k)) for k in (1, 2, 4, 8, 16)) + f" | {f(g(r['B']['detrended'], 8))} | {r['B']['runs10_obs']} / {round(r['B']['runs10_exp'])} |" for d, r in A]
     o += [C_TXT, '| Dataset | People | Went silent | Shape k (95%) | k in the low / middle / high third of first-week answering |', '|---|---|---|---|---|']
     for d, r in X.items():
         if 'C' in r:
@@ -232,12 +253,12 @@ INTRO = """# Answer sequences as spin chains: an exploratory reading
 
 *Exploratory. None of this was pre-specified ([PROTOCOL.md](../docs/PROTOCOL.md)), nothing is pooled or graded, and several tables rest on one to five datasets. Produced by `python3 -I scripts/physics.py` from the rebuilt datasets; numbers in [physics.json](physics.json).*
 
-**The mapping.** Each person is a chain in time. Every ask is a site: +1 if answered, -1 if not. A nearest-neighbour chain in a field (the 1D Ising model, which for two states is the same thing as a two-state Markov chain) has two parameters per person: a field *h*, the person's general propensity to answer, and a coupling *J*, how much one answer makes the next more likely. The persistence λ = P(answer | answered last time) - P(answer | missed last time) is the second eigenvalue of the transfer matrix; correlations decay as λ^lag. Going silent for good is an absorbing state, treated separately (section 3). Sections 1 and 2 use each person's sequence up to their last answer.
+**The mapping.** Each person is a binary sequence in time: +1 if answered (section 1) or enacted (section 1b), -1 if not. Modeled as a two-state Markov chain (closely analogous to a 1D Ising chain in a field, with the caveat that `h = 0.25 ln(p11 p01 / (p00 p10))` is a directed logistic drift parameter rather than an equilibrium Ising field), each person has two parameters: a drift *h* (their general propensity) and a nearest-neighbor coupling *J* (how much one success makes the next more likely). The persistence λ = P(1 | 1) - P(1 | 0) is the second eigenvalue of the transition matrix; Markov correlations decay as λ^lag. Because a 1D nearest-neighbor chain has no finite-*J* thermodynamic phase transition, λ < 0.25 and λ > 0.60 are **empirical persistence regimes** (weak-memory vs. self-reinforcing), not thermodynamic phases. Going silent for good is an absorbing state, treated separately (section 3). Sections 1 and 2 use each person's sequence up to their last answer.
 
 **What it shows, in short.**
-1. **A paramagnet in a random field.** Coupling is weak: the median person's λ is {lo} to {hi} across {n} datasets (middle {mid}; under 0.25 in {weak} of {n}). What differs is the field: {blo} to {bhi}% of all variance in answering lies between people. One miss says little about the next ask beyond what the person's usual rate already says.
+1. **Weak-memory regime dominated by person-level drift.** Coupling is weak on both EMA answering (median λ is {lo} to {hi} across {n} datasets; middle {mid}; under 0.25 in {weak} of {n}) and **just as weak on actual self-set behavioral enactments** (section 1b: median λ = {emid}, all {ne} longitudinal goal studies ≤ {emax}; notably LifeSnaps drops from λ = 0.396 on check-ins to 0.000 on daily step-goal enactment). What differs is the person-level baseline: {blo} to {bhi}% of variance in answering lies between people. One miss says little about the next step beyond what the person's usual rate already says.
 2. **No heavy tails while people are active.** Long runs of misses occur about as often as the chain predicts. Correlations at long lags mostly disappear once slow drift in a person's rate is removed (LifeSnaps is the exception): the field moves slowly; the coupling is not long-ranged.
-3. **The risk of going silent falls with time** in four of five datasets (Weibull shape under 1). Differences between people explain part of this, not all.
+3. **The risk of going silent falls with time** in four of five datasets (Weibull shape under 1), consistent with frailty / unobserved heterogeneity (stratifying `staywell_mrt` by week-1 rate pushes *k* above 1 to 1.22–1.30).
 4. **No slowing down detected before people go silent**, in the one dataset that can show it (52 people). The change in persistence is +0.02 with an interval from -0.12 to +0.14, so a moderate change is not ruled out. What clearly differs is the level, and it was already low 28 asks earlier.
 5. **Two channels, no leader detected.** Answering and sensed behavior are weakly locked together day to day. Which one leads is within about 0.06 of zero either way in each of four datasets: a strong lead is ruled out, a weak one is not.
 

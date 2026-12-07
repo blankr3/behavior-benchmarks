@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "behavior-benchmarks"
+version = "2.0.0"
+description = "Open longitudinal behavioral benchmark (49 studies, Schema v2, zero-dependency core loader & diagnostics)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "behavior-benchmarks contributors" }]
+keywords = ["behavioral-science", "ema", "jitai", "micro-randomized-trial", "longitudinal", "benchmark"]
+dependencies = []
+
+[project.optional-dependencies]
+analysis = ["numpy>=1.24", "scikit-learn>=1.3"]
+parquet = ["pyarrow>=14.0"]
+visuals = ["playwright>=1.40"]
+
+[project.scripts]
+bb = "behavior_benchmarks.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["behavior_benchmarks*"]

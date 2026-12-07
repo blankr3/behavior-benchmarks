@@ -8,7 +8,7 @@ BADAS-EMA: twice-daily smartphone EMA of mood symptoms, sleep, medication adhere
 | Design | observational EMA (twice-daily random prompts within self-chosen windows, plus voluntary entries), 2-435 days |
 | Size | 49 units (people or conversations), 52,532 events |
 | Source | https://doi.org/10.7910/DVN/BBJJPC |
-| License | CC0-1.0 |
+| License | CC0-1.0 (commercial_ok: `True`) |
 | Access | open download (Harvard Dataverse) |
 | In this repo | yes: `data/badas_ema/events.jsonl` |
 | Cite | O'Rourke N. BADAS - EMA. Harvard Dataverse (2025), doi:10.7910/DVN/BBJJPC. Methods: O'Rourke N, Sixsmith A, BADAS Study Team. Ecological momentary assessment of mood and movement with bipolar disorder over time: participant recruitment and efficacy of study methods. International Journal of Methods in Psychiatric Research 30(4), e1895 (2021). |

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="680" viewBox="0 0 1080 680" role="img" aria-label="Behavioral phase diagram of 15 studies">
 <rect width="1080" height="680" fill="#FBF9FF"/>
-<text x="36.0" y="40.0" font-size="22.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Why solo streaks rarely lock in: 15 real studies on one map</text>
-<text x="36.0" y="65.0" font-size="13.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">In 14 of 15 datasets, yesterday barely predicts today (memory &lt; 1 ask). What stays stable is who the person is, not their streak.</text>
+<text x="36.0" y="40.0" font-size="22.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Why solo streaks rarely lock in: check-ins AND self-set goals</text>
+<text x="36.0" y="65.0" font-size="13.2" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Across 15 check-in studies (●) and 6 self-set goal studies (◆), yesterday barely predicts today (memory &lt; 1 step). Stability is in the person, not the streak.</text>
 <rect x="96" y="134" width="940" height="392" rx="8" fill="#FFFFFF" stroke="#E7E1F3" stroke-width="1"/>
 <rect x="96.0" y="134" width="333.5" height="392" fill="#6FCFB4" fill-opacity="0.13"/>
 <rect x="783.3" y="134" width="252.7" height="392" fill="#F7BFCB" fill-opacity="0.20"/>
@@ -19,21 +19,21 @@
 <text x="985.5" y="548.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.8</text>
 <line x1="96" y1="526.0" x2="1036" y2="526.0" stroke="#E7E1F3" stroke-width="1"/>
 <text x="84.0" y="530.0" font-size="12" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0%</text>
-<line x1="96" y1="432.7" x2="1036" y2="432.7" stroke="#E7E1F3" stroke-width="1"/>
-<text x="84.0" y="436.7" font-size="12" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">10%</text>
-<line x1="96" y1="339.3" x2="1036" y2="339.3" stroke="#E7E1F3" stroke-width="1"/>
-<text x="84.0" y="343.3" font-size="12" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">20%</text>
-<line x1="96" y1="246.0" x2="1036" y2="246.0" stroke="#E7E1F3" stroke-width="1"/>
-<text x="84.0" y="250.0" font-size="12" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">30%</text>
-<line x1="96" y1="152.7" x2="1036" y2="152.7" stroke="#E7E1F3" stroke-width="1"/>
-<text x="84.0" y="156.7" font-size="12" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">40%</text>
+<line x1="96" y1="444.3" x2="1036" y2="444.3" stroke="#E7E1F3" stroke-width="1"/>
+<text x="84.0" y="448.3" font-size="12" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">10%</text>
+<line x1="96" y1="362.7" x2="1036" y2="362.7" stroke="#E7E1F3" stroke-width="1"/>
+<text x="84.0" y="366.7" font-size="12" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">20%</text>
+<line x1="96" y1="281.0" x2="1036" y2="281.0" stroke="#E7E1F3" stroke-width="1"/>
+<text x="84.0" y="285.0" font-size="12" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">30%</text>
+<line x1="96" y1="199.3" x2="1036" y2="199.3" stroke="#E7E1F3" stroke-width="1"/>
+<text x="84.0" y="203.3" font-size="12" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">40%</text>
 <line x1="176.9" y1="134" x2="176.9" y2="526" stroke="#B8AFCE" stroke-width="1.2"/>
 <line x1="285.0" y1="186" x2="285.0" y2="526" stroke="#246D5B" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.55"/>
-<rect x="297.0" y="188.1" width="224" height="44" rx="8" fill="#FFFFFF" stroke="#3E9E86" stroke-width="1.2"/>
-<text x="307.0" y="206.1" font-size="11.5" fill="#246D5B" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Median study: λ = 0.11 (ξ = 0.45 asks)</text>
-<text x="307.0" y="222.1" font-size="11" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Locked into the interactive streaks model</text>
-<line x1="285.0" y1="210.5" x2="297.0" y2="210.5" stroke="#3E9E86" stroke-width="1.2"/>
-<text x="566.0" y="102.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">How long a streak remembers itself: correlation length ξ = −1 / ln(λ), in asks</text>
+<rect x="297.0" y="178.9" width="268" height="46" rx="8" fill="#FFFFFF" stroke="#3E9E86" stroke-width="1.2"/>
+<text x="307.0" y="196.9" font-size="11.5" fill="#246D5B" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Check-in median (●): λ = 0.11 (ξ = 0.45)</text>
+<text x="307.0" y="213.9" font-size="11" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Self-set goals (◆): median λ = 0.09 (all ≤ 0.125)</text>
+<line x1="285.0" y1="199.3" x2="297.0" y2="199.3" stroke="#3E9E86" stroke-width="1.2"/>
+<text x="566.0" y="102.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">How long a streak remembers itself: correlation length ξ = −1 / ln(λ), in steps</text>
 <line x1="277.9" y1="128" x2="277.9" y2="134" stroke="#B8AFCE" stroke-width="1.2"/>
 <text x="277.9" y="123.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">ξ = 0.4</text>
 <line x1="429.5" y1="128" x2="429.5" y2="134" stroke="#B8AFCE" stroke-width="1.2"/>
@@ -42,60 +42,69 @@
 <text x="682.2" y="123.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">ξ = 1.4</text>
 <line x1="934.9" y1="128" x2="934.9" y2="134" stroke="#B8AFCE" stroke-width="1.2"/>
 <text x="934.9" y="123.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">ξ = 3.5</text>
-<text x="262.8" y="158.0" font-size="11.5" fill="#246D5B" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">DISORDERED PARAMAGNET</text>
-<text x="262.8" y="174.0" font-size="11.5" fill="#246D5B" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">14 of 15 studies (ξ &lt; 1 ask)</text>
-<text x="909.7" y="158.0" font-size="11.5" fill="#9F3B61" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">SELF-REINFORCING STREAKS</text>
-<text x="909.7" y="174.0" font-size="11.5" fill="#9F3B61" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0 of 15 studies (ξ &gt; 2 asks)</text>
-<text x="909.7" y="316.0" font-size="16" fill="#9F3B61" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Empty region</text>
-<text x="909.7" y="353.3" font-size="12" fill="#965A71" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">No solo study sits where doing it</text>
-<text x="909.7" y="378.5" font-size="12" fill="#965A71" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">yesterday reliably locks in tomorrow.</text>
-<text x="909.7" y="418.7" font-size="12" fill="#965A71" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Sustained streaks must be built</text>
-<text x="909.7" y="443.9" font-size="12" fill="#965A71" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">by a system—not assumed.</text>
-<circle cx="293.1" cy="369.2" r="16.3" fill="#E07A38" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="285.0" cy="395.3" r="13.7" fill="#3E9E86" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="412.4" cy="269.3" r="13.6" fill="#E07A38" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="228.4" cy="359.9" r="12.6" fill="#4B6FD9" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="233.5" cy="386.9" r="12.4" fill="#4B6FD9" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="215.3" cy="434.5" r="12.2" fill="#4B6FD9" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="295.1" cy="370.1" r="10.9" fill="#3E9E86" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="221.3" cy="389.7" r="10.0" fill="#3E9E86" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="302.2" cy="485.9" r="9.9" fill="#C6527E" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="221.3" cy="395.3" r="9.8" fill="#3E9E86" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="577.1" cy="205.9" r="9.8" fill="#3E9E86" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="167.8" cy="308.5" r="9.7" fill="#3E9E86" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="143.5" cy="463.5" r="9.3" fill="#C6527E" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="405.3" cy="408.4" r="8.7" fill="#3E9E86" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<circle cx="310.3" cy="391.6" r="8.7" fill="#3E9E86" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.8"/>
-<text x="177.8" y="301.5" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">HabitWalk</text>
-<text x="209.3" y="411.3" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">HeartSteps</text>
-<text x="415.3" y="412.4" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Leichter Leben</text>
-<text x="588.1" y="209.9" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">LifeSnaps</text>
-<line x1="293.1" y1="369.2" x2="306.1" y2="346.2" stroke="#B8AFCE" stroke-width="1"/>
-<text x="309.1" y="349.2" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">OpenESM (n=3,844)</text>
-<line x1="233.5" y1="386.9" x2="222.5" y2="361.9" stroke="#B8AFCE" stroke-width="1"/>
-<text x="219.5" y="364.9" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Planning &amp; Study</text>
-<line x1="310.3" y1="391.6" x2="353.3" y2="400.6" stroke="#B8AFCE" stroke-width="1"/>
-<text x="356.3" y="403.6" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">PMData</text>
-<text x="216.4" y="351.9" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Study Diaries</text>
-<text x="204.3" y="438.5" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Phone Procrast.</text>
-<text x="209.3" y="389.7" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">SmartPA</text>
-<text x="312.2" y="489.9" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Smoking Lapse</text>
-<text x="426.4" y="273.3" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">StayWell MRT</text>
-<line x1="295.1" y1="370.1" x2="340.1" y2="363.1" stroke="#B8AFCE" stroke-width="1"/>
-<text x="343.1" y="366.1" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Stress R01</text>
-<text x="153.5" y="467.5" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">UIC Coaching</text>
-<text x="298.0" y="413.3" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Wealth EMA</text>
-<text x="566.0" y="570.0" font-size="13" fill="#2A2342" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Day-to-day temporal persistence λ = P(answer | answered) − P(answer | missed)</text>
+<text x="262.8" y="158.0" font-size="11.5" fill="#246D5B" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">WEAK-MEMORY REGIME</text>
+<text x="262.8" y="174.0" font-size="11.5" fill="#246D5B" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">14/15 check-ins &amp; 6/6 goal studies</text>
+<text x="909.7" y="158.0" font-size="11.5" fill="#9F3B61" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">SELF-REINFORCING REGIME</text>
+<text x="909.7" y="174.0" font-size="11.5" fill="#9F3B61" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0 of 21 series (ξ &gt; 2 steps)</text>
+<text x="909.7" y="309.6" font-size="16" fill="#9F3B61" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Empty region</text>
+<text x="909.7" y="346.3" font-size="12" fill="#965A71" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Neither check-ins nor self-set goals</text>
+<text x="909.7" y="370.8" font-size="12" fill="#965A71" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">sit where yesterday locks in tomorrow.</text>
+<text x="909.7" y="411.7" font-size="12" fill="#965A71" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Sustained streaks must be engineered</text>
+<text x="909.7" y="436.2" font-size="12" fill="#965A71" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">by an external system—not assumed.</text>
+<circle cx="293.1" cy="388.8" r="16.3" fill="#E07A38" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="285.0" cy="411.7" r="13.7" fill="#3E9E86" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="412.4" cy="301.4" r="13.6" fill="#E07A38" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="228.4" cy="380.6" r="12.6" fill="#4B6FD9" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="233.5" cy="404.3" r="12.4" fill="#4B6FD9" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="215.3" cy="446.0" r="12.2" fill="#4B6FD9" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="295.1" cy="389.6" r="10.9" fill="#3E9E86" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="221.3" cy="406.8" r="10.0" fill="#3E9E86" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="302.2" cy="490.9" r="9.9" fill="#C6527E" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="221.3" cy="411.7" r="9.8" fill="#3E9E86" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="577.1" cy="245.9" r="9.8" fill="#3E9E86" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="167.8" cy="335.7" r="9.7" fill="#3E9E86" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="143.5" cy="471.3" r="9.3" fill="#C6527E" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="405.3" cy="423.1" r="8.7" fill="#3E9E86" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<circle cx="310.3" cy="408.4" r="8.7" fill="#3E9E86" fill-opacity="0.86" stroke="#FFFFFF" stroke-width="1.8"/>
+<polygon points="254.7,353.8 261.9,361.0 254.7,368.2 247.5,361.0" fill="#4B6FD9" stroke="#2A2342" stroke-width="1.8"/>
+<polygon points="303.2,333.4 310.4,340.6 303.2,347.8 296.0,340.6" fill="#4B6FD9" stroke="#2A2342" stroke-width="1.8"/>
+<polygon points="248.6,402.0 255.8,409.2 248.6,416.4 241.4,409.2" fill="#3E9E86" stroke="#2A2342" stroke-width="1.8"/>
+<polygon points="272.9,333.4 280.1,340.6 272.9,347.8 265.7,340.6" fill="#3E9E86" stroke="#2A2342" stroke-width="1.8"/>
+<polygon points="265.8,463.3 273.0,470.5 265.8,477.7 258.6,470.5" fill="#3E9E86" stroke="#2A2342" stroke-width="1.8"/>
+<polygon points="176.9,415.9 184.1,423.1 176.9,430.3 169.7,423.1" fill="#3E9E86" stroke="#2A2342" stroke-width="1.8"/>
+<text x="177.8" y="328.7" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">HabitWalk</text>
+<line x1="221.3" y1="411.7" x2="170.3" y2="419.7" stroke="#B8AFCE" stroke-width="1"/>
+<text x="167.3" y="422.7" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">HeartSteps</text>
+<text x="415.3" y="427.1" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Leichter Leben</text>
+<text x="588.1" y="249.9" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">LifeSnaps</text>
+<line x1="293.1" y1="388.8" x2="306.1" y2="365.8" stroke="#B8AFCE" stroke-width="1"/>
+<text x="309.1" y="368.8" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">OpenESM (n=3,844)</text>
+<line x1="233.5" y1="404.3" x2="222.5" y2="381.3" stroke="#B8AFCE" stroke-width="1"/>
+<text x="219.5" y="384.3" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Planning &amp; Study</text>
+<line x1="310.3" y1="408.4" x2="353.3" y2="417.4" stroke="#B8AFCE" stroke-width="1"/>
+<text x="356.3" y="420.4" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">PMData</text>
+<text x="216.4" y="370.6" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Study Diaries</text>
+<text x="204.3" y="450.0" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Phone Procrast.</text>
+<text x="207.3" y="405.8" font-size="11.5" fill="#2A2342" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">SmartPA</text>
+<text x="312.2" y="494.9" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Smoking Lapse</text>
+<text x="426.4" y="305.4" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">StayWell MRT</text>
+<line x1="295.1" y1="389.6" x2="340.1" y2="382.6" stroke="#B8AFCE" stroke-width="1"/>
+<text x="343.1" y="385.6" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Stress R01</text>
+<text x="153.5" y="475.3" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">UIC Coaching</text>
+<text x="298.0" y="429.7" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Wealth EMA</text>
+<text x="566.0" y="570.0" font-size="12.8" fill="#2A2342" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Step-to-step Markov persistence λ = P(1 | 1) − P(1 | 0)   [empirical regimes, not thermodynamic phases]</text>
 <text x="96.0" y="590.0" font-size="11.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">← Coin-flip days (yesterday tells little)</text>
 <text x="1036.0" y="590.0" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Streak locks in (yesterday predicts tomorrow) →</text>
 <text x="26" y="330.0" font-size="13" fill="#2A2342" text-anchor="middle" font-weight="600" transform="rotate(-90 26 330.0)" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Between-person differences (% of total variance)</text>
 <circle cx="102" cy="634" r="5.5" fill="#3E9E86"/>
-<text x="113.0" y="638.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Physical activity</text>
-<circle cx="307" cy="634" r="5.5" fill="#4B6FD9"/>
-<text x="318.0" y="638.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Study &amp; procrastination</text>
-<circle cx="512" cy="634" r="5.5" fill="#E07A38"/>
-<text x="523.0" y="638.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Mental health &amp; EMA</text>
-<circle cx="717" cy="634" r="5.5" fill="#C6527E"/>
-<text x="728.0" y="638.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Smoking &amp; coaching</text>
-<text x="96.0" y="662.0" font-size="11" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Circle size = log₁₀(people) · Active sequences up to each person's last answer · All 14 paramagnetic studies' upper 95% CIs stay well below streak-locking · Source: exploratory/physics.json</text>
+<text x="113.0" y="638.0" font-size="11.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Physical activity</text>
+<circle cx="287" cy="634" r="5.5" fill="#4B6FD9"/>
+<text x="298.0" y="638.0" font-size="11.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Study &amp; procrastination</text>
+<circle cx="472" cy="634" r="5.5" fill="#E07A38"/>
+<text x="483.0" y="638.0" font-size="11.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Mental health &amp; EMA</text>
+<circle cx="657" cy="634" r="5.5" fill="#C6527E"/>
+<text x="668.0" y="638.0" font-size="11.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Smoking &amp; coaching</text>
+<polygon points="842,628 848,634 842,640 836,634" fill="#FFFFFF" stroke="#2A2342" stroke-width="1.8"/>
+<text x="853.0" y="638.0" font-size="11.5" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Self-set goals (◆)</text>
+<text x="96.0" y="662.0" font-size="10.8" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Circle ● = EMA/check-in asks (15 studies, size = log₁₀ n) · Diamond ◆ = actual self-set daily/weekly goal enactments (6 studies, all λ ≤ 0.125) · Source: exploratory/physics.json</text>
 </svg>

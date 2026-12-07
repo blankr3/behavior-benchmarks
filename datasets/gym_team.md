@@ -8,7 +8,7 @@ Gym Use Behavioral Economics Experiment: team-based incentives and gym visits
 | Design | RCT (two field experiments, randomized incentive arms) |
 | Size | 389 units (people or conversations), 3,890 events |
 | Source | https://doi.org/10.5281/zenodo.18866086 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
 | In this repo | yes: `data/gym_team/events.jsonl` |
 | Cite | Condliffe S, Isgin E, Saboe M. Gym Use Behavioral Economics Experiment. Zenodo (2026), 10.5281/zenodo.18866086. |

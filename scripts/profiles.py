@@ -1,31 +1,15 @@
 """One page per dataset: where it comes from, how it maps into the standard format, and what it shows.
 python3 -I scripts/profiles.py -> catalog.json, datasets/README.md, datasets/<name>.md, datasets/profiles.json  (stdlib only)
 
-Cards come from datasets.json (adapters) and LEGACY below. The format summary of a dataset is computed when its
+Cards come from datasets.json (all 49 adapters in scripts/adapters/). The format summary of a dataset is computed when its
 events.jsonl is on this machine and kept in datasets/profiles.json otherwise, so the pages do not depend on which
 datasets this machine could fetch. Results come from tasks.json, cards.json, cross.json, validity.json, t6.json.
 """
 import collections, json, os, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 R = os.path.join(H, '..'); OUT = os.path.join(R, 'datasets')
-import schema, taxonomy
+import load as ld, schema, taxonomy
 
-LEGACY = {  # the five datasets built by standardize.py + common.py (no adapter file yet)
-    'heartsteps': dict(title='HeartSteps V1: micro-randomized walking prompts', license='CC-BY-4.0', redistribute=True, design='micro-randomized trial (5 decision points a day, 42 days, prompt with probability 0.6 when available)',
-                       citation='Klasnja P, Smith S, Seewald NJ, Lee A, Hall K, Luers B, Hekler EB, Murphy SA. Efficacy of contextually tailored suggestions for physical activity: a micro-randomized optimization trial of HeartSteps. Ann Behav Med 53:573 (2019).',
-                       notes='Walking, not a behavior the person chose to work on. The behavior row is steps in the 30 minutes after the decision point, with the 30 minutes before in `before`. A report row exists only when a prompt was sent (thumbs up or down before the next prompt).'),
-    'lifesnaps': dict(title='LifeSnaps: Fitbit, daily surveys, self-set step goals', license='CC-BY-4.0', redistribute=True, design='observational (wearable plus daily surveys, about 4 months)',
-                      citation='Yfantidou S, Karagianni C, Efstathiou S, Vakali A, Palotti J, Giakatos DP, Marchioro T, Kazlouski A, Ferrari E, Girdzijauskas S. LifeSnaps, a 4-month multi-modal dataset capturing unobtrusive snapshots of our lives in the wild. Sci Data 9:663 (2022).',
-                      notes='Daily surveys ran in two rounds with a pause of about three months: a day counts as an ask only when the survey was running. The step goal is the one the person chose that day (a range; the lower end is the target).'),
-    'uic': dict(title='UIC health-coaching SMS', license='CC-BY-NC-4.0', redistribute=False, design='observational corpus (a human coach and a patient text for 8 weeks about a weekly walking goal)',
-                citation='Gupta I, Di Eugenio B, Ziebart B, Baiju A, Liu B, Gerber B, Sharp L, Nabulsi N, Smart M. Human-human health coaching via text messages: corpus, annotation, and analysis. SIGDIAL 2020.',
-                notes='Helper acts are a model\'s labels, not hand-coded, and the scheme has no reflection label. A report row is a coach text; answered = the patient replied within 24 hours.'),
-    'annomi': dict(title='AnnoMI: expert-coded motivational interviewing', license='public domain per the paper; no license file', redistribute=False, design='observational corpus (staged demonstrations of high- and low-quality MI, transcribed from video)',
-                   citation='Wu Z, Balloccu S, Kumar V, Helaoui R, Reiter E, Reforgiato Recupero D, Riboni D. Anno-MI: a dataset of expert-annotated counselling dialogues. ICASSP 2022; Future Internet 15:110 (2023).',
-                   notes='Demonstrations chosen to contrast good and poor practice, not real sessions. No affirmation code: affirmations sit in "other". Seven conversations were coded by 10 experts each.'),
-    'esconv': dict(title='ESConv: emotional-support chats with strategies', license='CC-BY-NC-4.0', redistribute=False, design='observational corpus (crowd workers as helper and seeker; the helper marks each turn\'s strategy)',
-                   citation='Liu S, Zheng C, Demasi O, Sabour S, Li Y, Yu Z, Jiang Y, Huang M. Towards emotional support dialog systems. ACL 2021.',
-                   notes='Strategy labels are the helper\'s own. Distress is rated by the seeker before and right after the chat. Observational: helpers choose strategies in response to the seeker.')}
 SHARE = {'intention_strength': 'Intentions with a rated strength', 'available': 'Moments the person was available', 'prompted': 'Prompt rows where a prompt was sent',
          'answered': 'Asks answered', 'inferred': 'Asks reconstructed from the protocol, not logged'}
 TASKS = {'t1': 'T1 enactment', 't2': 'T2 disengagement', 't3': 'T3 prompt effect', 't4': 'T4 helper acts', 't5': 'T5 forecast'}
@@ -37,7 +21,7 @@ def catalog():
     """All cards. Counts are refreshed for datasets built here and kept as last recorded for the rest."""
     C = J('catalog.json'); meta = J('datasets.json')
     for n, m in meta.items(): C[n] = {**C.get(n, {}), **m, 'units': int(m['units']), 'rows': int(m['rows'])}
-    for n, m in LEGACY.items(): C[n] = {**C.get(n, {}), **m, 'name': n, 'domain': taxonomy.DOMAIN[n]}
+    for n, c in C.items(): c['commercial_ok'] = ld.commercial_ok(c.get('license'))
     return C
 
 def top(c, n=6): return [[k, v] for k, v in c.most_common(n)] + ([['(other)', sum(c.values()) - sum(v for _, v in c.most_common(n))]] if len(c) > n else [])
@@ -66,6 +50,8 @@ def profile(name, sample):
             F['turn: role'][str(r['role'])] += 1
             if r['act']: F['turn: helper act (shared vocabulary)'][r['act']] += 1; F['turn: act coded by'][str(r['act_source'])] += 1
         elif kd == 'outcome': F['outcome: name'][str(r['name'])] += 1
+        elif kd == 'edge': F['edge: relation'][str(r['relation'])] += 1
+        elif kd == 'observation': F['observation: status'][str(r['status'])] += 1
     days = sorted(b - a for a, b in span.values())
     P = {'units': len(units), 'events': sum(k.values()), 'kinds': {x: k[x] for x in schema.KINDS if k[x]},
          'median_days_observed': round(days[len(days) // 2], 1) if days else None, 'events_without_time': no_t,
@@ -147,7 +133,7 @@ def results(name, T, K, X, V, S):
 def page(name, c, P, res, here):
     L = [f'# {name}', '', c.get('title', ''), '',
          '| | |', '|---|---|', f'| Domain | {c["domain"]} |', f'| Design | {c.get("design", "-")} |', f'| Size | {c["units"]:,} units (people or conversations), {c["rows"]:,} events |',
-         f'| Source | {c["url"]} |', f'| License | {c["license"]} |', f'| Access | {c.get("access", "open download")} |',
+         f'| Source | {c["url"]} |', f'| License | {c["license"]} (commercial_ok: `{c.get("commercial_ok", "unknown")}`) |', f'| Access | {c.get("access", "open download")} |',
          f'| In this repo | {"yes: `data/" + name + "/events.jsonl`" if here else "no (license or size): `python3 -I scripts/build.py " + name + "` fetches and builds it"} |',
          f'| Cite | {c.get("citation", "see source")} |', '']
     L += ['## In the standard format', '']

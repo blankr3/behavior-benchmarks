@@ -9,7 +9,7 @@ Four questions asked the same way in every dataset that can answer them:
 """
 import collections, json, math, os, random, statistics as st, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import ACTS
+from taxonomy import ACTS
 import derive as dv
 from measures import spearman, boot, r3
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); D = os.path.join(R, 'data')

@@ -8,7 +8,7 @@ StayWell at Home: daily CBT text messages, randomized or reinforcement-learned, 
 | Design | micro-randomized trial (daily message category and time window) in a uniform-random arm, next to a reinforcement-learning arm; two phases |
 | Size | 949 units (people or conversations), 125,379 events |
 | Source | https://osf.io/ztbfh/ |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (OSF) |
 | In this repo | no (license or size): `python3 -I scripts/build.py staywell_mrt` fetches and builds it |
 | Cite | Arévalo Avalos MR, Xu J, Figueroa CA, Haro-Ramos AY, Chakraborty B, Aguilera A. The effect of cognitive behavioral therapy text messages on mood: A micro-randomized trial. PLOS Digital Health 3(2), e0000449 (2024). Protocol: Figueroa CA et al., JMIR Research Protocols 10(1), e23592 (2021). Data: OSF https://osf.io/ztbfh/. |

@@ -8,7 +8,7 @@ Open University Learning Analytics Dataset (OULAD)
 | Design | observational (learning platform logs) |
 | Size | 32,593 units (people or conversations), 1,120,434 events |
 | Source | https://archive.ics.uci.edu/dataset/349 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
 | In this repo | no (license or size): `python3 -I scripts/build.py oulad` fetches and builds it |
 | Cite | Kuzilek J, Hlosta M, Zdrahal Z. Open University Learning Analytics dataset. Scientific Data 4, 170171 (2017). doi:10.1038/sdata.2017.171 |

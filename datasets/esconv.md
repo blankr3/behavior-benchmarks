@@ -8,7 +8,7 @@ ESConv: emotional-support chats with strategies
 | Design | observational corpus (crowd workers as helper and seeker; the helper marks each turn's strategy) |
 | Size | 1,300 units (people or conversations), 39,515 events |
 | Source | https://github.com/thu-coai/Emotional-Support-Conversation |
-| License | CC-BY-NC-4.0 |
+| License | CC-BY-NC-4.0 (commercial_ok: `False`) |
 | Access | open download |
 | In this repo | no (license or size): `python3 -I scripts/build.py esconv` fetches and builds it |
 | Cite | Liu S, Zheng C, Demasi O, Sabour S, Li Y, Yu Z, Jiang Y, Huang M. Towards emotional support dialog systems. ACL 2021. |

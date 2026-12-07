@@ -8,7 +8,7 @@ PersuasionForGood: persuasion dialogues with intended and actual charitable dona
 | Design | observational (crowdsourced persuasion chats; no randomized arm) |
 | Size | 1,017 units (people or conversations), 38,083 events |
 | Source | https://gitlab.com/ucdavisnlp/persuasionforgood |
-| License | Apache-2.0 |
+| License | Apache-2.0 (commercial_ok: `True`) |
 | Access | open download (GitLab) |
 | In this repo | yes: `data/persuasion_for_good/events.jsonl` |
 | Cite | Wang X, Shi W, Kim R, Oh Y, Yang S, Zhang J, Yu Z. Persuasion for Good: Towards a Personalized Persuasive Dialogue System for Social Good. ACL 2019. arXiv:1906.06725 |

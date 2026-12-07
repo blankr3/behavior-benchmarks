@@ -8,7 +8,7 @@ Learning diaries of university students (4 studies): beliefs, procrastination, s
 | Design | daily / weekly learning diaries (observational); Study 3 adds a between-person control group and daily micro-randomized prompts |
 | Size | 789 units (people or conversations), 254,007 events |
 | Source | https://osf.io/wg9km/ |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (OSF) |
 | In this repo | no (license or size): `python3 -I scripts/build.py procrastination_diaries` fetches and builds it |
 | Cite | Theobald M, Bäulke L, Bellhäuser H, Breitwieser J, Mattes B, Brod G, Daumiller M, Dresel M, Liborius P, Nückles M. A multi-study examination of intra-individual feedback loops between competence and value beliefs, procrastination, and goal achievement. Contemporary Educational Psychology 74, 102208 (2023). Data: OSF https://osf.io/wg9km/. Study 3 design: Breitwieser J, Neubauer AB, Schmiedek F, Brod G. Self-regulation prompts promote the achievement of learning goals - but only briefly. Learning and Instruction 80, 101560 (2022). |

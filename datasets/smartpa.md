@@ -8,7 +8,7 @@ SmartPA: EMA of physical activity intentions, plans, stress and mood (4 prompts 
 | Design | observational EMA (4 prompts a day for 21 days), several cohorts 2020-2023 |
 | Size | 52 units (people or conversations), 32,613 events |
 | Source | https://zenodo.org/records/10960402 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Zenodo) |
 | In this repo | yes: `data/smartpa/events.jsonl` |
 | Cite | Haag D, Blechert J. Data for "The Role of Mood and Stress in Physical Activity Engagement: Insights from Ecological Momentary Assessment". Zenodo (2024), doi:10.5281/zenodo.10960402. SmartPA study, University of Salzburg and Ludwig Boltzmann Institute for Digital Health and Prevention. |

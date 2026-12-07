@@ -8,7 +8,7 @@ Sam: a virtual coach persuading smokers to do preparatory activities (persuasion
 | Design | randomized persuasion type per session (sessions 1-2 uniform over 5 types; sessions 3-5 a policy per study group), up to 5 sessions |
 | Size | 717 units (people or conversations), 26,109 events |
 | Source | https://doi.org/10.4121/21905271.v1 |
-| License | CC-BY-4.0 |
+| License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (4TU.ResearchData) |
 | In this repo | yes: `data/sam_smoking/events.jsonl` |
 | Cite | Albers N, Neerincx MA, Brinkman W-P. Persuading to Prepare for Quitting Smoking with a Virtual Coach: Using States and User Characteristics to Predict Behavior. AAMAS 2023. Data: 4TU.ResearchData doi:10.4121/22153898.v2 and "Preparing for Quitting Smoking and Becoming More Physically Active with a Virtual Coach: Reflections for Persuasive Messages and Action Plans", doi:10.4121/21905271.v1 |

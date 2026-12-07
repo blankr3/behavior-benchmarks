@@ -8,7 +8,7 @@ Using goals to motivate college students: field experiments with performance and
 | Design | RCT (individual randomization, about 50/50, per semester): asked to set goals vs not |
 | Size | 3,971 units (people or conversations), 42,475 events |
 | Source | https://doi.org/10.7910/DVN/IO8NQU |
-| License | CC0-1.0 |
+| License | CC0-1.0 (commercial_ok: `True`) |
 | Access | open download (Harvard Dataverse) |
 | In this repo | yes: `data/college_goals/events.jsonl` |
 | Cite | Clark D, Gill D, Prowse V, Rush M. Using Goals to Motivate College Students: Theory and Evidence from Field Experiments. Review of Economics and Statistics 102(4):648-663 (2020). Replication data: Harvard Dataverse doi:10.7910/DVN/IO8NQU |

@@ -8,7 +8,7 @@ WEALTH: compliance with time- and event-based EMA prompts for physical behavior
 | Design | observational EMA (time-based random prompts 7/day + event-based prompts triggered by Fitbit-detected sitting or walking) |
 | Size | 626 units (people or conversations), 50,552 events |
 | Source | https://osf.io/u89v4 |
-| License | none stated |
+| License | none stated (commercial_ok: `unknown`) |
 | Access | open download (OSF registration) |
 | In this repo | no (license or size): `python3 -I scripts/build.py wealth_ema` fetches and builds it |
 | Cite | Bouchan J, Oppert J-M, Vetrovsky T, Hebestreit A, Donnelly A, Cardon G, Compernolle S, et al. Patterns of compliance with ecological momentary assessment for physical behavior in adults: the WEALTH project. OSF registration u89v4 (2026). |

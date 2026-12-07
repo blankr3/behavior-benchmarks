@@ -50,6 +50,55 @@ GB = lambda: HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, ma
 # ---------- T1 enactment: will this intention be carried out? ----------
 FEATURES_T1 = ['past enactment rate', 'has history', 'last intention enacted', 'intentions so far', 'log target',
                'intention strength (0-1)', 'strength given', 'weekday', 'day', 'set by self']
+FEATURES_JITAI = ['lag1_enacted', 'rolling7_rate', 'has_rolling7', 'weekday_sin', 'weekday_cos',
+                  'days_since_prev', 'has_prev_measure', 'prev_measure_z']
+
+def _within_person_auroc(units, y, s, min_rows=10):
+    g = collections.defaultdict(list)
+    for u, yy, ss in zip(units, y, s):
+        g[u].append((yy, ss))
+    vals = []
+    for rows in g.values():
+        if len(rows) < min_rows:
+            continue
+        yy = np.array([r[0] for r in rows]); ss = np.array([r[1] for r in rows])
+        if len(set(yy)) < 2:
+            continue
+        vals.append(float(roc_auc_score(yy, ss)))
+    return (r3(np.mean(vals)), len(vals)) if len(vals) >= 10 else (None, len(vals))
+
+def t1_within_jitai_rows(ev):
+    """Time-varying within-person JITAI features on resolved self-set daily/weekly intentions (no cumulative-mean bias)."""
+    # Index prior/same-day numeric measures per unit (standardized within person using only past observations)
+    meas = collections.defaultdict(list)
+    for e in ev:
+        if e['kind'] == 'measure' and e['t'] is not None and isinstance(e.get('value'), (int, float)):
+            meas[e['unit']].append((int(e['t']), float(e['value'])))
+    for u in meas:
+        meas[u].sort()
+    rows = [r for r in dv.enactments(ev) if r.get('intention_class') == 'self_goal']
+    U, X, y = [], [], []
+    hist = collections.defaultdict(list)
+    for r in rows:
+        u = r['unit']; d = r['t']; w = 1 if r['horizon'] == 'day' else 7
+        h = hist[(u, r['behavior'])]
+        resolved = [x for x in h if x['t'] + (1 if x['horizon'] == 'day' else 7) <= d]
+        lag1 = float(resolved[-1]['enacted']) if resolved else 0.5
+        rec7 = [x['enacted'] for x in resolved if d - x['t'] <= 7]
+        r7 = float(np.mean(rec7)) if rec7 else 0.5
+        gap = float(min(d - resolved[-1]['t'], 14)) if resolved else 7.0
+        # Prior-day / same-day measure z-score using only strictly earlier measures for this person
+        m_past = [v for td, v in meas.get(u, []) if td <= d]
+        if len(m_past) >= 3:
+            mu, sd = float(np.mean(m_past[:-1])), float(np.std(m_past[:-1]))
+            mz = (m_past[-1] - mu) / sd if sd > 1e-6 else 0.0
+            has_m = 1.0
+        else:
+            mz, has_m = 0.0, 0.0
+        ang = 2 * math.pi * (d % 7) / 7.0
+        X.append([lag1, r7, float(bool(rec7)), math.sin(ang), math.cos(ang), gap / 14.0, has_m, float(np.clip(mz, -3, 3))])
+        U.append(u); y.append(int(r['enacted'])); h.append(r)
+    return U, np.array(X) if X else np.zeros((0, len(FEATURES_JITAI))), np.array(y)
 
 def t1_rows(ev):
     rows = dv.enactments(ev); U, X, y, persist, strength = [], [], [], [], []
@@ -58,7 +107,8 @@ def t1_rows(ev):
         h = hist[(r['unit'], r['behavior'])]
         past = float(np.mean([x['enacted'] for x in h])) if h else np.nan
         st = r['strength']
-        X.append([past if h else 0.5, float(bool(h)), float(h[-1]['enacted']) if h else 0.5, len(h), math.log(r['target']),
+        log_t = math.log1p(max(0.0, float(r['target'])))
+        X.append([past if h else 0.5, float(bool(h)), float(h[-1]['enacted']) if h else 0.5, len(h), log_t,
                   st if st is not None else 0.5, float(st is not None), r['t'] % 7, r['t'], float(r['set_by'] == 'self')])
         persist.append(past); strength.append(st if st is not None else np.nan); U.append(r['unit']); y.append(int(r['enacted'])); h.append(r)
     return U, np.array(X), np.array(y), np.array(persist), np.array(strength)
@@ -69,9 +119,22 @@ def t1(E):
         U, X, y, persist, strength = t1_rows(ev)
         if len(y) < 100 or len(set(y)) < 2: continue
         pooled[ds] = (U, X, y)
-        persist = np.where(np.isnan(persist), y.mean(), persist)  # no history yet: the overall rate (a tiny leak, noted below)
+        # Fit fallback rate on non-test splits only (uses splits.json rule uniformly)
+        is_test = np.array([dv.split_of(u) == 'test' for u in U])
+        fallback = float(y[~is_test].mean()) if (~is_test).any() else float(y.mean())
+        persist = np.where(np.isnan(persist), fallback, persist)
         b = {"person's own past rate": score_bin(U, y, persist), 'logistic regression': score_bin(U, y, cv(U, X, y, LR)),
              'gradient boosting': score_bin(U, y, cv(U, X, y, GB))}
+        if is_test.sum() >= 30 and (~is_test).sum() >= 50 and len(set(y[is_test])) == 2 and len(set(y[~is_test])) == 2:
+            m_tr = LR().fit(X[~is_test], y[~is_test])
+            b['logistic regression (locked test split)'] = score_bin([u for u, k in zip(U, is_test) if k], y[is_test], m_tr.predict_proba(X[is_test])[:, 1])
+        # Honest within-person JITAI time-varying baseline (weekday + lag-1 + 7-day rolling + prior measures)
+        Uj, Xj, yj = t1_within_jitai_rows(ev)
+        if len(yj) >= 150 and len(set(yj)) == 2:
+            sj = cv(Uj, Xj, yj, LR)
+            wp_auc, wp_n = _within_person_auroc(Uj, yj, sj)
+            if wp_auc is not None:
+                b['within-person JITAI baseline (weekday+lags+measures)'] = {'within_person_auroc': wp_auc, 'people': wp_n, 'features': FEATURES_JITAI}
         if not np.isnan(strength).all():
             m = ~np.isnan(strength); b['intention strength alone'] = score_bin([u for u, k in zip(U, m) if k], y[m], strength[m])
         out[ds] = {'intentions': len(y), 'people': len(set(U)), 'enacted': r3(y.mean()), 'baselines': b, 'features': FEATURES_T1}
@@ -205,8 +268,16 @@ def md(T):
          '## T1 Enactment: will this intention (a goal for the day, or a course deadline) be carried out?', '', '| Dataset | Intentions | People | Enacted | Baseline | AUROC (95%) | AUPRC | Brier |', '|---|---|---|---|---|---|---|---|']
     for ds, v in T['t1'].items():
         for b, s in v['baselines'].items():
-            if b == 'base_rate': continue
+            if b == 'base_rate' or 'auroc' not in s: continue
             L.append(f'| {ds} | {v["intentions"]} | {v["people"]} | {v["enacted"]} | {b} | {s["auroc"]} ({(s["auroc_95"] or ["-", "-"])[0]}–{(s["auroc_95"] or ["-", "-"])[1]}) | {s["auprc"]} | {s["brier"]} |')
+    jitai_rows = [(ds, v['baselines']['within-person JITAI baseline (weekday+lags+measures)'])
+                  for ds, v in T['t1'].items() if 'within-person JITAI baseline (weekday+lags+measures)' in v['baselines']]
+    if jitai_rows:
+        L += ['', '### T1b Within-person JITAI baseline (self-set daily/weekly intentions, time-varying features only)', '',
+              'Uses weekday (sin/cos), lag-1 enactment, resolved 7-day rolling rate, gap since last intention, and prior-day standardized `measure` values (avoiding cumulative-mean negative bias).', '',
+              '| Dataset | People (10+ goals, both outcomes) | Mean within-person AUROC |', '|---|---|---|']
+        for ds, s in jitai_rows:
+            L.append(f'| {ds} | {s["people"]} | {s["within_person_auroc"]} |')
     L += ['', '## T2 Disengagement: from week 1, will this person answer under half in weeks 2–4?', '', '| Dataset | People | Quiet later | Method | AUROC (95%) |', '|---|---|---|---|---|']
     for ds, v in T['t2'].items():
         for k, s in v.items():

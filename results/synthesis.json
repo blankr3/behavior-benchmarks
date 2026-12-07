@@ -661,15 +661,15 @@
     "stress_r01",
     "uic"
    ],
-   "pooled": 0.614,
+   "pooled": 0.615,
    "ci95": [
-    0.552,
-    0.67
+    0.551,
+    0.671
    ],
    "i2": 0.5,
    "prediction95": [
-    0.45,
-    0.739
+    0.448,
+    0.74
    ],
    "range": [
     0.339,
@@ -687,13 +687,13 @@
    "grade": "A",
    "sensitivity": {
     "leave_one_dataset_out": {
-     "lowest": 0.587,
+     "lowest": 0.588,
      "highest": 0.63,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
-     "lowest": 0.587,
-     "highest": 0.637,
+     "lowest": 0.588,
+     "highest": 0.638,
      "always_clear_of_no_effect": true
     }
    }
@@ -704,9 +704,8 @@
    "scale": "rho",
    "null": 0.0,
    "note": "",
-   "k": 7,
+   "k": 6,
    "datasets": [
-    "goodreads_toread",
     "habitwalk",
     "leichter_leben",
     "lifesnaps",
@@ -714,36 +713,35 @@
     "procrastination_diaries",
     "stress_r01"
    ],
-   "pooled": 0.59,
+   "pooled": 0.614,
    "ci95": [
-    0.409,
-    0.726
+    0.414,
+    0.758
    ],
-   "i2": 0.81,
+   "i2": 0.76,
    "prediction95": [
-    0.068,
-    0.858
+    0.071,
+    0.877
    ],
    "range": [
-    0.471,
+    0.529,
     0.755
    ],
    "domains": [
     "physical activity",
-    "reading",
     "study"
    ],
-   "grade": "A",
+   "grade": "B",
    "sensitivity": {
     "leave_one_dataset_out": {
-     "lowest": 0.517,
-     "highest": 0.615,
+     "lowest": 0.539,
+     "highest": 0.646,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
-     "lowest": 0.507,
-     "highest": 0.615,
-     "always_clear_of_no_effect": true
+     "lowest": 0.562,
+     "highest": 0.657,
+     "always_clear_of_no_effect": false
     }
    }
   },
@@ -761,15 +759,15 @@
     "planning_studying",
     "staywell_mrt"
    ],
-   "pooled": 0.862,
+   "pooled": 0.861,
    "ci95": [
-    0.814,
-    0.899
+    0.81,
+    0.9
    ],
    "i2": 0.0,
    "prediction95": [
-    0.806,
-    0.903
+    0.802,
+    0.905
    ],
    "range": [
     0.729,
@@ -784,13 +782,13 @@
    "grade": "A",
    "sensitivity": {
     "leave_one_dataset_out": {
-     "lowest": 0.856,
-     "highest": 0.868,
+     "lowest": 0.855,
+     "highest": 0.869,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
-     "lowest": 0.856,
-     "highest": 0.868,
+     "lowest": 0.855,
+     "highest": 0.869,
      "always_clear_of_no_effect": true
     }
    }
@@ -808,15 +806,15 @@
     "procrastination_diaries",
     "staywell_mrt"
    ],
-   "pooled": 0.844,
+   "pooled": 0.843,
    "ci95": [
     0.717,
-    0.921
+    0.919
    ],
-   "i2": 0.61,
+   "i2": 0.57,
    "prediction95": [
-    0.451,
-    0.973
+    0.465,
+    0.971
    ],
    "range": [
     0.779,
@@ -831,13 +829,13 @@
    "grade": "B",
    "sensitivity": {
     "leave_one_dataset_out": {
-     "lowest": 0.823,
-     "highest": 0.866,
+     "lowest": 0.819,
+     "highest": 0.861,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
-     "lowest": 0.823,
-     "highest": 0.866,
+     "lowest": 0.819,
+     "highest": 0.861,
      "always_clear_of_no_effect": true
     }
    }
@@ -861,13 +859,13 @@
    ],
    "pooled": 0.758,
    "ci95": [
-    0.662,
-    0.834
+    0.661,
+    0.833
    ],
    "i2": 0.93,
    "prediction95": [
-    0.52,
-    0.901
+    0.512,
+    0.903
    ],
    "range": [
     0.59,
@@ -881,13 +879,13 @@
    "grade": "A",
    "sensitivity": {
     "leave_one_dataset_out": {
-     "lowest": 0.736,
-     "highest": 0.777,
+     "lowest": 0.735,
+     "highest": 0.775,
      "always_clear_of_no_effect": true
     },
     "leave_one_domain_out": {
-     "lowest": 0.736,
-     "highest": 0.828,
+     "lowest": 0.735,
+     "highest": 0.827,
      "always_clear_of_no_effect": true
     }
    }
@@ -907,15 +905,15 @@
     "procrastination_diaries",
     "stress_r01"
    ],
-   "pooled": 0.418,
+   "pooled": 0.417,
    "ci95": [
-    0.353,
-    0.486
+    0.352,
+    0.484
    ],
-   "i2": 0.93,
+   "i2": 0.92,
    "prediction95": [
     0.268,
-    0.585
+    0.582
    ],
    "range": [
     0.36,
@@ -929,12 +927,12 @@
    "sensitivity": {
     "leave_one_dataset_out": {
      "lowest": 0.4,
-     "highest": 0.429,
+     "highest": 0.428,
      "always_clear_of_no_effect": false
     },
     "leave_one_domain_out": {
      "lowest": 0.396,
-     "highest": 0.429,
+     "highest": 0.428,
      "always_clear_of_no_effect": false
     }
    }

@@ -103,10 +103,10 @@ footer a { color: inherit; }
   <header>
     <div class="kicker">Behavioral physics &middot; Every parameter anchored to real data</div>
     <h1>Why solo streaks break, and why <em>how many</em> ties matter</h1>
-    <p class="lede">Every parameter below is locked to our 48-study repo: weak solo momentum (<em>J</em> = 0.14), real person-to-person baselines (7%&ndash;85%), Drink Less's &times;4 nudge ceiling, and a single-partner tie strength (<em>K</em><sub>1</sub> = 0.18) calibrated to match paired gym partners (<em>r</em> = 0.34). Only two real-world levers are open: a steady push, and how many people you are tied to.</p>
+    <p class="lede">Every parameter below is anchored to our 48-study repo: weak solo momentum (<em>J</em> = 0.14 on check-ins; <em>J</em> = 0.10 on actual self-set goals), real person-to-person baselines (7%&ndash;85%), Drink Less's &times;4 nudge ceiling, and a single-study hint for 1:1 coupling (<em>K</em><sub>1</sub> = 0.18 in 24 paid gym pairs, <em>r</em> = 0.34). Compare what happens when extra group ties <strong>dilute</strong> (as in 3-person gym teams, <em>r</em> = 0.07) vs. stay warm.</p>
     <div class="fixed-bar">
-      <span>Solo memory: <b>J = 0.14</b> (15-study median, &xi; &lt; 1 day)</span>
-      <span>1:1 tie strength: <b>K<sub>1</sub> = 0.18</b> (reproduces gym-pair r = 0.34)</span>
+      <span>Solo memory: <b>J = 0.14</b> check-ins · <b>0.10</b> self-set goals</span>
+      <span>1:1 tie hint: <b>K<sub>1</sub> = 0.18</b> (24 gym pairs r = 0.34; 3-person r = 0.07)</span>
       <span>Baselines: <b>7%&ndash;85%</b> &middot; Causal day <i>t</i>&minus;1 &rarr; <i>t</i></span>
     </div>
   </header>
@@ -135,8 +135,8 @@ footer a { color: inherit; }
       <div class="ticks"><span>Off (1&times;)</span><span>Light (2&times;)</span><span>Drink Less MRT (4&times;)</span></div>
     </div>
     <div>
-      <div class="lever-title"><span>2. Number of ties (<em>z</em>) &amp; who they're with</span><output id="oTie">z = 0 &middot; pull = 0.00</output></div>
-      <p class="lever-sub">Total social pull scales as <strong>connections <em>z</em> &times; tie strength <em>K</em><sub>1</sub></strong> (assuming each tie stays real at <em>K</em><sub>1</sub> = 0.18).</p>
+      <div class="lever-title"><span>2. Number of ties (<em>z</em>) &amp; tie scaling</span><output id="oTie">z = 0 &middot; pull = 0.00</output></div>
+      <p class="lever-sub">In <code>gym_team</code>, 3-person groups correlated <em>less</em> than pairs (r = 0.07 vs 0.34). Default uses realistic tie dilution (<em>K</em><sub>1</sub> / &radic;<em>z</em>); toggle below to compare an idealized non-diluting upper bound.</p>
       <div class="seg" id="ties" role="group" aria-label="Peer structure">
         <button type="button" data-mode="alone" aria-pressed="true">Alone (z=0)</button>
         <button type="button" data-mode="pair" aria-pressed="false">1:1 Partner (z=1)</button>
@@ -144,14 +144,18 @@ footer a { color: inherit; }
         <button type="button" data-mode="mixed" aria-pressed="false">Mixed 4s (z=3)</button>
         <button type="button" data-mode="cohort" aria-pressed="false">Cohort 12 (z=11)</button>
       </div>
+      <div class="seg" id="scaling" role="group" aria-label="Tie dilution model" style="margin-top:9px">
+        <button type="button" data-scale="dilute" aria-pressed="true">Realistic dilution (K₁ / √z)</button>
+        <button type="button" data-scale="additive" aria-pressed="false">Idealized non-diluting (z × K₁)</button>
+      </div>
     </div>
   </div>
 
   <div class="discover" role="group" aria-label="Key scenarios">
     <button type="button" data-preset="0" aria-pressed="true"><small>1 &middot; Reality</small>Alone, no push</button>
     <button type="button" data-preset="1" aria-pressed="false"><small>2 &middot; 1:1 limit</small>1:1 partner + light 2&times; push</button>
-    <button type="button" data-preset="2" aria-pressed="false"><small>3 &middot; The trap</small>Similar 4s, no push</button>
-    <button type="button" data-preset="3" aria-pressed="false"><small>4 &middot; Tipping point</small>Cohort 12 + light 2&times; push</button>
+    <button type="button" data-preset="2" aria-pressed="false"><small>3 &middot; Diluted crowd</small>Cohort 12 + 2&times; push (diluting)</button>
+    <button type="button" data-preset="3" aria-pressed="false"><small>4 &middot; Upper bound</small>Cohort 12 + 2&times; push (non-diluting)</button>
   </div>
 
   <div class="takeaway" aria-live="polite">
@@ -165,24 +169,24 @@ footer a { color: inherit; }
   <section class="data">
     <h2>Every anchor number comes straight from the repo</h2>
     <div class="facts">
-      <div class="fact"><b>J = 0.14</b><p>median day-to-day coupling across 15 studies (&lambda; = 0.11, memory &lt; 1 ask). Solo streaks do not lock.<small>exploratory/PHYSICS.md</small></p></div>
+      <div class="fact"><b>J = 0.14 / 0.10</b><p>median coupling across 15 check-in studies (&lambda; = 0.11) and 6 self-set goal studies (&lambda; = 0.09, all &le; 0.13). Solo streaks do not lock.<small>exploratory/PHYSICS.md</small></p></div>
       <div class="fact"><b>0.76 vs 0.42</b><p>AUROC on self-set intentions: past rate predicts <em>who</em> follows through across 8 studies, not <em>which day</em>.<small><a href="../physics/">See Who vs. Which Day &amp; Drink Less audit</a></small></p></div>
-      <div class="fact"><b>K<sub>1</sub> = 0.18</b><p>the exact 1:1 coupling that reproduces paired gym partners' correlation (r = 0.34, 24 pairs, p = 0.047).<small>exploratory/PREDICTIONS.md (single-study hint)</small></p></div>
-      <div class="fact"><b>z &times; K<sub>1</sub></b><p>is what crosses the tipping point. One tie (0.18) barely moves streaks; many real ties (1.98) flip the room.<small>Provided extra ties stay real instead of diluting</small></p></div>
+      <div class="fact"><b>K<sub>1</sub> = 0.18</b><p>single-study hint reproducing 24 paired gym partners (r = 0.34, p = 0.047) with a joint cash bonus. 3-person teams dropped to r = 0.07.<small>exploratory/PREDICTIONS.md (single-study hint)</small></p></div>
+      <div class="fact"><b>Dilution</b><p>is the real-world bottleneck. Under realistic K<sub>1</sub>/&radic;z dilution, big cohorts barely beat 1:1 pairs unless ties stay actively warm.<small>Toggle realistic vs. non-diluting above</small></p></div>
     </div>
   </section>
 
   <section class="limits">
     <h2>What is measured vs. what is the open experiment</h2>
     <ul>
-      <li><strong>Measured and locked:</strong> weak solo coupling (<em>J</em> = 0.14), wide baseline spread (7%&ndash;85%), the &times;4 odds nudge ceiling (Drink Less MRT), and the 1:1 coupling calibration (<em>K</em><sub>1</sub> = 0.18 &rarr; <em>r</em> = 0.34 in 24 gym pairs).</li>
-      <li><strong>The crucial real-world catch on group size:</strong> this model adds <em>z</em> bonds of equal strength (<em>z</em> &times; <em>K</em><sub>1</sub>). In real life, per-tie strength <em>K</em><sub>1</sub> often dilutes in big anonymous groups—which is why a massive forum fails while an intimate, visible cohort (or a coach keeping ties warm) can cross the threshold.</li>
-      <li><strong>Try Cohort 12 with Push = Off:</strong> watch the exact same 12-person cohort collapse from 43% down to <strong>14%</strong>. High connectivity amplifies whatever direction the room leans—good or bad. A light push decides which way it freezes.</li>
-      <li><strong>Strictly causal:</strong> every day <em>t</em> depends only on day <em>t</em>&minus;1 (1+1D coupled Markov chain). Slow multi-week drift (1/<em>f</em>) and permanent dropout (Weibull <em>k</em> &lt; 1) are left out for clarity.</li>
+      <li><strong>Measured and locked:</strong> weak solo coupling (<em>J</em> = 0.14 on check-ins; <em>J</em> = 0.10 on actual self-set goals), wide baseline spread (7%&ndash;85%), the &times;4 odds nudge ceiling (Drink Less MRT), and a single-study 1:1 coupling hint (<em>K</em><sub>1</sub> = 0.18 &rarr; <em>r</em> = 0.34 in 24 gym pairs with a joint payout).</li>
+      <li><strong>Why tie dilution is the default:</strong> in <code>gym_team</code>, moving from 2-person pairs to 3-person teams caused partner correlation to drop from <em>r</em> = 0.34 to <em>r</em> = 0.07. Adding peers without active coordination dilutes each tie—modeled here as <em>K</em><sub>eff</sub> = <em>K</em><sub>1</sub> / &radic;<em>z</em> (total pull &radic;<em>z</em> &times; <em>K</em><sub>1</sub>). The non-diluting toggle (<em>z</em> &times; <em>K</em><sub>1</sub>) is shown strictly as an idealized upper bound.</li>
+      <li><strong>Try Cohort 12 (non-diluting) with Push = Off:</strong> watch the room collapse from 43% down to <strong>14%</strong>. Unscaled social coupling amplifies whichever direction the room leans—good or bad.</li>
+      <li><strong>Strictly causal:</strong> every day <em>t</em> depends only on day <em>t</em>&minus;1 (1+1D coupled Markov chain). Slow multi-week drift and permanent dropout (Weibull frailty <em>k</em> &lt; 1) are left out for clarity.</li>
     </ul>
   </section>
 
-  <footer>Part of <a href="https://github.com/blankr3/behavior-benchmarks">behavior-benchmarks</a> &middot; <a href="../physics/">Phase diagram, Who vs. Which Day &amp; susceptibility</a> &middot; <a href="../findings/">All 39 findings</a> &middot; Exploratory physics, not preregistered.</footer>
+  <footer>Part of <a href="https://github.com/blankr3/behavior-benchmarks">behavior-benchmarks</a> &middot; <a href="../physics/">Persistence map, Who vs. Which Day &amp; susceptibility</a> &middot; <a href="../findings/">All 40 findings</a> &middot; Exploratory physics, not preregistered.</footer>
 </div>
 
 <script>
@@ -224,27 +228,33 @@ footer a { color: inherit; }
     return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   }
 
-  function simulateMonth(dh, mode, rng) {
+  function perTieK(deg, scale) {
+    if (deg <= 0) return 0;
+    return scale === 'dilute' ? K1 / Math.sqrt(deg) : K1;
+  }
+
+  function simulateMonth(dh, mode, scale, rng) {
     const S = Array.from({ length: R }, () => new Int8Array(C));
     const peerLists = Array.from({ length: R }, (_, r) => peersOf(r, mode));
+    const twoKeff = 2 * perTieK(DEGREE[mode], scale);
     for (let r = 0; r < R; r++) S[r][0] = rng() < sig(H0[r] + dh) ? 1 : -1;
     for (let c = 1; c < C; c++) {
       for (let r = 0; r < R; r++) {
         const ps = peerLists[r];
         let peerSum = 0;
         for (let k = 0; k < ps.length; k++) peerSum += S[ps[k]][c - 1];
-        const z = H0[r] + dh + TWO_J * S[r][c - 1] + TWO_K1 * peerSum; // exact Ising bond sum: z * K1
+        const z = H0[r] + dh + TWO_J * S[r][c - 1] + twoKeff * peerSum;
         S[r][c] = rng() < sig(z) ? 1 : -1;
       }
     }
     return S;
   }
 
-  function expectedMetrics(dh, mode) {
+  function expectedMetrics(dh, mode, scale) {
     const rng = mulberry32(1337), N = 180;
     let done = 0, bot = 0, streakSum = 0;
     for (let n = 0; n < N; n++) {
-      const S = simulateMonth(dh, mode, rng);
+      const S = simulateMonth(dh, mode, scale, rng);
       let runs = 0, runTotal = 0;
       for (let r = 0; r < R; r++) {
         let cur = 0;
@@ -260,18 +270,21 @@ footer a { color: inherit; }
   }
 
   const PRESETS = [
-    { dh: 0.00, mode: 'alone' },
-    { dh: 0.70, mode: 'pair' },
-    { dh: 0.00, mode: 'similar' },
-    { dh: 0.70, mode: 'cohort' },
+    { dh: 0.00, mode: 'alone', scale: 'dilute' },
+    { dh: 0.70, mode: 'pair', scale: 'dilute' },
+    { dh: 0.70, mode: 'cohort', scale: 'dilute' },
+    { dh: 0.70, mode: 'cohort', scale: 'additive' },
   ];
 
-  function describe(dh, mode, m) {
+  function describe(dh, mode, scale, m) {
     const pct = x => Math.round(x * 100) + '%';
     const odds = Math.exp(dh).toFixed(1);
+    const deg = DEGREE[mode];
+    const keff = perTieK(deg, scale);
+    const pull = (deg * keff).toFixed(2);
     if (mode === 'alone' && dh < 0.25) return [
       'Real data: stability is in the person, not the streak',
-      `With weak solo coupling (J = 0.14), back rows stay mostly green and front rows mostly pink—yet every row is salt-and-pepper (typical streak ${m.streak.toFixed(1)} days). Yesterday barely helps today.`
+      `With weak solo coupling (J = 0.14 on check-ins; 0.10 on self-set goals), back rows stay mostly green and front rows mostly pink—yet every row is salt-and-pepper (typical streak ${m.streak.toFixed(1)} days).`
     ];
     if (mode === 'alone') return [
       'A push alone moves the middle and leaves the bottom behind',
@@ -279,39 +292,43 @@ footer a { color: inherit; }
     ];
     if (mode === 'pair' && dh < 0.35) return [
       'One realistic tie (z = 1, K₁ = 0.18) barely bends the board',
-      `At gym-pair coupling strength (K₁ = 0.18), a single partner adds modest pull (total = 0.18). Overall follow-through stays at ${pct(m.done)} and bottom three at ${pct(m.bot)}—one tie is too small to lock streaks.`
+      `At gym-pair coupling strength (K₁ = 0.18), a single partner adds modest pull (total = ${pull}). Overall follow-through stays at ${pct(m.done)} and bottom three at ${pct(m.bot)}—one tie is too small to lock streaks.`
     ];
     if (mode === 'pair') return [
       '1:1 partner + push helps gently—still short of a tipping point',
-      `Even with a ${odds}× push, one partner (total pull 0.18) moves the bottom three to ${pct(m.bot)} and streaks to ${m.streak.toFixed(1)} days. To cross into long runs, you need more than one real connection.`
+      `Even with a ${odds}× push, one partner (pull ${pull}) moves the bottom three to ${pct(m.bot)} and streaks to ${m.streak.toFixed(1)} days.`
     ];
     if (mode === 'similar' && dh < 0.45) return [
       'The similar-peers trap: grouping strugglers drags them down',
-      `Look at the front pod (7%–22% baselines). With 3 similar ties (total pull 0.54) and no push, the bottom three drop from 9% down to ${pct(m.bot)}. Ties amplify whatever lean is already in the pod.`
+      `Look at the front pod (7%–22% baselines). With 3 similar ties (total pull ${pull}) and no push, the bottom three drop from 9% down to ${pct(m.bot)}. Ties amplify whatever lean is already in the pod.`
     ];
     if (mode === 'similar') return [
-      'Similar 4s + push: strong pods lock green, front pod still lags',
-      `Even with a ${odds}× push, the front pod pulls itself down (bottom three at ${pct(m.bot)}—worse than the exact same push alone).`
+      'Similar 4s + push: strong pods gain, front pod still lags',
+      `Even with a ${odds}× push (total pull ${pull}), the front pod pulls itself down (bottom three at ${pct(m.bot)}).`
     ];
     if (mode === 'mixed' && dh < 0.45) return [
-      'Mixed 4s (z = 3, pull = 0.54) need a light push to tip upward',
-      `Because the cohort average starts below 50%, mixed pods with no push hover at ${pct(m.done)} overall (bottom three ${pct(m.bot)}). Slide Push halfway to Light (2×) to tilt each pod positive.`
+      `Mixed 4s (z = 3, pull = ${pull}) need a light push to tilt upward`,
+      `Because the cohort average starts below 50%, mixed pods with no push hover at ${pct(m.done)} overall (bottom three ${pct(m.bot)}).`
     ];
     if (mode === 'mixed') return [
-      'Mixed 4s + light push lifts the bottom past solo nudges',
-      `Three mixed ties (total pull 0.54) plus a ${odds}× push lift overall follow-through to ${pct(m.done)} and bottom three to ${pct(m.bot)}—beating a solo 2× push (18%) by letting stronger baselines carry struggling ones.`
+      'Mixed 4s + light push gives modest lift for the bottom rows',
+      `Three mixed ties (total pull ${pull}) plus a ${odds}× push lift overall follow-through to ${pct(m.done)} and bottom three to ${pct(m.bot)}.`
+    ];
+    if (scale === 'dilute') return [
+      'With realistic tie dilution (K₁ / √z), a bigger crowd does NOT flip the room',
+      `Adding 11 peers dilutes each tie to ${keff.toFixed(2)} (total pull ${pull}), matching why 3-person gym teams dropped to r = 0.07. Overall is ${pct(m.done)}, bottom three ${pct(m.bot)}, streaks ${m.streak.toFixed(1)} days. Switch to "Idealized non-diluting" to see the upper bound.`
     ];
     if (dh < 0.45) return [
-      'High connectivity with NO push collapses the whole room',
-      `With 11 real ties (total pull 1.98), the cohort crosses the phase transition—but because average baseline starts under 50%, it freezes pink (${pct(m.done)} overall, ${pct(m.bot)} bottom three). Slide Push to 2× to watch it flip.`
+      'Idealized non-diluting crowd with NO push collapses the room',
+      `If all 11 ties stayed as strong as a paid gym pair (total pull ${pull}) with no push, the cohort freezes pink (${pct(m.done)} overall, ${pct(m.bot)} bottom three). Slide Push to 2× to see it flip.`
     ];
     return [
-      'The tipping point: many real ties + light push flips the entire cohort',
-      `At z = 11 (total pull 1.98) plus just a ${odds}× push, streaks jump to ${m.streak.toFixed(1)} days and the bottom three leap from 9% to ${pct(m.bot)}—assuming every tie stays as real as a gym partner instead of diluting.`
+      'Upper bound (untested): 11 non-diluting ties + light push flips the cohort',
+      `ONLY if every one of 11 ties kept full gym-pair strength (total pull ${pull}, no dilution) plus a ${odds}× push would streaks jump to ${m.streak.toFixed(1)} days and bottom three to ${pct(m.bot)}. No study in the repo has achieved this yet.`
     ];
   }
 
-  let st = { dh: 0.0, mode: 'alone' };
+  let st = { dh: 0.0, mode: 'alone', scale: 'dilute' };
   let monthData = null, revealed = 0, animFrame = 0, runSeed = 101;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const H = Array.from({ length: R }, () => new Float32Array(C));
@@ -395,7 +412,7 @@ footer a { color: inherit; }
 
   function startMonth(newSeed) {
     if (newSeed) runSeed += 17;
-    monthData = simulateMonth(st.dh, st.mode, mulberry32(runSeed));
+    monthData = simulateMonth(st.dh, st.mode, st.scale, mulberry32(runSeed));
     for (let s = 0; s < R; s++) H[s].fill(0);
     revealed = reduce ? C : 1;
     if (reduce) {
@@ -410,34 +427,37 @@ footer a { color: inherit; }
     const odds = Math.exp(st.dh);
     $('oPush').textContent = st.dh < 0.02 ? 'Off (1.0× odds)' : `${odds.toFixed(1)}× odds (Δh = +${st.dh.toFixed(2)})`;
     const deg = DEGREE[st.mode];
-    $('oTie').textContent = `z = ${deg} · total pull = ${(deg * K1).toFixed(2)}`;
+    const keff = perTieK(deg, st.scale);
+    $('oTie').textContent = `z = ${deg} · K_eff = ${keff.toFixed(2)} · pull = ${(deg * keff).toFixed(2)}`;
     document.querySelectorAll('#ties button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === st.mode)));
+    document.querySelectorAll('#scaling button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scale === st.scale)));
     $('lgLink').style.visibility = st.mode === 'alone' ? 'hidden' : 'visible';
     $('rowAxis').textContent = st.mode === 'mixed' ? '3 mixed pods (each spans 7%–85%)'
       : st.mode === 'pair' ? '6 mixed 1:1 pairs (high + low)'
       : 'low baseline (front) → high (back)';
 
-    const m = expectedMetrics(st.dh, st.mode);
+    const m = expectedMetrics(st.dh, st.mode, st.scale);
     $('mDone').textContent = Math.round(m.done * 100) + '%';
     const bEl = $('mBottom');
     bEl.textContent = Math.round(m.bot * 100) + '%';
     bEl.className = m.bot >= 0.25 ? 'hi' : m.bot <= 0.07 ? 'lo' : '';
     $('mStreak').textContent = m.streak.toFixed(1) + 'd';
 
-    const [title, body] = describe(st.dh, st.mode, m);
+    const [title, body] = describe(st.dh, st.mode, st.scale, m);
     $('tTitle').textContent = title;
     $('tBody').textContent = body;
 
     document.querySelectorAll('.discover button').forEach(b => {
       const p = PRESETS[+b.dataset.preset];
-      b.setAttribute('aria-pressed', String(p.mode === st.mode && Math.abs(p.dh - st.dh) < 0.05));
+      b.setAttribute('aria-pressed', String(p.mode === st.mode && p.scale === st.scale && Math.abs(p.dh - st.dh) < 0.05));
     });
   }
 
   $('push').addEventListener('input', e => { st.dh = +e.target.value; syncUI(); startMonth(false); });
   document.querySelectorAll('#ties button').forEach(b => b.addEventListener('click', () => { st.mode = b.dataset.mode; syncUI(); startMonth(false); }));
+  document.querySelectorAll('#scaling button').forEach(b => b.addEventListener('click', () => { st.scale = b.dataset.scale; syncUI(); startMonth(false); }));
   document.querySelectorAll('.discover button').forEach(b => b.addEventListener('click', () => {
-    const p = PRESETS[+b.dataset.preset]; st.dh = p.dh; st.mode = p.mode; syncUI(); startMonth(false);
+    const p = PRESETS[+b.dataset.preset]; st.dh = p.dh; st.mode = p.mode; st.scale = p.scale; syncUI(); startMonth(false);
   }));
   $('replay').addEventListener('click', () => startMonth(true));
   addEventListener('resize', layout);
