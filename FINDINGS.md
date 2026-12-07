@@ -2,16 +2,24 @@
 
 ![The findings board](visuals/findings/board.png)
 
-Every finding of this project in one place: 39 so far. The picture above is the same list as a board; the [live board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) can be filtered.
+Every finding of this project in one place: 40 so far. The picture above is the same list as a board; the [live board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) can be filtered. See also: [Physics visual essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [Interactive streaks model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/).
 
-This page is written by `scripts/findings.py` from `findings.json`. To add a finding, add one record there, run the script, then `node scripts/findings_shot.js` to refresh the picture.
+## High-level takeaways (the 5 patterns that hold)
+
+- **Who, not which day:** Engagement (rho 0.61) and self-set follow-through (AUROC 0.76) are stable differences between people even after removing dropouts—yet day-to-day persistence is tiny (14 of 15 studies < 0.25) and within-person day prediction sits at chance (0.42).
+- **Programs fade when switched off:** Incentives (d 0.46 → −0.09), gym programs (45% → 8%), and one-off nudges mostly vanish once stopped; lasting change requires an ongoing structure.
+- **Dropout risk peaks early:** Hazard of going silent falls with tenure (Weibull k < 1 in 4 of 5 studies) with no critical slowing-down warning before silence.
+- **Action beats reflection alone:** In clinical trials, behavioral activation by junior workers matched full CBT (8.4 vs 8.4), and activity scheduling drove iCBT gains (−1.8 pts) while thought restructuring did not (+0.3).
+- **Human presence keeps people in; AI behavior change is still untested:** Human guidance lifts adherence (76% vs 54%); no randomized trial yet shows an AI coach improving objectively measured action completion.
+
+This page is written by `scripts/findings.py` from `findings.json`. To add a finding, add one record there, run `python3 -I scripts/findings.py`, and refresh `visuals/findings/board.png`.
 
 | Status | Count | Meaning |
 |---|---|---|
 | holds | 17 | repeated across datasets or studies |
 | one study | 8 | seen once; needs a repeat |
 | mixed | 4 | differs between datasets or studies |
-| not detected | 8 | looked for and not seen; the detail says what is ruled out |
+| not detected | 9 | looked for and not seen; the detail says what is ruled out |
 | open | 2 | nobody has tested it |
 
 | Basis | Meaning |
@@ -55,7 +63,8 @@ This page is written by `scripts/findings.py` from `findings.json`. To add a fin
 | Finding | Number | Status | Basis | Detail |
 |---|---|---|---|---|
 | Few randomized moves survive a correction for how many were tried. | **18 of 84** | holds | [our data](results/SYNTHESIS.md) | 12 trials. 15 of the 18 are arms of one gym megastudy (the authors' own numbers). |
-| A working reminder multiplies the odds of acting by about four for everyone, so it adds least for people who rarely act. | **×4 odds** | one study | [exploratory](exploratory/SUSCEPTIBILITY.md) | +7 points at a usual rate of 6 to 9%, +15 at 22%. One trial; everyone under one half. |
+| A working reminder multiplies the odds of acting by about four for everyone, so it adds least for people who rarely act. | **×4 odds** | one study | [exploratory](exploratory/SUSCEPTIBILITY.md) | +7 points at a usual rate of 6 to 9%, +15 at 22% (p < 0.0001 vs flat). One trial; everyone under 35%. |
+| Whether gym-program lifts follow a 4p(1-p) arch across 0% to 100% baseline. | **p = .34** | not detected | [exploratory](exploratory/susceptibility_stepup.json) | 52-week ANCOVA on StepUp Gym (46,334 people, all 53 arms): average lift (+2.0 pp) is too small to separate an arch from a flat line (z = 0.96). |
 | An evening planning prompt and next-day study. | **+1.4 pts** | not detected | [our data](results/T6.md) | -0.7 to +3.6; 356 children. |
 | A prompt changing how variable behavior is, apart from its average. | **under 3%** | not detected | [exploratory](exploratory/PREDICTIONS.md) | HeartSteps: -3% to +2% in SD. Two other trials: wider intervals. |
 | Most programs stop working when they stop running. | **45% → 8%** | holds | [literature](literature/FOUNDATION.md) | 53 four-week gym programs, 61,293 members: 45% worked while running, 8% left a trace after. |

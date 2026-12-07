@@ -50,16 +50,31 @@ def themes(items):
     return out
 
 
+TAKEAWAYS = [
+    ('Who, not which day', 'Engagement (rho 0.61) and self-set follow-through (AUROC 0.76) are stable differences between people even after removing dropouts—yet day-to-day persistence is tiny (14 of 15 studies < 0.25) and within-person day prediction sits at chance (0.42).'),
+    ('Programs fade when switched off', 'Incentives (d 0.46 → −0.09), gym programs (45% → 8%), and one-off nudges mostly vanish once stopped; lasting change requires an ongoing structure.'),
+    ('Dropout risk peaks early', 'Hazard of going silent falls with tenure (Weibull k < 1 in 4 of 5 studies) with no critical slowing-down warning before silence.'),
+    ('Action beats reflection alone', 'In clinical trials, behavioral activation by junior workers matched full CBT (8.4 vs 8.4), and activity scheduling drove iCBT gains (−1.8 pts) while thought restructuring did not (+0.3).'),
+    ('Human presence keeps people in; AI behavior change is still untested', 'Human guidance lifts adherence (76% vs 54%); no randomized trial yet shows an AI coach improving objectively measured action completion.'),
+]
+
+
 def md(items):
     n = collections.Counter(f['status'] for f in items)
     L = ['# Findings', '',
          '![The findings board](visuals/findings/board.png)', '',
          'Every finding of this project in one place: %d so far. '
          'The picture above is the same list as a board; the [live board]'
-         '(https://blankr3.github.io/behavior-benchmarks/visuals/findings/) can be filtered.' % len(items), '',
-         'This page is written by `scripts/findings.py` from `findings.json`. To add a finding, add one '
-         'record there, run the script, then `node scripts/findings_shot.js` to refresh the picture.', '',
-         '| Status | Count | Meaning |', '|---|---|---|']
+         '(https://blankr3.github.io/behavior-benchmarks/visuals/findings/) can be filtered. '
+         'See also: [Physics visual essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · '
+         '[Interactive streaks model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/).' % len(items), '',
+         '## High-level takeaways (the 5 patterns that hold)', '']
+    for title, body in TAKEAWAYS:
+        L.append('- **%s:** %s' % (title, body))
+    L += ['',
+          'This page is written by `scripts/findings.py` from `findings.json`. To add a finding, add one '
+          'record there, run `python3 -I scripts/findings.py`, and refresh `visuals/findings/board.png`.', '',
+          '| Status | Count | Meaning |', '|---|---|---|']
     for s in STATUS:
         L.append('| %s | %d | %s |' % (s, n[s], MEANING[s]))
     L += ['', '| Basis | Meaning |', '|---|---|']
@@ -90,6 +105,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-sans-serif
 main{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
 h1{font:600 34px/1.1 ui-serif,Georgia,serif;margin:0 0 8px}
 .lede{color:var(--soft);max-width:62ch;margin:0 0 22px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.nav a{text-decoration:none;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.nav a:hover{color:var(--ink);border-color:var(--ink)}
+.takeaways{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--holds);border-radius:12px;padding:16px 20px;margin:0 0 22px}
+.takeaways h2{font:600 17px/1.2 ui-serif,Georgia,serif;margin:0 0 10px}
+.takeaways ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px}
+.takeaways li strong{color:var(--ink)}
 .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;
 cursor:pointer;color:inherit;font:inherit}
@@ -113,7 +135,8 @@ padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;align-items:center}
 .chip{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--cb);color:var(--c)}
 .tag{font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
-.src{font-size:12px;color:var(--soft);margin-left:auto}
+.src{font-size:12px;color:var(--soft);margin-left:auto;text-decoration:none}
+.src:hover{text-decoration:underline;color:var(--ink)}
 .s-holds{--c:var(--holds);--cb:var(--holds-bg)}.s-one{--c:var(--one);--cb:var(--one-bg)}
 .s-mixed{--c:var(--mixed);--cb:var(--mixed-bg)}.s-nd{--c:var(--nd);--cb:var(--nd-bg)}
 .s-open{--c:var(--open);--cb:var(--open-bg)}
@@ -122,10 +145,20 @@ padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 footer{margin-top:40px;color:var(--soft);font-size:13px;max-width:70ch}
 @media (max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}h1{font-size:28px}}
 </style></head><body><main>
+<nav class="nav" aria-label="Visuals navigation">
+<a href="../physics/">Physics visual essay</a>
+<a href="../streaks/">Interactive streaks model</a>
+<a href="../">All visuals</a>
+<a href="https://github.com/blankr3/behavior-benchmarks">GitHub repo</a>
+</nav>
 <h1>What we know so far</h1>
 <p class="lede">__N__ findings on getting people to act on what they intend: from 48 rebuilt datasets, from a physics-style
 second look at them, and from the published trials on CBT, ACT, DBT and AI coaches.
 Each card says how far it can be trusted.</p>
+<section class="takeaways">
+<h2>High-level takeaways (the 5 patterns that hold)</h2>
+<ul>__TAKEAWAYS__</ul>
+</section>
 <div class="tiles" id="tiles"></div>
 <div class="bar" id="basis"><em>Where it comes from</em></div>
 <div id="board"></div>
@@ -153,7 +186,9 @@ function draw(){tiles();pills();const B=document.getElementById('board');B.textC
   const g=el('div','grid');
   fs.forEach(f=>{const c=el('article','card '+CLS[f.status]);
    c.append(el('div','num',f.number),el('p','claim',f.claim),el('p','detail',f.detail));
-   const m=el('div','meta');m.append(el('span','chip',f.status),el('span','tag',f.basis),el('span','src',f.source));
+   const m=el('div','meta');
+   const a=el('a','src',f.source);a.href='https://github.com/blankr3/behavior-benchmarks/blob/main/'+f.source;
+   m.append(el('span','chip',f.status),el('span','tag',f.basis),a);
    c.append(m);g.append(c)});
   B.append(h,g)});
  if(!shown)B.append(el('p','none','No findings match these filters.'))}
@@ -164,10 +199,12 @@ draw();
 
 def page(items):
     data = json.dumps(items, ensure_ascii=False).replace('</', '<\\/')
+    tk = ''.join('<li><strong>%s:</strong> %s</li>' % (html.escape(t), html.escape(b)) for t, b in TAKEAWAYS)
     return (PAGE.replace('__DATA__', data)
             .replace('__STATUS__', json.dumps(STATUS))
             .replace('__MEANING__', json.dumps(MEANING))
             .replace('__BASIS__', json.dumps(BASIS))
+            .replace('__TAKEAWAYS__', tk)
             .replace('__N__', str(len(items)))
             .replace('__DATE__', html.escape(max(f['added'] for f in items))))
 
