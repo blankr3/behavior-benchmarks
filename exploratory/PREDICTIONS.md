@@ -4,9 +4,9 @@
 
 "Not detected" below means the interval includes zero; the interval says how large an effect could still be there.
 
-## 1. Noise without current: does a prompt change the spread of behavior, apart from the mean?
+## 1. Spread without a mean shift: does a prompt change variability, apart from the mean?
 
-From the way neutral modes were found in quantum Hall edges: excess noise with no net current. Per person, the SD of the outcome at prompted decision points against unprompted ones (8 or more of each). Only trials with a continuous outcome can be used; the two trials with a mean effect near zero that first suggested this (StayWell, the planning prompt) have yes/no outcomes, where the spread is fixed by the mean.
+Can a prompt make behavior more erratic (or more consistent) even when average behavior barely moves? Per person, the SD of the outcome at prompted decision points against unprompted ones (8 or more of each). Only trials with a continuous outcome can be used; trials with yes/no outcomes (StayWell, the planning prompt) have variance fixed by the mean.
 
 | Trial | Prompt | Outcome | People | Change in spread: log SD ratio (95%) | Change in mean, in SDs (95%) |
 |---|---|---|---|---|---|
@@ -78,7 +78,7 @@ Independent two-state units with a broad spread of timescales give a power spect
 
 ## Reading
 
-1. **Noise without current: not detected.** In HeartSteps a prompt changes the spread of steps by under about 3% either way, so there the idea is close to ruled out; the other three intervals are wider (5 to 19%).
+1. **Spread without a mean shift: not detected.** In HeartSteps a prompt changes the spread of steps by under about 3% either way, so there the idea is close to ruled out; the other three intervals are wider (5 to 19%).
 2. **Retention is heavy-tailed, and the data cannot tell a power law from a stretched exponential.** A constant risk fits worst in four of five datasets. The power-law exponent differs between studies (0.09 to 0.28 where the tail is heavy), as a disordered absorbing-state picture expects, but it has no interval here and a mix of different people gives the same curve.
 3. **No general growth of memory.** Measured per person, persistence rises between the first and second half in three datasets, falls in three, and cannot be told from no change in the rest. In the one habit-formation study, persistence in doing the walk changes by -0.03 (-0.08 to +0.03; 27 people): growth larger than about +0.03 is ruled out there over the study's length.
 4. **Pairs moved together during and after the incentive; teams of three are not shown to.** For pairs the correlation goes from about 0 before to 0.34 during (chance p = 0.047) and 0.33 after (p = 0.051), with 24 pairs. For teams of three it stays near zero with wide intervals. One arm of the second experiment was already correlated before the incentive, which suggests those pairs were not formed at random.

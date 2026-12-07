@@ -1,6 +1,6 @@
 # Closing the gap between intention and action: a review of the evidence, and a pooled analysis of 49 public datasets
 
-> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](../docs/GAPS.md) before citing or acting on any result.
+> **Status (v0.2, Dec 2026):** Revised after two independent audits ([GAPS.md](../docs/GAPS.md)); confirmatory rules for the next full run are fixed in [PROTOCOL.md](../docs/PROTOCOL.md). The literature review remains an unregistered narrative review; the corrected empirical analyses are in [REVISION.md](../results/REVISION.md).
 
 **Ron Blank and Erez Abutbul**, Carter
 
@@ -61,7 +61,7 @@ For each question a dataset could answer, we computed one estimate per dataset w
 - **B**: 3 or more datasets and the pooled interval leaves it out, but a new dataset could show nothing.
 - **C**: too few datasets, or the pooled interval includes "no effect".
 
-Eighty-one randomized arm-versus-control comparisons from 11 trials in the collection were corrected for multiple testing (Benjamini-Hochberg, false discoveries held to 5%). Code: `scripts/synthesis.py`; full tables: [SYNTHESIS.md](../results/SYNTHESIS.md).
+Eighty-four randomized arm-versus-control comparisons from 12 trials in the collection were corrected for multiple testing (Benjamini-Hochberg, false discoveries held to 5%, reported with and without the gym megastudy). Code: `scripts/synthesis.py`; full tables: [SYNTHESIS.md](../results/SYNTHESIS.md).
 
 ### 2.3 What this paper is not
 

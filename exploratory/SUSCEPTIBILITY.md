@@ -2,6 +2,8 @@
 
 *Exploratory, not pre-specified ([PROTOCOL.md](../docs/PROTOCOL.md)). Produced by `uv run --with numpy python -I scripts/susceptibility.py`; numbers in [susceptibility.json](susceptibility.json).*
 
+![Linear-response susceptibility curve vs Drink Less MRT thirds](../visuals/physics/susceptibility.png)
+
 **The prediction** ([PHYSICS.md](PHYSICS.md)). If a prompt acts like a small push on the field of a two-state chain, it shifts the log-odds of acting by a constant. The change in probability is then proportional to 4p(1-p): largest for a person who acts half the time, small for people who rarely or nearly always act, and never negative.
 
 **The result: it holds in the one trial that can test it, and the other three cannot test it.** In drink_less_mrt, the only trial here with a clear effect, the effect grows with a person's usual rate much as predicted (about +7 points for people who open the app 6 to 9% of evenings, +15 at 22%), and the effect in log-odds is nearly the same in every third (1.5, 1.4, 1.3). But everyone in that trial is under one half, so it cannot separate "largest near one half" from "larger the more often you act anyway". In the two trials whose people span the whole range (staywell_mrt, planning_studying) the overall effect cannot be told from zero (within about 2 to 3 points either way), so the prediction expects almost nothing to see there, and nothing is seen. That is no information, not evidence of no effect. In heartsteps everyone sits near one half.

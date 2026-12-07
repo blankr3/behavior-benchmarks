@@ -8,8 +8,8 @@ Each person is a chain in time: s_t = +1 when an ask was answered, -1 when not.
  C. Dropout as an absorbing state. Time of the last answer, Weibull shape k (k = 1: constant hazard; k < 1: hazard falls with time),
     for everyone and within thirds of the first-week answer rate (does heterogeneity between people explain a falling hazard?).
  D. Slowing down before the absorbing state. lambda in the 14 asks before the last answer vs the 14 before that, against people who stayed.
- E. Two channels (answering, sensed behavior): symmetric ("charge") and antisymmetric ("neutral") modes. Their lag-1 autocorrelations
-    differ by exactly X_ab + X_ba (the two cross-lag correlations); X_ab - X_ba says which channel leads.
+ E. Two channels (answering, sensed behavior): shared activity (a + b) vs. divergence (a - b). Their lag-1 autocorrelations
+    differ by exactly X_ab + X_ba (the two cross-lag correlations); X_ba - X_ab says which channel leads.
 95% intervals by resampling people.
 """
 import collections, json, math, os, random, sys
@@ -223,7 +223,7 @@ def md(X):
     for d, r in X.items():
         for k, nm in (('gone', 'about to go silent'), ('stay', 'stayed')):
             if 'D' in r: q = r['D'][k]; o.append(f"| {d} | {nm} | {q['people']} | {q['rate_early']} → {q['rate_late']} | {q['lam_early']} → {q['lam_late']} | {f(q['change'])} ({ci(q['ci95'])}) |")
-    o += [E_TXT, '| Dataset | Sensed behavior | People | Answering today → behavior tomorrow | Behavior today → answering tomorrow | Splitting (95%) | Which leads (95%) | Day-to-day persistence: charge / neutral |', '|---|---|---|---|---|---|---|---|']
+    o += [E_TXT, '| Dataset | Sensed behavior | People | Answering today → behavior tomorrow | Behavior today → answering tomorrow | Cross-lag sum (95%) | Which leads (95%) | Day-to-day persistence: sum / diff |', '|---|---|---|---|---|---|---|---|']
     for d, r in X.items():
         if 'E' in r: e = r['E']; o.append(f"| {d} | {e['behavior'].split('.')[-1]} | {e['people']} | {f(e['ab'])} | {f(e['ba'])} | {f(e['splitting'])} ({ci(e['splitting_ci'])}) | {f(e['chirality'])} ({ci(e['chirality_ci'])}) | {f(e['charge_r1'])} / {f(e['neutral_r1'])} |")
     return '\n'.join(o + [END]) + '\n'
@@ -261,9 +261,9 @@ D_TXT = """
 Near a transition, systems often slow down: fluctuations last longer before the change. Here: persistence in the 14 asks before a person's last answer, against the 14 before those; for people who stayed, the same windows before a random answered ask. Only datasets with 15+ people in each group.
 """
 E_TXT = """
-## 5. Two channels: charge and neutral modes
+## 5. Two channels: shared activity vs. divergence
 
-For each person-day: a = share of asks answered, b = log of the sensed behavior, each standardized within the person. The symmetric mode a + b ("charge": overall activity) and the antisymmetric mode a - b ("neutral": answering without doing, or doing without answering) have day-to-day autocorrelations whose numerators differ by exactly X_ab + X_ba, the two cross-lag correlations ("splitting"). X_ba - X_ab says which channel leads ("which leads": positive means behavior leads answering).
+For each person-day: a = share of asks answered, b = log of the sensed behavior, each standardized within the person. The sum a + b (shared day-to-day activity) and difference a - b (answering without acting, or acting without answering) have lag-1 autocorrelations whose numerators differ by exactly X_ab + X_ba, the two cross-lag correlations ("coupling"). X_ba - X_ab says which channel leads ("which leads": positive means behavior leads answering).
 """
 END = """
 ## What this adds, and what it does not
@@ -271,7 +271,7 @@ END = """
 - It restates the paper's main dataset finding in a sharper form: stability is in the field (who), not in the coupling (which day). That fits the within-person result in [REVISION.md](../results/REVISION.md), where a person's past rate does not tell which day they follow through.
 - It gives the survival result that [GAPS.md](../docs/GAPS.md) item 6 left open, in a simple form: the risk of going silent is highest early.
 - For a coach: a single miss is weak evidence; a low or falling rate over two weeks is the signal. Streak mechanics would have to create persistence; they would not be building on persistence that is already there.
-- Not detected: any critical behavior, glassiness or a propagating neutral mode. "Not detected" here means the samples would have shown a large effect and did not; small ones are open. The neutral mode here is a definition, and its content is two small cross-lag correlations.
+- Not detected: any critical behavior, glassiness, or a directional lead between self-reporting and sensed behavior. "Not detected" here means the samples would have shown a large effect and did not; small ones are open.
 - Limits: drift and time-of-day rhythm are handled crudely; the chain ignores uneven gaps between asks; section 4 is one dataset; nothing is corrected for the number of things looked at.
 - One prediction worth testing next: in a chain like this the response to a small push is largest where the answer probability is near one half (susceptibility goes as p(1-p)). Tested in [SUSCEPTIBILITY.md](SUSCEPTIBILITY.md): it fits the one trial with a clear effect, where everyone is under one half; the other trials cannot test it.
 """

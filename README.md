@@ -1,6 +1,6 @@
 # Behavior benchmarks
 
-> **⚠ Under revision (Dec 6, 2026).** Two independent reviews found serious problems in the claims and methods here. Read [GAPS.md](docs/GAPS.md) before citing or acting on any result.
+> **Status (v0.2, Dec 2026):** Revised after two independent audits ([GAPS.md](docs/GAPS.md)); confirmatory rules for the next full run are fixed in [PROTOCOL.md](docs/PROTOCOL.md). Live interactive visuals on GitHub Pages: **[Why streaks break](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/)** · **[Behavioral phase diagram](https://blankr3.github.io/behavior-benchmarks/visuals/physics/)** · **[Findings board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)**.
 
 [![60-second summary of the work so far (click for the version with sound)](visuals/video/research-summary-60s.gif)](https://github.com/blankr3/behavior-benchmarks/raw/main/visuals/video/research-summary-60s.mp4)
 
@@ -24,7 +24,7 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 
 [![The findings board](visuals/findings/board.png)](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)
 
-**Live pages:** [findings board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [why streaks break, an interactive model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) · [all visuals](https://blankr3.github.io/behavior-benchmarks/visuals/)
+**Live pages:** [findings board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [why streaks break, an interactive model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) · [behavioral phase diagram &amp; susceptibility](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [all visuals](https://blankr3.github.io/behavior-benchmarks/visuals/)
 
 ## Where things are
 
@@ -32,7 +32,7 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 |---|---|---|
 | [`datasets/`](datasets/README.md) | One page per dataset: source, license, how it fills the format, what it shows | [datasets/README.md](datasets/README.md) |
 | [`results/`](results/README.md) | What the datasets say, pooled across studies, with how far each result can be trusted | [SYNTHESIS.md](results/SYNTHESIS.md), [REVISION.md](results/REVISION.md) |
-| [`visuals/`](visuals/README.md) | The findings board, the interactive streaks model, the 60-second video | [visuals/README.md](visuals/README.md) |
+| [`visuals/`](visuals/README.md) | Live on GitHub Pages: findings board, interactive streaks model, behavioral phase diagram &amp; susceptibility, 60-second video | [visuals/README.md](visuals/README.md) |
 | [`literature/`](literature/README.md) | What published research says: behavior-change techniques, retention, therapy traditions, AI delivery | [FOUNDATION.md](literature/FOUNDATION.md) |
 | [`paper/`](paper/PAPER.md) | The working paper that joins the two, its figures and PDF | [PAPER.md](paper/PAPER.md), [paper.pdf](paper/paper.pdf) |
 | [`exploratory/`](exploratory/README.md) | Analyses that were not planned in advance and are not graded | [PHYSICS.md](exploratory/PHYSICS.md) |
@@ -124,12 +124,24 @@ On what changes behavior: of 84 randomized comparisons in 12 trials, 18 survive 
 
 In plain words: **engagement and follow-through are stable differences between people, also once dropout is removed. Which day a given person will slip, and whether stated intention strength predicts action, this data cannot say.**
 
+## Plug in your own study (60 seconds)
+
+Because the normalization layer uses one 8-kind JSONL event format (`scripts/schema.py`), any external EMA, coaching, or habit dataset can be validated and fingerprinted against the public reference pool with zero extra dependencies:
+
+```bash
+python3 -I scripts/fingerprint.py lifesnaps                 # run on any built dataset
+python3 -I scripts/fingerprint.py path/to/my_study.jsonl    # run on your own study
+python3 -I examples/plug_in_study.py                        # 30-line example: convert & fingerprint
+```
+
+It validates every row, computes active-window stability (dropouts removed), self-set intention enactment (between-person *who* vs. within-person *which day*), spin-chain coupling (`J`, `λ`, correlation length `ξ`, between-person field share), and Weibull survival shape `k`, then reports where your study sits relative to the public benchmarks.
+
 ## What this cannot say yet
 
-- "Intention" currently covers self-set daily goals, course deadlines and books shelved to read. Results for self-set goals alone are not yet separated.
-- Scores are across people. Scores within a person, which an application needs, are not yet reported.
-- No dataset is held back as an untouched test set.
-- 29 datasets must be fetched to rebuild; some sources state no license. Check [the dataset's page](datasets/README.md) before using it for anything but research.
+- Confirmatory pooling across all 49 datasets under the fixed rules in [PROTOCOL.md](docs/PROTOCOL.md) is still pending (48 of 49 are rebuilt in [REVISION.md](results/REVISION.md); `StudentLife` was unreachable on the review machine).
+- No dataset is held back yet as an untouched test set, and `tasks.py` has not yet been migrated onto `splits.json` uniformly across all tasks.
+- The statistical-physics analyses ([PHYSICS.md](exploratory/PHYSICS.md), [SUSCEPTIBILITY.md](exploratory/SUSCEPTIBILITY.md), [PREDICTIONS.md](exploratory/PREDICTIONS.md)) are exploratory and not preregistered.
+- 29 datasets must be fetched to rebuild; some sources carry non-commercial or unstated licenses. Check [the dataset's page](datasets/README.md) before any non-research use.
 
 More in [REVIEW.md](docs/REVIEW.md), with the plan.
 
@@ -150,6 +162,8 @@ python3 -I scripts/revision.py          # -> results/REVISION.md (dropout and in
 python3 -I scripts/physics.py           # -> exploratory/PHYSICS.md (exploratory: answer sequences as spin chains)
 uv run --with numpy python -I scripts/susceptibility.py   # -> exploratory/SUSCEPTIBILITY.md (exploratory: prompt effect by usual rate)
 uv run --with numpy python -I scripts/predictions.py      # -> exploratory/PREDICTIONS.md (exploratory: five follow-up tests)
+python3 -I scripts/phase_diagram.py     # -> visuals/physics/phase_diagram.svg, susceptibility.svg
+python3 -I scripts/fingerprint.py lifesnaps   # validate + fingerprint any dataset or external JSONL
 python3 -I scripts/synthesis.py         # -> results/SYNTHESIS.md
 python3 -I scripts/figures.py && node scripts/figures_png.js   # -> paper/fig*.svg, .png (PNG step needs Playwright)
 node scripts/paper_pdf.js               # -> paper/paper.pdf (needs pandoc and Playwright)

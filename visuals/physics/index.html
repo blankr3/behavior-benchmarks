@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavioral Physics: Phase Diagram &amp; Susceptibility</title>
+<style>
+:root { --bg:#F1EDF9; --card:#FBF9FF; --ink:#2A2342; --soft:#6B6485; --line:#CFC6E6; --accent:#3E9E86; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 56px; }
+.kicker { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -.025em; margin: 10px 0 12px; }
+p.lede { max-width: 68ch; color: var(--soft); margin: 0 0 28px; }
+.figure { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; margin: 0 0 28px; }
+.figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.cap { padding: 12px 10px 4px; font-size: 15px; color: var(--soft); }
+.cap strong { color: var(--ink); }
+.nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.nav a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-size: 14.5px; font-weight: 600; }
+.nav a:hover { border-color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Exploratory behavioral physics &middot; 48 harmonized studies</div>
+  <h1>Paramagnets in a random field</h1>
+  <p class="lede">Two empirical pictures behind the interactive streaks model. Every number comes straight from the open JSONL event format in <code>behavior-benchmarks</code> (exploratory, not preregistered).</p>
+
+  <div class="figure">
+    <img src="phase_diagram.svg" alt="Behavioral phase diagram showing 15 datasets clustered in the paramagnetic regime">
+    <div class="cap"><strong>1. Weak day-to-day coupling, strong person-to-person field.</strong> Across 15 studies, 14 have median persistence &lambda; &lt; 0.25 (correlation length &xi; &lt; 1 ask). Stability lives in who the person is, not in yesterday's streak pulling on today.</div>
+  </div>
+
+  <div class="figure">
+    <img src="susceptibility.svg" alt="Linear-response susceptibility curve compared against Drink Less MRT thirds">
+    <div class="cap"><strong>2. Prompts shift log-odds uniformly, so they add least at the bottom.</strong> In Drink Less MRT (the one trial with a large prompt lift), the notification multiplies odds by roughly four across baseline thirds—adding +7 pp where people rarely act and +15 pp where they act 22% of evenings.</div>
+  </div>
+
+  <div class="nav">
+    <a href="../streaks/">Try the interactive streaks model &rarr;</a>
+    <a href="../findings/">Browse all 39 findings</a>
+    <a href="../">All visuals</a>
+    <a href="https://github.com/blankr3/behavior-benchmarks/blob/main/exploratory/PHYSICS.md">Read PHYSICS.md</a>
+  </div>
+</main>
+</body>
+</html>

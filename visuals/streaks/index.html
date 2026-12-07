@@ -40,7 +40,7 @@ canvas { display: block; width: 100%; touch-action: pan-y; }
 .meter { background: var(--board); padding: 14px 18px 16px; }
 .meter b { display: block; font: 800 34px/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .meter span { font: 500 13px/1.25 var(--body); color: var(--soft); display: block; margin-top: 4px; }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 0; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0 0; }
 .steps button { font: 600 15px/1.2 var(--body); color: var(--ink); text-align: left; background: transparent; border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; cursor: pointer; }
 .steps button small { display: block; font: 500 12px/1 var(--body); color: var(--soft); margin-bottom: 6px; letter-spacing: .06em; }
 .steps button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -100,10 +100,11 @@ footer a { color: inherit; }
   </div>
 
   <div class="steps" role="group" aria-label="Chapters">
-    <button type="button" data-step="0" aria-pressed="true"><small>1</small>Alone</button>
-    <button type="button" data-step="1" aria-pressed="false"><small>2</small>A push</button>
-    <button type="button" data-step="2" aria-pressed="false"><small>3</small>In threes</button>
-    <button type="button" data-step="3" aria-pressed="false"><small>4</small>Everyone tied</button>
+    <button type="button" data-step="0" aria-pressed="true"><small>1</small>Real data</button>
+    <button type="button" data-step="1" aria-pressed="false"><small>2</small>Alone</button>
+    <button type="button" data-step="2" aria-pressed="false"><small>3</small>A push</button>
+    <button type="button" data-step="3" aria-pressed="false"><small>4</small>In threes</button>
+    <button type="button" data-step="4" aria-pressed="false"><small>5</small>Everyone tied</button>
   </div>
 
   <div class="split">
@@ -139,9 +140,10 @@ footer a { color: inherit; }
     <h2>Where the picture stops</h2>
     <ul>
       <li>The board is a model, the Ising model from magnetism. It shows what follows <em>if</em> people pull on each other. Our data only hint that they do.</li>
-      <li>The model's order has two faces. Tied people can lock into doing it or into not doing it; the push decides which. Set the push below zero in chapter 4 to see it.</li>
+      <li>For intuition, the board uses equilibrium 2D Ising updates (adjacent days pull both ways). Causal time evolution with peers is a forward-in-time coupled Markov process (1+1D Glauber dynamics); the qualitative lesson is the same.</li>
+      <li>The model's order has two faces. Tied people can lock into doing it or into not doing it; the push decides which. Set the push below zero in chapter 5 to see it.</li>
       <li>Pairs and threes never fully lock in the model either. Their streaks get much longer, and still end. Only a wide web of ties holds.</li>
-      <li>Real people also drift slowly and leave for good. Neither is on this board.</li>
+      <li>Real people also drift slowly over weeks (1/f noise) and leave for good (absorbing state). Neither is on this board.</li>
     </ul>
   </section>
 
@@ -155,26 +157,29 @@ footer a { color: inherit; }
   const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; };
   const SH = { doneL: shade(COL.done, .82), doneR: shade(COL.done, .68), missL: shade(COL.miss, .9), missR: shade(COL.miss, .8) };
 
+  const H0 = [0.85, -0.65, 0.35, 1.0, -0.85, 0.15, -0.3, 0.6, -0.1, 0.9, -0.5, 0.2]; // quenched per-person leans (sd ~ 0.61)
   const STEPS = [
-    { g: 1, J: .35, K: 0, h: 0, T: 1, title: 'Alone, a streak always breaks',
-      body: `<p>Twelve people, no ties between them. Each has a little momentum: a done day makes the next one slightly more likely.</p><p>Watch one row. Green runs form and fall apart. In a single line of days, one bad day is cheap to make and nothing downstream pays for it, so noise always wins. Physicists know this as the rule that a one-dimensional chain cannot order.</p><p class="try">Try it: raise own momentum. Streaks get longer. They never become permanent.</p>` },
-    { g: 1, J: .35, K: 0, h: .3, T: 1, title: 'A push tilts the board. It does not build streaks',
-      body: `<p>Now a steady nudge on everyone: a coach, a reminder, or simply a person who leans toward doing it.</p><p>More tiles are green, but the pattern is still salt and pepper. The push changes how often, not how the days hang together. This is most of what we see in real data: people differ in their lean, and their days are only loosely linked.</p><p class="try">Try it: slide the push below zero. The same people now mostly miss.</p>` },
-    { g: 3, J: .35, K: 1, h: 0, T: 1, title: 'In threes, streaks get much longer',
+    { g: 1, J: .15, K: 0, h: .15, T: 1, spread: 1, title: 'What real human data actually looks like',
+      body: `<p>Set the dials to the median of 15 public behavioral studies: weak day-to-day momentum (<em>J</em> = 0.15, memory length under one ask) and a wide spread in each person's own steady lean.</p><p>Notice the texture. Some people are mostly green and some mostly pink, yet every row stays salt-and-pepper. In physics terms, solo follow-through behaves like a <strong>paramagnet in a random field</strong>—who you are dominates, while yesterday barely predicts today.</p><p class="try">Try it: move to chapter 2 to strip away person-to-person differences and isolate momentum alone.</p>` },
+    { g: 1, J: .35, K: 0, h: 0, T: 1, spread: 0, title: 'Alone, a streak always breaks',
+      body: `<p>Twelve identical people, no ties between them, and stronger momentum than most real studies show. Each has a little pull from yesterday.</p><p>Watch one row. Green runs form and fall apart. A 1D chain has no phase transition in the infinite limit, and in real behavioral data the measured correlation length is even shorter (under one ask), so noise always wins.</p><p class="try">Try it: raise own momentum. Streaks get longer, and still break.</p>` },
+    { g: 1, J: .35, K: 0, h: .3, T: 1, spread: 0, title: 'A push tilts the board. It does not build streaks',
+      body: `<p>Now a steady nudge on everyone: a coach, a reminder, or a stronger personal lean.</p><p>More tiles are green, but the pattern is still salt and pepper. The push changes how often, not how the days hang together—and when the push switches off, the board relaxes right back. In a paramagnet, a nudge adds least where a person already sits near 0%.</p><p class="try">Try it: slide the push below zero. The same people now mostly miss.</p>` },
+    { g: 3, J: .35, K: 1, h: 0, T: 1, spread: 0, title: 'In threes, streaks get much longer',
       body: `<p>The push is off again. Instead, people are tied in groups of three: when your partners do it today, you are pulled to do it too.</p><p>Now a bad day has a price, because it puts you out of step with two others. Whole blocks of days hold together across the group. Each added partner multiplies the typical streak. It still ends: a small group is a thicker line, not a new kind of thing.</p><p class="try">Try it: switch between alone, pairs, threes and sixes and watch the first number.</p>` },
-    { g: 0, J: .35, K: 1, h: 0, T: 1, title: 'Tie everyone, and order appears',
+    { g: 0, J: .35, K: 1, h: 0, T: 1, spread: 0, title: 'Tie everyone, and order appears',
       body: `<p>Same rules, but every person is tied to the next, all the way round. Wait a few seconds.</p><p>The board settles into one colour and stays there. This is a phase transition, the same one that makes iron magnetic below a certain temperature. No one is being pushed. The order comes from the ties.</p><p>It can settle green or pink. A web of ties holds a bad habit as firmly as a good one. That is what the push is for: a small one now moves everybody.</p><p class="try">Try it: raise the noise past about 2 and the order melts. Bring it back down with a slight push and it freezes green.</p>` }
   ];
 
   const cv = document.getElementById('board'), ctx = cv.getContext('2d');
-  const R = 12; let C = 36, S, H, st = { g: 1, J: .35, K: 0, h: 0, T: 1 }, step = 0, running = true;
+  const R = 12; let C = 36, S, H, st = { g: 1, J: .15, K: 0, h: .15, T: 1, spread: 1 }, step = 0, running = true;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function reset() { S = new Int8Array(R * C); H = new Float32Array(R * C); for (let i = 0; i < R * C; i++) { S[i] = Math.random() < .5 ? 1 : -1; H[i] = S[i] > 0 ? 1 : 0; } }
   const tied = (r) => st.g === 0 ? true : (r % st.g) !== st.g - 1;            // is row r tied to row r+1?
   function sweep(n) {
-    const { J, K, h, T, g } = st;
+    const { J, K, h, T, g, spread } = st;
     for (let k = 0; k < n; k++) {
-      const r = (Math.random() * R) | 0, c = (Math.random() * C) | 0, i = r * C + c; let f = h;
+      const r = (Math.random() * R) | 0, c = (Math.random() * C) | 0, i = r * C + c; let f = h + (spread ? H0[r] : 0);
       if (c > 0) f += J * S[i - 1]; if (c < C - 1) f += J * S[i + 1];
       if (K > 0 && g !== 1) {
         if (g === 0) { f += K * (S[((r + 1) % R) * C + c] + S[((r + R - 1) % R) * C + c]); }
@@ -239,7 +244,7 @@ footer a { color: inherit; }
     $('mSyncLabel').textContent = st.g === 1 ? 'of days where neighbours match (50% is chance)' : 'of days where tied people match';
     $('K').disabled = st.g === 1;
   }
-  function setStep(i, keep) { step = i; const p = STEPS[i]; st = { g: p.g, J: p.J, K: p.K, h: p.h, T: p.T }; $('sTitle').textContent = p.title; $('sBody').innerHTML = p.body; if (!keep) reset(); layout(); syncUI(); }
+  function setStep(i, keep) { step = i; const p = STEPS[i]; st = { g: p.g, J: p.J, K: p.K, h: p.h, T: p.T, spread: p.spread || 0 }; $('sTitle').textContent = p.title; $('sBody').innerHTML = p.body; if (!keep) reset(); layout(); syncUI(); }
   document.querySelectorAll('.steps button').forEach(b => b.addEventListener('click', () => setStep(+b.dataset.step)));
   document.querySelectorAll('#groups button').forEach(b => b.addEventListener('click', () => { st.g = +b.dataset.g; if (st.g !== 1 && st.K === 0) st.K = 1; layout(); syncUI(); }));
   for (const k of ['J', 'K', 'h', 'T']) $(k).addEventListener('input', e => { st[k] = +e.target.value; syncUI(); });

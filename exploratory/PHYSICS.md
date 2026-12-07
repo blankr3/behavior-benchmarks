@@ -2,6 +2,8 @@
 
 *Exploratory. None of this was pre-specified ([PROTOCOL.md](../docs/PROTOCOL.md)), nothing is pooled or graded, and several tables rest on one to five datasets. Produced by `python3 -I scripts/physics.py` from the rebuilt datasets; numbers in [physics.json](physics.json).*
 
+![Behavioral phase diagram: 15 public studies](../visuals/physics/phase_diagram.png)
+
 **The mapping.** Each person is a chain in time. Every ask is a site: +1 if answered, -1 if not. A nearest-neighbour chain in a field (the 1D Ising model, which for two states is the same thing as a two-state Markov chain) has two parameters per person: a field *h*, the person's general propensity to answer, and a coupling *J*, how much one answer makes the next more likely. The persistence λ = P(answer | answered last time) - P(answer | missed last time) is the second eigenvalue of the transfer matrix; correlations decay as λ^lag. Going silent for good is an absorbing state, treated separately (section 3). Sections 1 and 2 use each person's sequence up to their last answer.
 
 **What it shows, in short.**
@@ -76,11 +78,11 @@ Near a transition, systems often slow down: fluctuations last longer before the 
 | staywell_mrt | about to go silent | 52 | 0.36 → 0.246 | 0.352 → 0.374 | +0.02 (-0.121 to 0.142) |
 | staywell_mrt | stayed | 572 | 0.798 → 0.763 | 0.397 → 0.423 | +0.03 (-0.007 to 0.066) |
 
-## 5. Two channels: charge and neutral modes
+## 5. Two channels: shared activity vs. divergence
 
-For each person-day: a = share of asks answered, b = log of the sensed behavior, each standardized within the person. The symmetric mode a + b ("charge": overall activity) and the antisymmetric mode a - b ("neutral": answering without doing, or doing without answering) have day-to-day autocorrelations whose numerators differ by exactly X_ab + X_ba, the two cross-lag correlations ("splitting"). X_ba - X_ab says which channel leads ("which leads": positive means behavior leads answering).
+For each person-day: a = share of asks answered, b = log of the sensed behavior, each standardized within the person. The sum a + b (shared day-to-day activity) and difference a - b (answering without acting, or acting without answering) have lag-1 autocorrelations whose numerators differ by exactly X_ab + X_ba, the two cross-lag correlations ("coupling"). X_ba - X_ab says which channel leads ("which leads": positive means behavior leads answering).
 
-| Dataset | Sensed behavior | People | Answering today → behavior tomorrow | Behavior today → answering tomorrow | Splitting (95%) | Which leads (95%) | Day-to-day persistence: charge / neutral |
+| Dataset | Sensed behavior | People | Answering today → behavior tomorrow | Behavior today → answering tomorrow | Cross-lag sum (95%) | Which leads (95%) | Day-to-day persistence: sum / diff |
 |---|---|---|---|---|---|---|---|
 | habitwalk | brisk_walk_minutes | 34 | +0.07 | +0.08 | +0.15 (0.091 to 0.236) | +0.01 (-0.058 to 0.059) | +0.13 / -0.01 |
 | lifesnaps | steps | 51 | +0.01 | +0.03 | +0.03 (-0.045 to 0.113) | +0.02 (-0.034 to 0.065) | +0.21 / +0.20 |
@@ -92,7 +94,7 @@ For each person-day: a = share of asks answered, b = log of the sensed behavior,
 - It restates the paper's main dataset finding in a sharper form: stability is in the field (who), not in the coupling (which day). That fits the within-person result in [REVISION.md](../results/REVISION.md), where a person's past rate does not tell which day they follow through.
 - It gives the survival result that [GAPS.md](../docs/GAPS.md) item 6 left open, in a simple form: the risk of going silent is highest early.
 - For a coach: a single miss is weak evidence; a low or falling rate over two weeks is the signal. Streak mechanics would have to create persistence; they would not be building on persistence that is already there.
-- Not detected: any critical behavior, glassiness or a propagating neutral mode. "Not detected" here means the samples would have shown a large effect and did not; small ones are open. The neutral mode here is a definition, and its content is two small cross-lag correlations.
+- Not detected: any critical behavior, glassiness, or a directional lead between self-reporting and sensed behavior. "Not detected" here means the samples would have shown a large effect and did not; small ones are open.
 - Limits: drift and time-of-day rhythm are handled crudely; the chain ignores uneven gaps between asks; section 4 is one dataset; nothing is corrected for the number of things looked at.
 - One prediction worth testing next: in a chain like this the response to a small push is largest where the answer probability is near one half (susceptibility goes as p(1-p)). Tested in [SUSCEPTIBILITY.md](SUSCEPTIBILITY.md): it fits the one trial with a clear effect, where everyone is under one half; the other trials cannot test it.
 
