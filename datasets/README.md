@@ -1,11 +1,12 @@
 # Datasets
 
-49 datasets, 17 domains, 687,212 units (people or conversations), 9,746,558 events. One page each: source and license, how it fills the standard format, what it shows. ✓ = the dataset has events of that kind.
+51 datasets, 18 domains, 692,078 units (people or conversations), 9,829,353 events. One page each: source and license, how it fills the standard format, what it shows. ✓ = the dataset has events of that kind.
 
 | Domain | Dataset | Design | Units | Events | intention | opportunity | prompt | report | behavior | measure | turn | outcome | person | edge | observation | Used in |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | alcohol reduction | [alcohol_abstinence_ema](alcohol_abstinence_ema.md) | observational EMA | 43 | 15,419 | ✓ | ✓ |  | ✓ | ✓ | ✓ |  |  |  |  |  | - |
 | alcohol reduction | [drink_less_mrt](drink_less_mrt.md) | micro-randomized trial | 566 | 65,684 |  | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  | T2, T3, T5, T6 |
+| alcohol reduction | [mayhugh_alcohol_ema](mayhugh_alcohol_ema.md) | within-person crossover EMA | 32 | 4,402 | ✓ |  |  | ✓ | ✓ | ✓ |  |  | ✓ |  |  | - |
 | charitable giving | [persuasion_for_good](persuasion_for_good.md) | observational | 1,017 | 38,083 | ✓ |  |  |  | ✓ | ✓ | ✓ |  |  |  |  | T1, T4 |
 | counselling | [annomi](annomi.md) | observational corpus | 133 | 9,832 |  |  |  |  |  |  | ✓ | ✓ |  |  |  | T4 |
 | counselling | [counsel_chat](counsel_chat.md) | observational corpus | 940 | 6,490 |  |  |  |  |  |  | ✓ | ✓ |  |  |  | - |
@@ -32,7 +33,7 @@
 | physical activity | [jody_coach](jody_coach.md) | RCT | 39 | 273 | ✓ |  | ✓ |  |  | ✓ |  |  |  |  |  | - |
 | physical activity | [leichter_leben](leichter_leben.md) | observational EMA | 28 | 13,690 | ✓ |  |  | ✓ | ✓ | ✓ |  |  |  |  |  | T1, T2, T5 |
 | physical activity | [lifesnaps](lifesnaps.md) | observational | 71 | 12,460 | ✓ |  |  | ✓ | ✓ | ✓ |  |  |  |  |  | T1, T2, T5 |
-| physical activity | [nethealth](nethealth.md) | observational cohort | 665 | 1,241,929 |  |  |  |  | ✓ | ✓ |  |  |  |  |  | T5 |
+| physical activity | [nethealth](nethealth.md) | observational cohort | 665 | 1,246,965 |  |  |  |  | ✓ | ✓ |  |  |  | ✓ |  | T5 |
 | physical activity | [nhanes_pax](nhanes_pax.md) | observational | 14,693 | 130,186 |  |  |  |  | ✓ |  |  |  |  |  |  | T5 |
 | physical activity | [pmdata](pmdata.md) | observational self-tracking cohort | 16 | 21,847 |  |  |  | ✓ | ✓ | ✓ |  |  |  |  |  | T5 |
 | physical activity | [smartpa](smartpa.md) | observational EMA | 52 | 32,613 | ✓ |  |  | ✓ | ✓ | ✓ |  |  |  |  |  | T1, T2 |
@@ -45,7 +46,7 @@
 | smoking cessation | [mibot](mibot.md) | single-arm pre/post study | 106 | 10,039 |  |  |  |  | ✓ | ✓ | ✓ | ✓ |  |  |  | T4 |
 | smoking cessation | [sam_smoking](sam_smoking.md) | randomized persuasion type per session | 717 | 26,109 | ✓ |  | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |  |  | T1, T6 |
 | smoking cessation | [smoking_lapse_ema](smoking_lapse_ema.md) | observational EMA | 38 | 67,705 | ✓ |  |  | ✓ | ✓ | ✓ |  |  |  |  |  | T1, T2, T5 |
-| social contact | [copenhagen_networks](copenhagen_networks.md) | observational | 750 | 45,560 |  |  |  |  | ✓ |  |  |  |  |  |  | T5 |
+| social contact | [copenhagen_networks](copenhagen_networks.md) | observational | 750 | 55,472 |  |  |  |  | ✓ |  |  |  | ✓ | ✓ |  | T5 |
 | study | [college_goals](college_goals.md) | RCT | 3,971 | 42,475 | ✓ |  | ✓ | ✓ | ✓ |  |  | ✓ |  |  |  | T1, T6 |
 | study | [kddcup15_mooc](kddcup15_mooc.md) | observational | 200,904 | 736,952 |  |  |  |  | ✓ |  |  | ✓ |  |  |  | T5 |
 | study | [oulad](oulad.md) | observational | 32,593 | 1,120,434 | ✓ |  |  |  | ✓ |  |  | ✓ |  |  |  | T1 |
@@ -53,7 +54,8 @@
 | study | [procrastination_diaries](procrastination_diaries.md) | daily / weekly learning diaries | 789 | 254,007 | ✓ |  | ✓ | ✓ | ✓ | ✓ |  |  |  |  |  | T1, T2, T5, T6 |
 | study | [studentlife](studentlife.md) | observational cohort | 49 | 39,722 | ✓ |  |  | ✓ | ✓ | ✓ |  | ✓ |  |  |  | T5 |
 | study | [xuetangx_mooc](xuetangx_mooc.md) | observational | 225,642 | 898,802 |  |  |  |  | ✓ |  |  | ✓ |  |  |  | T5 |
+| workplace | [illinois_wellness](illinois_wellness.md) | randomized controlled trial | 4,834 | 63,445 |  |  | ✓ |  | ✓ | ✓ |  | ✓ | ✓ |  |  | - |
 
-Datasets per kind: intention 18, opportunity 5, prompt 15, report 23, behavior 37, measure 27, turn 11, outcome 11, person 0, edge 0, observation 0.
+Datasets per kind: intention 19, opportunity 5, prompt 16, report 24, behavior 39, measure 29, turn 11, outcome 12, person 3, edge 2, observation 0.
 
 Written by `scripts/profiles.py`.

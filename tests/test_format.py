@@ -2,11 +2,10 @@
 import glob, json, os, sys, unittest
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'scripts'))
 from taxonomy import ACTS, all_crosswalks, all_behaviors, all_constructs, domain_of
+import schema
 BEHAVIORS, CONSTRUCTS = all_behaviors(), all_constructs()
-CORE = {'dataset', 'domain', 'unit', 't', 'seq', 'kind'}
-KIND = {'intention': {'behavior', 'target', 'unit_of_measure', 'horizon', 'set_by'}, 'opportunity': {'available', 'planned'},
-        'prompt': {'prompted', 'p_prompt'}, 'report': {'asked_by', 'answered', 'within'}, 'behavior': {'behavior', 'value', 'unit_of_measure', 'source', 'window'},
-        'measure': {'construct', 'instrument', 'value'}, 'turn': {'role', 'act', 'act_source', 'native', 'text'}, 'outcome': {'name', 'value'}}
+CORE = schema.CORE
+KIND = schema.REQUIRED
 
 class Format(unittest.TestCase):
     def test_every_row_has_the_core_and_its_kind_fields(self):

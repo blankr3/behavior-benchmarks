@@ -2,7 +2,7 @@
 
 ![The findings board](visuals/findings/board.png)
 
-Every finding of this project in one place: 40 so far. The picture above is the same list as a board; the [live board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) can be filtered. See also: [Physics visual essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [Interactive streaks model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/).
+Every finding of this project in one place: 42 so far. The picture above is the same list as a board; the [live board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) can be filtered. See also: [Physics visual essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [Interactive streaks model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/).
 
 ## High-level takeaways (the 5 patterns that hold)
 
@@ -16,10 +16,10 @@ This page is written by `scripts/findings.py` from `findings.json`. To add a fin
 
 | Status | Count | Meaning |
 |---|---|---|
-| holds | 17 | repeated across datasets or studies |
+| holds | 18 | repeated across datasets or studies |
 | one study | 8 | seen once; needs a repeat |
 | mixed | 4 | differs between datasets or studies |
-| not detected | 9 | looked for and not seen; the detail says what is ruled out |
+| not detected | 10 | looked for and not seen; the detail says what is ruled out |
 | open | 2 | nobody has tested it |
 
 | Basis | Meaning |
@@ -70,6 +70,7 @@ This page is written by `scripts/findings.py` from `findings.json`. To add a fin
 | Most programs stop working when they stop running. | **45% → 8%** | holds | [literature](literature/FOUNDATION.md) | 53 four-week gym programs, 61,293 members: 45% worked while running, 8% left a trace after. |
 | Incentives work while they are paid. | **0.46 → −0.09** | holds | [literature](literature/THERAPIES.md) | Prize incentives: d = 0.46 at the end, -0.09 at six months (18 studies). |
 | Tracking progress toward a goal helps, more so when it is recorded and reported to someone. | **d 0.40** | holds | [literature](literature/FOUNDATION.md) | 0.32 to 0.48; 138 studies. Source seen in search results, not opened in the last pass. |
+| A two-year workplace wellness program showed no detectable lift in objective gym visits, sick leave, or productivity. | **+0.52 visits/yr** | not detected | [our data](datasets/illinois_wellness.md) | Illinois Workplace Wellness RCT (4,834 university employees, QJE 2019, CC0-1.0): Year-1 gym DiD +0.52 (-0.38 to +1.41), sick leave +0.14d (-0.36 to +0.63), productivity -0.09 SD (-0.23 to +0.04). |
 
 ## People together
 
@@ -102,3 +103,9 @@ This page is written by `scripts/findings.py` from `findings.json`. To add a fin
 | A structured therapy bot doing better than plain ChatGPT. | **d 0.03** | not detected | [literature](literature/THERAPIES.md) | p = .87; 147 people, 3 weeks. |
 | A fully automated program did no worse than a human-led one at 12 months, and more people started and finished. | **31.7% vs 31.9%** | one study | [literature](literature/FOUNDATION.md) | 368 people, diabetes prevention (JAMA 2025). Not a language model. |
 | An AI getting people to complete assigned actions, measured objectively, in a randomized trial. | **untested** | open | [literature](literature/THERAPIES.md) | None found in the 2023 to 2026 literature. |
+
+## People and coaching
+
+| Finding | Number | Status | Basis | Detail |
+|---|---|---|---|---|
+| Natural social ties couple daily walking cleanly with intimacy and degree—yet stay too small to lock streaks. | **+0.026 → +0.116** | holds | [exploratory](exploratory/NETWORK_COUPLING.md) | NetHealth (589 students, 475k+ double-centered Fitbit pair-days; campus null = 0.000): casual friend +0.026, roommate +0.053, romantic partner +0.116; 8+ friends next-day pull +0.047 vs solo +0.294. |

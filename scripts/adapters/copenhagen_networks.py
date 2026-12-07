@@ -13,7 +13,7 @@ META = {'name': DS, 'title': 'The Copenhagen Networks Study interaction data (ca
                      'Scientific Data 6, 315 (2019). doi:10.1038/s41597-019-0325-x'),
         'license': 'none stated on figshare', 'redistribute': False, 'access': 'open download (figshare)', 'people': 750,
         'design': 'observational (smartphone sensing of a university student cohort)',
-        'has': {'intention': False, 'behavior': True, 'report': False, 'prompt': False, 'measure': False, 'turn': False},
+        'has': {'intention': False, 'behavior': True, 'report': False, 'prompt': False, 'measure': False, 'turn': False, 'person': True, 'edge': True},
         'notes': ('First-year students at the Technical University of Denmark given study phones; this public release covers 4 weeks '
                   '(28 days). Timestamps are seconds from the start of the release window; day = timestamp // 86400 (the release does '
                   'not say whether second 0 is midnight; study_day is on every row). unit = participant id; t = study_day minus the '
@@ -28,7 +28,7 @@ META = {'name': DS, 'title': 'The Copenhagen Networks Study interaction data (ca
                   'fields outgoing, incoming, missed, minutes of answered calls) and SMS sent + received (outgoing, incoming), '
                   'distinct_contacts = distinct other participants. Calls and texts with people outside the study are not in the '
                   'release (both ends are participant ids). Days with calls/SMS but no Bluetooth record are added too (scan_bins 0). '
-                  'genders.csv is put on rows as female (1/0, None if missing). Facebook friendships are left out.')}
+                  'Schema v2 adds person rows (gender) and explicit dyadic edge rows for calls, SMS, and sustained close Bluetooth proximity (>= 6 close 5-min bins = 30+ min over the 28-day window). Facebook friendships are left out.')}
 TAXONOMY = {'behaviors': {'social.calls': 'phone calls placed or received in the day (phone log)',
                           'social.sms': 'text messages sent or received in the day (phone log)',
                           'social.proximity_contacts': 'distinct other study participants physically nearby during the day (Bluetooth sensing)'},
@@ -48,6 +48,7 @@ def lines(raw, name):
 def build(raw):
     female = {r[0]: int(r[1]) for r in lines(raw, 'genders.csv') if r[1] in ('0', '1')}
     bt = collections.defaultdict(lambda: {'peers': set(), 'close': set(), 'contact': set(), 'scan': set(), 'outside': set()})
+    close_pairs = collections.Counter()
     for ts, a, b, rssi in lines(raw, 'bt_symmetric.csv'):
         ts, rssi = int(ts), int(rssi); d, bin_ = ts // 86400, ts // 300
         A = bt[(a, d)]; A['scan'].add(bin_)
@@ -57,16 +58,25 @@ def build(raw):
         for me, other, X in ((a, b, A), (b, a, B)):
             X['peers'].add(other); X['contact'].add(bin_)
             if rssi >= CLOSE: X['close'].add(other)
+        if rssi >= CLOSE:
+            pa, pb = (a, b) if int(a) < int(b) else (b, a)
+            close_pairs[(pa, pb)] += 1
     calls = collections.defaultdict(lambda: {'out': 0, 'in': 0, 'missed': 0, 'sec': 0, 'who': set()})
+    call_pairs = collections.Counter()
     for ts, a, b, dur in lines(raw, 'calls.csv'):
         d, dur = int(ts) // 86400, int(dur)
+        pa, pb = (a, b) if int(a) < int(b) else (b, a)
+        call_pairs[(pa, pb)] += 1
         for me, other, side in ((a, b, 'out'), (b, a, 'in')):
             C = calls[(me, d)]; C[side] += 1; C['who'].add(other)
             if dur < 0: C['missed'] += 1
             else: C['sec'] += dur
     sms = collections.defaultdict(lambda: {'out': 0, 'in': 0, 'who': set()})
+    sms_pairs = collections.Counter()
     for ts, a, b in lines(raw, 'sms.csv'):
         d = int(ts) // 86400
+        pa, pb = (a, b) if int(a) < int(b) else (b, a)
+        sms_pairs[(pa, pb)] += 1
         for me, other, side in ((a, b, 'out'), (b, a, 'in')):
             S = sms[(me, d)]; S[side] += 1; S['who'].add(other)
     in_calls, in_sms = {u for u, _ in calls}, {u for u, _ in sms}
@@ -74,6 +84,9 @@ def build(raw):
     first = {}
     for u, d in days: first[u] = min(first.get(u, d), d)
     rows = []
+    for u in sorted(first, key=int):
+        if u in female:
+            rows.append(ev(DS, DOMAIN, u, 0, 0, 'person', traits={'female': female[u]}))
     for u, d in sorted(days, key=lambda k: (int(k[0]), k[1])):
         t = d - first[u]; x = dict(source='log', window='day', study_day=d, female=female.get(u))
         B = bt.get((u, d))
@@ -90,4 +103,11 @@ def build(raw):
             S = sms.get((u, d), {'out': 0, 'in': 0, 'who': ()})
             rows.append(ev(DS, DOMAIN, u, t, 2, 'behavior', behavior='social.sms', value=S['out'] + S['in'], unit_of_measure='messages',
                            outgoing=S['out'], incoming=S['in'], distinct_contacts=len(S['who']), **x))
+    # Schema v2 dyadic edge rows (undirected pair summaries across the 28-day cohort window)
+    seq_e = 10
+    for rel, counter, min_w in (('call', call_pairs, 1), ('sms', sms_pairs, 1), ('close_proximity', close_pairs, 6)):
+        for (a, b), w in sorted(counter.items(), key=lambda kv: (int(kv[0][0]), int(kv[0][1]))):
+            if w >= min_w and a in first and b in first:
+                rows.append(ev(DS, DOMAIN, a, 0, seq_e, 'edge', target_unit=f'{DS}:{b}', relation=rel, weight=int(w), directed=False))
+                seq_e += 1
     return rows

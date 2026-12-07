@@ -6,14 +6,14 @@
 
 *60-second summary, silent loop. Click it for the MP4 with narration.*
 
-Public data on what people meant to do, what they were asked, and what they then did, from 49 studies in 17 domains, in one format with one loader.
+Public data on what people meant to do, what they were asked, and what they then did, from 51 studies in 18 domains, in one format with one loader.
 
 It exists to answer one question with evidence instead of opinion: **how well can the gap between intention and behavior be predicted, and what closes it?**
 
 | | |
 |---|---|
-| Datasets | 49 (20 stored here; 29 fetched and built from their source because of license or size) |
-| Domains | 17: physical activity (17 datasets), study (7), counselling (6), mental health (3), smoking (3), alcohol (2), and one each of finance, reading, oral health, giving, digital use, digital wellbeing, procrastination, social contact, coaching, emotional support, mixed experience sampling |
+| Datasets | 51 (all built via `scripts/adapters/`; `bb list --commercial-only` filters to unambiguous commercial-use licenses) |
+| Domains | 18: physical activity (17 datasets), study (7), counselling (6), mental health (3), smoking (3), alcohol (3), workplace (1 — Illinois Workplace Wellness QJE RCT), and one each of finance, reading, oral health, giving, digital use, digital wellbeing, procrastination, social contact, coaching, emotional support, mixed experience sampling |
 | Size | about 687,000 people or conversations, 9.7 million events |
 | With intentions and measured behavior | 16 datasets |
 | With prompts or programs delivered (most randomized) | 15 |

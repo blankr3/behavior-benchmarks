@@ -1,0 +1,216 @@
+{
+ "dataset": "nethealth",
+ "behavior": "physical_activity.steps (log1p, double-centered by person and calendar day)",
+ "people_with_steps": 589,
+ "people_with_ties": 572,
+ "unique_undirected_ties": 1367,
+ "solo_lag1": {
+  "people": 589,
+  "pair_days": 296429,
+  "r1": 0.2945,
+  "ci95": [
+   0.2826,
+   0.3048
+  ]
+ },
+ "by_relation": {
+  "random_non_friend": {
+   "same_day": {
+    "pairs": 1744,
+    "pair_days": 475643,
+    "r": -0.0029,
+    "ci95": [
+     -0.0084,
+     0.0027
+    ]
+   },
+   "lag1": {
+    "pairs": 1743,
+    "pair_days": 475273,
+    "r": -0.0,
+    "ci95": [
+     -0.0055,
+     0.0054
+    ]
+   }
+  },
+  "friend": {
+   "same_day": {
+    "pairs": 493,
+    "pair_days": 164622,
+    "r": 0.0259,
+    "ci95": [
+     0.0162,
+     0.0367
+    ]
+   },
+   "lag1": {
+    "pairs": 493,
+    "pair_days": 164485,
+    "r": 0.0166,
+    "ci95": [
+     0.007,
+     0.0266
+    ]
+   }
+  },
+  "close_friend": {
+   "same_day": {
+    "pairs": 470,
+    "pair_days": 157162,
+    "r": 0.0355,
+    "ci95": [
+     0.0239,
+     0.0461
+    ]
+   },
+   "lag1": {
+    "pairs": 471,
+    "pair_days": 157107,
+    "r": 0.0209,
+    "ci95": [
+     0.0107,
+     0.0325
+    ]
+   }
+  },
+  "roommate": {
+   "same_day": {
+    "pairs": 230,
+    "pair_days": 79359,
+    "r": 0.0531,
+    "ci95": [
+     0.0371,
+     0.072
+    ]
+   },
+   "lag1": {
+    "pairs": 231,
+    "pair_days": 79296,
+    "r": 0.0203,
+    "ci95": [
+     0.0048,
+     0.0331
+    ]
+   }
+  },
+  "romantic_partner": {
+   "same_day": {
+    "pairs": 30,
+    "pair_days": 14612,
+    "r": 0.1162,
+    "ci95": [
+     0.0356,
+     0.1891
+    ]
+   },
+   "lag1": {
+    "pairs": 30,
+    "pair_days": 14585,
+    "r": 0.0504,
+    "ci95": [
+     -0.0068,
+     0.0936
+    ]
+   }
+  }
+ },
+ "by_degree": [
+  {
+   "bin": "1\u20132 ties",
+   "lo": 1,
+   "hi": 2,
+   "egos": 127,
+   "mean_z": 1.5,
+   "per_tie_r0": 0.0337,
+   "per_tie_ci95": [
+    0.0119,
+    0.0578
+   ],
+   "peer_mean_r0": 0.0361,
+   "peer_mean_r0_ci95": [
+    0.015,
+    0.0615
+   ],
+   "peer_mean_r1": -0.0,
+   "peer_mean_r1_ci95": [
+    -0.022,
+    0.0228
+   ],
+   "ego_days_0": 33913,
+   "ego_days_1": 33835
+  },
+  {
+   "bin": "3\u20134 ties",
+   "lo": 3,
+   "hi": 4,
+   "egos": 163,
+   "mean_z": 3.55,
+   "per_tie_r0": 0.0305,
+   "per_tie_ci95": [
+    0.0173,
+    0.0445
+   ],
+   "peer_mean_r0": 0.0406,
+   "peer_mean_r0_ci95": [
+    0.023,
+    0.0576
+   ],
+   "peer_mean_r1": 0.0223,
+   "peer_mean_r1_ci95": [
+    0.0086,
+    0.0343
+   ],
+   "ego_days_0": 70381,
+   "ego_days_1": 70368
+  },
+  {
+   "bin": "5\u20137 ties",
+   "lo": 5,
+   "hi": 7,
+   "egos": 195,
+   "mean_z": 5.88,
+   "per_tie_r0": 0.0394,
+   "per_tie_ci95": [
+    0.0312,
+    0.0477
+   ],
+   "peer_mean_r0": 0.0568,
+   "peer_mean_r0_ci95": [
+    0.0458,
+    0.0691
+   ],
+   "peer_mean_r1": 0.0292,
+   "peer_mean_r1_ci95": [
+    0.0185,
+    0.0399
+   ],
+   "ego_days_0": 113436,
+   "ego_days_1": 113399
+  },
+  {
+   "bin": "8+ ties",
+   "lo": 8,
+   "hi": 25,
+   "egos": 87,
+   "mean_z": 9.4,
+   "per_tie_r0": 0.0396,
+   "per_tie_ci95": [
+    0.0307,
+    0.048
+   ],
+   "peer_mean_r0": 0.0752,
+   "peer_mean_r0_ci95": [
+    0.059,
+    0.0898
+   ],
+   "peer_mean_r1": 0.0473,
+   "peer_mean_r1_ci95": [
+    0.0331,
+    0.0628
+   ],
+   "ego_days_0": 64887,
+   "ego_days_1": 64877
+  }
+ ]
+}

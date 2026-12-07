@@ -45,8 +45,10 @@ class Fingerprint(unittest.TestCase):
         for rel in ('visuals/physics/phase_diagram.svg', 'visuals/physics/phase_diagram.png',
                     'visuals/physics/who_vs_when.svg', 'visuals/physics/who_vs_when.png',
                     'visuals/physics/susceptibility.svg', 'visuals/physics/susceptibility.png',
+                    'visuals/physics/network_coupling.svg', 'visuals/physics/network_coupling.png',
                     'visuals/physics/index.html', 'visuals/streaks/index.html',
-                    'exploratory/susceptibility_stepup.json', 'exploratory/streaks_calibration.json'):
+                    'exploratory/susceptibility_stepup.json', 'exploratory/streaks_calibration.json',
+                    'exploratory/network_coupling.json'):
             p = os.path.join(R, rel)
             self.assertTrue(os.path.isfile(p) and os.path.getsize(p) > 200, rel)
 

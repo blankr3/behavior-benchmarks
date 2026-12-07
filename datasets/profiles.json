@@ -3244,13 +3244,14 @@
  },
  "nethealth": {
   "units": 665,
-  "events": 1241929,
+  "events": 1246965,
   "kinds": {
    "behavior": 1235161,
-   "measure": 6768
+   "measure": 6768,
+   "edge": 5036
   },
-  "median_days_observed": 780,
-  "events_without_time": 657,
+  "median_days_observed": 806,
+  "events_without_time": 1156,
   "fields": {
    "measure: construct": [
     [
@@ -3268,6 +3269,28 @@
     [
      "self_efficacy",
      1438
+    ]
+   ],
+   "edge: relation": [
+    [
+     "friend",
+     3915
+    ],
+    [
+     "roommate",
+     796
+    ],
+    [
+     "other",
+     169
+    ],
+    [
+     "romantic_partner",
+     122
+    ],
+    [
+     "family",
+     34
     ]
    ],
    "behavior: name, unit, source, window": [
@@ -3559,9 +3582,11 @@
  },
  "copenhagen_networks": {
   "units": 750,
-  "events": 45560,
+  "events": 55472,
   "kinds": {
-   "behavior": 45560
+   "behavior": 45560,
+   "person": 713,
+   "edge": 9199
   },
   "median_days_observed": 27,
   "events_without_time": 0,
@@ -3578,6 +3603,20 @@
     [
      "social.calls, calls, log, day",
      13176
+    ]
+   ],
+   "edge: relation": [
+    [
+     "close_proximity",
+     7881
+    ],
+    [
+     "sms",
+     697
+    ],
+    [
+     "call",
+     621
     ]
    ]
   },
@@ -4057,5 +4096,133 @@
    ]
   },
   "shares": {}
+ },
+ "illinois_wellness": {
+  "units": 4834,
+  "events": 63445,
+  "kinds": {
+   "prompt": 4834,
+   "behavior": 29004,
+   "measure": 10959,
+   "outcome": 13814,
+   "person": 4834
+  },
+  "median_days_observed": 1280,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "physical_activity.gym_visits, visits/year, log, year_pre",
+     4834
+    ],
+    [
+     "work.sick_leave_days, days/year, log, year_pre",
+     4834
+    ],
+    [
+     "physical_activity.gym_visits, visits/year, log, year_1",
+     4834
+    ],
+    [
+     "work.sick_leave_days, days/year, log, year_1",
+     4834
+    ],
+    [
+     "physical_activity.gym_visits, visits/year, log, years_1_2",
+     4834
+    ],
+    [
+     "work.sick_leave_days, days/year, log, years_1_2",
+     4834
+    ]
+   ],
+   "measure: construct": [
+    [
+     "work_productivity",
+     10959
+    ]
+   ],
+   "prompt: probability of prompting": [
+    [
+     "0.6827",
+     4834
+    ]
+   ],
+   "prompt: arm": [
+    [
+     "wellness_program",
+     3300
+    ],
+    [
+     "control",
+     1534
+    ]
+   ],
+   "outcome: name": [
+    [
+     "terminated_yr1",
+     4834
+    ],
+    [
+     "terminated_yr2",
+     4834
+    ],
+    [
+     "promotion_yr1",
+     4146
+    ]
+   ]
+  },
+  "shares": {
+   "prompted": 0.683
+  }
+ },
+ "mayhugh_alcohol_ema": {
+  "units": 32,
+  "events": 4402,
+  "kinds": {
+   "intention": 96,
+   "report": 1365,
+   "behavior": 179,
+   "measure": 2730,
+   "person": 32
+  },
+  "median_days_observed": 5.9,
+  "events_without_time": 0,
+  "fields": {
+   "behavior: name, unit, source, window": [
+    [
+     "alcohol.drinking_day, drinking day (0/1), self_report, day",
+     179
+    ]
+   ],
+   "report: asked by, counted as answered within": [
+    [
+     "app, momentary",
+     1365
+    ]
+   ],
+   "measure: construct": [
+    [
+     "stress",
+     1365
+    ],
+    [
+     "craving",
+     1365
+    ]
+   ],
+   "intention: behavior, horizon, set by": [
+    [
+     "alcohol.drinking_day, day, protocol",
+     96
+    ]
+   ]
+  },
+  "shares": {
+   "answered": 1.0,
+   "inferred": 0.0,
+   "intention_strength": 0.0
+  }
  }
 }

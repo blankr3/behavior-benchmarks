@@ -2589,14 +2589,16 @@
    "report": false,
    "prompt": false,
    "measure": true,
-   "turn": false
+   "turn": false,
+   "edge": true
   },
-  "notes": "Students entering Notre Dame in 2015, followed up to 4 years. Daily Fitbit rows: steps (wear_percent = Fitbit compliance that day: share of minutes with heart rate), MVPA minutes = fairly + very active minutes, minutes asleep = sum over all sleep episodes with that sleep date (naps included), bedtime = time to bed of the longest episode, in hours from midnight (23:30 = -0.5, 01:30 = 1.5); window night = the Fitbit sleep date. The sleep date is Fitbit's (in the Fitbit API the date the sleep ends); the file does not say. 2,163 duplicate person-days in the activity file: the row with the highest wear is kept. Activity days with wear under 50% (about 12 hours; 34k of 357k days) are left out to keep the file under ~300 MB and because their steps are not comparable. Survey scales (wave 1-8, about one per semester) are dated by that wave's survey start; t is None when the wave has a score but no start date. Only FitbitActivity, FitbitSleep and BasicSurvey are used (CommEvents, 6 GB, is not). Calendar.csv (semester weeks, breaks) is fetched for reference.",
+  "notes": "Students entering Notre Dame in 2015, followed up to 4 years. Daily Fitbit rows: steps (wear_percent = Fitbit compliance that day: share of minutes with heart rate), MVPA minutes = fairly + very active minutes, minutes asleep = sum over all sleep episodes with that sleep date (naps included), bedtime = time to bed of the longest episode, in hours from midnight (23:30 = -0.5, 01:30 = 1.5); window night = the Fitbit sleep date. The sleep date is Fitbit's (in the Fitbit API the date the sleep ends); the file does not say. 2,163 duplicate person-days in the activity file: the row with the highest wear is kept. Activity days with wear under 50% (about 12 hours; 34k of 357k days) are left out to keep the file under ~300 MB and because their steps are not comparable. Survey scales (wave 1-8, about one per semester) are dated by that wave's survey start; t is None when the wave has a score but no start date. Schema v2 adds explicit `edge` rows from NetWorkSurvey(2-28-20).csv for every nominated alter who is also a dated study participant (carrying relation type, closeness, roommate flag, and wave, dated by that wave's survey start). CommEvents (6 GB) is left out. Calendar.csv (semester weeks, breaks) is fetched for reference.",
   "units": 665,
-  "rows": 1241929,
+  "rows": 1246965,
   "kinds": {
    "behavior": 1235161,
-   "measure": 6768
+   "measure": 6768,
+   "edge": 5036
   },
   "commercial_ok": true
  },
@@ -2973,13 +2975,17 @@
    "report": false,
    "prompt": false,
    "measure": false,
-   "turn": false
+   "turn": false,
+   "person": true,
+   "edge": true
   },
-  "notes": "First-year students at the Technical University of Denmark given study phones; this public release covers 4 weeks (28 days). Timestamps are seconds from the start of the release window; day = timestamp // 86400 (the release does not say whether second 0 is midnight; study_day is on every row). unit = participant id; t = study_day minus the participant's first study day with any data. Rows are written for every participant-day with at least one Bluetooth scan record (the phone was on and logging), so zeros there are real zeros: social.proximity_contacts = distinct other participants seen in Bluetooth range that day (bt_symmetric lists each pair once per 5-minute bin; both people are credited), with close_contacts (distinct participants at RSSI >= -75 dBm), contact_bins (5-minute bins with any participant nearby), scan_bins (bins with any record, a measure of logging coverage) and outside_device_bins (bins with non-participant devices only, user B = -2). social.calls and social.sms rows are written for the same days, only for people who appear at least once in calls.csv / sms.csv (others may have had logging off for that channel): value = calls placed + received (missed calls, duration -1, count in value; fields outgoing, incoming, missed, minutes of answered calls) and SMS sent + received (outgoing, incoming), distinct_contacts = distinct other participants. Calls and texts with people outside the study are not in the release (both ends are participant ids). Days with calls/SMS but no Bluetooth record are added too (scan_bins 0). genders.csv is put on rows as female (1/0, None if missing). Facebook friendships are left out.",
+  "notes": "First-year students at the Technical University of Denmark given study phones; this public release covers 4 weeks (28 days). Timestamps are seconds from the start of the release window; day = timestamp // 86400 (the release does not say whether second 0 is midnight; study_day is on every row). unit = participant id; t = study_day minus the participant's first study day with any data. Rows are written for every participant-day with at least one Bluetooth scan record (the phone was on and logging), so zeros there are real zeros: social.proximity_contacts = distinct other participants seen in Bluetooth range that day (bt_symmetric lists each pair once per 5-minute bin; both people are credited), with close_contacts (distinct participants at RSSI >= -75 dBm), contact_bins (5-minute bins with any participant nearby), scan_bins (bins with any record, a measure of logging coverage) and outside_device_bins (bins with non-participant devices only, user B = -2). social.calls and social.sms rows are written for the same days, only for people who appear at least once in calls.csv / sms.csv (others may have had logging off for that channel): value = calls placed + received (missed calls, duration -1, count in value; fields outgoing, incoming, missed, minutes of answered calls) and SMS sent + received (outgoing, incoming), distinct_contacts = distinct other participants. Calls and texts with people outside the study are not in the release (both ends are participant ids). Days with calls/SMS but no Bluetooth record are added too (scan_bins 0). Schema v2 adds person rows (gender) and explicit dyadic edge rows for calls, SMS, and sustained close Bluetooth proximity (>= 6 close 5-min bins = 30+ min over the 28-day window). Facebook friendships are left out.",
   "units": 750,
-  "rows": 45560,
+  "rows": 55472,
   "kinds": {
-   "behavior": 45560
+   "behavior": 45560,
+   "person": 713,
+   "edge": 9199
   },
   "commercial_ok": "unknown"
  },
@@ -3193,5 +3199,73 @@
    "outcome": 225642
   },
   "commercial_ok": false
+ },
+ "illinois_wellness": {
+  "name": "illinois_wellness",
+  "title": "Illinois Workplace Wellness Study: 2-year randomized workplace wellness RCT (firm administrative outcomes)",
+  "domain": "workplace",
+  "url": "https://doi.org/10.5281/zenodo.4064860",
+  "citation": "Jones D, Molitor D, Reif J. What do Workplace Wellness Programs do? Evidence from the Illinois Workplace Wellness Study. Quarterly Journal of Economics 134(4):1747-1791 (2019). Data: Zenodo 10.5281/zenodo.4064860.",
+  "license": "CC0-1.0",
+  "redistribute": true,
+  "access": "open download (Zenodo)",
+  "people": 4834,
+  "design": "randomized controlled trial (4,834 university employees: 3,300 wellness program vs 1,534 control, 2-year follow-up)",
+  "has": {
+   "intention": false,
+   "opportunity": false,
+   "prompt": true,
+   "report": false,
+   "behavior": true,
+   "measure": true,
+   "turn": false,
+   "outcome": true,
+   "person": true
+  },
+  "notes": "First workplace randomized controlled trial in the benchmark. Uses `firm_admin.csv` from the public-use QJE replication archive (the five CSVs in the public release are independently row-shuffled for de-identification and cannot be linked across files). Each unit is one employee (row index 1..4834). t = -365 is the pre-intervention baseline year (Aug 2015–Jul 2016), t = 0 is Year 1 (Aug 2016–Jul 2017; prompt delivered at randomization with p_prompt = 3300/4834 = 0.6827), and t = 365 is the cumulative 2.5-year post-randomization window (Aug 2016–Jan 2019; annualized rates in source). Includes Schema v2 `person` rows (gender, age band, race, baseline salary), objective campus gym visits, sick leave days, administrative productivity index (yr0/yr1/yr2), and employment outcomes (promotion, salary raise, termination).",
+  "units": 4834,
+  "rows": 63445,
+  "kinds": {
+   "prompt": 4834,
+   "behavior": 29004,
+   "measure": 10959,
+   "outcome": 13814,
+   "person": 4834
+  },
+  "commercial_ok": true
+ },
+ "mayhugh_alcohol_ema": {
+  "name": "mayhugh_alcohol_ema",
+  "title": "Mayhugh Alcohol EMA: stress, craving, drinking routine, and imposed abstinence",
+  "domain": "alcohol reduction",
+  "url": "https://doi.org/10.5281/zenodo.5012035",
+  "citation": "Mayhugh RE, Rejeski WJ, Petrie MR, Laurienti PJ. Differing patterns of stress and craving across the day in moderate-heavy alcohol consumers during their typical drinking routine and an imposed period of alcohol abstinence. PLOS ONE 13(4):e0195063 (2018). Data: Zenodo 10.5281/zenodo.5012035.",
+  "license": "CC0-1.0",
+  "redistribute": true,
+  "access": "open download (Zenodo)",
+  "people": 32,
+  "design": "within-person crossover EMA (typical drinking days vs imposed 3-day abstinence period; wakeup, random iPhone, and bedtime prompts)",
+  "has": {
+   "intention": true,
+   "opportunity": false,
+   "prompt": false,
+   "report": true,
+   "behavior": true,
+   "measure": true,
+   "turn": false,
+   "person": true
+  },
+  "asks_logged": false,
+  "notes": "32 moderate-heavy alcohol consumers completed smartphone EMA ratings of momentary Stress (0-10) and Craving (0-10) across typical drinking days (d_abstained = 0) and an imposed abstinence condition (d_abstained = 1). Only answered EMA rows are present in the public release (`asks_logged: False`), so `report` rows are excluded from compliance calculations. Clock time is given relative to 3:00 PM (`c_3PM_time`, in hours); consecutive study days are reconstructed whenever `c_3PM_time` wraps backwards or `d_wakeup == 1` starts a new day, giving exact fractional `t = day_idx + (15 + c_3PM_time) / 24`. Each abstinence-condition day emits a Schema v2 directional abstinence intention (`behavior: alcohol.drinking_day`, `target: 0`, `op: \"<=\"`, `set_by: \"protocol\"`), joined against daily `alcohol.drinking_day` (1 if any `d_PostD == 1` drinking report occurred that day, else 0).",
+  "units": 32,
+  "rows": 4402,
+  "kinds": {
+   "intention": 96,
+   "report": 1365,
+   "behavior": 179,
+   "measure": 2730,
+   "person": 32
+  },
+  "commercial_ok": true
  }
 }

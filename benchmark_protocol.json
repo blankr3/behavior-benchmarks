@@ -1,35 +1,39 @@
 {
-  "protocol_version": "2.0",
+  "protocol_version": "2.1",
   "track": "Track A: Benchmark + Empirical Behavioral Dynamics Paper",
   "schema_version": "2.0",
   "date_locked": "2026-12-07",
   "split_rule": "sha256(unit)[:8] as int % 100: <60 train, <80 val, else test (splits.json)",
-  "development_corpus_size": 49,
-  "prospective_holdout_v2_1": [
+  "development_corpus_size": 51,
+  "integrated_v2_1": [
+    {
+      "name": "illinois_wellness",
+      "gap": "workplace_longitudinal",
+      "url": "https://doi.org/10.5281/zenodo.4064860",
+      "license": "CC0-1.0",
+      "result_summary": "4,834 employees RCT: null DiD across 2 yrs on gym visits (+0.52/yr, CI -0.38 to +1.41), sick leave (+0.14d), productivity (-0.09 SD)"
+    },
+    {
+      "name": "mayhugh_alcohol_ema",
+      "gap": "abstinence_reduction",
+      "url": "https://doi.org/10.5281/zenodo.5012035",
+      "license": "CC0-1.0",
+      "result_summary": "32 drinkers, 96 imposed abstinence days (op='<=', target=0): 99.0% enacted; craving 1.58 -> 1.80, stress 2.77 -> 2.65"
+    }
+  ],
+  "prospective_holdout_v2_2": [
     {
       "name": "sense2stop_mrt",
       "gap": "mrt_and_abstinence",
       "url": "https://github.com/StatisticalReinforcementLearningLab/S2S_primary_analysis",
-      "primary_test": "Within-person MRT prompt effect and stress-context JITAI prediction (note: oralytics_pilot n=9 is already in v2.0; full NCT05624489 main trial tracked for v2.1+)"
-    },
-    {
-      "name": "adarp_alcohol_ema",
-      "gap": "abstinence_reduction",
-      "url": "https://doi.org/10.5281/zenodo.6640290",
-      "license": "CC-BY-4.0",
-      "primary_test": "Abstinence enactment (op='<=', target=0) and wearable-context within-person JITAI T1"
+      "primary_test": "Within-person MRT prompt effect and stress-context JITAI prediction (note: oralytics_pilot n=9 is already in v2.0; full NCT05624489 main trial tracked for v2.2+)"
     },
     {
       "name": "dailysense_remote_work",
       "gap": "workplace_longitudinal",
-      "url": "https://zenodo.org/record/8334460",
-      "primary_test": "Workplace out-of-domain generalization of check-in persistence (lambda) and stability (rho)"
-    },
-    {
-      "name": "digital_disconnection_work",
-      "gap": "workplace_longitudinal",
-      "url": "https://osf.io/dfq5a/",
-      "primary_test": "Workplace self-regulation and procrastination enactment stability and persistence"
+      "url": "https://doi.org/10.5281/zenodo.10816004",
+      "license": "CC-BY-4.0",
+      "primary_test": "Workplace out-of-domain generalization of high-frequency ESM check-in persistence (lambda) and stability (rho)"
     }
   ],
   "confirmatory_endpoints": [
