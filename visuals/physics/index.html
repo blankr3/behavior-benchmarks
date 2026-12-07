@@ -34,33 +34,42 @@ p.lede { max-width: 68ch; font-size: 18px; color: var(--ink); margin: 0 0 32px; 
 </head>
 <body>
 <main>
-  <div class="kicker">Exploratory behavioral physics &middot; 48 harmonized studies &middot; 9.7M events</div>
+  <div class="kicker">Behavioral physics &middot; 48 harmonized studies &middot; 9.7M events</div>
   <h1>The physics of why solo habits break&mdash;and <em>what actually lifts people</em></h1>
-  <p class="lede">We mapped 48 public behavioral datasets into one open event schema and tested simple statistical-physics models against real human sequences. Two empirical pictures explain why willpower and reminders hit a wall—and point to what happens when real human ties enter the picture.</p>
+  <p class="lede">We mapped 48 public behavioral datasets into one open event schema and audited every pattern against tight confidence intervals and null alternatives. Three charts capture what genuinely holds up—and where the evidence stops.</p>
 
   <section class="act">
-    <div class="act-label">Act 1 &middot; Why streaks don't self-sustain</div>
+    <div class="act-label">Act 1 &middot; Why solo streaks don't lock in</div>
     <h2>Human follow-through sits in the paramagnetic corner, not the streak corner</h2>
-    <p class="lead-in">If habits locked in through day-to-day momentum, studies would cluster on the right (memory over several days). Instead, 14 of 15 studies sit below &lambda; = 0.25 (memory under one ask). What stays stable is <em>who</em> the person is, not whether they succeeded yesterday.</p>
+    <p class="lead-in">If habits locked in through day-to-day momentum, studies would sit on the right (memory over several days). Instead, 14 of 15 studies sit below &lambda; = 0.25 (memory under one ask). Stability lives in <em>who</em> the person is, not yesterday's win.</p>
     <div class="figure">
       <img src="phase_diagram.svg" alt="Behavioral phase diagram showing 15 datasets clustered in the disordered paramagnetic regime">
     </div>
   </section>
 
   <section class="act">
-    <div class="act-label">Act 2 &middot; Why reminders don't rescue the people struggling most</div>
-    <h2>Nudges peak at 50% baseline and taper off at both extremes</h2>
-    <p class="lead-in">In a weakly coupled paramagnet, a uniform push shifts everyone's log-odds equally—so probability lift scales as susceptibility 4<em>p</em>(1&minus;<em>p</em>). Across 50,244 gym members in StepUp and 349 adults in Drink Less MRT, fence-sitters near 50% move most while low-rate users barely budge.</p>
+    <div class="act-label">Act 2 &middot; Who, not which day</div>
+    <h2>Past follow-through separates people cleanly (0.76)—and fails completely within a person (0.42)</h2>
+    <p class="lead-in">Restricting strictly to self-set daily/weekly intentions (no university deadlines or Goodreads wishlists), a person's own resolved history predicts <em>who</em> follows through across all 8 studies, yet gives zero day-level signal for <em>which day</em> a given person will slip.</p>
     <div class="figure">
-      <img src="susceptibility.svg" alt="Twin-panel susceptibility arch across StepUp Gym (n=50,244) and Drink Less MRT (n=349)">
+      <img src="who_vs_when.svg" alt="Between-person vs within-person AUROC dumbbell plot across 8 self-set intention studies">
+    </div>
+  </section>
+
+  <section class="act">
+    <div class="act-label">Act 3 &middot; Where nudges work (and what remains untested)</div>
+    <h2>In the one strong notification trial, nudges added least at the bottom</h2>
+    <p class="lead-in">In Drink Less MRT (<em>n</em> = 349), a flat effect across users is decisively rejected (<em>p</em> &lt; 0.0001): notifications added +7 pp where people rarely acted vs. +15 pp at 22%. Below 30% baseline, both a 4<em>p</em>(1&minus;<em>p</em>) curve and a straight rise fit—and our 52-week audit of StepUp Gym (<em>n</em> = 47,132) could not separate an arch from a flat +2 pp lift (<em>p</em> = 0.34).</p>
+    <div class="figure">
+      <img src="susceptibility.svg" alt="Drink Less MRT susceptibility plot with honest linear comparison and StepUp 52-week audit note">
     </div>
   </section>
 
   <section class="cta-box">
     <div>
-      <div class="act-label" style="color:#6FCFB4">Act 3 &middot; Interactive causal model</div>
+      <div class="act-label" style="color:#6FCFB4">Interactive causal model</div>
       <h2>Now lock these exact numbers in—and pull two levers</h2>
-      <p>With solo momentum fixed at <em>J</em> = 0.14 and 1:1 tie strength calibrated to gym partners (<em>K</em><sub>1</sub> = 0.18), see why one tie is not enough, why grouping strugglers together traps them, and how multiplying real ties plus a light push lifts the bottom 5&times;.</p>
+      <p>With solo momentum fixed at <em>J</em> = 0.14 and 1:1 tie strength calibrated to one 24-pair gym study (<em>K</em><sub>1</sub> = 0.18, exploratory hint), see why 1:1 barely bends streaks, why grouping strugglers together traps them, and how multiplying real ties plus a light push crosses the tipping point.</p>
     </div>
     <a class="cta-btn" href="../streaks/">Open the interactive model &rarr;</a>
   </section>

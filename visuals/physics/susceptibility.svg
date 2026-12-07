@@ -1,111 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="640" viewBox="0 0 1140 640" role="img" aria-label="Susceptibility arch across StepUp Gym (n=50,244) and Drink Less MRT (n=349)">
-<rect width="1140" height="640" fill="#FBF9FF"/>
-<text x="36.0" y="40.0" font-size="22.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Why nudges move the middle—and barely budge the extremes</text>
-<text x="36.0" y="65.0" font-size="13.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Across 50,593 people in two randomized trials, behavioral lift follows the 4p(1−p) susceptibility arch: largest for fence-sitters near 50%, smallest near 0% and 100%.</text>
-<text x="82.0" y="104.0" font-size="15" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">A. StepUp Gym Megastudy (n = 50,244)</text>
-<text x="82.0" y="122.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">53 digital programs vs. Placebo Control · Full 0%–100% range (cohort-stratified)</text>
-<rect x="82" y="132" width="570" height="364" rx="8" fill="#FFFFFF" stroke="#E7E1F3" stroke-width="1"/>
-<line x1="82.0" y1="132" x2="82.0" y2="496" stroke="#E7E1F3" stroke-width="1"/>
-<text x="82.0" y="516.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0%</text>
-<line x1="224.5" y1="132" x2="224.5" y2="496" stroke="#E7E1F3" stroke-width="1"/>
-<text x="224.5" y="516.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">25%</text>
-<line x1="367.0" y1="132" x2="367.0" y2="496" stroke="#E7E1F3" stroke-width="1"/>
-<text x="367.0" y="516.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">50%</text>
-<line x1="509.5" y1="132" x2="509.5" y2="496" stroke="#E7E1F3" stroke-width="1"/>
-<text x="509.5" y="516.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">75%</text>
-<line x1="652.0" y1="132" x2="652.0" y2="496" stroke="#E7E1F3" stroke-width="1"/>
-<text x="652.0" y="516.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">100%</text>
-<line x1="82" y1="496.0" x2="652" y2="496.0" stroke="#E7E1F3" stroke-width="1"/>
-<text x="72.0" y="500.0" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+0 pp</text>
-<line x1="82" y1="423.2" x2="652" y2="423.2" stroke="#E7E1F3" stroke-width="1"/>
-<text x="72.0" y="427.2" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+2 pp</text>
-<line x1="82" y1="350.4" x2="652" y2="350.4" stroke="#E7E1F3" stroke-width="1"/>
-<text x="72.0" y="354.4" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+4 pp</text>
-<line x1="82" y1="277.6" x2="652" y2="277.6" stroke="#E7E1F3" stroke-width="1"/>
-<text x="72.0" y="281.6" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+6 pp</text>
-<line x1="82" y1="204.8" x2="652" y2="204.8" stroke="#E7E1F3" stroke-width="1"/>
-<text x="72.0" y="208.8" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+8 pp</text>
-<line x1="367.0" y1="132" x2="367.0" y2="496" stroke="#B8AFCE" stroke-width="1.2" stroke-dasharray="4 4"/>
-<path d="M82.0 496.0 L87.7 490.7 L93.4 485.5 L99.1 480.4 L104.8 475.4 L110.5 470.5 L116.2 465.7 L121.9 461.0 L127.6 456.5 L133.3 452.0 L139.0 447.6 L144.7 443.4 L150.4 439.3 L156.1 435.2 L161.8 431.3 L167.5 427.5 L173.2 423.8 L178.9 420.2 L184.6 416.7 L190.3 413.3 L196.0 410.0 L201.7 406.9 L207.4 403.8 L213.1 400.9 L218.8 398.0 L224.5 395.3 L230.2 392.6 L235.9 390.1 L241.6 387.7 L247.3 385.4 L253.0 383.2 L258.7 381.1 L264.4 379.1 L270.1 377.2 L275.8 375.4 L281.5 373.8 L287.2 372.2 L292.9 370.8 L298.6 369.4 L304.3 368.2 L310.0 367.1 L315.7 366.0 L321.4 365.1 L327.1 364.3 L332.8 363.6 L338.5 363.0 L344.2 362.5 L349.9 362.2 L355.6 361.9 L361.3 361.7 L367.0 361.7 L372.7 361.7 L378.4 361.9 L384.1 362.2 L389.8 362.5 L395.5 363.0 L401.2 363.6 L406.9 364.3 L412.6 365.1 L418.3 366.0 L424.0 367.1 L429.7 368.2 L435.4 369.4 L441.1 370.8 L446.8 372.2 L452.5 373.8 L458.2 375.4 L463.9 377.2 L469.6 379.1 L475.3 381.1 L481.0 383.2 L486.7 385.4 L492.4 387.7 L498.1 390.1 L503.8 392.6 L509.5 395.3 L515.2 398.0 L520.9 400.9 L526.6 403.8 L532.3 406.9 L538.0 410.0 L543.7 413.3 L549.4 416.7 L555.1 420.2 L560.8 423.8 L566.5 427.5 L572.2 431.3 L577.9 435.2 L583.6 439.3 L589.3 443.4 L595.0 447.6 L600.7 452.0 L606.4 456.5 L612.1 461.0 L617.8 465.7 L623.5 470.5 L629.2 475.4 L634.9 480.4 L640.6 485.5 L646.3 490.7 L652.0 496.0" fill="none" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
-<text x="367.0" y="154.0" font-size="11.5" fill="#246D5B" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Fitted arch: +3.7 pp × 4p(1−p)</text>
-<line x1="151.3" y1="484.4" x2="151.3" y2="347.9" stroke="#2A2342" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="147.3" y1="484.4" x2="155.3" y2="484.4" stroke="#2A2342" stroke-width="1.8"/>
-<line x1="147.3" y1="347.9" x2="155.3" y2="347.9" stroke="#2A2342" stroke-width="1.8"/>
-<circle cx="151.3" cy="416.3" r="6" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
-<text x="162.3" y="392.3" font-size="12" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+2.2 pp</text>
-<text x="162.3" y="406.3" font-size="10.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">rarely goes</text>
-<line x1="274.9" y1="490.2" x2="274.9" y2="287.1" stroke="#2A2342" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="270.9" y1="490.2" x2="278.9" y2="490.2" stroke="#2A2342" stroke-width="1.8"/>
-<line x1="270.9" y1="287.1" x2="278.9" y2="287.1" stroke="#2A2342" stroke-width="1.8"/>
-<circle cx="274.9" cy="388.6" r="6" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
-<text x="264.9" y="346.6" font-size="12" fill="#2A2342" text-anchor="end" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+3.0 pp</text>
-<line x1="365.8" y1="412.3" x2="365.8" y2="182.2" stroke="#2A2342" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="361.8" y1="412.3" x2="369.8" y2="412.3" stroke="#2A2342" stroke-width="1.8"/>
-<line x1="361.8" y1="182.2" x2="369.8" y2="182.2" stroke="#2A2342" stroke-width="1.8"/>
-<circle cx="365.8" cy="297.3" r="6" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
-<text x="377.8" y="281.3" font-size="12" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+5.5 pp</text>
-<text x="377.8" y="295.3" font-size="10.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">peaks at 50%</text>
-<line x1="470.5" y1="496.0" x2="470.5" y2="321.6" stroke="#2A2342" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="466.5" y1="496.0" x2="474.5" y2="496.0" stroke="#2A2342" stroke-width="1.8"/>
-<line x1="466.5" y1="321.6" x2="474.5" y2="321.6" stroke="#2A2342" stroke-width="1.8"/>
-<circle cx="470.5" cy="421.4" r="6" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
-<text x="481.5" y="435.4" font-size="12" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+2.1 pp</text>
-<line x1="580.5" y1="496.0" x2="580.5" y2="400.3" stroke="#2A2342" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="576.5" y1="496.0" x2="584.5" y2="496.0" stroke="#2A2342" stroke-width="1.8"/>
-<line x1="576.5" y1="400.3" x2="584.5" y2="400.3" stroke="#2A2342" stroke-width="1.8"/>
-<circle cx="580.5" cy="448.0" r="6" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
-<text x="569.5" y="454.0" font-size="12" fill="#2A2342" text-anchor="end" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+1.3 pp</text>
-<text x="569.5" y="468.0" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">already regular</text>
-<text x="367.0" y="540.0" font-size="12.5" fill="#2A2342" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Control group weekly gym attendance p (5 baseline tiers)</text>
-<text x="24" y="314.0" font-size="12.5" fill="#2A2342" text-anchor="middle" font-weight="600" transform="rotate(-90 24 314.0)" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Program lift in P(≥1 gym visit / week)</text>
-<text x="742.0" y="104.0" font-size="15" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">B. Drink Less MRT (n = 349)</text>
-<text x="742.0" y="122.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Evening notification (×4 odds) · Zoomed into 0%–35%</text>
-<rect x="742" y="132" width="360" height="364" rx="8" fill="#FFFFFF" stroke="#E7E1F3" stroke-width="1"/>
-<line x1="742.0" y1="132" x2="742.0" y2="496" stroke="#E7E1F3" stroke-width="1"/>
-<text x="742.0" y="516.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0%</text>
-<line x1="844.9" y1="132" x2="844.9" y2="496" stroke="#E7E1F3" stroke-width="1"/>
-<text x="844.9" y="516.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">10%</text>
-<line x1="947.7" y1="132" x2="947.7" y2="496" stroke="#E7E1F3" stroke-width="1"/>
-<text x="947.7" y="516.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">20%</text>
-<line x1="1050.6" y1="132" x2="1050.6" y2="496" stroke="#E7E1F3" stroke-width="1"/>
-<text x="1050.6" y="516.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">30%</text>
-<line x1="742" y1="496.0" x2="1102" y2="496.0" stroke="#E7E1F3" stroke-width="1"/>
-<text x="732.0" y="500.0" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+0 pp</text>
-<line x1="742" y1="405.0" x2="1102" y2="405.0" stroke="#E7E1F3" stroke-width="1"/>
-<text x="732.0" y="409.0" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+7 pp</text>
-<line x1="742" y1="314.0" x2="1102" y2="314.0" stroke="#E7E1F3" stroke-width="1"/>
-<text x="732.0" y="318.0" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+14 pp</text>
-<line x1="742" y1="223.0" x2="1102" y2="223.0" stroke="#E7E1F3" stroke-width="1"/>
-<text x="732.0" y="227.0" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+21 pp</text>
-<line x1="742" y1="132.0" x2="1102" y2="132.0" stroke="#E7E1F3" stroke-width="1"/>
-<text x="732.0" y="136.0" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+28 pp</text>
-<path d="M742.0 496.0 L747.1 489.4 L752.3 482.9 L757.4 476.5 L762.6 470.2 L767.7 463.9 L772.9 457.6 L778.0 451.5 L783.1 445.4 L788.3 439.4 L793.4 433.4 L798.6 427.5 L803.7 421.7 L808.9 415.9 L814.0 410.2 L819.1 404.6 L824.3 399.0 L829.4 393.5 L834.6 388.0 L839.7 382.7 L844.9 377.4 L850.0 372.1 L855.1 366.9 L860.3 361.8 L865.4 356.8 L870.6 351.8 L875.7 346.9 L880.9 342.1 L886.0 337.3 L891.1 332.6 L896.3 327.9 L901.4 323.4 L906.6 318.8 L911.7 314.4 L916.9 310.0 L922.0 305.7 L927.1 301.4 L932.3 297.3 L937.4 293.1 L942.6 289.1 L947.7 285.1 L952.9 281.2 L958.0 277.3 L963.1 273.5 L968.3 269.8 L973.4 266.1 L978.6 262.5 L983.7 259.0 L988.9 255.6 L994.0 252.2 L999.1 248.8 L1004.3 245.6 L1009.4 242.4 L1014.6 239.2 L1019.7 236.2 L1024.9 233.2 L1030.0 230.3 L1035.1 227.4 L1040.3 224.6 L1045.4 221.8 L1050.6 219.2 L1055.7 216.6 L1060.9 214.0 L1066.0 211.6 L1071.1 209.2 L1076.3 206.8 L1081.4 204.5 L1086.6 202.3 L1091.7 200.2 L1096.9 198.1 L1102.0 196.1" fill="none" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
-<text x="927.1" y="154.0" font-size="11.5" fill="#246D5B" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Same law: +25 pp × 4p(1−p)</text>
-<line x1="805.8" y1="424.5" x2="805.8" y2="371.2" stroke="#2A2342" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="801.8" y1="424.5" x2="809.8" y2="424.5" stroke="#2A2342" stroke-width="1.8"/>
-<line x1="801.8" y1="371.2" x2="809.8" y2="371.2" stroke="#2A2342" stroke-width="1.8"/>
-<circle cx="805.8" cy="399.8" r="6" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
-<line x1="805.8" y1="367.2" x2="805.8" y2="343.8" stroke="#B8AFCE" stroke-width="1"/>
-<text x="785.8" y="321.8" font-size="12" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+7.4 pp</text>
-<text x="785.8" y="335.8" font-size="10.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">low third (n=242)</text>
-<line x1="834.6" y1="434.9" x2="834.6" y2="371.2" stroke="#2A2342" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="830.6" y1="434.9" x2="838.6" y2="434.9" stroke="#2A2342" stroke-width="1.8"/>
-<line x1="830.6" y1="371.2" x2="838.6" y2="371.2" stroke="#2A2342" stroke-width="1.8"/>
-<circle cx="834.6" cy="403.7" r="6" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
-<line x1="840.6" y1="403.7" x2="855.6" y2="421.7" stroke="#B8AFCE" stroke-width="1"/>
-<text x="858.6" y="423.7" font-size="12" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+7.1 pp</text>
-<text x="858.6" y="437.7" font-size="10.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">mid third (n=166)</text>
-<line x1="968.3" y1="354.3" x2="968.3" y2="241.2" stroke="#2A2342" stroke-width="2.2" stroke-linecap="round"/>
-<line x1="964.3" y1="354.3" x2="972.3" y2="354.3" stroke="#2A2342" stroke-width="1.8"/>
-<line x1="964.3" y1="241.2" x2="972.3" y2="241.2" stroke="#2A2342" stroke-width="1.8"/>
-<circle cx="968.3" cy="298.4" r="6" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
-<text x="980.3" y="296.4" font-size="12" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+15.2 pp</text>
-<text x="980.3" y="310.4" font-size="10.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">high third (n=121)</text>
-<text x="922.0" y="540.0" font-size="12.5" fill="#2A2342" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Unprompted evening open rate p (split-half)</text>
-<text x="688" y="314.0" font-size="12.5" fill="#2A2342" text-anchor="middle" font-weight="600" transform="rotate(-90 688 314.0)" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Notification lift (app opened 8–9 pm)</text>
-<rect x="82" y="558" width="1020" height="48" rx="10" fill="#F1EDF9" stroke="#E7E1F3" stroke-width="1"/>
-<text x="98.0" y="578.0" font-size="12.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Why this matters:</text>
-<text x="214.0" y="578.0" font-size="12.5" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">A constant nudge shifts log-odds equally for everyone—so in real behavior it lifts fence-sitters (near 50%) most</text>
-<text x="98.0" y="596.0" font-size="12.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">and adds least to people who rarely act. Reaching the bottom takes changing the social environment, not just sending louder reminders.</text>
-<text x="82.0" y="626.0" font-size="11" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Exploratory (not preregistered) · Sources: exploratory/susceptibility_stepup.json (StepUp Gym, Milkman et al. 2021) &amp; exploratory/susceptibility.json (Drink Less MRT, Bell et al. 2023)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-label="Drink Less MRT susceptibility check with honest audit notes">
+<rect width="1080" height="560" fill="#FBF9FF"/>
+<text x="36.0" y="40.0" font-size="22.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Where a nudge works, it adds least to people who rarely act</text>
+<text x="36.0" y="65.0" font-size="13.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Drink Less MRT (n = 349, 10,215 randomized evenings): a flat effect is decisively rejected (p &lt; 0.0001), though testing above 50% remains open.</text>
+<rect x="92" y="120" width="558" height="326" rx="8" fill="#FFFFFF" stroke="#E7E1F3" stroke-width="1"/>
+<line x1="92.0" y1="120" x2="92.0" y2="446" stroke="#E7E1F3" stroke-width="1"/>
+<text x="92.0" y="466.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0%</text>
+<line x1="179.2" y1="120" x2="179.2" y2="446" stroke="#E7E1F3" stroke-width="1"/>
+<text x="179.2" y="466.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">5%</text>
+<line x1="266.4" y1="120" x2="266.4" y2="446" stroke="#E7E1F3" stroke-width="1"/>
+<text x="266.4" y="466.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">10%</text>
+<line x1="353.6" y1="120" x2="353.6" y2="446" stroke="#E7E1F3" stroke-width="1"/>
+<text x="353.6" y="466.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">15%</text>
+<line x1="440.8" y1="120" x2="440.8" y2="446" stroke="#E7E1F3" stroke-width="1"/>
+<text x="440.8" y="466.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">20%</text>
+<line x1="527.9" y1="120" x2="527.9" y2="446" stroke="#E7E1F3" stroke-width="1"/>
+<text x="527.9" y="466.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">25%</text>
+<line x1="615.1" y1="120" x2="615.1" y2="446" stroke="#E7E1F3" stroke-width="1"/>
+<text x="615.1" y="466.0" font-size="11.5" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">30%</text>
+<line x1="92" y1="446.0" x2="650" y2="446.0" stroke="#E7E1F3" stroke-width="1"/>
+<text x="82.0" y="450.0" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+0 pp</text>
+<line x1="92" y1="380.8" x2="650" y2="380.8" stroke="#E7E1F3" stroke-width="1"/>
+<text x="82.0" y="384.8" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+5 pp</text>
+<line x1="92" y1="315.6" x2="650" y2="315.6" stroke="#E7E1F3" stroke-width="1"/>
+<text x="82.0" y="319.6" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+10 pp</text>
+<line x1="92" y1="250.4" x2="650" y2="250.4" stroke="#E7E1F3" stroke-width="1"/>
+<text x="82.0" y="254.4" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+15 pp</text>
+<line x1="92" y1="185.2" x2="650" y2="185.2" stroke="#E7E1F3" stroke-width="1"/>
+<text x="82.0" y="189.2" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+20 pp</text>
+<line x1="92" y1="120.0" x2="650" y2="120.0" stroke="#E7E1F3" stroke-width="1"/>
+<text x="82.0" y="124.0" font-size="11.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+25 pp</text>
+<line x1="92" y1="327.3" x2="650" y2="327.3" stroke="#C6527E" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="642.0" y="320.3" font-size="11" fill="#C6527E" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Flat average (+9.1 pp) — rejected (p &lt; 0.0001)</text>
+<path d="M92.0 446.0 L100.7 439.4 L109.4 432.9 L118.2 426.5 L126.9 420.1 L135.6 413.8 L144.3 407.5 L153.0 401.3 L161.8 395.2 L170.5 389.2 L179.2 383.2 L187.9 377.3 L196.6 371.4 L205.3 365.6 L214.1 359.9 L222.8 354.3 L231.5 348.7 L240.2 343.2 L248.9 337.7 L257.7 332.3 L266.4 327.0 L275.1 321.7 L283.8 316.6 L292.5 311.4 L301.2 306.4 L310.0 301.4 L318.7 296.5 L327.4 291.6 L336.1 286.8 L344.8 282.1 L353.6 277.4 L362.3 272.8 L371.0 268.3 L379.7 263.8 L388.4 259.4 L397.2 255.1 L405.9 250.8 L414.6 246.6 L423.3 242.5 L432.0 238.4 L440.8 234.4 L449.5 230.5 L458.2 226.6 L466.9 222.8 L475.6 219.1 L484.3 215.4 L493.1 211.8 L501.8 208.3 L510.5 204.8 L519.2 201.4 L527.9 198.1 L536.7 194.8 L545.4 191.6 L554.1 188.5 L562.8 185.4 L571.5 182.4 L580.2 179.4 L589.0 176.6 L597.7 173.7 L606.4 171.0 L615.1 168.3 L623.8 165.7 L632.6 163.2 L641.3 160.7 L650.0 158.3" fill="none" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
+<path d="M92.0 446.0 L100.7 441.2 L109.4 436.4 L118.2 431.6 L126.9 426.8 L135.6 422.0 L144.3 417.2 L153.0 412.4 L161.8 407.6 L170.5 402.8 L179.2 398.0 L187.9 393.2 L196.6 388.4 L205.3 383.6 L214.1 378.8 L222.8 374.0 L231.5 369.2 L240.2 364.4 L248.9 359.6 L257.7 354.8 L266.4 350.0 L275.1 345.2 L283.8 340.4 L292.5 335.6 L301.2 330.8 L310.0 326.0 L318.7 321.2 L327.4 316.4 L336.1 311.6 L344.8 306.8 L353.6 302.0 L362.3 297.2 L371.0 292.4 L379.7 287.6 L388.4 282.8 L397.2 278.0 L405.9 273.2 L414.6 268.4 L423.3 263.6 L432.0 258.8 L440.8 254.0 L449.5 249.2 L458.2 244.4 L466.9 239.6 L475.6 234.8 L484.3 230.0 L493.1 225.2 L501.8 220.4 L510.5 215.6 L519.2 210.8 L527.9 206.0 L536.7 201.2 L545.4 196.4 L554.1 191.6 L562.8 186.8 L571.5 182.0 L580.2 177.2 L589.0 172.4 L597.7 167.6 L606.4 162.8 L615.1 158.0 L623.8 153.2 L632.6 148.4 L641.3 143.6 L650.0 138.8" fill="none" stroke="#4B6FD9" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="108" y1="142" x2="134" y2="142" stroke="#3E9E86" stroke-width="3"/>
+<text x="142.0" y="146.0" font-size="11.5" fill="#246D5B" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Susceptibility model: 4p(1−p) (constant ×4 odds)</text>
+<line x1="108" y1="162" x2="134" y2="162" stroke="#4B6FD9" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="142.0" y="166.0" font-size="11.5" fill="#4B6FD9" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Simple linear rise: proportional to p (indistinguishable below 30%)</text>
+<line x1="200.1" y1="374.3" x2="200.1" y2="320.8" stroke="#2A2342" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="196.1" y1="374.3" x2="204.1" y2="374.3" stroke="#2A2342" stroke-width="1.8"/>
+<line x1="196.1" y1="320.8" x2="204.1" y2="320.8" stroke="#2A2342" stroke-width="1.8"/>
+<circle cx="200.1" cy="349.5" r="6.5" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="200.1" y1="316.8" x2="200.1" y2="303.5" stroke="#B8AFCE" stroke-width="1"/>
+<text x="156.1" y="281.5" font-size="12.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+7.4 pp</text>
+<text x="156.1" y="296.5" font-size="11" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Low third (n=242) · ×4.3 odds</text>
+<line x1="248.9" y1="384.7" x2="248.9" y2="320.8" stroke="#2A2342" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="244.9" y1="384.7" x2="252.9" y2="384.7" stroke="#2A2342" stroke-width="1.8"/>
+<line x1="244.9" y1="320.8" x2="252.9" y2="320.8" stroke="#2A2342" stroke-width="1.8"/>
+<circle cx="248.9" cy="353.4" r="6.5" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="254.9" y1="353.4" x2="265.9" y2="377.4" stroke="#B8AFCE" stroke-width="1"/>
+<text x="268.9" y="379.4" font-size="12.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+7.1 pp</text>
+<text x="268.9" y="394.4" font-size="11" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Mid third (n=166) · ×4.2 odds</text>
+<line x1="475.6" y1="303.9" x2="475.6" y2="190.4" stroke="#2A2342" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="471.6" y1="303.9" x2="479.6" y2="303.9" stroke="#2A2342" stroke-width="1.8"/>
+<line x1="471.6" y1="190.4" x2="479.6" y2="190.4" stroke="#2A2342" stroke-width="1.8"/>
+<circle cx="475.6" cy="247.8" r="6.5" fill="#E07A38" stroke="#FFFFFF" stroke-width="2"/>
+<text x="487.6" y="245.8" font-size="12.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">+15.2 pp</text>
+<text x="487.6" y="260.8" font-size="11" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">High third (n=121) · ×3.5 odds</text>
+<text x="371.0" y="490.0" font-size="12.5" fill="#2A2342" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Usual unprompted evening app-open rate p (split-half)</text>
+<text x="26" y="283.0" font-size="12.5" fill="#2A2342" text-anchor="middle" font-weight="600" transform="rotate(-90 26 283.0)" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Notification lift (percentage points)</text>
+<rect x="682" y="120" width="362" height="326" rx="12" fill="#FFFFFF" stroke="#E7E1F3" stroke-width="1.2"/>
+<text x="702.0" y="150.0" font-size="14.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">What this proves—and what it doesn't</text>
+<text x="702.0" y="178.0" font-size="12.5" fill="#246D5B" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">1. Proven here (p &lt; 0.0001):</text>
+<text x="702.0" y="197.0" font-size="12" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">A prompt is not a rescue tool. Slope on</text>
+<text x="702.0" y="215.0" font-size="12" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">4p(1−p) is +0.24 (95% CI 0.13 to 0.35),</text>
+<text x="702.0" y="233.0" font-size="12" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">decisively rejecting a flat lift across users.</text>
+<text x="702.0" y="268.0" font-size="12.5" fill="#9F3B61" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">2. Still untested above 50%:</text>
+<text x="702.0" y="287.0" font-size="12" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Because everyone here sits below 30%, this</text>
+<text x="702.0" y="305.0" font-size="12" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">trial cannot tell a 4p(1−p) arch apart from</text>
+<text x="702.0" y="323.0" font-size="12" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">a straight upward line (both curves fit).</text>
+<text x="702.0" y="358.0" font-size="12.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">3. Audit check on StepUp Gym (n = 47,132):</text>
+<text x="702.0" y="377.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">We tested the full 0–100% arch on StepUp's</text>
+<text x="702.0" y="395.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">52-week ANCOVA (all 53 arms). Average lift</text>
+<text x="702.0" y="413.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">is too small (+2.0 pp) to separate an arch</text>
+<text x="702.0" y="431.0" font-size="12" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">from a flat line (z = 0.96, p = 0.34).</text>
+<text x="92.0" y="540.0" font-size="11" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Exploratory (not preregistered) · Split-half baseline placement passes shuffle check · Sources: exploratory/susceptibility.json &amp; susceptibility_stepup.json</text>
 </svg>

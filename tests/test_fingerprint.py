@@ -43,6 +43,7 @@ class Fingerprint(unittest.TestCase):
 
     def test_physics_visuals_exist(self):
         for rel in ('visuals/physics/phase_diagram.svg', 'visuals/physics/phase_diagram.png',
+                    'visuals/physics/who_vs_when.svg', 'visuals/physics/who_vs_when.png',
                     'visuals/physics/susceptibility.svg', 'visuals/physics/susceptibility.png',
                     'visuals/physics/index.html', 'visuals/streaks/index.html',
                     'exploratory/susceptibility_stepup.json', 'exploratory/streaks_calibration.json'):

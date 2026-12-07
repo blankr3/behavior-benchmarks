@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="620" viewBox="0 0 1080 620" role="img" aria-label="Who vs which day prediction accuracy across 8 studies">
+<rect width="1080" height="620" fill="#FBF9FF"/>
+<text x="36.0" y="40.0" font-size="22.5" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">The data tell you WHO follows through—never WHICH DAY they slip</text>
+<text x="36.0" y="65.0" font-size="13.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Predicting the next self-set daily/weekly intention from a person's own resolved past rate across 8 public studies (95% person-resampled CIs)</text>
+<rect x="248" y="126" width="772" height="362" rx="8" fill="#FFFFFF" stroke="#E7E1F3" stroke-width="1"/>
+<rect x="248" y="126" width="257.3" height="362" fill="#F7BFCB" fill-opacity="0.16"/>
+<line x1="505.3" y1="126" x2="505.3" y2="488" stroke="#C6527E" stroke-width="1.6" stroke-dasharray="5 5"/>
+<line x1="299.5" y1="126" x2="299.5" y2="488" stroke="#E7E1F3" stroke-width="1"/>
+<text x="299.5" y="510.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.3</text>
+<line x1="402.4" y1="126" x2="402.4" y2="488" stroke="#E7E1F3" stroke-width="1"/>
+<text x="402.4" y="510.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.4</text>
+<line x1="505.3" y1="126" x2="505.3" y2="488" stroke="#E7E1F3" stroke-width="1"/>
+<text x="505.3" y="510.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.5</text>
+<line x1="608.3" y1="126" x2="608.3" y2="488" stroke="#E7E1F3" stroke-width="1"/>
+<text x="608.3" y="510.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.6</text>
+<line x1="711.2" y1="126" x2="711.2" y2="488" stroke="#E7E1F3" stroke-width="1"/>
+<text x="711.2" y="510.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.7</text>
+<line x1="814.1" y1="126" x2="814.1" y2="488" stroke="#E7E1F3" stroke-width="1"/>
+<text x="814.1" y="510.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.8</text>
+<line x1="917.1" y1="126" x2="917.1" y2="488" stroke="#E7E1F3" stroke-width="1"/>
+<text x="917.1" y="510.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.9</text>
+<line x1="1020.0" y1="126" x2="1020.0" y2="488" stroke="#E7E1F3" stroke-width="1"/>
+<text x="1020.0" y="510.0" font-size="12" fill="#6B6485" text-anchor="middle" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">1.0</text>
+<text x="376.7" y="114.0" font-size="11.5" fill="#9F3B61" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">NO DAY-LEVEL SIGNAL (≤ 0.50)</text>
+<text x="762.7" y="114.0" font-size="11.5" fill="#246D5B" text-anchor="middle" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">STRONG BETWEEN-PERSON SIGNAL</text>
+<circle cx="256" cy="94" r="6" fill="#3E9E86"/>
+<text x="268.0" y="98.0" font-size="12.5" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Across people ("WHO follows through")</text>
+<circle cx="558" cy="94" r="6" fill="#E07A38"/>
+<text x="570.0" y="98.0" font-size="12.5" fill="#2A2342" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Within one person ("WHICH DAY they follow through")</text>
+<text x="234.0" y="145.1" font-size="12.5" fill="#2A2342" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Planning &amp; Study</text>
+<text x="234.0" y="160.1" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">n=344 / 250</text>
+<line x1="422.0" y1="146.1" x2="835.7" y2="146.1" stroke="#B8AFCE" stroke-width="2" stroke-opacity="0.7"/>
+<line x1="393.1" y1="146.1" x2="448.7" y2="146.1" stroke="#E07A38" stroke-width="3" stroke-linecap="round"/>
+<circle cx="422.0" cy="146.1" r="5.5" fill="#E07A38" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="386.1" y="150.1" font-size="11" fill="#A9521B" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.42</text>
+<line x1="809.0" y1="146.1" x2="857.4" y2="146.1" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
+<circle cx="835.7" cy="146.1" r="5.5" fill="#3E9E86" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="864.4" y="150.1" font-size="11" fill="#246D5B" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.82</text>
+<line x1="248" y1="166.2" x2="1020" y2="166.2" stroke="#E7E1F3" stroke-width="0.8"/>
+<text x="234.0" y="185.3" font-size="12.5" fill="#2A2342" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Study Diaries</text>
+<text x="234.0" y="200.3" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">n=495 / 410</text>
+<line x1="377.7" y1="186.3" x2="792.5" y2="186.3" stroke="#B8AFCE" stroke-width="2" stroke-opacity="0.7"/>
+<line x1="360.2" y1="186.3" x2="393.1" y2="186.3" stroke="#E07A38" stroke-width="3" stroke-linecap="round"/>
+<circle cx="377.7" cy="186.3" r="5.5" fill="#E07A38" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="353.2" y="190.3" font-size="11" fill="#A9521B" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.38</text>
+<line x1="774.0" y1="186.3" x2="812.1" y2="186.3" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
+<circle cx="792.5" cy="186.3" r="5.5" fill="#3E9E86" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="819.1" y="190.3" font-size="11" fill="#246D5B" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.78</text>
+<line x1="248" y1="206.4" x2="1020" y2="206.4" stroke="#E7E1F3" stroke-width="0.8"/>
+<text x="234.0" y="225.6" font-size="12.5" fill="#2A2342" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">HabitWalk</text>
+<text x="234.0" y="240.6" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">n=37 / 36</text>
+<line x1="528.0" y1="226.6" x2="789.4" y2="226.6" stroke="#B8AFCE" stroke-width="2" stroke-opacity="0.7"/>
+<line x1="476.5" y1="226.6" x2="579.4" y2="226.6" stroke="#E07A38" stroke-width="3" stroke-linecap="round"/>
+<circle cx="528.0" cy="226.6" r="5.5" fill="#E07A38" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="469.5" y="230.6" font-size="11" fill="#A9521B" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.52</text>
+<line x1="732.8" y1="226.6" x2="829.6" y2="226.6" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
+<circle cx="789.4" cy="226.6" r="5.5" fill="#3E9E86" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="836.6" y="230.6" font-size="11" fill="#246D5B" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.78</text>
+<line x1="248" y1="246.7" x2="1020" y2="246.7" stroke="#E7E1F3" stroke-width="0.8"/>
+<text x="234.0" y="265.8" font-size="12.5" fill="#2A2342" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">LifeSnaps</text>
+<text x="234.0" y="280.8" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">n=47 / 31</text>
+<line x1="361.2" y1="266.8" x2="729.7" y2="266.8" stroke="#B8AFCE" stroke-width="2" stroke-opacity="0.7"/>
+<line x1="306.7" y1="266.8" x2="414.8" y2="266.8" stroke="#E07A38" stroke-width="3" stroke-linecap="round"/>
+<circle cx="361.2" cy="266.8" r="5.5" fill="#E07A38" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="299.7" y="270.8" font-size="11" fill="#A9521B" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.36</text>
+<line x1="658.7" y1="266.8" x2="774.0" y2="266.8" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
+<circle cx="729.7" cy="266.8" r="5.5" fill="#3E9E86" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="781.0" y="270.8" font-size="11" fill="#246D5B" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.72</text>
+<line x1="248" y1="286.9" x2="1020" y2="286.9" stroke="#E7E1F3" stroke-width="0.8"/>
+<text x="234.0" y="306.0" font-size="12.5" fill="#2A2342" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Stress R01</text>
+<text x="234.0" y="321.0" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">n=79 / 77</text>
+<line x1="476.5" y1="307.0" x2="715.3" y2="307.0" stroke="#B8AFCE" stroke-width="2" stroke-opacity="0.7"/>
+<line x1="447.7" y1="307.0" x2="502.2" y2="307.0" stroke="#E07A38" stroke-width="3" stroke-linecap="round"/>
+<circle cx="476.5" cy="307.0" r="5.5" fill="#E07A38" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="440.7" y="311.0" font-size="11" fill="#A9521B" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.47</text>
+<line x1="678.3" y1="307.0" x2="751.3" y2="307.0" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
+<circle cx="715.3" cy="307.0" r="5.5" fill="#3E9E86" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="758.3" y="311.0" font-size="11" fill="#246D5B" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.70</text>
+<line x1="248" y1="327.1" x2="1020" y2="327.1" stroke="#E7E1F3" stroke-width="0.8"/>
+<text x="234.0" y="346.2" font-size="12.5" fill="#2A2342" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Leichter Leben</text>
+<text x="234.0" y="361.2" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">n=28 / 26</text>
+<line x1="367.4" y1="347.2" x2="598.0" y2="347.2" stroke="#B8AFCE" stroke-width="2" stroke-opacity="0.7"/>
+<line x1="336.5" y1="347.2" x2="402.4" y2="347.2" stroke="#E07A38" stroke-width="3" stroke-linecap="round"/>
+<circle cx="367.4" cy="347.2" r="5.5" fill="#E07A38" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="329.5" y="351.2" font-size="11" fill="#A9521B" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.37</text>
+<line x1="530.0" y1="347.2" x2="645.3" y2="347.2" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
+<circle cx="598.0" cy="347.2" r="5.5" fill="#3E9E86" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="652.3" y="351.2" font-size="11" fill="#246D5B" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.59</text>
+<line x1="248" y1="367.3" x2="1020" y2="367.3" stroke="#E7E1F3" stroke-width="0.8"/>
+<text x="234.0" y="386.4" font-size="12.5" fill="#2A2342" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Smoking Lapse</text>
+<text x="234.0" y="401.4" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">n=38</text>
+<line x1="879.0" y1="387.4" x2="981.9" y2="387.4" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
+<circle cx="944.9" cy="387.4" r="5.5" fill="#3E9E86" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="988.9" y="391.4" font-size="11" fill="#246D5B" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.93</text>
+<line x1="248" y1="407.6" x2="1020" y2="407.6" stroke="#E7E1F3" stroke-width="0.8"/>
+<text x="234.0" y="426.7" font-size="12.5" fill="#2A2342" text-anchor="end" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">SmartPA</text>
+<text x="234.0" y="441.7" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">n=26</text>
+<line x1="560.9" y1="427.7" x2="808.0" y2="427.7" stroke="#3E9E86" stroke-width="3" stroke-linecap="round"/>
+<circle cx="726.6" cy="427.7" r="5.5" fill="#3E9E86" stroke="#FFFFFF" stroke-width="1.8"/>
+<text x="815.0" y="431.7" font-size="11" fill="#246D5B" text-anchor="start" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.71</text>
+<rect x="248" y="447.8" width="772" height="40.2" fill="#F1EDF9"/>
+<line x1="248" y1="447.8" x2="1020" y2="447.8" stroke="#B8AFCE" stroke-width="1.4"/>
+<text x="234.0" y="466.9" font-size="13" fill="#2A2342" text-anchor="end" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Pooled (random effects)</text>
+<text x="234.0" y="481.9" font-size="10.5" fill="#6B6485" text-anchor="end" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">8 studies / 6 within</text>
+<line x1="354.0" y1="467.9" x2="490.9" y2="467.9" stroke="#E07A38" stroke-width="4" stroke-linecap="round"/>
+<polygon points="420.9,460.9 427.9,467.9 420.9,474.9 413.9,467.9" fill="#E07A38" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="346.0" y="471.9" font-size="12.5" fill="#A9521B" text-anchor="end" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.42</text>
+<line x1="672.1" y1="467.9" x2="849.1" y2="467.9" stroke="#3E9E86" stroke-width="4" stroke-linecap="round"/>
+<polygon points="770.9,460.9 777.9,467.9 770.9,474.9 763.9,467.9" fill="#3E9E86" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="857.1" y="471.9" font-size="12.5" fill="#246D5B" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">0.76</text>
+<text x="634.0" y="532.0" font-size="13" fill="#2A2342" text-anchor="middle" font-weight="600" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Prediction accuracy (AUROC · 0.50 = coin flip · 1.00 = perfect)</text>
+<rect x="36" y="548" width="1008" height="44" rx="10" fill="#F1EDF9" stroke="#E7E1F3" stroke-width="1"/>
+<text x="52.0" y="568.0" font-size="12" fill="#2A2342" text-anchor="start" font-weight="700" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Why values sit below 0.50 within a person:</text>
+<text x="306.0" y="568.0" font-size="12" fill="#2A2342" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">A run of successes mechanically raises a person's running mean right before a slip—confirming zero day-level signal.</text>
+<text x="52.0" y="585.0" font-size="11.5" fill="#6B6485" text-anchor="start" font-weight="400" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">Every self-set intention dataset cleanly separates "who" (0.76) from "which day" (0.42) · Source: results/revision.json (course deadlines &amp; Goodreads excluded)</text>
+</svg>
