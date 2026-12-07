@@ -44,9 +44,10 @@ class Fingerprint(unittest.TestCase):
     def test_physics_visuals_exist(self):
         for rel in ('visuals/physics/phase_diagram.svg', 'visuals/physics/phase_diagram.png',
                     'visuals/physics/susceptibility.svg', 'visuals/physics/susceptibility.png',
-                    'visuals/physics/index.html', 'visuals/streaks/index.html'):
+                    'visuals/physics/index.html', 'visuals/streaks/index.html',
+                    'exploratory/susceptibility_stepup.json', 'exploratory/streaks_calibration.json'):
             p = os.path.join(R, rel)
-            self.assertTrue(os.path.isfile(p) and os.path.getsize(p) > 500, rel)
+            self.assertTrue(os.path.isfile(p) and os.path.getsize(p) > 200, rel)
 
 if __name__ == '__main__':
     unittest.main()

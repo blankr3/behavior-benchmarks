@@ -1,0 +1,97 @@
+{
+ "anchors": {
+  "n_physics_studies": 15,
+  "median_J": 0.136,
+  "median_lambda": 0.107,
+  "gym_pair_target_r": 0.341,
+  "calibrated_K1": 0.181,
+  "simulated_pair_r": 0.341,
+  "baselines_P0": [
+   0.07,
+   0.11,
+   0.16,
+   0.22,
+   0.3,
+   0.38,
+   0.46,
+   0.54,
+   0.62,
+   0.7,
+   0.78,
+   0.85
+  ],
+  "drink_less_max_dh": 1.38
+ },
+ "scenarios": [
+  {
+   "dh": 0.0,
+   "odds_mult": 1.0,
+   "mode": "alone",
+   "degree_z": 0,
+   "total_pull": 0.0,
+   "all_done": 0.429,
+   "bottom3_done": 0.095,
+   "typical_streak_days": 2.67
+  },
+  {
+   "dh": 1.38,
+   "odds_mult": 3.97,
+   "mode": "alone",
+   "degree_z": 0,
+   "total_pull": 0.0,
+   "all_done": 0.685,
+   "bottom3_done": 0.314,
+   "typical_streak_days": 4.43
+  },
+  {
+   "dh": 0.7,
+   "odds_mult": 2.01,
+   "mode": "pair",
+   "degree_z": 1,
+   "total_pull": 0.18,
+   "all_done": 0.577,
+   "bottom3_done": 0.228,
+   "typical_streak_days": 3.29
+  },
+  {
+   "dh": 0.0,
+   "odds_mult": 1.0,
+   "mode": "similar",
+   "degree_z": 3,
+   "total_pull": 0.54,
+   "all_done": 0.42,
+   "bottom3_done": 0.04,
+   "typical_streak_days": 3.48
+  },
+  {
+   "dh": 0.7,
+   "odds_mult": 2.01,
+   "mode": "mixed",
+   "degree_z": 3,
+   "total_pull": 0.54,
+   "all_done": 0.602,
+   "bottom3_done": 0.285,
+   "typical_streak_days": 3.53
+  },
+  {
+   "dh": 0.0,
+   "odds_mult": 1.0,
+   "mode": "cohort",
+   "degree_z": 11,
+   "total_pull": 1.99,
+   "all_done": 0.163,
+   "bottom3_done": 0.099,
+   "typical_streak_days": 2.28
+  },
+  {
+   "dh": 0.7,
+   "odds_mult": 2.01,
+   "mode": "cohort",
+   "degree_z": 11,
+   "total_pull": 1.99,
+   "all_done": 0.809,
+   "bottom3_done": 0.725,
+   "typical_streak_days": 12.7
+  }
+ ]
+}

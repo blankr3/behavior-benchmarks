@@ -1,14 +1,29 @@
-# Visuals
+# Visuals & Plots Index
 
-Everything here is made from the data and documents in this repo. Nothing here is a source: the numbers live in `results/`, `exploratory/` and `findings.json`.
+Every chart, interactive model, and summary visual in this repository is listed below with its full provenance chain: **raw/standardized data → parser & JSON → plot generator → output files**.
 
-| Visual | What it is | Open |
-|---|---|---|
-| **Findings board** | Every finding as a card, with its number and how far it can be trusted. Filter by status and by source. | [findings/index.html](findings/index.html), picture: [findings/board.png](findings/board.png) |
-| **Why streaks break** | An interactive model: rows of people, tiles of days, and what changes when people are tied together. A model, not a result. | [streaks/index.html](streaks/index.html) |
-| **Behavioral phase diagram** | Empirical phase diagram of 15 studies (temporal persistence vs. between-person field variance) and linear-response prompt susceptibility. | [physics/index.html](physics/index.html), pictures: [phase_diagram.png](physics/phase_diagram.png), [susceptibility.png](physics/susceptibility.png) |
-| **60-second summary** | A narrated video of the main results. | [video/research-summary-60s.mp4](video/research-summary-60s.mp4) |
+Live on GitHub Pages (rebuilds on every push to `main`): <https://blankr3.github.io/behavior-benchmarks/visuals/>
 
-GitHub shows the HTML files as code. The live versions are at <https://blankr3.github.io/behavior-benchmarks/visuals/> (`findings/`, `streaks/`, `physics/`) and update on every push to main.
+## Interactive & Exploratory Physics Visuals (`visuals/`)
 
-To rebuild: the board with `python scripts/findings.py` then `node scripts/findings_shot.js`; the phase diagram with `python3 -I scripts/phase_diagram.py`; the video slides with `video/slides.js`.
+| Visual | Output & Live Link | Data & Parser | Generator | Rebuild command |
+|---|---|---|---|---|
+| **The physics of follow-through** (3-act essay) | [physics/index.html](physics/index.html) ([live](https://blankr3.github.io/behavior-benchmarks/visuals/physics/)) | `exploratory/physics.json`, `exploratory/susceptibility.json`, `exploratory/susceptibility_stepup.json` | [phase_diagram.py](../scripts/phase_diagram.py) | `uv run --with playwright python -I scripts/phase_diagram.py --png` |
+| **Behavioral phase diagram** (15 studies) | [phase_diagram.png](physics/phase_diagram.png), [svg](physics/phase_diagram.svg) | `data/*/events.jsonl` → [physics.py](../scripts/physics.py) → `exploratory/physics.json` | [phase_diagram.py](../scripts/phase_diagram.py) | `python3 -I scripts/physics.py && uv run --with playwright python -I scripts/phase_diagram.py --png` |
+| **Susceptibility arch** (StepUp 50,244 + Drink Less 349) | [susceptibility.png](physics/susceptibility.png), [svg](physics/susceptibility.svg) | `data/stepup_gym/events.jsonl` → [phase_diagram.py](../scripts/phase_diagram.py) → `exploratory/susceptibility_stepup.json`; `data/drink_less_mrt/` → [susceptibility.py](../scripts/susceptibility.py) → `exploratory/susceptibility.json` | [phase_diagram.py](../scripts/phase_diagram.py) | `uv run --with numpy python -I scripts/susceptibility.py && uv run --with playwright python -I scripts/phase_diagram.py --png` |
+| **Why solo streaks break** (interactive causal model) | [streaks/index.html](streaks/index.html) ([live](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/)) | Anchors calibrated by [calibrate_streaks.py](../scripts/calibrate_streaks.py) → `exploratory/streaks_calibration.json` (from `physics.json` & `predictions.json`) | Hand-built HTML/Canvas (`visuals/streaks/index.html`) | `python3 -I scripts/calibrate_streaks.py` |
+| **Findings board** (39 findings, filterable) | [findings/index.html](findings/index.html) ([live](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)), [board.png](findings/board.png) | `findings.json` | [findings.py](../scripts/findings.py) + [findings_shot.js](../scripts/findings_shot.js) | `python3 -I scripts/findings.py && node scripts/findings_shot.js` |
+| **60-second summary video** | [research-summary-60s.mp4](video/research-summary-60s.mp4), [gif](video/research-summary-60s.gif) | `findings.json`, `results/synthesis.json` | [video/slides.js](video/slides.js) | See `visuals/video/slides.js` |
+
+## Paper & Results Figures (`paper/`, `results/`)
+
+| Figure | Output | Data & Parser | Generator | Rebuild command |
+|---|---|---|---|---|
+| **Paper figures 1–6** (`fig1_loop` … `fig6_moves`) | [paper/fig1_loop.png](../paper/fig1_loop.png) … [fig6_moves.png](../paper/fig6_moves.png) (+ `.svg`) | `results/synthesis.json`, `results/t6.json`, `results/stepup_replication.json`, literature tables | [figures.py](../scripts/figures.py) + [figures_png.js](../scripts/figures_png.js) | `python3 -I scripts/figures.py && node scripts/figures_png.js` |
+| **Cross-dataset answering & helper acts** | [results/cross.png](../results/cross.png), [svg](../results/cross.svg) | `data/*/events.jsonl` → [cross.py](../scripts/cross.py) → `results/cross.json` | [cross.py](../scripts/cross.py) + [render_png.py](../scripts/render_png.py) | `python3 -I scripts/cross.py && uv run --with playwright python -I scripts/render_png.py` |
+
+## Convention for adding any new plot
+
+1. **Data parsing** writes a reproducible JSON artifact under `results/` (confirmatory) or `exploratory/` (exploratory).
+2. **Plot generation** reads only that JSON (never hardcoded chat output) and writes `.svg` (and `.png` via `--png` or Playwright) into `visuals/<topic>/`.
+3. **Register** the new plot in the index table above and add an existence/integrity check in `tests/`.

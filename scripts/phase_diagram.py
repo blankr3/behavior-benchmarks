@@ -332,8 +332,23 @@ def susceptibility(stepup):
     open(os.path.join(OUT, 'susceptibility.svg'), 'w').write(svg)
     print('visuals/physics/susceptibility.svg')
 
+def render_pngs():
+    """Optional PNG export (needs Playwright): uv run --with playwright python -I scripts/phase_diagram.py --png"""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for name, w, h in (('phase_diagram', 1080, 680), ('susceptibility', 1140, 640)):
+            g = b.new_page(viewport={'width': w, 'height': h}, device_scale_factor=2)
+            g.goto('file://' + os.path.abspath(os.path.join(OUT, f'{name}.svg')))
+            g.locator('svg').screenshot(path=os.path.abspath(os.path.join(OUT, f'{name}.png')))
+            print(f'visuals/physics/{name}.png')
+        b.close()
+
 if __name__ == '__main__':
+    import sys
     os.makedirs(OUT, exist_ok=True)
     stepup = compute_stepup_susceptibility()
     phase_diagram()
     susceptibility(stepup)
+    if '--png' in sys.argv[1:]:
+        render_pngs()
