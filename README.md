@@ -22,7 +22,9 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 
 **Start here: [FINDINGS.md](FINDINGS.md)**, every finding on one page (our data, the physics line, and the CBT, ACT, DBT and AI literature), each marked by how far it can be trusted. It is built from [`findings.json`](findings.json); add a record there to add a finding.
 
-[![The findings board](visuals/findings/board.png)](FINDINGS.md)
+[![The findings board](visuals/findings/board.png)](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)
+
+**Live pages:** [findings board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [why streaks break, an interactive model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) · [all visuals](https://blankr3.github.io/behavior-benchmarks/visuals/)
 
 ## Where things are
 

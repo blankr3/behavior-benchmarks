@@ -2,7 +2,7 @@
 
 ![The findings board](visuals/findings/board.png)
 
-Every finding of this project in one place: 39 so far. The picture above is the same list as a board; open `visuals/findings/index.html` in a browser to filter it.
+Every finding of this project in one place: 39 so far. The picture above is the same list as a board; the [live board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) can be filtered.
 
 This page is written by `scripts/findings.py` from `findings.json`. To add a finding, add one record there, run the script, then `node scripts/findings_shot.js` to refresh the picture.
 
