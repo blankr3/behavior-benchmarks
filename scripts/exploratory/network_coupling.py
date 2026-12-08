@@ -385,6 +385,17 @@ def render_png():
 
 
 if __name__ == '__main__':
-    analyze()
+    if '--from-json' in sys.argv[1:] or not os.path.exists(os.path.join(R, 'data', 'nethealth', 'events.jsonl')):
+        with open(OUT_JSON, encoding='utf-8') as f:
+            res = json.load(f)
+        with open(OUT_MD, 'w', encoding='utf-8') as o:
+            o.write(render_md(res))
+        os.makedirs(os.path.dirname(OUT_SVG), exist_ok=True)
+        with open(OUT_SVG, 'w', encoding='utf-8') as o:
+            o.write(render_svg(res))
+        print(OUT_MD)
+        print(OUT_SVG)
+    else:
+        analyze()
     if '--png' in sys.argv[1:]:
         render_png()

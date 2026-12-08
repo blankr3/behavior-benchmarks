@@ -184,11 +184,11 @@ python3 -I scripts/build.py --all
 python3 -I scripts/profiles.py
 python3 -I scripts/derive.py
 
-# 2. Audited benchmarks & digest (scripts/benchmark/)
+# 2. Audited benchmarks & automated findings/visuals refresh
 python3 -I scripts/benchmark/revision.py
 python3 -I scripts/benchmark/synthesis.py
-python3 -I scripts/benchmark/digest.py            # -> results/evidence_pack.json
-python3 -I scripts/benchmark/findings.py          # -> FINDINGS.md, visuals/findings/index.html
+bb refresh --png                                  # regenerates evidence_pack.json, FINDINGS.md, HTML, SVGs & 2x PNGs
+bb refresh --check                                # CI drift check (also runs automatically in GitHub Actions)
 python3 -I scripts/benchmark/interpret.py --dry-run  # optional constrained-LLM interpreter + numeric verifier
 
 # 3. Exploratory dynamics & visuals (scripts/exploratory/)

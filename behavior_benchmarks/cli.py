@@ -112,6 +112,16 @@ def cmd_export_parquet(args):
     return 0
 
 
+def cmd_refresh(args):
+    import subprocess
+    cmd = [sys.executable, '-I', os.path.join(R, 'scripts', 'refresh.py')]
+    if args.png:
+        cmd.append('--png')
+    if args.check:
+        cmd.append('--check')
+    return subprocess.run(cmd, cwd=R).returncode
+
+
 def cmd_mcp(args):
     from . import mcp_server
     return mcp_server.main()
@@ -163,6 +173,11 @@ def main(argv=None):
     p.add_argument('dataset')
     p.add_argument('--out', default=None, help='Destination .parquet path')
     p.set_defaults(func=cmd_export_parquet)
+
+    p = sub.add_parser('refresh', help='Regenerate audited findings (evidence_pack, FINDINGS.md, HTML) and all visuals')
+    p.add_argument('--png', action='store_true', help='Also re-render 2x PNGs (requires playwright)')
+    p.add_argument('--check', action='store_true', help='Fail if any generated output has drifted')
+    p.set_defaults(func=cmd_refresh)
 
     p = sub.add_parser('mcp', help='Run the zero-dependency stdio MCP server for AI agents')
     p.set_defaults(func=cmd_mcp)
