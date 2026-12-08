@@ -96,6 +96,38 @@ def summary(name, data_dir=None):
     }
 
 
+def sample_events(name, kind=None, limit=10, data_dir=None):
+    """Return up to `limit` event dicts from a built dataset (fast streaming preview)."""
+    out = []
+    for r in events(name, kind=kind, data_dir=data_dir):
+        out.append(r)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def load_df(name, kind=None, limit=None, data_dir=None):
+    """Load events of a built dataset into a pandas DataFrame (requires optional `pandas`)."""
+    try:
+        import pandas as pd
+    except ImportError as exc:
+        raise ImportError('load_df() requires pandas: pip install pandas') from exc
+    if limit is not None:
+        rows = sample_events(name, kind=kind, limit=limit, data_dir=data_dir)
+    else:
+        rows = list(events(name, kind=kind, data_dir=data_dir))
+    return pd.DataFrame(rows)
+
+
+def evidence_pack():
+    """Load the machine-audited empirical findings digest (results/evidence_pack.json)."""
+    p = os.path.join(R, 'results', 'evidence_pack.json')
+    if not os.path.exists(p):
+        raise FileNotFoundError('Missing results/evidence_pack.json — run: python3 -I scripts/benchmark/digest.py')
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
 def export_parquet(name, out_path=None, data_dir=None):
     """Optional columnar Parquet export (requires optional `pyarrow`).
 

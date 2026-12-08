@@ -1,7 +1,10 @@
 """Verify audited evidence_pack.json, FINDINGS.md, visuals/findings/index.html, and constrained-LLM verifier."""
 import os, sys, unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))
+_S = os.path.join(os.path.dirname(__file__), '..', 'scripts')
+for _p in (_S, os.path.join(_S, 'benchmark')):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import findings
 import interpret
 

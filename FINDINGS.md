@@ -48,8 +48,4 @@ Hypothesis-generating analyses of step-to-step Markov persistence, real-graph Fi
 | No critical slowing-down warning in rhythm was detected before people went silent. | **Δλ +0.023** | Inconclusive | StayWell MRT (n = 52 going silent vs 572 stayers): persistence change Δλ = +0.023 (95% CI -0.116 to +0.161). What differed was their baseline level, already low 28 asks earlier (0.36 vs 0.79). | Wide CI does not rule out a subtle dynamic shift; only one dataset had enough pre-dropout asks to run this test. | [exploratory/PHYSICS.md](exploratory/PHYSICS.md) |
 | Jointly paid gym partners moved together (r = 0.34), while 3-person teams boosted visits only while paid (+0.68/wk) and then vanished. | **r 0.34 / +0.68/wk** | Exploratory | gym_team: 2-person joint-payout pairs correlated at r = 0.34 (p = 0.047, 24 pairs), whereas 3-person teams correlated at r = 0.07 (18 teams). Team-of-three visits rose +0.68/wk (CI 0.23 to 1.13) during payouts, then dropped to -0.02/wk (CI -0.45 to 0.39) afterward. | Single small university trial with a joint financial payout — NOT evidence of organic peer contagion. Contrast with natural NetHealth ties (r = 0.03–0.12). | [exploratory/PREDICTIONS.md](exploratory/PREDICTIONS.md) |
 
-## Quarantined WIP Literature (not included above)
-
-Unregistered literature notes on CBT, ACT, DBT, retention, and AI coaching live separately in [`literature/README.md`](literature/README.md) and are intentionally excluded from this audited empirical board.
-
-*Regenerate: `python3 -I scripts/digest.py && python3 -I scripts/findings.py`.*
+*Regenerate: `python3 -I scripts/benchmark/digest.py && python3 -I scripts/benchmark/findings.py`.*

@@ -12,8 +12,10 @@ and absorbing-state survival (Weibull k), then places the study against the publ
 """
 import argparse, collections, json, math, os, sys
 H = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, H)
 R = os.path.join(H, '..')
+for _p in (R, H, os.path.join(H, 'benchmark'), os.path.join(H, 'exploratory')):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import derive as dv, physics as ph, revision as rev, schema, taxonomy
 
 r3 = lambda x: None if x is None or (isinstance(x, float) and math.isnan(x)) else round(float(x), 3)

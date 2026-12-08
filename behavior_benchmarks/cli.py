@@ -1,15 +1,15 @@
 """Command-line interface (`bb`) for behavior-benchmarks (stdlib core)."""
 import argparse, collections, json, os, sys
-from . import load, schema
+from . import load, scaffold, schema
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def _scripts_dir():
+def _add_scripts():
     s = os.path.join(R, 'scripts')
-    if s not in sys.path:
-        sys.path.insert(0, s)
-    return s
+    for p in (R, s, os.path.join(s, 'benchmark'), os.path.join(s, 'exploratory')):
+        if p not in sys.path:
+            sys.path.insert(0, p)
 
 
 def cmd_list(args):
@@ -20,6 +20,10 @@ def cmd_list(args):
         if args.built_only and name not in built:
             continue
         c = C[name]
+        if args.domain and args.domain.lower() not in str(c.get('domain', '')).lower():
+            continue
+        if args.kind and args.kind not in (c.get('kinds') or {}):
+            continue
         rows.append((name, c.get('domain', '-'), c.get('units', '-'), c.get('commercial_ok', 'unknown'), 'built' if name in built else 'fetch'))
     if args.json:
         print(json.dumps([{'name': n, 'domain': d, 'units': u, 'commercial_ok': ok, 'status': st} for n, d, u, ok, st in rows], indent=2))
@@ -36,8 +40,26 @@ def cmd_summary(args):
     return 0
 
 
+def cmd_findings(args):
+    pack = load.evidence_pack()
+    items = pack['findings']
+    if args.compartment:
+        items = [f for f in items if f['compartment'] == args.compartment]
+    if args.confidence:
+        items = [f for f in items if f['confidence'] == args.confidence]
+    if args.json:
+        print(json.dumps({'sha256': pack['content_sha256'], 'findings': items}, indent=2, ensure_ascii=False))
+        return 0
+    print(f'Audited Empirical Findings (sha256={pack["content_sha256"]}, showing {len(items)}/{len(pack["findings"])}):\n')
+    for f in items:
+        print(f'[{f["confidence"].upper():<12} | {f["compartment"]:<11}] {f["id"]}: {f["number"]}')
+        print(f'  {f["claim"]}')
+        print(f'  Does NOT say: {f["caveat"]}\n')
+    return 0
+
+
 def cmd_validate(args):
-    _scripts_dir()
+    _add_scripts()
     import taxonomy
     target = args.target
     path = target if os.path.isfile(target) else os.path.join(R, 'data', target, 'events.jsonl')
@@ -64,7 +86,7 @@ def cmd_validate(args):
 
 
 def cmd_fingerprint(args):
-    _scripts_dir()
+    _add_scripts()
     import fingerprint as fp
     name, rows = fp.load_target(args.target)
     res = fp.analyze(rows, name=name, strict_taxonomy=args.strict)
@@ -75,10 +97,24 @@ def cmd_fingerprint(args):
     return 0 if res.get('valid') else 1
 
 
+def cmd_new_adapter(args):
+    path = scaffold.scaffold_adapter(
+        args.name, domain=args.domain, title=args.title, url=args.url,
+        license=args.license, overwrite=args.force,
+    )
+    print(f'Created Schema v2 adapter scaffold: {path}')
+    return 0
+
+
 def cmd_export_parquet(args):
     dest = load.export_parquet(args.dataset, out_path=args.out)
     print(dest)
     return 0
+
+
+def cmd_mcp(args):
+    from . import mcp_server
+    return mcp_server.main()
 
 
 def main(argv=None):
@@ -88,12 +124,20 @@ def main(argv=None):
     p = sub.add_parser('list', help='List benchmark datasets with domain and commercial license status')
     p.add_argument('--commercial-only', action='store_true', help='Only show datasets with commercial_ok == True')
     p.add_argument('--built-only', action='store_true', help='Only show datasets built locally in data/')
+    p.add_argument('--domain', default=None, help='Filter by domain substring (e.g. workplace, physical)')
+    p.add_argument('--kind', default=None, help='Filter to datasets containing a specific event kind (e.g. edge, intention)')
     p.add_argument('--json', action='store_true', help='Output JSON')
     p.set_defaults(func=cmd_list)
 
     p = sub.add_parser('summary', help='Print unit/event/kind summary for a built dataset')
     p.add_argument('dataset')
     p.set_defaults(func=cmd_summary)
+
+    p = sub.add_parser('findings', help='Query the machine-audited empirical findings (results/evidence_pack.json)')
+    p.add_argument('--compartment', choices=('benchmark', 'exploratory'), default=None)
+    p.add_argument('--confidence', choices=('high', 'moderate', 'exploratory', 'inconclusive'), default=None)
+    p.add_argument('--json', action='store_true')
+    p.set_defaults(func=cmd_findings)
 
     p = sub.add_parser('validate', help='Validate a dataset or JSONL file against Schema v2')
     p.add_argument('target', help='Built dataset name or path to events.jsonl')
@@ -106,10 +150,22 @@ def main(argv=None):
     p.add_argument('--strict', action='store_true')
     p.set_defaults(func=cmd_fingerprint)
 
+    p = sub.add_parser('new-adapter', help='Scaffold a new Schema v2 dataset adapter in scripts/adapters/')
+    p.add_argument('name', help='Lowercase snake_case dataset name (e.g. remote_work_diary)')
+    p.add_argument('--domain', default='workplace')
+    p.add_argument('--title', default=None)
+    p.add_argument('--url', default='https://doi.org/TODO')
+    p.add_argument('--license', default='CC-BY-4.0')
+    p.add_argument('--force', action='store_true', help='Overwrite if file exists')
+    p.set_defaults(func=cmd_new_adapter)
+
     p = sub.add_parser('export-parquet', help='Export a built dataset to columnar Parquet (requires pyarrow)')
     p.add_argument('dataset')
     p.add_argument('--out', default=None, help='Destination .parquet path')
     p.set_defaults(func=cmd_export_parquet)
+
+    p = sub.add_parser('mcp', help='Run the zero-dependency stdio MCP server for AI agents')
+    p.set_defaults(func=cmd_mcp)
 
     args = ap.parse_args(argv)
     raise SystemExit(args.func(args))

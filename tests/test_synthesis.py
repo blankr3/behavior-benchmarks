@@ -1,6 +1,10 @@
 """Pooling across datasets, and a page for every dataset in the catalog. python3 -I tests/test_synthesis.py"""
 import json, os, sys, unittest
-H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..'); sys.path.insert(0, os.path.join(R, 'scripts'))
+H = os.path.dirname(os.path.abspath(__file__))
+R = os.path.join(H, '..')
+for _p in (os.path.join(R, 'scripts'), os.path.join(R, 'scripts', 'benchmark')):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 import synthesis
 
 class Pool(unittest.TestCase):

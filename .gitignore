@@ -1,4 +1,7 @@
 raw/
+_private_staging/
+.venv/
+*.egg-info/
 data/annomi/
 data/esconv/
 data/uic/
