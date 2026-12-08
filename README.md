@@ -3,23 +3,33 @@
 > **Status (v2.1, Dec 2026 — Track A):** **51 harmonized longitudinal datasets** across **18 domains** (692k units, 9.8M events) in **Schema v2** (11 event kinds, directional abstinence targets, exact timestamps, explicit `edge`/`person`/`observation` kinds, and `commercial_ok` license flags), packaged with a zero-dependency Python library & `bb` CLI (`pyproject.toml`). Track A protocol and locked v2.2 holdout manifest: [PROTOCOL.md](docs/PROTOCOL.md) · [benchmark_protocol.json](benchmark_protocol.json). Literature notes in [`literature/`](literature/README.md) are parked as WIP.
 
 **Live interactive pages (GitHub Pages):**
-**[Findings board (42 cards)](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)** · **[4-act empirical visual essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/)** · **[Interactive streaks & tie-dilution model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/)** · **[All visuals & plot provenance index](visuals/README.md)**
+**[Audited Findings Board (19 empirical cards)](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)** · **[4-Act Visual Essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/)** · **[Interactive Streaks & Tie-Dilution Model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/)** · **[All Visuals Index](visuals/README.md)**
 
 ## Quick navigation — start where you need
 
 | I want to… | Go here |
 |---|---|
-| **Read all 42 main findings** (with evidence grades & caveats) | [FINDINGS.md](FINDINGS.md) · [Interactive filterable board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) |
+| **Read the 19 machine-audited empirical findings** (zero WIP literature) | [FINDINGS.md](FINDINGS.md) · [Interactive board with per-study drill-down](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) |
 | **See the key charts & interactive model** | [visuals/README.md](visuals/README.md) (every plot + parser + generator) · [4-act essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [Streaks model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) |
 | **Browse all 51 datasets, sources & licenses** | [datasets/README.md](datasets/README.md) · `bb list --commercial-only` |
 | **Load & analyze data in Python / CLI** | [Load data (3 lines)](#load-data-3-lines) · [Schema v2 format](#one-format-schema-v2) |
+| **Run the audited digest & constrained-LLM interpreter** | `scripts/digest.py` → `results/evidence_pack.json` · `scripts/interpret.py` |
 | **Benchmark my own study in 60 seconds** | [Plug in your own study](#plug-in-your-own-study-60-seconds) (`bb fingerprint`) |
 | **Add a new dataset to the repo** | [Add a dataset](#add-a-dataset) · [Candidate dataset roadmap](docs/CANDIDATE_DATASETS.md) |
 | **Check statistical rigor, audits & preregistration** | [GAPS.md](docs/GAPS.md) · [PROTOCOL.md](docs/PROTOCOL.md) · [SYNTHESIS.md](results/SYNTHESIS.md) · [REVISION.md](results/REVISION.md) |
 
-[![60-second summary of the work so far (click for the version with sound)](visuals/video/research-summary-60s.gif)](https://github.com/blankr3/behavior-benchmarks/raw/main/visuals/video/research-summary-60s.mp4)
+---
 
-*60-second summary, silent loop. Click for the MP4 with narration.*
+## Four strict compartments (no mixing of evidence levels)
+
+To keep audited data cleanly separated from exploratory models and unfinished drafts, the repo is organized into four strict compartments:
+
+| Compartment | Folders & Files | Status |
+|---|---|---|
+| **1. Core Data & Schema v2** | `behavior_benchmarks/`, `scripts/adapters/` (51), `data/`, `datasets/`, `catalog.json`, `splits.json` | **Production** — 18/18 tests passing, zero-dependency core, 25 commercial-cleared |
+| **2. Audited Empirical Digest & Benchmarks** | [`results/evidence_pack.json`](results/evidence_pack.json), [`FINDINGS.md`](FINDINGS.md), [`visuals/findings/`](visuals/findings/index.html), `results/` (`SYNTHESIS.md`, `REVISION.md`, `TASKS.md`, `T6.md`), `scripts/digest.py`, `scripts/interpret.py` | **Machine-audited** — every number generated from code, deterministic confidence rubric, per-study drill-down |
+| **3. Exploratory Dynamics & Social Graphs** | [`exploratory/`](exploratory/README.md) (`PHYSICS.md`, `NETWORK_COUPLING.md`, `SUSCEPTIBILITY.md`), [`visuals/physics/`](visuals/physics/index.html), [`visuals/streaks/`](visuals/streaks/index.html) | **Exploratory** — explicitly labeled *not preregistered*, hypothesis-generating |
+| **4. Quarantined WIP Drafts** | [`literature/`](literature/README.md), [`paper/`](paper/PAPER.md), archived `visuals/video/` | **WIP / Excluded** — never mixed into `evidence_pack.json` or the Findings Board |
 
 ---
 
@@ -46,7 +56,7 @@ It exists to answer one question with evidence instead of opinion: **how well ca
 
 | Folder / File | What is in it | Start with |
 |---|---|---|
-| [`FINDINGS.md`](FINDINGS.md) & [`findings.json`](findings.json) | All 42 findings on one page (data, exploratory physics/networks, WIP literature), each tagged by evidence status | [FINDINGS.md](FINDINGS.md) |
+| [`FINDINGS.md`](FINDINGS.md) & [`results/evidence_pack.json`](results/evidence_pack.json) | All 19 machine-audited empirical findings (Benchmark + Exploratory; zero WIP literature), with per-study tables & confidence rules | [FINDINGS.md](FINDINGS.md) |
 | [`visuals/`](visuals/README.md) | Master plot provenance index + live GitHub Pages: findings board, 4-act essay, real-graph coupling chart, interactive streaks model, 60s video | [visuals/README.md](visuals/README.md) |
 | [`datasets/`](datasets/README.md) | One auto-generated card per dataset: source, license + `commercial_ok`, event breakdown, task results | [datasets/README.md](datasets/README.md) |
 | [`results/`](results/README.md) | Pooled cross-dataset tables, dropout-free revisions, RCT comparisons, forecasting & JITAI baselines | [SYNTHESIS.md](results/SYNTHESIS.md), [REVISION.md](results/REVISION.md), [TASKS.md](results/TASKS.md) |
@@ -202,11 +212,13 @@ uv run --with numpy python -I scripts/stepup_replication.py         # -> results
 uv run --with numpy python -I scripts/t6.py                         # -> results/T6.md, t6.json
 python3 -I scripts/synthesis.py         # -> results/SYNTHESIS.md, synthesis.json
 
-# 3. Exploratory dynamics, real-graph coupling & visuals (exploratory/, visuals/)
+# 3. Audited digest, optional constrained-LLM interpreter, & visuals
+python3 -I scripts/digest.py            # -> results/evidence_pack.json (100% deterministic, zero hand-typed stats)
+python3 -I scripts/findings.py          # -> FINDINGS.md, visuals/findings/index.html
+python3 -I scripts/interpret.py --dry-run   # optional: --provider anthropic|openai|gemini + numeric verifier
 python3 -I scripts/physics.py           # -> exploratory/PHYSICS.md, physics.json
 python3 -I scripts/network_coupling.py  # -> exploratory/NETWORK_COUPLING.md, visuals/physics/network_coupling.svg
 python3 -I scripts/phase_diagram.py     # -> visuals/physics/phase_diagram.svg, who_vs_when.svg, susceptibility.svg
-python3 -I scripts/findings.py          # -> FINDINGS.md, visuals/findings/index.html
 uv run --with numpy python -I scripts/susceptibility.py
 uv run --with numpy python -I scripts/predictions.py
 # Add --png (with `--with playwright`) to phase_diagram.py / network_coupling.py to refresh 2x PNGs
