@@ -53,13 +53,14 @@ TOOLS = [
     },
     {
         'name': 'get_audited_findings',
-        'description': 'Query the machine-audited empirical findings (results/evidence_pack.json) with deterministic confidence tiers, caveats, and per-study drill-downs.',
+        'description': 'Query the machine-audited empirical findings (results/evidence_pack.json) with deterministic confidence tiers, caveats, commercial license status for cited studies, and optional per-study drill-downs.',
         'inputSchema': {
             'type': 'object',
             'properties': {
                 'compartment': {'type': 'string', 'enum': ['benchmark', 'exploratory']},
                 'confidence': {'type': 'string', 'enum': ['high', 'moderate', 'exploratory', 'inconclusive']},
-                'include_studies': {'type': 'boolean', 'description': 'Include per-dataset drill-down tables (default false)'},
+                'query': {'type': 'string', 'description': 'Optional case-insensitive keyword filter (matches id, claim, detail, caveat, or study names; e.g. "streak", "nudge", "workplace", "social")'},
+                'include_studies': {'type': 'boolean', 'description': 'Include per-dataset drill-down tables enriched with license & commercial_ok (default false)'},
             },
         },
     },
@@ -125,14 +126,46 @@ def _call_tool(name, args):
 
     if name == 'get_audited_findings':
         pack = load.evidence_pack()
+        cat = load.catalog()
         items = pack['findings']
         if args.get('compartment'):
             items = [f for f in items if f['compartment'] == args['compartment']]
         if args.get('confidence'):
             items = [f for f in items if f['confidence'] == args['confidence']]
-        if not args.get('include_studies'):
-            items = [{k: v for k, v in f.items() if k != 'studies'} for f in items]
-        return {'sha256': pack['content_sha256'], 'corpus': pack['corpus'], 'count': len(items), 'findings': items}
+        q = (args.get('query') or '').strip().lower()
+        if q:
+            tokens = [t for t in q.split() if t]
+            def _matches(f):
+                blob = ' '.join([
+                    str(f.get('id', '')), str(f.get('claim', '')), str(f.get('detail', '')),
+                    str(f.get('caveat', '')), str(f.get('number', '')),
+                    ' '.join(str(s.get('dataset', '')) for s in (f.get('studies') or [])),
+                ]).lower()
+                return q in blob or all(t in blob for t in tokens)
+            items = [f for f in items if _matches(f)]
+
+        inc = bool(args.get('include_studies'))
+        enriched = []
+        for f in items:
+            raw_studies = f.get('studies') or []
+            cited_lic = {}
+            studies_out = []
+            for s in raw_studies:
+                raw_ds = str(s.get('dataset') or '')
+                ds = raw_ds.split(':', 1)[0].split(' (', 1)[0].strip()
+                if ds in cat:
+                    cited_lic[ds] = cat[ds].get('commercial_ok')
+                    if inc:
+                        studies_out.append({**s, 'license': cat[ds].get('license'), 'commercial_ok': cat[ds].get('commercial_ok')})
+                elif inc:
+                    studies_out.append(dict(s))
+            row = {k: v for k, v in f.items() if k != 'studies'}
+            if cited_lic:
+                row['cited_datasets_commercial_ok'] = cited_lic
+            if inc:
+                row['studies'] = studies_out
+            enriched.append(row)
+        return {'sha256': pack['content_sha256'], 'corpus': pack['corpus'], 'count': len(enriched), 'findings': enriched}
 
     if name == 'validate_and_fingerprint':
         s = os.path.join(R, 'scripts')
@@ -148,7 +181,7 @@ def _call_tool(name, args):
             args['name'], domain=args['domain'], title=args.get('title'),
             url=args.get('url') or 'https://doi.org/TODO', license=args.get('license') or 'CC-BY-4.0',
         )
-        return {'created': path, 'next_steps': [f'Edit fetch() and build() in {path}', f'python3 -I scripts/build.py {args["name"]}', f'bb validate {args["name"]} --strict']}
+        return {'created': path, 'next_steps': [f'Edit fetch() and build() in {path}', f'bb fetch {args["name"]}', f'bb validate {args["name"]} --strict']}
 
     raise ValueError(f'Unknown tool: {name}')
 

@@ -43,12 +43,27 @@ class MCPServerTests(unittest.TestCase):
         self.assertFalse(r3['result']['isError'])
         f_data = json.loads(r3['result']['content'][0]['text'])
         self.assertEqual(f_data['count'], 3)
+        self.assertIn('cited_datasets_commercial_ok', f_data['findings'][0])
+
+        # Keyword query + per-study commercial_ok enrichment
+        r4 = mcp_server.handle_request({
+            'jsonrpc': '2.0', 'id': 6, 'method': 'tools/call',
+            'params': {'name': 'get_audited_findings', 'arguments': {'query': 'workplace', 'include_studies': True}},
+        })
+        self.assertFalse(r4['result']['isError'])
+        q_data = json.loads(r4['result']['content'][0]['text'])
+        self.assertGreaterEqual(q_data['count'], 1)
+        iw = [f for f in q_data['findings'] if f['id'] == 'illinois-wellness-rct'][0]
+        self.assertIs(iw['cited_datasets_commercial_ok']['illinois_wellness'], True)
+        self.assertIs(iw['studies'][0]['commercial_ok'], True)
+        self.assertEqual(iw['studies'][0]['license'], 'CC0-1.0')
 
     def test_scaffold_adapter_generates_valid_python(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = scaffold.scaffold_adapter('demo_work_diary', domain='workplace', out_dir=tmp)
             self.assertTrue(os.path.isfile(p))
-            code = open(p, encoding='utf-8').read()
+            with open(p, encoding='utf-8') as f:
+                code = f.read()
             compile(code, p, 'exec')
             self.assertIn("DS, DOMAIN = 'demo_work_diary', 'workplace'", code)
 
