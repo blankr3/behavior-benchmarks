@@ -3,6 +3,16 @@ name: Verify & Auto-Refresh Findings and Visuals
 on:
   push:
     branches: [main]
+    paths:
+      - 'behavior_benchmarks/**'
+      - 'scripts/**'
+      - 'results/**'
+      - 'exploratory/**'
+      - 'catalog.json'
+      - 'data/**'
+      - 'tests/**'
+      - 'examples/**'
+      - '.github/workflows/ci-and-refresh.yml'
   pull_request:
     branches: [main]
   workflow_dispatch:
