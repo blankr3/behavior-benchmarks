@@ -61,7 +61,7 @@ print(f"LifeSnaps daily step goals met: {sum(d['enacted'] for d in done) / len(d
 ```
 
 - **Interactive notebook:** [`examples/quickstart.ipynb`](examples/quickstart.ipynb) (tested in CI on every push)
-- **Fetch any of the 29 non-committed datasets locally:** `python3 -I scripts/build.py nethealth copenhagen_networks` (or `--all`)
+- **Fetch any of the other 47 studies on demand:** `bb fetch nethealth copenhagen_networks` (or `bb fetch --all`) — 4 small CC0/CC-BY showcase datasets (`lifesnaps`, `mayhugh_alcohol_ema`, `gym_team`, `illinois_wellness`) are bundled in git for instant offline demos and CI; all 51 are reproducible directly from their original open archives.
 
 ### 2. Regenerate findings & visualizations
 
@@ -107,7 +107,7 @@ To contribute a new public dataset permanently (see [CONTRIBUTING.md](CONTRIBUTI
 ```bash
 bb new-adapter my_study --domain workplace --url https://doi.org/... --license CC-BY-4.0
 # Fill fetch() & build() in scripts/adapters/my_study.py, then:
-python3 -I scripts/build.py my_study && bb validate my_study --strict
+bb fetch my_study && bb validate my_study --strict
 python3 -I scripts/profiles.py && python3 -I scripts/derive.py
 ```
 
@@ -149,10 +149,27 @@ All 19 empirical findings are generated programmatically from computed JSONs int
 
 ---
 
+## How the pipeline works
+
+```text
+  51 Public Studies (Zenodo, OSF, GitHub, Figshare, HF — CSV, XLSX, SAV, JSON, logs)
+        │  bb fetch <name>  (downloads raw files into gitignored raw/<name>/)
+        ▼
+  Normalization Layer (scripts/adapters/*.py + Schema v2 validator & taxonomy check)
+        │  writes sorted data/<name>/events.jsonl (4 showcase studies in git; 51 on demand)
+        ▼
+  Derived Views & Analyses (derive.py enactments/asks → scripts/benchmark & exploratory)
+        │  writes audited numeric artifacts: results/*.json & exploratory/*.json
+        ▼
+  Deterministic Outputs (bb refresh --png)
+        └─▶ results/evidence_pack.json, FINDINGS.md, GitHub Pages visuals, CLI & MCP server
+```
+
 ## Corpus & Schema v2 at a glance
 
-- **51 studies across 18 domains** (**22** committed in `data/`, **29** fetched on demand, **25** commercial-cleared): physical activity (17), study (7), counselling (6), mental health (3), smoking (3), alcohol (3), workplace (1 — Illinois Workplace Wellness QJE RCT), plus finance, reading, oral health, giving, digital use, digital wellbeing, procrastination, social contact, coaching, emotional support, and mixed EMA.
+- **51 studies across 18 domains** (**4** small CC0/CC-BY showcase datasets bundled in `data/` for offline quickstart & CI; **all 51** reproducible via `bb fetch`; **25** commercial-cleared): physical activity (17), study (7), counselling (6), mental health (3), smoking (3), alcohol (3), workplace (1 — Illinois Workplace Wellness QJE RCT), plus finance, reading, oral health, giving, digital use, digital wellbeing, procrastination, social contact, coaching, emotional support, and mixed EMA.
 - **11 Schema v2 event kinds:** `intention` (with directional `op`: `>=`, `<=`, `==` for abstinence), `opportunity`, `prompt`, `report`, `behavior`, `measure`, `turn`, `outcome`, plus v2 `person` (static traits), `edge` (peer/roommate/partner graphs), and `observation` (active/wear/censoring windows). Full spec: [docs/DESIGN.md](docs/DESIGN.md).
+- **Perspective & invitation:** Built from a physicist and technologist lens trying to make longitudinal behavioral studies easy to load, audit, and test quantitatively. Every finding ships with explicit confidence tiers, negative controls, and `"Does NOT say"` guardrails — behavioral scientists and researchers are warmly invited to scrutinize the rubric, challenge interpretations, or open a PR with a new study.
 
 ## Repository layout
 
@@ -175,6 +192,6 @@ behavior-benchmarks/
 └── tests/                   # Unit tests across all 51 datasets, Schema v2, verifier & MCP server
 ```
 
-## Credit and licenses
+## Credit, citation, and licenses
 
-Cite the original papers: every [dataset page](datasets/README.md) lists its source URL, citation, license, and `commercial_ok` status (`True` / `False` / `unknown`). Data is committed in `data/` only where the source license permits redistribution and file size allows; all other datasets are fetched directly from their upstream archive under their original terms. Repository code: **MIT**.
+Cite the original papers: every [dataset page](datasets/README.md) lists its source URL, citation, license, and `commercial_ok` status (`True` / `False` / `unknown`). Only 4 small CC0/CC-BY showcase datasets (`lifesnaps`, `mayhugh_alcohol_ema`, `gym_team`, `illinois_wellness`) are bundled in git for offline quickstart and CI; all 51 datasets are fetched directly from their upstream archives via `bb fetch` under their original terms. To cite this benchmark repository itself, use [CITATION.cff](CITATION.cff) (or GitHub's *Cite this repository* button). Repository code: **MIT**.

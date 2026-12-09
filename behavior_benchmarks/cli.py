@@ -112,6 +112,17 @@ def cmd_export_parquet(args):
     return 0
 
 
+def cmd_fetch(args):
+    import subprocess
+    if not args.all and not args.datasets:
+        raise SystemExit('Specify one or more dataset names or --all (see `bb list`).')
+    cmd = [sys.executable, '-I', os.path.join(R, 'scripts', 'build.py')]
+    if args.no_fetch:
+        cmd.append('--no-fetch')
+    cmd.extend(['--all'] if args.all else args.datasets)
+    return subprocess.run(cmd, cwd=R).returncode
+
+
 def cmd_refresh(args):
     import subprocess
     cmd = [sys.executable, '-I', os.path.join(R, 'scripts', 'refresh.py')]
@@ -173,6 +184,12 @@ def main(argv=None):
     p.add_argument('dataset')
     p.add_argument('--out', default=None, help='Destination .parquet path')
     p.set_defaults(func=cmd_export_parquet)
+
+    p = sub.add_parser('fetch', help='Download & build one or more datasets from upstream into data/<name>/events.jsonl')
+    p.add_argument('datasets', nargs='*', help='Dataset name(s) from `bb list` (omit when using --all)')
+    p.add_argument('--all', action='store_true', help='Fetch and build all 51 public datasets')
+    p.add_argument('--no-fetch', action='store_true', help='Rebuild from existing files in raw/ without downloading')
+    p.set_defaults(func=cmd_fetch)
 
     p = sub.add_parser('refresh', help='Regenerate audited findings (evidence_pack, FINDINGS.md, HTML) and all visuals')
     p.add_argument('--png', action='store_true', help='Also re-render 2x PNGs (requires playwright)')

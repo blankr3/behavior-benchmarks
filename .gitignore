@@ -1,34 +1,19 @@
+# Local caches, environments, and private staging
 raw/
 _private_staging/
 .venv/
 *.egg-info/
-data/annomi/
-data/esconv/
-data/uic/
 __pycache__/
-data/stress_r01/
-data/leichter_leben/
-data/stepup_gym/
-data/oralytics_pilot/
-data/wealth_ema/
-data/drink_less_mrt/
-data/oulad/
-data/nethealth/
-data/habitwalk/
-data/one_sec/
-data/planning_studying/
-data/nhanes_pax/
-data/staywell_mrt/
-data/hlqc/
-data/mi_welivita/
-data/midas/
-data/lsapp/
-data/counsel_chat/
-data/copenhagen_networks/
-data/procrastination_phone/
-data/kddcup15_mooc/
-data/openesm/
-data/procrastination_diaries/
-data/xuetangx_mooc/
-data/goodreads_toread/
-data/studentlife/
+*.pyc
+.DS_Store
+
+# Normalized datasets (all 51 are reproducible via `bb fetch <name>` or `bb fetch --all`).
+# Only 4 small CC0/CC-BY showcase datasets (~20 MB total) are committed to git so demos,
+# quickstart.ipynb, MCP tools, and CI run immediately offline without bloating the repo.
+data/*
+!data/lifesnaps/
+data/lifesnaps/*
+!data/lifesnaps/events.jsonl
+!data/mayhugh_alcohol_ema/
+!data/gym_team/
+!data/illinois_wellness/

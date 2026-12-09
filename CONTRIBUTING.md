@@ -23,11 +23,12 @@ See [docs/CANDIDATE_DATASETS.md](docs/CANDIDATE_DATASETS.md) for the four highes
    - Set `redistribute: True` **only** if the upstream license unambiguously permits redistribution (e.g., `CC-BY-4.0`, `CC0-1.0`, `Apache-2.0`).
 3. **Build, strictly validate, and refresh metadata:**
    ```bash
-   python3 -I scripts/build.py <dataset_name>
+   bb fetch <dataset_name>
    bb validate <dataset_name> --strict
    python3 -I scripts/profiles.py
    python3 -I scripts/derive.py
    ```
+   *(New `data/<dataset_name>/events.jsonl` files stay gitignored automatically — PRs commit only the adapter, updated metadata/cards, and derived benchmark outputs, never bulk raw data.)*
 4. **Verify tests & findings before opening a PR:**
    ```bash
    python3 -I -m unittest discover -s tests -v

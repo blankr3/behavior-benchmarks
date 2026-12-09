@@ -101,6 +101,11 @@ class SchemaV2Tests(unittest.TestCase):
         self.assertIn('lifesnaps', buf.getvalue())
         self.assertNotIn('esconv', buf.getvalue())
 
+    def test_missing_dataset_suggests_bb_fetch(self):
+        with self.assertRaises(FileNotFoundError) as cm:
+            list(load.events('nonexistent_study_xyz'))
+        self.assertIn('bb fetch nonexistent_study_xyz', str(cm.exception))
+
 
 if __name__ == '__main__':
     unittest.main()

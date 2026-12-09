@@ -12,16 +12,17 @@ class Format(unittest.TestCase):
         files = glob.glob(os.path.join(H, '..', 'data', '*', 'events.jsonl'))
         self.assertTrue(files)
         for f in files:
-            for n, l in enumerate(open(f)):
-                r = json.loads(l)
-                self.assertTrue(CORE <= set(r), (f, n))
-                self.assertIn(r['kind'], KIND, (f, n)); self.assertTrue(KIND[r['kind']] <= set(r), (f, n, r['kind']))
-                self.assertEqual(r['domain'], domain_of(r['dataset']))
-                self.assertTrue(r['unit'].startswith(r['dataset'] + ':'))
-                if r['kind'] == 'turn': self.assertIn(r['role'], ('helper', 'client')); self.assertTrue(r['act'] is None or r['act'] in ACTS)
-                if r['kind'] == 'report': self.assertIsInstance(r['answered'], bool)
-                if r['kind'] in ('intention', 'behavior'): self.assertIn(r['behavior'], BEHAVIORS)
-                if r['kind'] == 'measure': self.assertIn(r['construct'], CONSTRUCTS)
+            with open(f) as fh:
+                for n, l in enumerate(fh):
+                    r = json.loads(l)
+                    self.assertTrue(CORE <= set(r), (f, n))
+                    self.assertIn(r['kind'], KIND, (f, n)); self.assertTrue(KIND[r['kind']] <= set(r), (f, n, r['kind']))
+                    self.assertEqual(r['domain'], domain_of(r['dataset']))
+                    self.assertTrue(r['unit'].startswith(r['dataset'] + ':'))
+                    if r['kind'] == 'turn': self.assertIn(r['role'], ('helper', 'client')); self.assertTrue(r['act'] is None or r['act'] in ACTS)
+                    if r['kind'] == 'report': self.assertIsInstance(r['answered'], bool)
+                    if r['kind'] in ('intention', 'behavior'): self.assertIn(r['behavior'], BEHAVIORS)
+                    if r['kind'] == 'measure': self.assertIn(r['construct'], CONSTRUCTS)
 
     def test_crosswalk_maps_only_to_shared_acts(self):
         for ds, m in all_crosswalks().items(): self.assertTrue(set(m.values()) <= set(ACTS), ds)

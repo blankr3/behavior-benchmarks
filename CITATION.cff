@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "behavior-benchmarks: Harmonized Longitudinal Behavioral Studies (Schema v2)"
+message: "If you use this benchmark, schema, adapters, or audited findings, please cite this repository alongside the original study papers listed in datasets/."
+type: software
+authors:
+  - family-names: Blank
+    given-names: Ron
+repository-code: "https://github.com/blankr3/behavior-benchmarks"
+url: "https://blankr3.github.io/behavior-benchmarks/visuals/"
+license: MIT
+version: "2.1.0"
+keywords:
+  - behavioral-science
+  - longitudinal-data
+  - ecological-momentary-assessment
+  - micro-randomized-trial
+  - jitai
+  - habits
+  - benchmark
+  - mcp

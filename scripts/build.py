@@ -1,6 +1,6 @@
-"""Build datasets from adapters: python3 -I scripts/build.py <name> [<name> ...] | --all  [--no-fetch]
-Fetches into raw/<name>/, builds rows, checks every row against the schema and taxonomy, writes data/<name>/events.jsonl,
-records META in datasets.json, and keeps .gitignore in step with each dataset's license."""
+"""Build datasets from adapters: bb fetch <name> [...] | --all  (or python3 -I scripts/build.py ...)
+Fetches into raw/<name>/, builds rows, checks every row against Schema v2 and taxonomy, writes data/<name>/events.jsonl,
+and records META in datasets.json. Non-showcase datasets stay gitignored automatically."""
 import collections, importlib, json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 R = os.path.join(H, '..')
@@ -27,9 +27,6 @@ def run(name, fetch=True):
     meta = dict(m.META, units=len({r['unit'] for r in rows}), rows=len(rows), kinds=dict(collections.Counter(r['kind'] for r in rows)))
     p = os.path.join(R, 'datasets.json'); D = json.load(open(p)) if os.path.exists(p) else {}
     D[name] = meta; json.dump(D, open(p, 'w'), indent=1, ensure_ascii=False)
-    gi = os.path.join(R, '.gitignore'); lines = open(gi).read().splitlines(); line = f'data/{name}/'
-    big = os.path.getsize(os.path.join(R, 'data', name, 'events.jsonl')) > 50 * 2 ** 20  # git hosts refuse big files: fetch + build instead
-    if (big or not m.META.get('redistribute')) and line not in lines: open(gi, 'a').write(line + '\n')
     print(name, meta['units'], 'units', meta['kinds'])
 
 if __name__ == '__main__':

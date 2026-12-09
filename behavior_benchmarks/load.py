@@ -61,7 +61,9 @@ def events(name, kind=None, data_dir=None):
     root = data_dir or D
     p = os.path.join(root, name, 'events.jsonl')
     if not os.path.exists(p):
-        raise FileNotFoundError(f'{name} is not built here: python3 -I scripts/build.py {name}')
+        raise FileNotFoundError(
+            f"Dataset '{name}' is not built locally yet. Run: bb fetch {name}  (or python3 -I scripts/build.py {name})"
+        )
     kinds = {kind} if isinstance(kind, str) else set(kind) if kind else None
     with open(p) as f:
         for l in f:
