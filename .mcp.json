@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "behavior-benchmarks": {
+      "command": "python3",
+      "args": ["-m", "behavior_benchmarks.mcp_server"]
+    }
+  }
+}

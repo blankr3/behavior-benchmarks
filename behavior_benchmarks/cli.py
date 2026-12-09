@@ -134,8 +134,37 @@ def cmd_refresh(args):
 
 
 def cmd_mcp(args):
-    from . import mcp_server
-    return mcp_server.main()
+    from . import mcp_install, mcp_server
+    action = getattr(args, 'mcp_action', None) or 'serve'
+    if action == 'serve':
+        return mcp_server.main()
+    if action == 'status':
+        rows = mcp_install.status()
+        if args.json:
+            print(json.dumps(rows, indent=2))
+            return 0
+        for r in rows:
+            st = 'INSTALLED' if r['installed'] else ('detected' if r['detected'] else 'not found')
+            print(f'{r["client"]:<16} {st:<10} {r["path"]}')
+        return 0
+    if action == 'install':
+        res = mcp_install.install(client=args.client, dry_run=args.dry_run)
+        if not res:
+            print('No supported MCP client directories detected. Specify --client antigravity|claude-desktop|cursor|windsurf.')
+            return 1
+        for r in res:
+            prefix = '[dry-run] ' if r['dry_run'] else ''
+            print(f'{prefix}{r["client"]}: {r["action"]} -> {r["path"]}')
+        if not args.dry_run:
+            print('Reload your MCP client (or start a new chat) to use the 6 behavior-benchmarks tools.')
+        return 0
+    if action == 'uninstall':
+        res = mcp_install.uninstall(client=args.client, dry_run=args.dry_run)
+        for r in res:
+            prefix = '[dry-run] ' if r['dry_run'] else ''
+            print(f'{prefix}{r["client"]}: {r["action"]} ({r["path"]})')
+        return 0
+    return 1
 
 
 def main(argv=None):
@@ -196,7 +225,18 @@ def main(argv=None):
     p.add_argument('--check', action='store_true', help='Fail if any generated output has drifted')
     p.set_defaults(func=cmd_refresh)
 
-    p = sub.add_parser('mcp', help='Run the zero-dependency stdio MCP server for AI agents')
+    p = sub.add_parser('mcp', help='Run or auto-install the zero-dependency stdio MCP server for AI agents')
+    mcp_sub = p.add_subparsers(dest='mcp_action')
+    mcp_sub.add_parser('serve', help='Run the stdio MCP server (default when no subcommand is given)')
+    mi = mcp_sub.add_parser('install', help='Auto-configure the MCP server in Antigravity, Claude Desktop, Cursor, or Windsurf')
+    mi.add_argument('--client', default='auto', choices=('auto', 'all', 'antigravity', 'claude-desktop', 'cursor', 'windsurf'),
+                    help='Target MCP client (default: auto-detect installed clients)')
+    mi.add_argument('--dry-run', action='store_true', help='Preview config changes without writing')
+    ms = mcp_sub.add_parser('status', help='Show which MCP clients have behavior-benchmarks installed')
+    ms.add_argument('--json', action='store_true')
+    mu = mcp_sub.add_parser('uninstall', help='Remove behavior-benchmarks from MCP client config(s)')
+    mu.add_argument('--client', default='auto', choices=('auto', 'all', 'antigravity', 'claude-desktop', 'cursor', 'windsurf'))
+    mu.add_argument('--dry-run', action='store_true')
     p.set_defaults(func=cmd_mcp)
 
     args = ap.parse_args(argv)

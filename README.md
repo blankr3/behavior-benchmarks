@@ -111,23 +111,22 @@ bb fetch my_study && bb validate my_study --strict
 python3 -I scripts/profiles.py && python3 -I scripts/derive.py
 ```
 
-### 4. Connect an AI agent (zero-dependency MCP server)
+### 4. Connect an AI agent (one command — zero manual JSON)
 
-Plug `behavior-benchmarks` straight into Claude Desktop, Cursor, Windsurf, or Antigravity via stdio MCP (`behavior_benchmarks/mcp_server.py`, pure stdlib — no extra packages needed):
+Plug `behavior-benchmarks` straight into **Antigravity, Claude Desktop, Cursor, Windsurf, or Claude Code** via our pure-stdlib MCP server (`behavior_benchmarks/mcp_server.py`).
 
-```json
-{
-  "mcpServers": {
-    "behavior-benchmarks": {
-      "command": "python3",
-      "args": ["-m", "behavior_benchmarks.mcp_server"],
-      "cwd": "/absolute/path/to/behavior-benchmarks"
-    }
-  }
-}
+- **Fastest way (tell your agent):**
+  > *"Clone `https://github.com/blankr3/behavior-benchmarks` and run `python3 -m behavior_benchmarks.cli mcp install` to connect its MCP server."*
+- **Or run one command locally** (auto-detects installed clients and merges safely without touching existing configs):
+
+```bash
+bb mcp install                 # auto-detects Antigravity, Claude Desktop, Cursor, Windsurf
+bb mcp status                  # check where it is installed
 ```
 
-Exposes 6 structured tools (`list_datasets`, `get_dataset_card`, `sample_events`, `get_audited_findings`, `validate_and_fingerprint`, `scaffold_new_adapter`) so an agent can explore datasets, fact-check against `evidence_pack.json`, or scaffold & validate new adapters automatically. Setup & prompt examples: **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
+*(Opening this repo in Claude Code auto-discovers [`.mcp.json`](.mcp.json) with zero setup.)*
+
+Exposes 6 structured tools (`list_datasets`, `get_dataset_card`, `sample_events`, `get_audited_findings`, `validate_and_fingerprint`, `scaffold_new_adapter`) so any agent can explore datasets, fact-check against `evidence_pack.json`, or scaffold & validate new adapters automatically. Full details & manual JSON: **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
 
 ---
 

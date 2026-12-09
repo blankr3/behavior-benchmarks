@@ -6,7 +6,7 @@ R = os.path.join(H, '..')
 if R not in sys.path:
     sys.path.insert(0, R)
 
-from behavior_benchmarks import mcp_server, scaffold
+from behavior_benchmarks import mcp_install, mcp_server, scaffold
 
 
 class MCPServerTests(unittest.TestCase):
@@ -51,6 +51,47 @@ class MCPServerTests(unittest.TestCase):
             code = open(p, encoding='utf-8').read()
             compile(code, p, 'exec')
             self.assertIn("DS, DOMAIN = 'demo_work_diary', 'workplace'", code)
+
+    def test_mcp_installer_auto_merge_and_uninstall(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # Simulate an existing Antigravity config with another MCP server
+            ag_cfg = os.path.join(tmp, '.gemini', 'config', 'mcp_config.json')
+            os.makedirs(os.path.dirname(ag_cfg), exist_ok=True)
+            with open(ag_cfg, 'w', encoding='utf-8') as f:
+                json.dump({'mcpServers': {'other-tool': {'command': 'echo'}}, 'extraKey': True}, f)
+
+            # Dry run leaves file untouched
+            dry = mcp_install.install(client='auto', home=tmp, dry_run=True)
+            self.assertEqual([(r['client'], r['action']) for r in dry], [('antigravity', 'installed')])
+            with open(ag_cfg, encoding='utf-8') as f:
+                self.assertNotIn('behavior-benchmarks', json.load(f)['mcpServers'])
+
+            # Real install merges safely and preserves existing servers + top-level keys
+            res = mcp_install.install(client='auto', home=tmp)
+            self.assertEqual([(r['client'], r['action']) for r in res], [('antigravity', 'installed')])
+            with open(ag_cfg, encoding='utf-8') as f:
+                saved = json.load(f)
+            self.assertTrue(saved['extraKey'])
+            self.assertIn('other-tool', saved['mcpServers'])
+            self.assertIn('behavior-benchmarks', saved['mcpServers'])
+            self.assertEqual(saved['mcpServers']['behavior-benchmarks']['command'], 'python3')
+
+            # Idempotent re-install
+            res2 = mcp_install.install(client='auto', home=tmp)
+            self.assertEqual(res2[0]['action'], 'unchanged')
+
+            # Status reports installed
+            st = {r['client']: r for r in mcp_install.status(home=tmp)}
+            self.assertTrue(st['antigravity']['installed'])
+            self.assertFalse(st['cursor']['detected'])
+
+            # Uninstall removes only behavior-benchmarks
+            un = mcp_install.uninstall(client='auto', home=tmp)
+            self.assertEqual(un[0]['action'], 'removed')
+            with open(ag_cfg, encoding='utf-8') as f:
+                after = json.load(f)
+            self.assertIn('other-tool', after['mcpServers'])
+            self.assertNotIn('behavior-benchmarks', after['mcpServers'])
 
 
 if __name__ == '__main__':
