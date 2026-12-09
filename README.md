@@ -1,95 +1,119 @@
-# Behavior benchmarks
+# behavior-benchmarks
 
-> **v2.1 · Pure Open Behavioral Benchmark:** **51 harmonized longitudinal datasets** across **18 domains** (**692,078 units**, **9.83M events**) in **Schema v2** (11 event kinds, directional abstinence targets, exact timestamps, explicit `edge`/`person`/`observation` kinds, and `commercial_ok` license flags). Zero-dependency installable Python library, `bb` CLI, **Jupyter quickstart notebook**, and **zero-dependency MCP server (`bb-mcp`)** for AI agents.
+**Do solo habit streaks actually lock in? Do nudges rescue low performers? Do friends make you exercise more?**
 
-**Live interactive pages (GitHub Pages):**
-**[Audited Findings Board (19 cards)](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)** · **[4-Act Visual Essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/)** · **[Interactive Streaks & Tie-Dilution Model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/)** · **[Visuals & Provenance Index](visuals/README.md)**
+We harmonized **51 public longitudinal behavioral studies** (**692,078 people/conversations**, **9.83M events**, **18 domains**) into one zero-dependency open format (Schema v2) to find out — and shipped the loader, CLI, Jupyter quickstart, audited visual essay, and an MCP server for AI agents.
 
-## Quick navigation
+**Explore live (no install needed):**
+[**Audited Findings Board (19 cards)**](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [**4-Act Visual Essay**](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [**Interactive Streaks & Tie-Dilution Simulator**](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) · [**Browse All 51 Datasets**](datasets/README.md)
 
-| I want to… | Go here |
+[![Persistence map across 15 check-in studies and 6 self-set goal studies](visuals/physics/phase_diagram.png)](https://blankr3.github.io/behavior-benchmarks/visuals/physics/)
+
+---
+
+## Start here — what do you want to do?
+
+| Goal | Fastest entry point |
 |---|---|
-| **Read the 19 machine-audited empirical findings** (with per-study tables & caveats) | [FINDINGS.md](FINDINGS.md) · [Interactive board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) |
-| **Explore the 4-act charts & interactive streaks simulator** | [4-act essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [Streaks model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) · [visuals/README.md](visuals/README.md) |
-| **Run the interactive Jupyter Quickstart** | [`examples/quickstart.ipynb`](examples/quickstart.ipynb) · [`examples/load_and_analyze.py`](examples/load_and_analyze.py) |
-| **Connect an AI agent via MCP (`bb-mcp`)** | [docs/AGENT_MCP.md](docs/AGENT_MCP.md) |
-| **Browse all 51 datasets, sources & commercial licenses** | [datasets/README.md](datasets/README.md) · `bb list --commercial-only` |
-| **Benchmark my own study in 60 seconds** | `bb fingerprint path/to/my_study.jsonl` · [`examples/plug_in_study.py`](examples/plug_in_study.py) |
-| **Add a new dataset** | `bb new-adapter <name>` · [Add a dataset](#add-a-dataset) · [CANDIDATE_DATASETS.md](docs/CANDIDATE_DATASETS.md) |
-| **Inspect statistical audits & preregistration protocol** | [PROTOCOL.md](docs/PROTOCOL.md) · [GAPS.md](docs/GAPS.md) · [SYNTHESIS.md](results/SYNTHESIS.md) |
+| **Read the main findings** (with confidence tiers, caveats & per-study tables) | [FINDINGS.md](FINDINGS.md) · [Interactive Board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) |
+| **See the 4 charts & interactive simulator** | [4-Act Visual Essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [Streaks Simulator](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) · [Visuals Index](visuals/README.md) |
+| **Load & analyze the 51 datasets in Python** | [Demo 1 below](#1-load-data-python-cli--notebook) · [`examples/quickstart.ipynb`](examples/quickstart.ipynb) |
+| **Regenerate all findings & charts** | [Demo 2 below](#2-regenerate-findings--visualizations) (`bb refresh --png`) |
+| **Benchmark your own study or add a dataset** | [Demo 3 below](#3-benchmark-your-own-study-or-add-a-new-dataset) · [CONTRIBUTING.md](CONTRIBUTING.md) |
+| **Connect an AI agent (Claude / Cursor / Antigravity)** | [Demo 4 below](#4-connect-an-ai-agent-zero-dependency-mcp-server) · [docs/AGENT_MCP.md](docs/AGENT_MCP.md) |
 
 ---
 
-## Clean physical repository structure
+## Four 60-second demos
 
-Every layer lives in its own compartment with zero mixing of unverified drafts:
-
-```text
-behavior-benchmarks/
-├── behavior_benchmarks/     # Installable zero-dependency Python package (`bb` CLI + `bb-mcp` server)
-│   ├── schema.py            # Schema v2 (11 event kinds, strict type & range validator)
-│   ├── derive.py            # Enactments (directional op + t_exact), asks, 60/20/20 person splits
-│   ├── load.py              # Streaming loader, commercial_ok filter, load_df(), Parquet, evidence_pack()
-│   ├── scaffold.py          # Generates new Schema v2 adapters (`bb new-adapter`)
-│   ├── cli.py               # `bb` CLI (`list`, `summary`, `findings`, `validate`, `fingerprint`, `new-adapter`, `mcp`)
-│   └── mcp_server.py        # Zero-dependency stdio MCP server for Claude/Cursor/Antigravity agents
-├── scripts/
-│   ├── adapters/            # All 51 public dataset adapters (one file per study)
-│   ├── build.py             # Fetch + build + strictly validate any adapter
-│   ├── profiles.py          # Refresh catalog.json + datasets/*.md
-│   ├── benchmark/           # Confirmatory analyses, digest.py -> evidence_pack.json, findings.py, interpret.py
-│   └── exploratory/         # Non-preregistered dynamics: physics.py, network_coupling.py, susceptibility.py
-├── datasets/                # Auto-generated card for every dataset (source, license, commercial_ok, stats)
-├── results/                 # Machine-audited benchmark tables + canonical `evidence_pack.json`
-├── exploratory/             # Clearly separated exploratory outputs (`PHYSICS.md`, `NETWORK_COUPLING.md`, ...)
-├── visuals/                 # Live GitHub Pages: audited findings board, 4-act essay, interactive streaks model
-├── examples/                # `quickstart.ipynb`, `load_and_analyze.py`, `plug_in_study.py`
-├── docs/                    # `DESIGN.md`, `PROTOCOL.md`, `GAPS.md`, `CANDIDATE_DATASETS.md`, `AGENT_MCP.md`
-└── tests/                   # Automated verification across all 51 datasets, Schema v2, verifier & MCP server
-```
-
-[![Audited findings board](visuals/findings/board.png)](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)
-
----
-
-## Install & load data in 30 seconds
-
-The core package requires **only Python 3.9+ standard library** (`pandas`, `numpy`, `scikit-learn`, `pyarrow`, and `playwright` are optional extras).
+First, install the zero-dependency core package (Python 3.9+ standard library only; `pandas`, `numpy`, `scikit-learn`, `pyarrow`, and `playwright` are optional):
 
 ```bash
-pip install -e .                          # installs `behavior_benchmarks`, `bb`, and `bb-mcp`
-bb list --commercial-only                 # 25 datasets with unambiguous commercial licenses
-bb list --domain workplace                # filter by domain or --kind edge|intention|prompt
-bb findings --confidence high             # print high-confidence audited findings in terminal
-bb validate illinois_wellness --strict    # validate every row against Schema v2 + taxonomy
+git clone https://github.com/blankr3/behavior-benchmarks.git
+cd behavior-benchmarks
+pip install -e .
+```
+
+### 1. Load data (Python, CLI & Notebook)
+
+Filter by commercial license (`25` datasets cleared), domain, or Schema v2 event kind, stream events, compute derived enactments, or load the audited findings pack:
+
+```bash
+bb list --commercial-only --kind person     # filter catalog from terminal
+python3 -I examples/load_and_analyze.py     # runnable end-to-end Python demo
 ```
 
 ```python
 import behavior_benchmarks as bb
 
-bb.names(commercial_only=True)            # locally built datasets cleared for commercial use
-bb.card('illinois_wellness')              # source, citation, license, commercial_ok, design
-bb.sample_events('mayhugh_alcohol_ema', kind='intention', limit=3)
+bb.names(commercial_only=True)              # 25 commercial-cleared studies
+bb.card('illinois_wellness')                # 4,834 employees, QJE 2019 workplace RCT (CC0-1.0)
+bb.sample_events('mayhugh_alcohol_ema', kind='intention', limit=1)
 
-# Compute derived enactments (supports directional op='<=', target=0 abstinence & exact t_exact)
+# Derived enactments (handles self-set goals + directional abstinence op='<=' & target=0)
 rows = list(bb.events('lifesnaps', ('intention', 'behavior')))
 done = bb.enactments(rows)
-print(f"LifeSnaps daily step goals met: {sum(d['enacted'] for d in done) / len(done):.1%}")
+print(f"LifeSnaps daily step goals met: {sum(d['enacted'] for d in done) / len(done):.1%}")  # 76.9%
 
-# Load the machine-audited empirical digest directly
-pack = bb.evidence_pack()
+# Optional pandas / Parquet
+# df = bb.load_df('illinois_wellness', kind='behavior')
+# bb.export_parquet('mayhugh_alcohol_ema')
 ```
 
-- **Jupyter notebook:** open [`examples/quickstart.ipynb`](examples/quickstart.ipynb)
-- **Runnable Python scripts:** `python3 -I examples/load_and_analyze.py` and `python3 -I examples/plug_in_study.py`
-- **Pandas / Parquet (optional):** `bb.load_df('illinois_wellness', kind='behavior')` or `bb export-parquet lifesnaps`
-- **Build non-committed datasets locally:** `python3 -I scripts/build.py nethealth copenhagen_networks` (or `--all`)
+- **Interactive notebook:** [`examples/quickstart.ipynb`](examples/quickstart.ipynb) (tested in CI on every push)
+- **Fetch any of the 29 non-committed datasets locally:** `python3 -I scripts/build.py nethealth copenhagen_networks` (or `--all`)
 
----
+### 2. Regenerate findings & visualizations
 
-## Connect an AI agent (zero-dependency MCP server)
+Every chart and card is generated deterministically from committed JSON artifacts — zero hand-typed numbers, and GitHub Actions automatically verifies & refreshes PNGs on pushes to `main`.
 
-Give Claude Desktop, Cursor, Windsurf, or Antigravity direct tool access to browse the 51-study catalog, stream Schema v2 samples, query `evidence_pack.json`, fingerprint studies, and scaffold new adapters — **zero extra packages required**:
+```bash
+bb refresh --check    # verify FINDINGS.md, HTML & SVGs match source JSONs (zero drift)
+bb refresh --png      # regenerate evidence_pack.json, FINDINGS.md, HTML, SVGs & 2x PNGs
+```
+
+```text
+Wrote results/evidence_pack.json (19 audited findings, sha256=ea9ad32a304ece54)
+19 machine-audited findings -> FINDINGS.md, visuals/findings/index.html
+visuals/physics/{phase_diagram,who_vs_when,susceptibility,network_coupling}.svg
+UP TO DATE: all 7 generated findings & visual files match source JSONs.
+```
+
+[![Audited findings board](visuals/findings/board.png)](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)
+
+### 3. Benchmark your own study or add a new dataset
+
+Validate and place any external EMA, habit, coaching, or workplace `.jsonl` file against the 51-study benchmark in seconds — or scaffold a permanent adapter:
+
+```bash
+bb validate lifesnaps --strict
+bb fingerprint lifesnaps                        # or pass path/to/my_study.jsonl
+python3 -I examples/plug_in_study.py            # 30-line worked example
+```
+
+Sample output from `bb fingerprint`:
+
+```text
+=== Behavioral Physics Fingerprint: demo_work_focus ===
+Schema: OK (25 units, 1,000 events, median span 37.4 days; kinds={'person': 25, 'edge': 25, 'report': 950})
+Spin chain (n=25): J=0.039 [-0.053, 0.148], lambda=0.037, xi=0.303 asks, between-person field=13%
+  Regime: weak-memory regime (xi < 1 ask)
+  Benchmark rank (n=15 public studies): lambda at 13.3th pct; field variance at 26.7th pct
+Dropout-free stability (stayers >= day 28, n=25): rho=0.67 [0.32, 0.905] (84.6th pct of 13 studies)
+```
+
+To contribute a new public dataset permanently (see [CONTRIBUTING.md](CONTRIBUTING.md) & [docs/CANDIDATE_DATASETS.md](docs/CANDIDATE_DATASETS.md)):
+
+```bash
+bb new-adapter my_study --domain workplace --url https://doi.org/... --license CC-BY-4.0
+# Fill fetch() & build() in scripts/adapters/my_study.py, then:
+python3 -I scripts/build.py my_study && bb validate my_study --strict
+python3 -I scripts/profiles.py && python3 -I scripts/derive.py
+```
+
+### 4. Connect an AI agent (zero-dependency MCP server)
+
+Plug `behavior-benchmarks` straight into Claude Desktop, Cursor, Windsurf, or Antigravity via stdio MCP (`behavior_benchmarks/mcp_server.py`, pure stdlib — no extra packages needed):
 
 ```json
 {
@@ -103,40 +127,13 @@ Give Claude Desktop, Cursor, Windsurf, or Antigravity direct tool access to brow
 }
 ```
 
-Full tool reference & example agent prompts: **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
-
----
-
-## Corpus at a glance
-
-| | |
-|---|---|
-| **Datasets** | **51** unified under `scripts/adapters/` (**22** committed in `data/`; **29** fetched & built on demand; **25** cleared for commercial use) |
-| **Domains** | **18**: physical activity (17), study (7), counselling (6), mental health (3), smoking (3), alcohol (3), workplace (1 — Illinois Workplace Wellness QJE RCT), plus finance, reading, oral health, giving, digital use, digital wellbeing, procrastination, social contact, coaching, emotional support, mixed EMA |
-| **Size** | **692,078** units (people or conversations), **9.83 million** events |
-| **Schema v2 coverage** | 19 intention+behavior, 16 prompt/RCT, 24 self-report/EMA, 11 helping-dialogue, 2 explicit social graphs (`edge`: `nethealth`, `copenhagen_networks`), 3 baseline `person` tables |
-
-## One format (Schema v2)
-
-| Kind | What it is | Main fields |
-|---|---|---|
-| `intention` | a goal or plan the person holds | `behavior`, `target`, optional `op` (`>=`, `<=`, `==` for abstinence), `horizon`, `set_by`, `strength` |
-| `opportunity` | a moment the behavior or a prompt could happen | `available`, `planned` |
-| `prompt` | something delivered to the person, randomized or not | `prompted`, `p_prompt` in `[0, 1]`, `content`, `arm` |
-| `report` | a request for self-report, and whether an answer came | `asked_by`, `answered` (bool), `latency`, `value` |
-| `behavior` | what was done, measured or reported | `behavior`, `value`, `unit_of_measure`, `source`, `window` |
-| `measure` | a scored scale or momentary state | `construct`, `instrument`, `value` |
-| `turn` | a turn in a helping conversation | `role`, `act` (`question`, `reflection`, `advice_or_information`, `affirmation`, `other`), `text` |
-| `outcome` | a result for the whole person or conversation | `name`, `value` |
-| `person` *(v2)* | static baseline demographics / traits | `traits` (dict), optional `cohort`, `arm` |
-| `edge` *(v2)* | explicit peer, roommate, partner, or group tie | `target_unit` or `group_id`, `relation`, optional `weight`, `directed` |
-| `observation` *(v2)* | explicit active, wear-time, pause, or censoring window | `status` (`active`, `censored`, `paused`, `wear`), optional `start_t`, `end_t` |
+Exposes 6 structured tools (`list_datasets`, `get_dataset_card`, `sample_events`, `get_audited_findings`, `validate_and_fingerprint`, `scaffold_new_adapter`) so an agent can explore datasets, fact-check against `evidence_pack.json`, or scaffold & validate new adapters automatically. Setup & prompt examples: **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
 
 ---
 
 ## Headline audited empirical findings
 
-Every number below is generated programmatically by [`scripts/benchmark/digest.py`](scripts/benchmark/digest.py) into [`results/evidence_pack.json`](results/evidence_pack.json) and graded by a deterministic confidence rubric. See **[FINDINGS.md](FINDINGS.md)** or the **[interactive board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)** to expand per-study tables and caveats.
+All 19 empirical findings are generated programmatically from computed JSONs into [`results/evidence_pack.json`](results/evidence_pack.json) and graded by a deterministic confidence rubric. Expand per-study tables and **"Does NOT say"** guardrails on the **[interactive Findings Board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/)** or in **[FINDINGS.md](FINDINGS.md)**.
 
 | Finding | Estimate | Confidence | Scope |
 |---|---|---|---|
@@ -152,54 +149,32 @@ Every number below is generated programmatically by [`scripts/benchmark/digest.p
 
 ---
 
-## Plug in your own study (60 seconds)
+## Corpus & Schema v2 at a glance
 
-```bash
-bb fingerprint lifesnaps                        # run on any built dataset
-bb fingerprint path/to/my_study.jsonl --json    # validate & benchmark your own study
-python3 -I examples/plug_in_study.py            # worked 30-line example
-```
+- **51 studies across 18 domains** (**22** committed in `data/`, **29** fetched on demand, **25** commercial-cleared): physical activity (17), study (7), counselling (6), mental health (3), smoking (3), alcohol (3), workplace (1 — Illinois Workplace Wellness QJE RCT), plus finance, reading, oral health, giving, digital use, digital wellbeing, procrastination, social contact, coaching, emotional support, and mixed EMA.
+- **11 Schema v2 event kinds:** `intention` (with directional `op`: `>=`, `<=`, `==` for abstinence), `opportunity`, `prompt`, `report`, `behavior`, `measure`, `turn`, `outcome`, plus v2 `person` (static traits), `edge` (peer/roommate/partner graphs), and `observation` (active/wear/censoring windows). Full spec: [docs/DESIGN.md](docs/DESIGN.md).
 
-## Add a dataset
+## Repository layout
 
-1. **Scaffold a ready-to-fill Schema v2 adapter:**
-   ```bash
-   bb new-adapter my_study --domain workplace --url https://doi.org/... --license CC-BY-4.0
-   ```
-   *(Or ask your MCP-connected AI agent to call `scaffold_new_adapter`.)*
-2. **Implement `fetch(raw)` and `build(raw)`** in `scripts/adapters/my_study.py` (see [`illinois_wellness.py`](scripts/adapters/illinois_wellness.py) and [`mayhugh_alcohol_ema.py`](scripts/adapters/mayhugh_alcohol_ema.py) as Schema v2 templates, and [scripts/adapters/README.md](scripts/adapters/README.md) for the exact contract).
-3. **Build, strictly validate, and refresh catalog:**
-   ```bash
-   python3 -I scripts/build.py my_study
-   bb validate my_study --strict
-   python3 -I scripts/profiles.py && python3 -I scripts/derive.py
-   python3 -I -m unittest discover -s tests -v
-   ```
-
-## Rebuild pipelines
-
-```bash
-# 1. Data & catalog (all 51 adapters)
-python3 -I scripts/build.py --all
-python3 -I scripts/profiles.py
-python3 -I scripts/derive.py
-
-# 2. Audited benchmarks & automated findings/visuals refresh
-python3 -I scripts/benchmark/revision.py
-python3 -I scripts/benchmark/synthesis.py
-bb refresh --png                                  # regenerates evidence_pack.json, FINDINGS.md, HTML, SVGs & 2x PNGs
-bb refresh --check                                # CI drift check (also runs automatically in GitHub Actions)
-python3 -I scripts/benchmark/interpret.py --dry-run  # optional constrained-LLM interpreter + numeric verifier
-
-# 3. Exploratory dynamics & visuals (scripts/exploratory/)
-python3 -I scripts/exploratory/physics.py
-python3 -I scripts/exploratory/network_coupling.py
-python3 -I scripts/exploratory/phase_diagram.py
-
-# 4. Run full test suite
-python3 -I -m unittest discover -s tests -v
+```text
+behavior-benchmarks/
+├── behavior_benchmarks/     # Installable zero-dependency Python package (`bb` CLI + `bb-mcp` server)
+├── scripts/
+│   ├── adapters/            # All 51 public dataset adapters (one file per study)
+│   ├── build.py             # Fetch + build + strictly validate any adapter
+│   ├── profiles.py          # Refresh catalog.json + datasets/*.md
+│   ├── refresh.py           # One-command refresh & CI drift check (`bb refresh`)
+│   ├── benchmark/           # Confirmatory analyses, digest.py, findings.py, interpret.py
+│   └── exploratory/         # Non-preregistered dynamics: physics.py, network_coupling.py, phase_diagram.py
+├── datasets/                # Auto-generated card per dataset (source, license, commercial_ok, stats)
+├── results/                 # Machine-audited benchmark tables + canonical `evidence_pack.json`
+├── exploratory/             # Clearly separated exploratory outputs (`PHYSICS.md`, `NETWORK_COUPLING.md`, ...)
+├── visuals/                 # Live GitHub Pages: audited findings board, 4-act essay, interactive streaks model
+├── examples/                # `quickstart.ipynb`, `load_and_analyze.py`, `plug_in_study.py`
+├── docs/                    # `DESIGN.md`, `PROTOCOL.md`, `GAPS.md`, `CANDIDATE_DATASETS.md`, `AGENT_MCP.md`
+└── tests/                   # Unit tests across all 51 datasets, Schema v2, verifier & MCP server
 ```
 
 ## Credit and licenses
 
-Cite the original papers: every [dataset page](datasets/README.md) lists its source URL, citation, license, and `commercial_ok` status (`True` / `False` / `unknown`). Data is committed in `data/` only where the source license explicitly allows redistribution and file size permits; all other datasets are fetched directly from their upstream archive under their original terms. Repository code: **MIT**.
+Cite the original papers: every [dataset page](datasets/README.md) lists its source URL, citation, license, and `commercial_ok` status (`True` / `False` / `unknown`). Data is committed in `data/` only where the source license permits redistribution and file size allows; all other datasets are fetched directly from their upstream archive under their original terms. Repository code: **MIT**.

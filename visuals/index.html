@@ -1,27 +1,48 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Behavior benchmarks: visuals</title>
+<title>behavior-benchmarks — Visuals & Interactive Tools</title>
 <style>
-:root{--bg:#f6f3ee;--card:#fffdf9;--ink:#26231f;--soft:#6b655c;--line:#e3ddd2}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--card:#252320;--ink:#ece8e1;--soft:#a39c90;--line:#3a3732}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:40px 20px}
-h1{font:600 32px/1.1 ui-serif,Georgia,serif;margin:0 0 8px}
-p.lede{color:var(--soft);margin:0 0 24px;max-width:60ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:inherit;text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:var(--ink)}
-a.card b{display:block;font:600 20px/1.2 ui-serif,Georgia,serif;margin-bottom:6px}
-a.card span{color:var(--soft);font-size:14px}
-footer{margin-top:28px;font-size:14px;color:var(--soft)}footer a{color:inherit}
+:root{--bg:#F7F5FB;--card:#FFFFFF;--ink:#231D38;--soft:#645D7E;--line:#DFD9EE;--accent:#1E7B61}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:960px;margin:0 auto;padding:44px 20px 64px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font:800 clamp(30px,4.5vw,44px)/1.08 -apple-system,sans-serif;letter-spacing:-.025em;margin:0 0 10px}
+p.lede{color:var(--soft);margin:0 0 28px;max-width:66ch;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+a.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px;color:inherit;text-decoration:none;transition:border-color .12s,transform .12s}
+a.card:hover,a.card:focus-visible{border-color:var(--ink);transform:translateY(-2px)}
+a.card small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+a.card b{display:block;font:700 20px/1.2 -apple-system,sans-serif}
+a.card span{color:var(--soft);font-size:14.5px}
+footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:14px}
+footer a{color:var(--ink);font-weight:600;text-decoration:none}
+footer a:hover{text-decoration:underline}
 </style></head><body><main>
-<h1>Behavior benchmarks: visuals</h1>
-<p class="lede">Pictures of what 48 public datasets and the published trials say about getting people to act on what they intend.</p>
+<div class="kicker">51 harmonized studies &middot; 692k units &middot; 9.83M events</div>
+<h1>behavior-benchmarks visuals</h1>
+<p class="lede">Machine-audited empirical findings, a 4-act visual essay on why solo streaks break and how real social ties behave, and an interactive causal model anchored to real data.</p>
 <div class="grid">
-<a class="card" href="physics/"><b>The physics of follow-through</b><span>15-study behavioral phase diagram, 8-study Who vs. Which Day proof, and honest nudge susceptibility audit.</span></a>
-<a class="card" href="streaks/"><b>Why solo streaks break (interactive)</b><span>Causal 30-day model anchored to real repo numbers (J = 0.14, K₁ = 0.18): test push strength vs. number of human ties.</span></a>
-<a class="card" href="findings/"><b>Findings board</b><span>Every finding as a card, with its number and how far it can be trusted.</span></a>
-<a class="card" href="video/research-summary-60s.mp4"><b>60-second summary</b><span>A narrated video of the main results.</span></a>
+  <a class="card" href="findings/">
+    <small>Machine-audited &middot; 19 cards</small>
+    <b>Audited Findings Board</b>
+    <span>Filter by deterministic confidence tier or compartment, read explicit "Does NOT say" guardrails, and expand per-study tables behind every number.</span>
+  </a>
+  <a class="card" href="physics/">
+    <small>4-act visual essay</small>
+    <b>The Physics of Follow-Through</b>
+    <span>Check-in &amp; self-set goal persistence map, Who vs. Which Day proof, Drink Less &amp; StepUp susceptibility audit, and NetHealth real-graph peer coupling (475k+ pair-days).</span>
+  </a>
+  <a class="card" href="streaks/">
+    <small>Interactive simulator</small>
+    <b>Why Solo Streaks Break</b>
+    <span>Causal 30-day model anchored to repo medians (J = 0.14 / 0.10, K₁ = 0.18): compare realistic tie dilution against an idealized non-diluting upper bound.</span>
+  </a>
 </div>
-<footer>Data, methods and full accounts: <a href="https://github.com/blankr3/behavior-benchmarks">the repository</a>.</footer>
+<footer>
+  <a href="https://github.com/blankr3/behavior-benchmarks">GitHub Repository &amp; Quickstart &rarr;</a>
+  <a href="https://github.com/blankr3/behavior-benchmarks/blob/main/examples/quickstart.ipynb">Jupyter Quickstart</a>
+  <a href="https://github.com/blankr3/behavior-benchmarks/blob/main/docs/AGENT_MCP.md">AI Agent MCP Server</a>
+  <a href="https://github.com/blankr3/behavior-benchmarks/blob/main/visuals/README.md">Full Plot Provenance Index</a>
+</footer>
 </main></body></html>
