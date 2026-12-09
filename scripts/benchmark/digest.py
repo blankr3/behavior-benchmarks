@@ -12,7 +12,6 @@ _S = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 for _p in (_os.path.dirname(_S), _S, _os.path.join(_S, 'benchmark'), _os.path.join(_S, 'exploratory')):
     if _p not in _sys.path: _sys.path.insert(0, _p)
 import hashlib, json, math, os, sys
-from datetime import date
 
 H = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(H, '..', '..')
@@ -421,7 +420,6 @@ def build_pack():
 
     pack = {
         'schema_version': '2.1',
-        'generated_on': str(date.today()),
         'corpus': {
             'datasets': len(C),
             'domains': len({c['domain'] for c in C.values()}),
