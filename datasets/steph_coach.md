@@ -10,7 +10,7 @@ Steph: collaboratively setting daily step goals with a virtual coach (randomized
 | Source | https://doi.org/10.4121/53f2d238-77fc-4045-89a9-fb7fa2871f1d.v1 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (4TU.ResearchData) |
-| In this repo | yes: `data/steph_coach/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py steph_coach` fetches and builds it |
 | Cite | Dierikx M, Albers N, Scheltinga BL, Brinkman W-P. Collaboratively Setting Daily Step Goals with a Virtual Coach: Using Reinforcement Learning to Personalize Initial Proposals. Persuasive Technology (2024). Data and code: 4TU.ResearchData, doi:10.4121/53f2d238-77fc-4045-89a9-fb7fa2871f1d.v1 |
 
 ## In the standard format
@@ -58,16 +58,6 @@ Each unit is observed for a median of 13 days. Prompt rows where a prompt was se
 **report: asked by, counted as answered within**
 
 - `bot, the next day (session invitation)`: 421
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "steph_coach", "domain": "physical activity", "unit": "steph_coach:p1", "t": 0, "seq": 0, "kind": "behavior", "behavior": "physical_activity.steps", "value": 5017, "unit_of_measure": "steps", "source": "self", "window": "day", "before_study": true}
-{"dataset": "steph_coach", "domain": "physical activity", "unit": "steph_coach:p1", "t": 9, "seq": 0, "kind": "measure", "construct": "stage_of_change", "instrument": "Exercise: Stages of Change short form (10,000 steps a day)", "value": 2, "range": [1, 5], "when": "prescreening"}
-{"dataset": "steph_coach", "domain": "physical activity", "unit": "steph_coach:p1", "t": 9, "seq": 2, "kind": "prompt", "session": 1, "prompted": true, "p_prompt": 1.0, "arm": "sdec", "p_arms": {"dec": 0.2, "sdec": 0.2, "nothing": 0.2, "sinc": 0.2, "inc": 0.2}, "content": "initial goal options from 4900 steps", "shift_steps": -200, "initial_proposal": 4900.0}
-{"dataset": "steph_coach", "domain": "physical activity", "unit": "steph_coach:p1", "t": 9, "seq": 3, "kind": "intention", "session": 1, "behavior": "physical_activity.steps", "target": 5000, "unit_of_measure": "steps", "horizon": "day", "set_by": "bot", "cue": null, "initial_proposal": 4900.0, "chosen_vs_initial": 100.0, "rl_action": "sdec", "rejected_proposals": 0, "rejection_reason": null}
-{"dataset": "steph_coach", "domain": "physical activity", "unit": "steph_coach:p1", "t": 10, "seq": 0, "kind": "report", "session": 2, "asked_by": "bot", "answered": true, "latency": null, "value": null, "within": "the next day (session invitation)", "asked_index": 0}
-```
 
 ## What a reader must know
 

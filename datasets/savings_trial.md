@@ -10,7 +10,7 @@ SAVINGS trial: goal-setting vs habit intervention vs control on students' spendi
 | Source | https://data.mendeley.com/datasets/3knnrb8x6d/1 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Mendeley Data) |
-| In this repo | yes: `data/savings_trial/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py savings_trial` fetches and builds it |
 | Cite | Patel K, Rotaru K, Schmidtke K, Judah G, Melkonyan T, Vlaev I. SAVINGS Trial. Mendeley Data, v1 (2023). doi:10.17632/3knnrb8x6d.1 |
 
 ## In the standard format
@@ -41,13 +41,6 @@ Each unit is observed for a median of 84 days. Prompt rows where a prompt was se
 - `finance.income, AUD, log, day`: 11,595
 - `finance.spending, GBP, log, day`: 6,628
 - `finance.income, GBP, log, day`: 6,628
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "savings_trial", "domain": "personal finance", "unit": "savings_trial:002A5E472544FC242D5261BA084EFECAC3A57F58006298B79B429062BDEF2D16", "t": 0, "seq": 0, "kind": "prompt", "prompted": false, "p_prompt": 0.3795, "arm": "control", "p_arms": {"control": 0.3795, "habit": 0.2991, "goal-setting": 0.3214}, "tool_uses": 0, "site": "Monash", "currency": "AUD", "age": 19, "sex": 1, "degree": 1, "year_of_study": 2, "study_day": 0}
-{"dataset": "savings_trial", "domain": "personal finance", "unit": "savings_trial:002A5E472544FC242D5261BA084EFECAC3A57F58006298B79B429062BDEF2D16", "t": 0, "seq": 1, "kind": "behavior", "behavior": "finance.spending", "value": 9.02, "unit_of_measure": "AUD", "source": "log", "window": "day", "study_day": 0}
-```
 
 ## What a reader must know
 

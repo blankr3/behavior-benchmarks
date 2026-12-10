@@ -10,7 +10,7 @@ Using goals to motivate college students: field experiments with performance and
 | Source | https://doi.org/10.7910/DVN/IO8NQU |
 | License | CC0-1.0 (commercial_ok: `True`) |
 | Access | open download (Harvard Dataverse) |
-| In this repo | yes: `data/college_goals/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py college_goals` fetches and builds it |
 | Cite | Clark D, Gill D, Prowse V, Rush M. Using Goals to Motivate College Students: Theory and Evidence from Field Experiments. Review of Economics and Statistics 102(4):648-663 (2020). Replication data: Harvard Dataverse doi:10.7910/DVN/IO8NQU |
 
 ## In the standard format
@@ -57,16 +57,6 @@ Each unit is observed for a median of 106 days. Prompt rows where a prompt was s
 **report: asked by, counted as answered within**
 
 - `course, the survey window before the exam`: 8,475
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "college_goals", "domain": "study", "unit": "college_goals:1", "t": 0, "seq": 0, "kind": "prompt", "experiment": "PBG fall", "prompted": true, "p_prompt": 0.4991, "arm": "asked to set goals", "p_arms": {"asked to set goals": 0.4991, "control": 0.5009}, "content": "course grade goal", "sat": 0.385148943335708, "hs_gpa": -1.3495297, "age_std": 0.02834682697833866, "male": 0.0}
-{"dataset": "college_goals", "domain": "study", "unit": "college_goals:1", "t": 1, "seq": 4, "kind": "intention", "experiment": "PBG fall", "behavior": "study.course_grade_points", "target": 4.0, "unit_of_measure": "grade points (4 = A)", "horizon": "deadline", "due_t": 106, "set_by": "self", "cue": null, "native_goal": 1.0}
-{"dataset": "college_goals", "domain": "study", "unit": "college_goals:1", "t": 35, "seq": 21, "kind": "behavior", "experiment": "PBG fall", "behavior": "study.exam_points", "value": 0.0, "unit_of_measure": "points (of 30)", "source": "log", "window": "the exam", "exam": "midterm1"}
-{"dataset": "college_goals", "domain": "study", "unit": "college_goals:1", "t": 106, "seq": 31, "kind": "outcome", "experiment": "PBG fall", "name": "course_credit", "value": 34.0, "range": [0, 100]}
-{"dataset": "college_goals", "domain": "study", "unit": "college_goals:1455", "t": 1, "seq": 1, "kind": "report", "experiment": "PBG spring", "asked_by": "course", "answered": false, "latency": null, "value": null, "within": "the survey window before the exam", "asked_index": 0}
-```
 
 ## What a reader must know
 

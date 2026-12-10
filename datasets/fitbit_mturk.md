@@ -10,7 +10,7 @@ FitBit Fitness Tracker Data (Amazon Mechanical Turk respondents, Mar-May 2016)
 | Source | https://zenodo.org/records/53894 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
-| In this repo | yes: `data/fitbit_mturk/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py fitbit_mturk` fetches and builds it |
 | Cite | Furberg R, Brinton J, Keating M, Ortiz A. Crowd-sourced Fitbit datasets 03.12.2016-05.12.2016. Zenodo (2016). doi:10.5281/zenodo.53894 |
 
 ## In the standard format
@@ -27,12 +27,6 @@ Each unit is observed for a median of 48 days.
 - `physical_activity.mvpa_minutes, minutes, sensor, day`: 1,373
 - `physical_activity.calories_burned, kcal, sensor, day`: 1,373
 - `sleep.minutes_asleep, minutes, sensor, day`: 832
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "fitbit_mturk", "domain": "physical activity", "unit": "fitbit_mturk:1503960366", "t": 0, "seq": 3, "kind": "behavior", "behavior": "sleep.minutes_asleep", "value": 411, "unit_of_measure": "minutes", "source": "sensor", "window": "day", "date": "2016-03-13", "time_in_bed": 426, "sleep_records": 1}
-```
 
 ## What a reader must know
 

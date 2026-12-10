@@ -10,7 +10,7 @@ KMI: synthetic Korean motivational-interviewing dialogues with MI labels (Englis
 | Source | https://github.com/hjkim811/KMI |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (GitHub) |
-| In this repo | yes: `data/kmi/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py kmi` fetches and builds it |
 | Cite | Kim H, Lee S, Cho Y, Ryu E, Jo Y, Seong S, Cho S. KMI: A Dataset of Korean Motivational Interviewing Dialogues for Psychotherapy. NAACL 2025, 10803-10828. |
 
 ## In the standard format
@@ -37,12 +37,6 @@ Each unit is observed for a median of None days. 18,116 events have no time (the
 **turn: act coded by**
 
 - `synthetic`: 9,558
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "kmi", "domain": "counselling", "unit": "kmi:1", "t": null, "seq": 0, "kind": "turn", "role": "helper", "act": "question", "act_source": "synthetic", "native": "Open Question", "text": "Hi, what thoughts or feelings have you been having recently that keep coming up for you?", "text_ko": "안녕하세요, 최근에 어떤 생각이나 감정이 반복되었나요?", "category": "Mental Health"}
-```
 
 ## What a reader must know
 

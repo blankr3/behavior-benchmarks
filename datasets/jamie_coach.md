@@ -10,7 +10,7 @@ Jamie: dyadic walking-plan dialogue with a virtual coach using persuasive strate
 | Source | https://doi.org/10.4121/2796f502-0610-4a7d-a8ee-ebc36639e0b1 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (4TU.ResearchData) |
-| In this repo | yes: `data/jamie_coach/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py jamie_coach` fetches and builds it |
 | Cite | Stefan A, Albers N, Brinkman W-P. Data and analysis code for the Masters thesis "Dyadic Physical Activity Planning with a Virtual Coach: Using Reinforcement Learning to Select Persuasive Strategies". 4TU.ResearchData (2023). doi:10.4121/2796f502-0610-4a7d-a8ee-ebc36639e0b1 |
 
 ## In the standard format
@@ -43,15 +43,6 @@ Each unit is observed for a median of 0 days. 114 events have no time (the sourc
 **outcome: name**
 
 - `dialog_satisfaction`: 114
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "jamie_coach", "domain": "physical activity", "unit": "jamie_coach:participant_1", "t": 0, "seq": -1, "kind": "measure", "construct": "stage_of_change", "instrument": "exercise stage of change (prescreening)", "value": 3, "when": "prescreening"}
-{"dataset": "jamie_coach", "domain": "physical activity", "unit": "jamie_coach:participant_1", "t": 0, "seq": 1, "kind": "prompt", "prompted": true, "p_prompt": null, "content": "show_testimonials", "response": "planning makes it easier to walk everyday | Making a challenge for myself might help", "step": 1}
-{"dataset": "jamie_coach", "domain": "physical activity", "unit": "jamie_coach:participant_1", "t": 0, "seq": 1000000, "kind": "intention", "behavior": "physical_activity.steps", "target": 10000.0, "unit_of_measure": "steps per day", "horizon": "deadline", "due_t": 182, "set_by": "self", "strength": 1.0, "strength_range": [0, 10], "text": "take 10000 steps per day in six months"}
-{"dataset": "jamie_coach", "domain": "physical activity", "unit": "jamie_coach:participant_1", "t": null, "seq": 1000000, "kind": "outcome", "name": "dialog_satisfaction", "value": 1.0, "range": [-10, 10]}
-```
 
 ## What a reader must know
 

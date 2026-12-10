@@ -10,7 +10,7 @@ Illinois Workplace Wellness Study: 2-year randomized workplace wellness RCT (fir
 | Source | https://doi.org/10.5281/zenodo.4064860 |
 | License | CC0-1.0 (commercial_ok: `True`) |
 | Access | open download (Zenodo) |
-| In this repo | no (license or size): `python3 -I scripts/build.py illinois_wellness` fetches and builds it |
+| In this repo | yes: `data/illinois_wellness/events.jsonl` |
 | Cite | Jones D, Molitor D, Reif J. What do Workplace Wellness Programs do? Evidence from the Illinois Workplace Wellness Study. Quarterly Journal of Economics 134(4):1747-1791 (2019). Data: Zenodo 10.5281/zenodo.4064860. |
 
 ## In the standard format
@@ -52,6 +52,16 @@ Each unit is observed for a median of 1280 days. Prompt rows where a prompt was 
 - `terminated_yr1`: 4,834
 - `terminated_yr2`: 4,834
 - `promotion_yr1`: 4,146
+
+First row of each kind, as stored:
+
+```json
+{"dataset": "illinois_wellness", "domain": "workplace", "unit": "illinois_wellness:1", "t": -365, "seq": 0, "kind": "person", "traits": {"male": 0.0, "age50": 0.0, "age37_49": 0.0, "white": 1.0, "salary_0616": null}, "arm": "wellness_program"}
+{"dataset": "illinois_wellness", "domain": "workplace", "unit": "illinois_wellness:1", "t": -365, "seq": 1, "kind": "behavior", "behavior": "physical_activity.gym_visits", "value": 0.0, "unit_of_measure": "visits/year", "source": "log", "window": "year_pre"}
+{"dataset": "illinois_wellness", "domain": "workplace", "unit": "illinois_wellness:1", "t": -365, "seq": 3, "kind": "measure", "construct": "work_productivity", "instrument": "administrative productivity z-index", "value": -0.1699, "when": "baseline"}
+{"dataset": "illinois_wellness", "domain": "workplace", "unit": "illinois_wellness:1", "t": 0, "seq": 0, "kind": "prompt", "prompted": true, "p_prompt": 0.6827, "arm": "wellness_program", "hra_completed_yr1": 0.0}
+{"dataset": "illinois_wellness", "domain": "workplace", "unit": "illinois_wellness:1", "t": 365, "seq": 10, "kind": "outcome", "name": "promotion_yr1", "value": 0.0}
+```
 
 ## What a reader must know
 

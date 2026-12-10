@@ -10,7 +10,7 @@
 | Source | https://doi.org/10.5281/zenodo.20829133 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
-| In this repo | yes: `data/haie_4/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py haie_4` fetches and builds it |
 | Cite | Physical Activity and Life Satisfaction Data from the 4HAIE Study for Modelling Nonlinear Dynamics. Zenodo, 10.5281/zenodo.20829133. |
 
 ## In the standard format
@@ -29,13 +29,6 @@ Each unit is observed for a median of 346 days.
 **measure: construct**
 
 - `life_satisfaction`: 34,231
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "haie_4", "domain": "physical activity", "unit": "haie_4:1001", "t": 0, "seq": 0, "kind": "behavior", "behavior": "physical_activity.steps", "value": 3120, "unit_of_measure": "steps", "source": "sensor", "window": "waking hours of the day", "wear_minutes": 761, "burst": 1}
-{"dataset": "haie_4", "domain": "physical activity", "unit": "haie_4:1001", "t": 0, "seq": 1, "kind": "measure", "construct": "life_satisfaction", "instrument": "2 daily slider items adapted from SWLS (\"close to my ideal\", \"satisfied with my life\"), me...", "value": 73.0, "range": [0, 100], "items": [79.0, 67.0], "burst": 1}
-```
 
 ## What a reader must know
 

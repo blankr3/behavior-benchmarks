@@ -10,7 +10,7 @@ Jody: goal-setting dialogue for running or walking with a virtual coach, generic
 | Source | https://doi.org/10.4121/0460c5c2-0935-4ba3-9f07-4689eed37cd9 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (4TU.ResearchData) |
-| In this repo | yes: `data/jody_coach/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py jody_coach` fetches and builds it |
 | Cite | Albers N, Hizli B, Scheltinga BL, Meijer E, Brinkman W-P. Setting Physical Activity Goals with a Virtual Coach: Vicarious Experiences, Personalization and Acceptance. Journal of Medical Systems 47, 15 (2023). Data: 4TU.ResearchData doi:10.4121/0460c5c2-0935-4ba3-9f07-4689eed37cd9 and doi:10.4121/20047328.v1 (Hizli thesis data, the chat logs). |
 
 ## In the standard format
@@ -43,14 +43,6 @@ Each unit is observed for a median of 0 days. Prompt rows where a prompt was sen
 
 - `physical_activity.walking, deadline, self`: 24
 - `physical_activity.running, deadline, self`: 15
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "jody_coach", "domain": "physical activity", "unit": "jody_coach:301", "t": 0, "seq": -1, "kind": "measure", "construct": "self_efficacy", "instrument": "walking self-efficacy (adapted exercise self-efficacy scale, mean 0-100)", "value": 88.0, "range": [0, 100], "when": "before"}
-{"dataset": "jody_coach", "domain": "physical activity", "unit": "jody_coach:301", "t": 0, "seq": 0, "kind": "prompt", "prompted": false, "p_prompt": 0.5, "arm": "generic", "p_arms": {"generic": 0.5, "personalized": 0.5}, "content": "two examples of people who reached a walking goal, generic (overall most motivating)"}
-{"dataset": "jody_coach", "domain": "physical activity", "unit": "jody_coach:301", "t": 0, "seq": 1, "kind": "intention", "behavior": "physical_activity.walking", "target": null, "unit_of_measure": null, "horizon": "deadline", "due_t": 75, "due_estimated": true, "deadline": "01-06-2022", "set_by": "self", "text": "Starting with hour a day and making the time longer each day", "first_goal": "Hour a day", "importance": "health", "importance_why": "Start taking care of my health to feel good", "mood": "sad", "takeaway": "I can ecreaze thetime I walk everyday"}
-```
 
 ## What a reader must know
 

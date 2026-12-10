@@ -10,7 +10,7 @@ SmartPA: EMA of physical activity intentions, plans, stress and mood (4 prompts 
 | Source | https://zenodo.org/records/10960402 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Zenodo) |
-| In this repo | yes: `data/smartpa/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py smartpa` fetches and builds it |
 | Cite | Haag D, Blechert J. Data for "The Role of Mood and Stress in Physical Activity Engagement: Insights from Ecological Momentary Assessment". Zenodo (2024), doi:10.5281/zenodo.10960402. SmartPA study, University of Salzburg and Ludwig Boltzmann Institute for Digital Health and Prevention. |
 
 ## In the standard format
@@ -47,15 +47,6 @@ Each unit is observed for a median of 20.5 days. Asks answered: 68%. Intentions 
 
 - `physical_activity.active_since_last_prompt, active (1/0), self, since the last prompt`: 2,952
 - `physical_activity.mvpa_minutes_self, minutes, self, since the last prompt`: 2,893
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "smartpa", "domain": "physical activity", "unit": "smartpa:2gkq", "t": 0.3771, "seq": 0, "kind": "report", "signal": 1, "asked_by": "app", "answered": true, "latency": 0.055, "value": null, "within": "until the next prompt", "asked_index": 0}
-{"dataset": "smartpa", "domain": "physical activity", "unit": "smartpa:2gkq", "t": 0.3771, "seq": 1, "kind": "measure", "signal": 1, "construct": "perceived_stress", "instrument": "EMA perceived stress, mean of 2 PSS items (0-100 sliders)", "value": 39.0, "range": [0, 100]}
-{"dataset": "smartpa", "domain": "physical activity", "unit": "smartpa:2gkq", "t": 0.3771, "seq": 2, "kind": "intention", "signal": 1, "behavior": "physical_activity.active_since_last_prompt", "target": 1, "unit_of_measure": "active (1/0)", "horizon": "deadline", "due_t": 0.5424, "link": "2022-05-07#1", "set_by": "self", "cue": null, "action_planning": 94.0, "plan_self_efficacy": 90.0}
-{"dataset": "smartpa", "domain": "physical activity", "unit": "smartpa:2gkq", "t": 0.5424, "seq": 3, "kind": "behavior", "signal": 2, "behavior": "physical_activity.active_since_last_prompt", "value": 0, "unit_of_measure": "active (1/0)", "source": "self", "window": "since the last prompt", "link": null, "plan_failed": false, "plan_barrier": null, "other_activity": null, "cycling": null, "running": null, "workout": null, "walking": null, "hiking": null}
-```
 
 ## What a reader must know
 

@@ -10,7 +10,7 @@ EMASENS: 16 hourly EMAs a day for 10 days during a quit attempt (lapses, craving
 | Source | https://doi.org/10.5281/zenodo.12532026 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Zenodo) |
-| In this repo | yes: `data/smoking_lapse_ema/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py smoking_lapse_ema` fetches and builds it |
 | Cite | Perski O, Li K, Pontikos N, Simons D, Goldstein SP, Naughton F, Brown J. Supervised machine learning to predict smoking lapses from Ecological Momentary Assessments and sensor data: Implications for just-in-time adaptive intervention development. PLOS Digital Health 3(8), e0000594 (2024). Data and code: Zenodo doi:10.5281/zenodo.12532026 |
 
 ## In the standard format
@@ -45,15 +45,6 @@ Each unit is observed for a median of 10.0 days. Intentions with a rated strengt
 - `abstinence_motivation`: 4,678
 - `self_efficacy`: 4,678
 - `perceived_stress`: 4,678
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "smoking_lapse_ema", "domain": "smoking cessation", "unit": "smoking_lapse_ema:p1", "t": 0, "seq": -1, "kind": "intention", "behavior": "smoking.abstinent", "target": 1, "unit_of_measure": "abstinent (1/0)", "horizon": "day", "set_by": "self", "cue": null, "text": "quit attempt: no smoking", "cigarettes_per_day_baseline": 7.0, "sex": "Male", "age": 37.0, "motivation_to_stop": "I want to stop smoking but haven't though about when"}
-{"dataset": "smoking_lapse_ema", "domain": "smoking cessation", "unit": "smoking_lapse_ema:p1", "t": 0.2917, "seq": 0, "kind": "report", "asked_by": "app", "answered": true, "latency": 0.003, "value": null, "within": "hourly EMA (next prompt an hour later)", "asked_index": 0, "study_day": 1}
-{"dataset": "smoking_lapse_ema", "domain": "smoking cessation", "unit": "smoking_lapse_ema:p1", "t": 0.2918, "seq": 0, "kind": "behavior", "behavior": "smoking.lapse", "value": 0, "unit_of_measure": "lapse (1/0)", "source": "self", "window": "since the previous prompt"}
-{"dataset": "smoking_lapse_ema", "domain": "smoking cessation", "unit": "smoking_lapse_ema:p1", "t": 0.2918, "seq": 0, "kind": "measure", "construct": "craving", "instrument": "hourly EMA: craving, 0-10", "value": 7.0, "range": [0, 10]}
-```
 
 ## What a reader must know
 

@@ -32,6 +32,7 @@ def client_config_paths(home=None):
 
     return {
         'antigravity': (os.path.join(h, '.gemini', 'config', 'mcp_config.json'), os.path.join(h, '.gemini')),
+        'claude-code': (os.path.join(h, '.claude.json'), os.path.join(h, '.claude')),
         'claude-desktop': (os.path.join(claude_dir, 'claude_desktop_config.json'), claude_dir),
         'cursor': (os.path.join(h, '.cursor', 'mcp.json'), os.path.join(h, '.cursor')),
         'windsurf': (os.path.join(h, '.codeium', 'windsurf', 'mcp_config.json'), os.path.join(h, '.codeium', 'windsurf')),

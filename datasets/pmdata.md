@@ -10,7 +10,7 @@ PMData: a sports logging dataset (daily wellness reports, training sessions, Fit
 | Source | https://datasets.simula.no/pmdata/ |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
-| In this repo | yes: `data/pmdata/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py pmdata` fetches and builds it |
 | Cite | Thambawita V, Hicks SA, Borgli H, Stensland HK, Jha D, Svensen MK, Pettersen SA, Johansen D, Johansen HD, Pettersen SD, Nordvang S, Pedersen S, Gjerdrum A, Grønli TM, Fredriksen PM, Eg R, Hansen K, Fagernes S, Claudi C, Biørn-Hansen A, Nguyen DTD, Kupka T, Hammer HL, Jain R, Riegler MA, Halvorsen P. PMData: a sports logging dataset. Proceedings of the 11th ACM Multimedia Systems Conference (MMSys 2020), 231-236. doi:10.1145/3339825.3394926 |
 
 ## In the standard format
@@ -44,14 +44,6 @@ Each unit is observed for a median of 141 days. Asks answered: 75%.
 - `wellness_stress`: 1,724
 - `wellness_soreness`: 1,724
 - `training_readiness`: 1,724
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "pmdata", "domain": "physical activity", "unit": "pmdata:p01", "t": 0, "seq": 4, "kind": "behavior", "behavior": "physical_activity.steps", "value": 17873, "unit_of_measure": "steps", "source": "sensor", "window": "day"}
-{"dataset": "pmdata", "domain": "physical activity", "unit": "pmdata:p01", "t": 0.397, "seq": 0, "kind": "report", "asked_by": "app", "answered": true, "latency": null, "within": "the day", "asked_index": 0, "exposure_day": 0, "value": {"mood": 3.0, "sleep_quality": 3.0, "fatigue": 2.0, "stress": 3.0, "soreness": 2.0, "readiness": 5.0}}
-{"dataset": "pmdata", "domain": "physical activity", "unit": "pmdata:p01", "t": 0.397, "seq": 1, "kind": "measure", "construct": "mood", "instrument": "PMSys wellness mood, 1-5 (3 normal, higher better)", "value": 3.0, "range": [1, 5], "when": "daily wellness form"}
-```
 
 ## What a reader must know
 

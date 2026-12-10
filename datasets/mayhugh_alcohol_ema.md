@@ -10,7 +10,7 @@ Mayhugh Alcohol EMA: stress, craving, drinking routine, and imposed abstinence
 | Source | https://doi.org/10.5281/zenodo.5012035 |
 | License | CC0-1.0 (commercial_ok: `True`) |
 | Access | open download (Zenodo) |
-| In this repo | no (license or size): `python3 -I scripts/build.py mayhugh_alcohol_ema` fetches and builds it |
+| In this repo | yes: `data/mayhugh_alcohol_ema/events.jsonl` |
 | Cite | Mayhugh RE, Rejeski WJ, Petrie MR, Laurienti PJ. Differing patterns of stress and craving across the day in moderate-heavy alcohol consumers during their typical drinking routine and an imposed period of alcohol abstinence. PLOS ONE 13(4):e0195063 (2018). Data: Zenodo 10.5281/zenodo.5012035. |
 
 ## In the standard format
@@ -41,6 +41,16 @@ Each unit is observed for a median of 5.9 days. Asks answered: 100%. Intentions 
 **intention: behavior, horizon, set by**
 
 - `alcohol.drinking_day, day, protocol`: 96
+
+First row of each kind, as stored:
+
+```json
+{"dataset": "mayhugh_alcohol_ema", "domain": "alcohol reduction", "unit": "mayhugh_alcohol_ema:1", "t": 0.0, "seq": 0, "kind": "person", "traits": {"sex": "M", "ace_score": 0.5909}}
+{"dataset": "mayhugh_alcohol_ema", "domain": "alcohol reduction", "unit": "mayhugh_alcohol_ema:1", "t": 0.0, "seq": 2, "kind": "behavior", "behavior": "alcohol.drinking_day", "value": 1, "unit_of_measure": "drinking day (0/1)", "source": "self_report", "window": "day", "condition": "typical"}
+{"dataset": "mayhugh_alcohol_ema", "domain": "alcohol reduction", "unit": "mayhugh_alcohol_ema:1", "t": 0.4035, "seq": 10, "kind": "report", "asked_by": "app", "answered": true, "within": "momentary", "prompt_type": "wakeup", "condition": "typical"}
+{"dataset": "mayhugh_alcohol_ema", "domain": "alcohol reduction", "unit": "mayhugh_alcohol_ema:1", "t": 0.4035, "seq": 11, "kind": "measure", "construct": "stress", "instrument": "EMA stress rating", "value": 2.0, "range": [0, 10], "condition": "typical"}
+{"dataset": "mayhugh_alcohol_ema", "domain": "alcohol reduction", "unit": "mayhugh_alcohol_ema:1", "t": 3.0, "seq": 1, "kind": "intention", "behavior": "alcohol.drinking_day", "target": 0, "op": "<=", "unit_of_measure": "drinking day (0/1)", "horizon": "day", "set_by": "protocol"}
+```
 
 ## What a reader must know
 

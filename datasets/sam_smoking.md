@@ -10,7 +10,7 @@ Sam: a virtual coach persuading smokers to do preparatory activities (persuasion
 | Source | https://doi.org/10.4121/21905271.v1 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (4TU.ResearchData) |
-| In this repo | yes: `data/sam_smoking/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py sam_smoking` fetches and builds it |
 | Cite | Albers N, Neerincx MA, Brinkman W-P. Persuading to Prepare for Quitting Smoking with a Virtual Coach: Using States and User Characteristics to Predict Behavior. AAMAS 2023. Data: 4TU.ResearchData doi:10.4121/22153898.v2 and "Preparing for Quitting Smoking and Becoming More Physically Active with a Virtual Coach: Reflections for Persuasive Messages and Action Plans", doi:10.4121/21905271.v1 |
 
 ## In the standard format
@@ -69,18 +69,6 @@ Each unit is observed for a median of 5.0 days. Prompt rows where a prompt was s
 **outcome: name**
 
 - `activity_involvement`: 500
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "sam_smoking", "domain": "smoking cessation", "unit": "sam_smoking:10A21F18594NK", "t": 0.0, "seq": -1, "kind": "measure", "construct": "quitter_identity", "instrument": "Quitter self-identity, 3 items, mean (Meijer et al. 2016), 1-5", "value": 4.667, "range": [1, 5], "when": "pre-questionnaire"}
-{"dataset": "sam_smoking", "domain": "smoking cessation", "unit": "sam_smoking:10A21F18594NK", "t": 0.0, "seq": 2, "kind": "prompt", "session": 1, "prompted": true, "p_prompt": 0.8, "arm": "commitment", "p_arms": {"commitment": 0.2, "consensus": 0.2, "authority": 0.2, "action_planning": 0.2, "none": 0.2}, "content": "commitment", "message_index": 2, "activity_index": 18, "group": "1"}
-{"dataset": "sam_smoking", "domain": "smoking cessation", "unit": "sam_smoking:10A21F18594NK", "t": 0.0, "seq": 4, "kind": "turn", "session": 1, "role": "client", "act": null, "act_source": null, "native": "reflection", "text": "This activity sounds like it could be effective in helping me quit smoking.", "persuasion": "commitment"}
-{"dataset": "sam_smoking", "domain": "smoking cessation", "unit": "sam_smoking:10A21F18594NK", "t": 1.0, "seq": 0, "kind": "report", "session": 2, "asked_by": "bot", "answered": true, "latency": null, "value": null, "within": "2-5 days (session invitation)", "asked_index": 0}
-{"dataset": "sam_smoking", "domain": "smoking cessation", "unit": "sam_smoking:10A21F18594NK", "t": 1.0, "seq": 5, "kind": "intention", "session": 1, "behavior": "smoking_cessation.prep_activity_effort", "target": 1, "unit_of_measure": "effort 0-10", "horizon": "day", "set_by": "bot", "set_t": 0.0, "cue": null, "text": null, "activity_index": 18, "persuasion": "commitment"}
-{"dataset": "sam_smoking", "domain": "smoking cessation", "unit": "sam_smoking:10A21F18594NK", "t": 1.0, "seq": 6, "kind": "behavior", "session": 1, "behavior": "smoking_cessation.prep_activity_effort", "value": 10.0, "unit_of_measure": "effort 0-10", "source": "self", "window": "since the previous session", "activity_index": 18, "persuasion": "commitment"}
-{"dataset": "sam_smoking", "domain": "smoking cessation", "unit": "sam_smoking:10H17D31773AA", "t": 5.0, "seq": 0, "kind": "outcome", "name": "activity_involvement", "value": -3.667, "range": [-5, 5]}
-```
 
 ## What a reader must know
 

@@ -1,6 +1,6 @@
 # Datasets
 
-51 datasets, 18 domains, 692,078 units (people or conversations), 9,829,353 events. One page each: source and license, how it fills the standard format, what it shows. ✓ = the dataset has events of that kind.
+53 datasets, 20 domains, 692,311 units (people or conversations), 9,888,239 events. One page each: source and license, how it fills the standard format, what it shows. ✓ = the dataset has events of that kind.
 
 | Domain | Dataset | Design | Units | Events | intention | opportunity | prompt | report | behavior | measure | turn | outcome | person | edge | observation | Used in |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -16,8 +16,10 @@
 | counselling | [midas](midas.md) | observational corpus | 74 | 2,974 |  |  |  |  |  |  | ✓ |  |  |  |  | T4 |
 | digital media use | [lsapp](lsapp.md) | observational | 292 | 5,898 |  |  |  |  | ✓ |  |  |  |  |  |  | T5 |
 | digital wellbeing | [one_sec](one_sec.md) | observational app log | 280 | 430,268 |  | ✓ |  |  | ✓ |  |  |  |  |  |  | - |
+| emotion regulation | [emolife_ema](emolife_ema.md) | 9-day smartphone EMA | 58 | 9,195 |  |  |  | ✓ |  | ✓ |  |  | ✓ |  |  | - |
 | emotional support | [esconv](esconv.md) | observational corpus | 1,300 | 39,515 |  |  |  |  |  | ✓ | ✓ |  |  |  |  | T4 |
 | experience sampling (mixed) | [openesm](openesm.md) | observational experience sampling | 18,265 | 1,078,451 |  |  |  | ✓ | ✓ | ✓ |  |  |  |  |  | T2, T5 |
+| habit formation | [habit_automaticity_daily](habit_automaticity_daily.md) | multi-semester daily habit-formation dia | 175 | 49,691 | ✓ |  |  | ✓ | ✓ | ✓ |  |  | ✓ |  |  | - |
 | health coaching | [uic](uic.md) | observational corpus | 26 | 5,796 |  |  |  | ✓ |  |  | ✓ |  |  |  |  | T2, T4 |
 | mental health | [badas_ema](badas_ema.md) | observational EMA | 49 | 52,532 |  |  |  | ✓ | ✓ | ✓ |  |  |  |  |  | - |
 | mental health | [covidaffect](covidaffect.md) | observational citizen-science EMA | 999 | 62,669 |  |  |  | ✓ | ✓ | ✓ |  |  |  |  |  | - |
@@ -56,6 +58,6 @@
 | study | [xuetangx_mooc](xuetangx_mooc.md) | observational | 225,642 | 898,802 |  |  |  |  | ✓ |  |  | ✓ |  |  |  | T5 |
 | workplace | [illinois_wellness](illinois_wellness.md) | randomized controlled trial | 4,834 | 63,445 |  |  | ✓ |  | ✓ | ✓ |  | ✓ | ✓ |  |  | - |
 
-Datasets per kind: intention 19, opportunity 5, prompt 16, report 24, behavior 39, measure 29, turn 11, outcome 12, person 3, edge 2, observation 0.
+Datasets per kind: intention 20, opportunity 5, prompt 16, report 26, behavior 40, measure 31, turn 11, outcome 12, person 5, edge 2, observation 0.
 
 Written by `scripts/profiles.py`.

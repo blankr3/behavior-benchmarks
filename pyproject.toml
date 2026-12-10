@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "behavior-benchmarks"
-version = "2.1.0"
-description = "Open longitudinal behavioral benchmark (51 studies, Schema v2, zero-dependency loader, CLI & MCP server)"
+version = "2.2.0"
+description = "Open longitudinal behavioral benchmark (53 studies, Schema v2, zero-dependency loader, CLI, analytics & full-coverage MCP server)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

@@ -10,7 +10,7 @@ CoVidAffect: app-prompted valence and arousal ratings in Spain after the COVID-1
 | Source | https://doi.org/10.5281/zenodo.4024141 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Zenodo) |
-| In this repo | yes: `data/covidaffect/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py covidaffect` fetches and builds it |
 | Cite | Bailon C, Goicoechea C, Baños O, Damas M, Pomares H, Correa A, Sanabria D, Perakakis P. CoVidAffect, real-time monitoring of mood variations following the COVID-19 outbreak in Spain. Scientific Data 7, 365 (2020). Data: Zenodo doi:10.5281/zenodo.4024141 (version date_11.10.2020). |
 
 ## In the standard format
@@ -36,14 +36,6 @@ Each unit is observed for a median of 0.0 days. Asks answered: 56%. Asks reconst
 **behavior: name, unit, source, window**
 
 - `physical_activity.exercise_hours_self, hours (band midpoint), self, context questionnaire (period not stated)`: 387
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "covidaffect", "domain": "mental health", "unit": "covidaffect:10", "t": 0.4166666666666667, "seq": 100000, "kind": "report", "asked_by": "app", "answered": true, "latency": 0.005, "value": null, "within": "app notification (ask inferred: 5 a day)", "asked_index": 0, "inferred": true}
-{"dataset": "covidaffect", "domain": "mental health", "unit": "covidaffect:10", "t": 0.8545, "seq": 0, "kind": "measure", "construct": "mood", "instrument": "valence slider -50..+50 (App)", "value": -22.0, "range": [-50, 50], "slider_start": -22.0, "input": "App", "sex": "fem", "age": 53.0, "valence_before_crisis": 20.0, "household": "5", "income": "1000-1500"}
-{"dataset": "covidaffect", "domain": "mental health", "unit": "covidaffect:10", "t": 34.0, "seq": 200001, "kind": "behavior", "behavior": "physical_activity.exercise_hours_self", "value": 3.0, "unit_of_measure": "hours (band midpoint)", "source": "self", "window": "context questionnaire (period not stated)", "native": "2-4"}
-```
 
 ## What a reader must know
 

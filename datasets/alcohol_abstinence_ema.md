@@ -10,7 +10,7 @@ Alcohol-dependent outpatients trying to stay abstinent: 4 weeks of random and te
 | Source | https://data.mendeley.com/datasets/x4dwgtnmny/1 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download (Mendeley Data) |
-| In this repo | yes: `data/alcohol_abstinence_ema/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py alcohol_abstinence_ema` fetches and builds it |
 | Cite | Waters AJ, Schoenmakers TM, Snelleman M, Szeto EH, Franken IHA, Hendriks VM, van de Mheen D. Affect, motivation, temptation, and drinking among alcohol-dependent outpatients trying to maintain abstinence: An Ecological Momentary Assessment study. Drug and Alcohol Dependence 206, 107626 (2020). Data: Mendeley Data doi:10.17632/x4dwgtnmny.1 |
 
 ## In the standard format
@@ -45,16 +45,6 @@ Each unit is observed for a median of 28 days. Intentions with a rated strength:
 **behavior: name, unit, source, window**
 
 - `alcohol.abstinent, abstinent (1/0), self, whole EMA period`: 41
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "alcohol_abstinence_ema", "domain": "alcohol reduction", "unit": "alcohol_abstinence_ema:1", "t": 0, "seq": 0, "kind": "intention", "behavior": "alcohol.abstinent", "target": 1, "unit_of_measure": "abstinent (1/0)", "horizon": "deadline", "due_t": 27, "set_by": "coach", "cue": null, "text": "maintain abstinence (treatment goal)"}
-{"dataset": "alcohol_abstinence_ema", "domain": "alcohol reduction", "unit": "alcohol_abstinence_ema:1", "t": 0.4166666666666667, "seq": 1003, "kind": "report", "asked_by": "app", "answered": true, "latency": null, "value": null, "within": "random PDA assessment (ask inferred: 3 a day)", "asked_index": 0, "inferred": true}
-{"dataset": "alcohol_abstinence_ema", "domain": "alcohol reduction", "unit": "alcohol_abstinence_ema:1", "t": 0.6453, "seq": 1, "kind": "measure", "construct": "craving", "instrument": "EMA (random assessment): craving, 1 item", "value": 1.0, "range": [1, 7], "assessment": "random"}
-{"dataset": "alcohol_abstinence_ema", "domain": "alcohol reduction", "unit": "alcohol_abstinence_ema:1", "t": 1.4921, "seq": 3, "kind": "opportunity", "available": true, "planned": false, "trigger": "temptation"}
-{"dataset": "alcohol_abstinence_ema", "domain": "alcohol reduction", "unit": "alcohol_abstinence_ema:1", "t": 27, "seq": 99999, "kind": "behavior", "behavior": "alcohol.abstinent", "value": 0, "unit_of_measure": "abstinent (1/0)", "source": "self", "window": "whole EMA period"}
-```
 
 ## What a reader must know
 

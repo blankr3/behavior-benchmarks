@@ -10,7 +10,7 @@ HeartSteps V1: micro-randomized walking prompts
 | Source | https://github.com/klasnja/HeartStepsV1 |
 | License | CC-BY-4.0 (commercial_ok: `True`) |
 | Access | open download |
-| In this repo | yes: `data/heartsteps/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py heartsteps` fetches and builds it |
 | Cite | Klasnja P, Smith S, Seewald NJ, Lee A, Hall K, Luers B, Hekler EB, Murphy SA. Efficacy of contextually tailored suggestions for physical activity: a micro-randomized optimization trial of HeartSteps. Ann Behav Med 53:573 (2019). |
 
 ## In the standard format
@@ -42,16 +42,6 @@ Each unit is observed for a median of 42.8 days. Moments the person was availabl
 - `self_efficacy`: 72
 - `activity_level`: 65
 - `conscientiousness`: 37
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "heartsteps", "domain": "physical activity", "unit": "heartsteps:1", "t": 0.0, "seq": 0, "kind": "opportunity", "available": true, "planned": false}
-{"dataset": "heartsteps", "domain": "physical activity", "unit": "heartsteps:1", "t": 0.0, "seq": 0, "kind": "prompt", "prompted": true, "p_prompt": 0.6, "content": "sedentary"}
-{"dataset": "heartsteps", "domain": "physical activity", "unit": "heartsteps:1", "t": 0.0, "seq": 0, "kind": "report", "asked_by": "app", "answered": true, "latency": null, "value": "good", "within": "until the next prompt"}
-{"dataset": "heartsteps", "domain": "physical activity", "unit": "heartsteps:1", "t": 0.0, "seq": 0, "kind": "behavior", "behavior": "physical_activity.walk_after_prompt", "value": 1311.0, "before": 0.0, "unit_of_measure": "steps", "source": "sensor", "window": "30 min after the decision point"}
-{"dataset": "heartsteps", "domain": "physical activity", "unit": "heartsteps:1", "t": 0, "seq": 0, "kind": "measure", "construct": "self_efficacy", "instrument": "Self-efficacy for physical activity", "value": 19.0, "when": "intake"}
-```
 
 ## What a reader must know
 

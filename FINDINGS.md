@@ -2,7 +2,7 @@
 
 ![Audited findings board](visuals/findings/board.png)
 
-> **100% machine-audited from `results/evidence_pack.json` (`sha256: ea9ad32a304ece54`).** Covers **51 harmonized datasets** across **18 domains** (692,078 units, 9.83M events; 25 commercial-cleared). Every number is pulled programmatically from computed JSON outputs — zero hand-typed stats, and **WIP literature notes (`literature/`) are quarantined off this board**.
+> **100% machine-audited from `results/evidence_pack.json` (`sha256: ea9ad32a304ece54`).** Covers **53 harmonized datasets** across **20 domains** (692,311 units, 9.89M events; 26 commercial-cleared). Every number is pulled programmatically from computed JSON outputs — zero hand-typed stats, and **WIP literature notes (`literature/`) are quarantined off this board**.
 
 **Interactive pages:** [Audited Findings Board](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [4-Act Visual Essay](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [Interactive Streaks Model](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) · [All Visuals Index](visuals/README.md)
 

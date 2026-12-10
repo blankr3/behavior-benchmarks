@@ -10,7 +10,7 @@ PersuasionForGood: persuasion dialogues with intended and actual charitable dona
 | Source | https://gitlab.com/ucdavisnlp/persuasionforgood |
 | License | Apache-2.0 (commercial_ok: `True`) |
 | Access | open download (GitLab) |
-| In this repo | yes: `data/persuasion_for_good/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py persuasion_for_good` fetches and builds it |
 | Cite | Wang X, Shi W, Kim R, Oh Y, Yang S, Zhang J, Yu Z. Persuasion for Good: Towards a Personalized Persuasive Dialogue System for Social Good. ACL 2019. arXiv:1906.06725 |
 
 ## In the standard format
@@ -57,15 +57,6 @@ Each unit is observed for a median of 0 days. Intentions with a rated strength: 
 
 - `giving.donation_usd, deadline, self`: 217
 - `giving.donation_usd_persuader, deadline, self`: 40
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "persuasion_for_good", "domain": "charitable giving", "unit": "persuasion_for_good:20180527-123001_539_live", "t": 0, "seq": 0, "kind": "turn", "role": "helper", "act": null, "act_source": null, "native": null, "text": "Would you like to donate to a children's charity called Save the Children?", "turn": 0, "annotated": false}
-{"dataset": "persuasion_for_good", "domain": "charitable giving", "unit": "persuasion_for_good:20180527-123001_539_live", "t": 0, "seq": 100001, "kind": "behavior", "behavior": "giving.donation_usd_persuader", "value": 0.0, "unit_of_measure": "USD", "source": "log", "window": "right after the chat", "role": "helper", "person": "user_1107", "over_pay": false, "turns": 10.0}
-{"dataset": "persuasion_for_good", "domain": "charitable giving", "unit": "persuasion_for_good:20180527-210026_713_live", "t": 0, "seq": -1, "kind": "measure", "construct": "extraversion", "instrument": "Big Five Inventory (1-5)", "value": 3.6, "range": [1, 5], "role": "helper", "person": "user_1421"}
-{"dataset": "persuasion_for_good", "domain": "charitable giving", "unit": "persuasion_for_good:20180717-200206_41_live", "t": 0, "seq": 100000, "kind": "intention", "behavior": "giving.donation_usd", "target": 0.5, "unit_of_measure": "USD", "horizon": "deadline", "due_t": 0, "set_by": "self", "cue": null, "strength": null, "role": "client", "person": "user_1494", "over_pay": false}
-```
 
 ## What a reader must know
 

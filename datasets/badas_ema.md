@@ -10,7 +10,7 @@ BADAS-EMA: twice-daily smartphone EMA of mood symptoms, sleep, medication adhere
 | Source | https://doi.org/10.7910/DVN/BBJJPC |
 | License | CC0-1.0 (commercial_ok: `True`) |
 | Access | open download (Harvard Dataverse) |
-| In this repo | yes: `data/badas_ema/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py badas_ema` fetches and builds it |
 | Cite | O'Rourke N. BADAS - EMA. Harvard Dataverse (2025), doi:10.7910/DVN/BBJJPC. Methods: O'Rourke N, Sixsmith A, BADAS Study Team. Ecological momentary assessment of mood and movement with bipolar disorder over time: participant recruitment and efficacy of study methods. International Journal of Methods in Psychiatric Research 30(4), e1895 (2021). |
 
 ## In the standard format
@@ -38,14 +38,6 @@ Each unit is observed for a median of 120.4 days. Asks answered: 60%. Asks recon
 
 - `app, am questionnaire that day (ask inferred)`: 7,292
 - `app, pm questionnaire that day (ask inferred)`: 7,292
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "badas_ema", "domain": "mental health", "unit": "badas_ema:1286", "t": 0.3125, "seq": 0, "kind": "behavior", "behavior": "medication.taken", "value": 1, "unit_of_measure": "took as prescribed (1/0)", "source": "self", "window": "since the last morning report (morning item)", "adhere_native": 0}
-{"dataset": "badas_ema", "domain": "mental health", "unit": "badas_ema:1286", "t": 0.3125, "seq": 0, "kind": "measure", "construct": "depressive_symptoms", "instrument": "BDSx depression (10 items 0-2; cognitive 4, somatic 5)", "value": 9.0, "range": [0, 20], "clinical_depression": 0.0, "mixed": 0.0, "questionnaire": "am", "prompted": false, "sex": 2}
-{"dataset": "badas_ema", "domain": "mental health", "unit": "badas_ema:1286", "t": 0.375, "seq": 10000, "kind": "report", "asked_by": "app", "answered": true, "latency": null, "value": null, "within": "am questionnaire that day (ask inferred)", "asked_index": 0, "answered_prompted": true, "questionnaire": "am", "inferred": true, "study_compliance": 0.7252511181996767}
-```
 
 ## What a reader must know
 

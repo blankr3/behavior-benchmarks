@@ -1,11 +1,11 @@
 {
   "schema_version": "2.1",
   "corpus": {
-    "datasets": 51,
-    "domains": 18,
-    "units": 692078,
-    "events": 9829353,
-    "commercial_ok": 25
+    "datasets": 53,
+    "domains": 20,
+    "units": 692311,
+    "events": 9888239,
+    "commercial_ok": 26
   },
   "rubric": {
     "high": "Benchmark compartment: ≥5 studies across ≥3 domains; pooled 95% CI AND 95% prediction interval both exclude null; holds under leave-one-dataset/domain-out.",

@@ -10,7 +10,7 @@ MIBot: a fully generative motivational-interviewing chatbot for smokers (v6.3A),
 | Source | https://github.com/cimhasgithub/MIBOT_ACL2025 |
 | License | CC-BY-SA-4.0 (commercial_ok: `True`) |
 | Access | open download (GitHub) |
-| In this repo | yes: `data/mibot/events.jsonl` |
+| In this repo | no (license or size): `python3 -I scripts/build.py mibot` fetches and builds it |
 | Cite | Mahmood Z, Ali S, Zhu J, et al., Rose J. A Fully Generative Motivational Interviewing Counsellor Chatbot for Moving Smokers Towards the Decision to Quit. Findings of ACL 2025, 25008-25043. doi:10.18653/v1/2025.findings-acl.1283 |
 
 ## In the standard format
@@ -56,15 +56,6 @@ Each unit is observed for a median of 7 days. 212 events have no time (the sourc
 
 - `liked_bot`: 106
 - `found_helpful`: 106
-
-First row of each kind, as stored:
-
-```json
-{"dataset": "mibot", "domain": "smoking cessation", "unit": "mibot:0110514810081a14", "t": 0, "seq": 0, "kind": "measure", "construct": "nicotine_dependence", "instrument": "Heaviness of Smoking Index", "value": 3.0, "range": [0, 6], "when": "intake", "cigarettes_per_day": 15.0}
-{"dataset": "mibot", "domain": "smoking cessation", "unit": "mibot:0110514810081a14", "t": 0, "seq": 0, "kind": "turn", "role": "helper", "act": "other", "act_source": "model", "native": "Other", "text": "Hello!", "volley": 3272}
-{"dataset": "mibot", "domain": "smoking cessation", "unit": "mibot:0110514810081a14", "t": 0, "seq": 1000001, "kind": "behavior", "behavior": "smoking.quit_attempt", "value": 0.0, "before": 1.0, "unit_of_measure": "quit attempts", "source": "self", "window": "week", "any_attempt": false, "any_before": true}
-{"dataset": "mibot", "domain": "smoking cessation", "unit": "mibot:0110514810081a14", "t": null, "seq": 1000000, "kind": "outcome", "name": "liked_bot", "value": 1}
-```
 
 ## What a reader must know
 

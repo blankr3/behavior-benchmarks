@@ -156,7 +156,7 @@ def cmd_mcp(args):
             prefix = '[dry-run] ' if r['dry_run'] else ''
             print(f'{prefix}{r["client"]}: {r["action"]} -> {r["path"]}')
         if not args.dry_run:
-            print('Reload your MCP client (or start a new chat) to use the 6 behavior-benchmarks tools.')
+            print('Reload your MCP client (or start a new chat) to use the 10 behavior-benchmarks tools.')
         return 0
     if action == 'uninstall':
         res = mcp_install.uninstall(client=args.client, dry_run=args.dry_run)
@@ -228,14 +228,14 @@ def main(argv=None):
     p = sub.add_parser('mcp', help='Run or auto-install the zero-dependency stdio MCP server for AI agents')
     mcp_sub = p.add_subparsers(dest='mcp_action')
     mcp_sub.add_parser('serve', help='Run the stdio MCP server (default when no subcommand is given)')
-    mi = mcp_sub.add_parser('install', help='Auto-configure the MCP server in Antigravity, Claude Desktop, Cursor, or Windsurf')
-    mi.add_argument('--client', default='auto', choices=('auto', 'all', 'antigravity', 'claude-desktop', 'cursor', 'windsurf'),
+    mi = mcp_sub.add_parser('install', help='Auto-configure the MCP server in Antigravity, Claude Code, Claude Desktop, Cursor, or Windsurf')
+    mi.add_argument('--client', default='auto', choices=('auto', 'all', 'antigravity', 'claude-code', 'claude-desktop', 'cursor', 'windsurf'),
                     help='Target MCP client (default: auto-detect installed clients)')
     mi.add_argument('--dry-run', action='store_true', help='Preview config changes without writing')
     ms = mcp_sub.add_parser('status', help='Show which MCP clients have behavior-benchmarks installed')
     ms.add_argument('--json', action='store_true')
     mu = mcp_sub.add_parser('uninstall', help='Remove behavior-benchmarks from MCP client config(s)')
-    mu.add_argument('--client', default='auto', choices=('auto', 'all', 'antigravity', 'claude-desktop', 'cursor', 'windsurf'))
+    mu.add_argument('--client', default='auto', choices=('auto', 'all', 'antigravity', 'claude-code', 'claude-desktop', 'cursor', 'windsurf'))
     mu.add_argument('--dry-run', action='store_true')
     p.set_defaults(func=cmd_mcp)
 

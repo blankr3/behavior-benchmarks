@@ -7,18 +7,18 @@
    "val": 5
   },
   "annomi": {
-   "val": 32,
    "train": 70,
+   "val": 32,
    "test": 31
   },
   "badas_ema": {
    "train": 29,
-   "val": 9,
-   "test": 11
+   "test": 11,
+   "val": 9
   },
   "college_goals": {
-   "train": 2352,
    "val": 826,
+   "train": 2352,
    "test": 793
   },
   "copenhagen_networks": {
@@ -27,33 +27,38 @@
    "val": 146
   },
   "counsel_chat": {
-   "val": 182,
    "train": 567,
+   "val": 182,
    "test": 191
   },
   "covidaffect": {
    "test": 202,
-   "val": 196,
-   "train": 601
+   "train": 601,
+   "val": 196
   },
   "drink_less_mrt": {
-   "test": 112,
    "train": 325,
-   "val": 129
+   "val": 129,
+   "test": 112
+  },
+  "emolife_ema": {
+   "test": 10,
+   "train": 33,
+   "val": 15
   },
   "esconv": {
+   "test": 253,
    "train": 790,
-   "val": 257,
-   "test": 253
+   "val": 257
   },
   "fitbit_mturk": {
-   "train": 19,
    "val": 9,
+   "train": 19,
    "test": 7
   },
   "goodreads_toread": {
-   "train": 67690,
    "val": 22743,
+   "train": 67690,
    "test": 22631
   },
   "gym_team": {
@@ -61,19 +66,24 @@
    "train": 234,
    "val": 76
   },
+  "habit_automaticity_daily": {
+   "train": 107,
+   "val": 27,
+   "test": 41
+  },
   "habitwalk": {
    "train": 24,
-   "val": 7,
-   "test": 9
+   "test": 9,
+   "val": 7
   },
   "haie_4": {
-   "train": 765,
+   "val": 264,
    "test": 235,
-   "val": 264
+   "train": 765
   },
   "heartsteps": {
-   "train": 23,
    "val": 7,
+   "train": 23,
    "test": 7
   },
   "hlqc": {
@@ -83,58 +93,58 @@
   },
   "illinois_wellness": {
    "train": 2874,
-   "val": 940,
-   "test": 1020
+   "test": 1020,
+   "val": 940
   },
   "jamie_coach": {
-   "test": 26,
+   "val": 28,
    "train": 60,
-   "val": 28
+   "test": 26
   },
   "jody_coach": {
    "train": 27,
-   "val": 5,
-   "test": 7
+   "test": 7,
+   "val": 5
   },
   "kddcup15_mooc": {
-   "train": 120514,
    "test": 40250,
+   "train": 120514,
    "val": 40140
   },
   "kmi": {
-   "val": 191,
+   "test": 206,
    "train": 603,
-   "test": 206
+   "val": 191
   },
   "leichter_leben": {
-   "val": 4,
    "train": 17,
-   "test": 7
+   "test": 7,
+   "val": 4
   },
   "lifesnaps": {
-   "val": 13,
+   "train": 44,
    "test": 14,
-   "train": 44
+   "val": 13
   },
   "lsapp": {
    "train": 177,
-   "val": 58,
-   "test": 57
+   "test": 57,
+   "val": 58
   },
   "mayhugh_alcohol_ema": {
    "train": 22,
-   "test": 5,
-   "val": 5
+   "val": 5,
+   "test": 5
   },
   "mi_welivita": {
-   "val": 376,
    "train": 1218,
-   "test": 406
+   "test": 406,
+   "val": 376
   },
   "mibot": {
+   "test": 21,
    "train": 59,
-   "val": 26,
-   "test": 21
+   "val": 26
   },
   "midas": {
    "train": 46,
@@ -147,9 +157,9 @@
    "val": 120
   },
   "nhanes_pax": {
-   "val": 2931,
    "train": 8833,
-   "test": 2929
+   "test": 2929,
+   "val": 2931
   },
   "one_sec": {
    "train": 171,
@@ -168,12 +178,12 @@
   },
   "oulad": {
    "train": 19490,
-   "test": 6555,
-   "val": 6548
+   "val": 6548,
+   "test": 6555
   },
   "persuasion_for_good": {
-   "train": 595,
    "test": 201,
+   "train": 595,
    "val": 221
   },
   "planning_studying": {
@@ -187,39 +197,39 @@
    "train": 7
   },
   "procrastination_diaries": {
-   "train": 479,
    "val": 159,
+   "train": 479,
    "test": 151
   },
   "procrastination_phone": {
+   "val": 50,
    "train": 155,
-   "test": 46,
-   "val": 50
+   "test": 46
   },
   "sam_smoking": {
    "train": 444,
-   "test": 149,
-   "val": 124
+   "val": 124,
+   "test": 149
   },
   "savings_trial": {
+   "val": 48,
    "test": 34,
-   "train": 142,
-   "val": 48
+   "train": 142
   },
   "smartpa": {
    "train": 25,
-   "test": 10,
-   "val": 17
+   "val": 17,
+   "test": 10
   },
   "smoking_lapse_ema": {
-   "test": 10,
+   "val": 5,
    "train": 23,
-   "val": 5
+   "test": 10
   },
   "staywell_mrt": {
    "test": 180,
-   "val": 188,
-   "train": 581
+   "train": 581,
+   "val": 188
   },
   "steph_coach": {
    "train": 72,
@@ -227,28 +237,28 @@
    "test": 21
   },
   "stepup_gym": {
-   "test": 12091,
    "train": 36837,
-   "val": 12365
+   "val": 12365,
+   "test": 12091
   },
   "stress_r01": {
-   "val": 16,
    "train": 48,
-   "test": 15
+   "test": 15,
+   "val": 16
   },
   "studentlife": {
    "train": 30,
-   "val": 11,
-   "test": 8
+   "test": 8,
+   "val": 11
   },
   "uic": {
-   "val": 4,
    "train": 16,
-   "test": 6
+   "test": 6,
+   "val": 4
   },
   "wealth_ema": {
-   "train": 387,
    "val": 127,
+   "train": 387,
    "test": 112
   },
   "xuetangx_mooc": {

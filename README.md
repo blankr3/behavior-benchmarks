@@ -2,10 +2,10 @@
 
 **Do solo habit streaks actually lock in? Do nudges rescue low performers? Do friends make you exercise more?**
 
-We harmonized **51 public longitudinal behavioral studies** (**692,078 people/conversations**, **9.83M events**, **18 domains**) into one zero-dependency open format (Schema v2) to find out — and shipped the loader, CLI, Jupyter quickstart, audited visual essay, and an MCP server for AI agents.
+We harmonized **53 public longitudinal behavioral studies** (**692,311 people/conversations**, **9.89M events**, **20 domains**) into one zero-dependency open format (Schema v2) to find out — and shipped the loader, CLI, Jupyter quickstart, audited visual essay, and a full-coverage 10-tool MCP server for AI agents.
 
 **Explore live (no install needed):**
-[**Audited Findings Board (19 cards)**](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [**4-Act Visual Essay**](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [**Interactive Streaks & Tie-Dilution Simulator**](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) · [**Browse All 51 Datasets**](datasets/README.md)
+[**Audited Findings Board (19 cards)**](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [**4-Act Visual Essay**](https://blankr3.github.io/behavior-benchmarks/visuals/physics/) · [**Interactive Streaks & Tie-Dilution Simulator**](https://blankr3.github.io/behavior-benchmarks/visuals/streaks/) · [**Browse All 53 Datasets**](datasets/README.md)
 
 [![Persistence map across 15 check-in studies and 6 self-set goal studies](visuals/physics/phase_diagram.png)](https://blankr3.github.io/behavior-benchmarks/visuals/physics/)
 
@@ -61,7 +61,7 @@ print(f"LifeSnaps daily step goals met: {sum(d['enacted'] for d in done) / len(d
 ```
 
 - **Interactive notebook:** [`examples/quickstart.ipynb`](examples/quickstart.ipynb) (tested in CI on every push)
-- **Fetch any of the other 47 studies on demand:** `bb fetch nethealth copenhagen_networks` (or `bb fetch --all`) — 4 small CC0/CC-BY showcase datasets (`lifesnaps`, `mayhugh_alcohol_ema`, `gym_team`, `illinois_wellness`) are bundled in git for instant offline demos and CI; all 51 are reproducible directly from their original open archives.
+- **Fetch any of the other 48 studies on demand:** `bb fetch habit_automaticity_daily nethealth` (or `bb fetch --all`) — 5 small CC0/CC-BY showcase datasets (`lifesnaps`, `mayhugh_alcohol_ema`, `gym_team`, `illinois_wellness`, `emolife_ema`) are bundled in git for instant offline demos and CI; all 53 are reproducible directly from their original open archives.
 
 ### 2. Regenerate findings & visualizations
 
@@ -120,13 +120,13 @@ Plug `behavior-benchmarks` straight into **Antigravity, Claude Desktop, Cursor, 
 - **Or run one command locally** (auto-detects installed clients and merges safely without touching existing configs):
 
 ```bash
-bb mcp install                 # auto-detects Antigravity, Claude Desktop, Cursor, Windsurf
+bb mcp install                 # auto-detects Antigravity, Claude Code, Claude Desktop, Cursor, Windsurf
 bb mcp status                  # check where it is installed
 ```
 
 *(Opening this repo in Claude Code auto-discovers [`.mcp.json`](.mcp.json) with zero setup.)*
 
-Exposes 6 structured tools (`list_datasets`, `get_dataset_card`, `sample_events`, `get_audited_findings`, `validate_and_fingerprint`, `scaffold_new_adapter`) so any agent can explore datasets, fact-check against `evidence_pack.json`, or scaffold & validate new adapters automatically. Full details & manual JSON: **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
+Exposes **10 structured tools covering 100% of the repo** (`list_datasets`, `get_dataset_card`, `sample_events`, `get_audited_findings`, `search_interventions`, `get_coaching_insights`, `query_results`, `analyze_dataset`, `validate_and_fingerprint`, `scaffold_new_adapter`) so any agent can search all 84 randomized intervention arms, inspect the 11 coaching dialogue corpora, run safe ad-hoc filtering/aggregation/correlation over raw event streams, or scaffold new adapters. Full details: **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
 
 ---
 
@@ -166,7 +166,7 @@ All 19 empirical findings are generated programmatically from computed JSONs int
 
 ## Corpus & Schema v2 at a glance
 
-- **51 studies across 18 domains** (**4** small CC0/CC-BY showcase datasets bundled in `data/` for offline quickstart & CI; **all 51** reproducible via `bb fetch`; **25** commercial-cleared): physical activity (17), study (7), counselling (6), mental health (3), smoking (3), alcohol (3), workplace (1 — Illinois Workplace Wellness QJE RCT), plus finance, reading, oral health, giving, digital use, digital wellbeing, procrastination, social contact, coaching, emotional support, and mixed EMA.
+- **53 studies across 20 domains** (**5** small CC0/CC-BY showcase datasets bundled in `data/` for offline quickstart & CI; **all 53** reproducible via `bb fetch`; **26** commercial-cleared): physical activity (17), study (7), counselling (6), mental health (3), smoking (3), alcohol (3), workplace (1 — Illinois Workplace Wellness QJE RCT), habit formation (1 — daily intention, automaticity & cue consistency), emotion regulation (1 — momentary anger rumination & self-control EMA), plus finance, reading, oral health, giving, digital use, digital wellbeing, procrastination, social contact, coaching, emotional support, and mixed EMA.
 - **11 Schema v2 event kinds:** `intention` (with directional `op`: `>=`, `<=`, `==` for abstinence), `opportunity`, `prompt`, `report`, `behavior`, `measure`, `turn`, `outcome`, plus v2 `person` (static traits), `edge` (peer/roommate/partner graphs), and `observation` (active/wear/censoring windows). Full spec: [docs/DESIGN.md](docs/DESIGN.md).
 - **Perspective & invitation:** Built from a physicist and technologist lens trying to make longitudinal behavioral studies easy to load, audit, and test quantitatively. Every finding ships with explicit confidence tiers, negative controls, and `"Does NOT say"` guardrails — behavioral scientists and researchers are warmly invited to scrutinize the rubric, challenge interpretations, or open a PR with a new study.
 
@@ -193,4 +193,4 @@ behavior-benchmarks/
 
 ## Credit, citation, and licenses
 
-Cite the original papers: every [dataset page](datasets/README.md) lists its source URL, citation, license, and `commercial_ok` status (`True` / `False` / `unknown`). Only 4 small CC0/CC-BY showcase datasets (`lifesnaps`, `mayhugh_alcohol_ema`, `gym_team`, `illinois_wellness`) are bundled in git for offline quickstart and CI; all 51 datasets are fetched directly from their upstream archives via `bb fetch` under their original terms. To cite this benchmark repository itself, use [CITATION.cff](CITATION.cff) (or GitHub's *Cite this repository* button). Repository code: **MIT**.
+Cite the original papers: every [dataset page](datasets/README.md) lists its source URL, citation, license, and `commercial_ok` status (`True` / `False` / `unknown`). Only 5 small CC0/CC-BY showcase datasets (`lifesnaps`, `mayhugh_alcohol_ema`, `gym_team`, `illinois_wellness`, `emolife_ema`) are bundled in git for offline quickstart and CI; all 53 datasets are fetched directly from their upstream archives via `bb fetch` under their original terms. To cite this benchmark repository itself, use [CITATION.cff](CITATION.cff) (or GitHub's *Cite this repository* button). Repository code: **MIT**.
