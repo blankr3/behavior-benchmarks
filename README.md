@@ -126,7 +126,9 @@ bb mcp status                  # check where it is installed
 
 *(Opening this repo in Claude Code auto-discovers [`.mcp.json`](.mcp.json) with zero setup.)*
 
-Exposes **10 structured tools covering 100% of the repo** (`list_datasets`, `get_dataset_card`, `sample_events`, `get_audited_findings`, `search_interventions`, `get_coaching_insights`, `query_results`, `analyze_dataset`, `validate_and_fingerprint`, `scaffold_new_adapter`) so any agent can search all 84 randomized intervention arms, inspect the 11 coaching dialogue corpora, run safe ad-hoc filtering/aggregation/correlation over raw event streams, or scaffold new adapters. Full details: **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
+Exposes **10 structured tools covering 100% of the repo** (`list_datasets`, `get_dataset_card`, `sample_events`, `get_audited_findings`, `search_interventions`, `get_coaching_insights`, `query_results`, `analyze_dataset`, `validate_and_fingerprint`, `scaffold_new_adapter`) so any agent can search all 84 randomized intervention arms, inspect the 11 coaching dialogue corpora, run safe ad-hoc filtering/aggregation/correlation over raw event streams, or scaffold new adapters. Run the live 5-claim audit yourself (`python3 -I examples/demo_mcp_audit.py`) or see **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
+
+[![Live MCP 5-claim audit: Standard LLM vs. Agent + behavior-benchmarks MCP](visuals/mcp_demo_card.png)](docs/AGENT_MCP.md)
 
 ---
 
