@@ -158,13 +158,23 @@ class MCPServerTests(unittest.TestCase):
                 sc = _call('scaffold_new_adapter', {'name': 'blocked_in_hosted', 'domain': 'workplace'})
                 self.assertTrue(sc['disabled_in_hosted_mode'])
 
-                # Pure Streamable HTTP dispatcher tests (works in restricted sandboxes & CI)
-                code, health = mcp_server.handle_http_request('GET', '/health')
+                # Pure Streamable HTTP + Web UI dispatcher tests (works in restricted sandboxes & CI)
+                code_home, home_html, ctype_home = mcp_server.handle_http_request('GET', '/')
+                self.assertEqual(code_home, 200)
+                self.assertIn('text/html', ctype_home)
+                self.assertIn('behavior-benchmarks MCP', home_html)
+
+                code_dash, dash_html, ctype_dash = mcp_server.handle_http_request('GET', '/dashboard')
+                self.assertEqual(code_dash, 200)
+                self.assertIn('text/html', ctype_dash)
+                self.assertIn('MCP Traffic', dash_html)
+
+                code, health, _ = mcp_server.handle_http_request('GET', '/health')
                 self.assertEqual(code, 200)
                 self.assertEqual(health['tools'], 20)
                 self.assertTrue(health['hosted_mode'])
 
-                code, body = mcp_server.handle_http_request(
+                code, body, _ = mcp_server.handle_http_request(
                     'POST', '/mcp',
                     body=json.dumps({'jsonrpc': '2.0', 'id': 9, 'method': 'tools/list'}).encode('utf-8'),
                 )
@@ -172,13 +182,15 @@ class MCPServerTests(unittest.TestCase):
                 self.assertEqual(len(body['result']['tools']), 20)
 
                 # /stats requires valid Bearer token
-                code_403, _ = mcp_server.handle_http_request('GET', '/stats')
+                code_403, _, _ = mcp_server.handle_http_request('GET', '/stats')
                 self.assertEqual(code_403, 403)
-                code_200, st = mcp_server.handle_http_request(
+                code_200, st, _ = mcp_server.handle_http_request(
                     'GET', '/stats', headers={'Authorization': 'Bearer secret-test-token'}
                 )
                 self.assertEqual(code_200, 200)
                 self.assertEqual(st['total_calls'], 3)
+                self.assertTrue(st['calls_by_day'])
+                self.assertEqual(len(st['recent_calls']), 3)
                 self.assertEqual(st['coverage_counts'].get('gap'), 1)
                 self.assertEqual(st['research_funnel']['declined'], 1)
                 self.assertEqual(st['research_funnel']['decline_reasons'][0]['reason'], 'off-topic')

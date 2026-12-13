@@ -12,7 +12,7 @@ Exposes 17 structured tools across 4 layers:
      get_coaching_insights, query_results, analyze_dataset, validate_and_fingerprint, scaffold_new_adapter
 """
 import collections, datetime, http.server, json, os, sys, time
-from . import analytics, eval_coach, load, research, scaffold, simulator
+from . import analytics, eval_coach, load, research, scaffold, simulator, web_ui
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_LOG_PATH = os.path.join(R, 'logs', 'mcp_usage.jsonl')
@@ -634,7 +634,8 @@ def summarize_usage_log(log_path=None):
     if not os.path.exists(path):
         return {
             'log_path': path, 'total_calls': 0, 'error_count': 0, 'avg_duration_ms': 0.0,
-            'by_tool': {}, 'coverage_counts': {}, 'top_gaps': [],
+            'by_tool': {}, 'coverage_counts': {}, 'top_gaps': [], 'calls_by_day': [], 'recent_calls': [],
+            'hosted_submissions_count': 0,
             'research_funnel': {'literature_searches': 0, 'recorded': 0, 'declined': 0, 'deferred': 0, 'decline_reasons': []},
         }
     rows = []
@@ -646,6 +647,7 @@ def summarize_usage_log(log_path=None):
                 except json.JSONDecodeError:
                     continue
     by_tool = collections.Counter()
+    by_day = collections.Counter()
     cov = collections.Counter()
     gap_queries = collections.Counter()
     lit_searches = 0
@@ -658,6 +660,8 @@ def summarize_usage_log(log_path=None):
     for r in rows:
         t = r.get('tool', 'unknown')
         by_tool[t] += 1
+        if r.get('ts'):
+            by_day[str(r['ts'])[:10]] += 1
         if r.get('is_error'):
             errs += 1
         if isinstance(r.get('duration_ms'), (int, float)):
@@ -679,14 +683,25 @@ def summarize_usage_log(log_path=None):
                 deferred += 1
             elif dec == 'saved':
                 recorded += 1
+    sub_path = os.path.join(R, 'logs', 'hosted_submissions.json')
+    sub_count = 0
+    if os.path.exists(sub_path):
+        try:
+            with open(sub_path, encoding='utf-8') as sf:
+                sub_count = len((json.load(sf) or {}).get('entries') or [])
+        except Exception:
+            sub_count = 0
     return {
         'log_path': path,
         'total_calls': len(rows),
         'error_count': errs,
         'avg_duration_ms': round(sum(durs) / len(durs), 1) if durs else 0.0,
         'by_tool': dict(by_tool.most_common()),
+        'calls_by_day': [{'day': d, 'calls': by_day[d]} for d in sorted(by_day)[-14:]],
         'coverage_counts': dict(cov),
         'top_gaps': [{'query': q, 'count': c} for q, c in gap_queries.most_common(15)],
+        'recent_calls': rows[-25:],
+        'hosted_submissions_count': sub_count,
         'research_funnel': {
             'literature_searches': lit_searches,
             'recorded': recorded,
@@ -698,47 +713,52 @@ def summarize_usage_log(log_path=None):
 
 
 def handle_http_request(method, path, body=b'', headers=None):
-    """Pure-Python Streamable HTTP MCP dispatcher (testable without sockets). Returns (status_code, payload_or_None)."""
+    """Pure-Python Streamable HTTP MCP & Web UI dispatcher. Returns (status_code, payload, content_type)."""
     p = (path or '/').split('?', 1)[0].rstrip('/') or '/'
     hdrs = {k.lower(): v for k, v in (headers or {}).items()}
     if method == 'OPTIONS':
-        return 204, None
-    if method == 'GET' and p in ('/', '/health'):
+        return 204, None, 'text/plain'
+    if method == 'GET' and p == '/':
+        page = web_ui.render_public_home(summarize_usage_log(), hosted=_hosted_mode(), tool_count=len(TOOLS))
+        return 200, page, 'text/html; charset=utf-8'
+    if method == 'GET' and p == '/dashboard':
+        return 200, web_ui.render_dashboard_page(), 'text/html; charset=utf-8'
+    if method == 'GET' and p == '/health':
         return 200, {
             'status': 'ok', 'server': 'behavior-benchmarks', 'version': '3.0.0',
             'tools': len(TOOLS), 'hosted_mode': _hosted_mode(), 'mcp_endpoint': '/mcp',
-        }
+        }, 'application/json; charset=utf-8'
     if method == 'GET' and p == '/stats':
         token = os.environ.get('BB_MCP_STATS_TOKEN', '').strip()
         if not token or hdrs.get('authorization') != f'Bearer {token}':
-            return 403, {'error': 'Set BB_MCP_STATS_TOKEN and pass Authorization: Bearer <token>'}
-        return 200, summarize_usage_log()
+            return 403, {'error': 'Set BB_MCP_STATS_TOKEN and pass Authorization: Bearer <token>'}, 'application/json; charset=utf-8'
+        return 200, summarize_usage_log(), 'application/json; charset=utf-8'
     if method == 'POST' and p == '/mcp':
         if len(body) > 256 * 1024:
-            return 413, {'error': 'Request body too large (max 256 KB)'}
+            return 413, {'error': 'Request body too large (max 256 KB)'}, 'application/json; charset=utf-8'
         try:
             msg = json.loads(body.decode('utf-8', 'replace'))
         except json.JSONDecodeError as exc:
-            return 400, {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32700, 'message': f'Parse error: {exc}'}}
+            return 400, {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32700, 'message': f'Parse error: {exc}'}}, 'application/json; charset=utf-8'
         resp = handle_request(msg)
-        return (202, None) if resp is None else (200, resp)
-    return 404, {'error': 'Use POST /mcp, GET /health, or GET /stats'}
+        return (202, None, 'text/plain') if resp is None else (200, resp, 'application/json; charset=utf-8')
+    return 404, {'error': 'Use GET /, GET /dashboard, GET /health, GET /stats, or POST /mcp'}, 'application/json; charset=utf-8'
 
 
 def make_http_server(host='127.0.0.1', port=8765):
-    """Create a zero-dependency Streamable HTTP MCP server (`POST /mcp`, `GET /health`, `GET /stats`)."""
+    """Create a zero-dependency Streamable HTTP MCP + Web Dashboard server."""
     class _MCPHandler(http.server.BaseHTTPRequestHandler):
         def _dispatch(self, method):
             length = int(self.headers.get('Content-Length') or 0)
             body = self.rfile.read(min(length, 300 * 1024)) if length > 0 else b''
-            code, payload = handle_http_request(method, self.path, body=body, headers=dict(self.headers.items()))
+            code, payload, ctype = handle_http_request(method, self.path, body=body, headers=dict(self.headers.items()))
             self.send_response(code)
             self.send_header('Access-Control-Allow-Origin', '*')
             self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
             self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization, Mcp-Session-Id')
             if payload is not None:
-                raw = json.dumps(payload, ensure_ascii=False).encode('utf-8')
-                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                raw = payload.encode('utf-8') if isinstance(payload, str) else json.dumps(payload, ensure_ascii=False).encode('utf-8')
+                self.send_header('Content-Type', ctype)
                 self.send_header('Content-Length', str(len(raw)))
                 self.end_headers()
                 self.wfile.write(raw)
