@@ -1,9 +1,9 @@
 """One-command refresh & drift check for audited findings and visuals (stdlib core; Playwright optional for --png).
 
 Usage:
-  python3 -I scripts/refresh.py            # rebuild evidence_pack.json, FINDINGS.md, HTML & SVGs
-  python3 -I scripts/refresh.py --png      # also re-render all 2x PNGs via Playwright
-  python3 -I scripts/refresh.py --check    # exit 1 if any generated finding/HTML/SVG drifted from source JSONs
+  python3 -I scripts/refresh.py            # rebuild evidence_pack.json, FINDINGS.md, HTML & social SVG
+  python3 -I scripts/refresh.py --png      # also re-render 2x PNGs via Playwright
+  python3 -I scripts/refresh.py --check    # exit 1 if any generated output drifted from source JSONs
 """
 import argparse, hashlib, os, subprocess, sys
 
@@ -14,10 +14,7 @@ TRACKED_OUTPUTS = [
     'results/evidence_pack.json',
     'FINDINGS.md',
     'visuals/findings/index.html',
-    'visuals/physics/phase_diagram.svg',
-    'visuals/physics/who_vs_when.svg',
-    'visuals/physics/susceptibility.svg',
-    'visuals/physics/network_coupling.svg',
+    'visuals/social_coupling.svg',
 ]
 
 
@@ -25,7 +22,11 @@ def _snap():
     out = {}
     for rel in TRACKED_OUTPUTS:
         p = os.path.join(R, rel)
-        out[rel] = hashlib.sha256(open(p, 'rb').read()).hexdigest() if os.path.exists(p) else None
+        if os.path.exists(p):
+            with open(p, 'rb') as f:
+                out[rel] = hashlib.sha256(f.read()).hexdigest()
+        else:
+            out[rel] = None
     return out
 
 
@@ -47,7 +48,7 @@ def render_board_png():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Refresh machine-audited findings and all visuals from source JSONs.')
+    ap = argparse.ArgumentParser(description='Refresh machine-audited findings and visuals from source JSONs.')
     ap.add_argument('--png', action='store_true', help='Also re-render 2x PNGs (requires Playwright)')
     ap.add_argument('--check', action='store_true', help='Verify outputs are up to date (fails if anything changes)')
     ap.add_argument('--recompute-nethealth', action='store_true', help='Recompute nethealth network_coupling.json from raw events.jsonl')
@@ -56,13 +57,8 @@ def main(argv=None):
     before = _snap() if args.check else None
     py = sys.executable
 
-    # 1. Machine-audited evidence pack -> FINDINGS.md + visuals/findings/index.html
     _run([py, '-I', 'scripts/benchmark/digest.py'])
     _run([py, '-I', 'scripts/benchmark/findings.py'])
-
-    # 2. Audited physics & network SVGs (and optionally 2x PNGs)
-    pd_cmd = [py, '-I', 'scripts/exploratory/phase_diagram.py'] + (['--png'] if args.png else [])
-    _run(pd_cmd)
 
     nc_cmd = [py, '-I', 'scripts/exploratory/network_coupling.py']
     if not args.recompute_nethealth:

@@ -19,12 +19,14 @@ def _call(name, arguments=None, req_id=1):
 
 
 class MCPServerTests(unittest.TestCase):
-    def test_initialize_and_all_10_tools_listed(self):
+    def test_initialize_and_all_19_tools_listed(self):
         r1 = mcp_server.handle_request({'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {}})
         self.assertEqual(r1['result']['serverInfo']['name'], 'behavior-benchmarks')
         r2 = mcp_server.handle_request({'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'})
         names = {t['name'] for t in r2['result']['tools']}
         self.assertEqual(names, {
+            'get_design_evidence', 'compare_mechanisms', 'search_literature', 'search_open_datasets', 'record_evidence',
+            'simulate_cohort', 'compare_policies', 'get_coach_scenarios', 'evaluate_coach_transcript',
             'list_datasets', 'get_dataset_card', 'sample_events', 'get_audited_findings',
             'search_interventions', 'get_coaching_insights', 'query_results', 'analyze_dataset',
             'validate_and_fingerprint', 'scaffold_new_adapter',

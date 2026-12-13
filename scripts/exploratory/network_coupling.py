@@ -21,8 +21,8 @@ import load as ld
 
 OUT_JSON = os.path.join(R, 'exploratory', 'network_coupling.json')
 OUT_MD = os.path.join(R, 'exploratory', 'NETWORK_COUPLING.md')
-OUT_SVG = os.path.join(R, 'visuals', 'physics', 'network_coupling.svg')
-OUT_PNG = os.path.join(R, 'visuals', 'physics', 'network_coupling.png')
+OUT_SVG = os.path.join(R, 'visuals', 'social_coupling.svg')
+OUT_PNG = os.path.join(R, 'visuals', 'social_coupling.png')
 
 PRIO = {'romantic_partner': 4, 'roommate': 3, 'close_friend': 2, 'friend': 1}
 BG, PANEL, INK, MUTED, GRID, AXIS = '#FBF9FF', '#FFFFFF', '#2A2342', '#6B6485', '#E7E1F3', '#B8AFCE'

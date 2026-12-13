@@ -1,41 +1,186 @@
-"""Zero-dependency Model Context Protocol (MCP) stdio server for AI agents (Python stdlib only).
+"""Zero-dependency Model Context Protocol (MCP) stdio server for behavioral product engineering (stdlib only).
 
-Exposes 10 structured tools covering 100% of the repository so Antigravity, Claude Code,
-Claude Desktop, Cursor, Windsurf, or any MCP client can:
-  1. Search & filter all datasets (including full-text search across titles, designs, notes)
-  2. Inspect full dataset metadata cards & commercial license status
-  3. Stream real Schema v2 event rows
-  4. Query the 19 machine-audited empirical findings (with keyword filter & license tags)
-  5. Search all 84 randomized behavioral intervention arms (results/t6.json)
-  6. Query all 11 coaching & counselling dialogue corpora (acts, listening vs. advice, transcripts)
-  7. Query any benchmark or exploratory JSON artifact (results/*.json, exploratory/*.json)
-  8. Run safe ad-hoc analysis (schema, filter, grouped aggregate, person-level correlation)
-  9. Validate & fingerprint any internal or external Schema v2 JSONL study
- 10. Scaffold a new Schema v2 dataset adapter
-
-Run:
-  bb mcp install   # one-command auto-setup for Antigravity, Claude Code, Claude Desktop, Cursor, Windsurf
-  bb mcp           # start stdio MCP server
-  bb-mcp
+Exposes 17 structured tools across 4 layers:
+  1. Mechanism Evidence & Live Research Flywheel:
+     get_design_evidence, compare_mechanisms, search_literature, search_open_datasets, record_evidence
+  2. Cohort & Group Learning Simulator:
+     simulate_cohort, compare_policies
+  3. Runnable AI Coach Eval Harness (calibrated on AnnoMI):
+     get_coach_scenarios, evaluate_coach_transcript
+  4. 53-Study Harmonized Data Foundation & Analytics:
+     list_datasets, get_dataset_card, sample_events, get_audited_findings, search_interventions,
+     get_coaching_insights, query_results, analyze_dataset, validate_and_fingerprint, scaffold_new_adapter
 """
 import json, os, sys
-from . import analytics, load, scaffold
+from . import analytics, eval_coach, load, research, scaffold, simulator
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROTOCOL_VERSION = '2024-11-05'
 
 TOOLS = [
+    # --- Layer 1: Mechanism Evidence & Live Literature Flywheel ---
     {
-        'name': 'list_datasets',
-        'description': 'Search and filter all harmonized behavioral datasets by full-text query, domain, Schema v2 event kind, built status, or commercial_ok license status.',
+        'name': 'get_design_evidence',
+        'description': 'Primary entry point for behavioral product design questions (e.g. "leaderboard vs social feed", "routine vs time cues", "comeback bonus", "anger triggers"). Searches curated RCT/meta-analysis mechanisms, agent-learned evidence, and our 53-study repo, and explicitly flags coverage gaps with live search guidance.',
         'inputSchema': {
             'type': 'object',
             'properties': {
-                'query': {'type': 'string', 'description': 'Optional full-text keyword filter across name, title, domain, design, and notes (e.g. "habit", "emotion", "anger", "workplace", "coaching")'},
+                'query': {'type': 'string', 'description': 'Product design question or behavioral mechanism keywords'},
+                'include_learned': {'type': 'boolean', 'description': 'Include agent-collected evidence from evidence/learned_findings.json (default true)'},
+            },
+            'required': ['query'],
+        },
+    },
+    {
+        'name': 'compare_mechanisms',
+        'description': 'Head-to-head comparison of 2+ behavioral product mechanisms (e.g. ["leaderboard", "social feed", "buddy"], ["comeback bonus", "streaks"], ["routine cue", "time cue"]) with verified DOIs, effect sizes, durability after removal, who it helps vs. hurts, and backfire modes.',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'mechanisms': {'type': 'array', 'items': {'type': 'string'}, 'description': 'List of 2+ mechanism IDs or aliases (e.g. ["leaderboard", "social feed", "buddy"])'},
+                'context': {'type': 'string', 'description': 'Optional product context (e.g. "mixed-baseline unpaid habit app")'},
+            },
+            'required': ['mechanisms'],
+        },
+    },
+    {
+        'name': 'search_literature',
+        'description': 'Live zero-API-key academic search over OpenAlex and PubMed E-utilities (filtered for RCTs and meta-analyses) returning verified DOIs, PMIDs, citation counts, and abstracts whenever local repo coverage has a gap.',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'query': {'type': 'string', 'description': 'Behavioral mechanism or intervention query'},
+                'study_type': {'type': 'string', 'enum': ['rct_or_meta', 'rct', 'meta', 'any'], 'description': 'Filter study design (default "rct_or_meta")'},
+                'min_year': {'type': 'integer', 'description': 'Earliest publication year (default 2010)'},
+                'limit': {'type': 'integer', 'description': 'Max papers per source (default 8, max 20)'},
+            },
+            'required': ['query'],
+        },
+    },
+    {
+        'name': 'search_open_datasets',
+        'description': 'Live search across Zenodo and OSF public APIs for downloadable raw behavioral datasets (CSV, XLSX, ZIP, SAV) with license & commercial_ok status.',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'query': {'type': 'string', 'description': 'Dataset search keywords (e.g. "habit formation daily", "emotion regulation EMA")'},
+                'limit': {'type': 'integer', 'description': 'Max datasets per source (default 8, max 15)'},
+            },
+            'required': ['query'],
+        },
+    },
+    {
+        'name': 'record_evidence',
+        'description': 'OPT-IN ONLY: Persist a newly synthesized literature finding into local evidence/learned_findings.json so future sessions inherit it. Requires at least one verified DOI or PMID and explicit caveats. Call ONLY when the user wants to save new findings locally.',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'entry_id': {'type': 'string', 'description': 'Lowercase slug ID (e.g. "streak_freezes_duolingo")'},
+                'topic': {'type': 'string', 'description': 'Topic category (e.g. "retention", "social", "cues", "coaching")'},
+                'claim': {'type': 'string', 'description': 'Concise empirical claim'},
+                'effect_summary': {'type': 'string', 'description': 'Quantitative effect size, N, duration, and direction'},
+                'caveats': {'type': 'string', 'description': 'Required scope limits and "Does NOT say" caveats (min 10 chars)'},
+                'citations': {
+                    'type': 'array',
+                    'items': {
+                        'type': 'object',
+                        'properties': {
+                            'ref': {'type': 'string'},
+                            'doi': {'type': 'string'},
+                            'pmid': {'type': 'string'},
+                            'n': {'type': 'integer'},
+                        },
+                    },
+                    'description': 'List of 1+ verified citations each containing a valid doi or pmid',
+                },
+                'study_type': {'type': 'string', 'description': 'e.g. "rct", "meta_analysis", "observational"'},
+                'evidence_grade': {'type': 'string', 'enum': ['A', 'B', 'C']},
+                'who_it_helps': {'type': 'string'},
+                'who_it_hurts': {'type': 'string'},
+                'product_implication': {'type': 'string'},
+            },
+            'required': ['entry_id', 'topic', 'claim', 'effect_summary', 'caveats', 'citations'],
+        },
+    },
+    # --- Layer 2: Cohort & Group Learning Simulator ---
+    {
+        'name': 'simulate_cohort',
+        'description': 'Simulate a heterogeneous behavioral cohort over 30-90 days under a social topology (solo, global_leaderboard, competitive_pod, passive_social_feed, buddy_pair, cooperative_team) and stackable policies (comeback_bonus, forgiving_streak, adaptive_nudges, reflective_coach, strategy_learning). Returns retention, completions, automaticity, learned skill, and Bottom/Middle/Top baseline tercile breakdown.',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'topology': {'type': 'string', 'enum': list(simulator.TOPOLOGIES)},
+                'policies': {'type': 'array', 'items': {'type': 'string', 'enum': list(simulator.POLICIES)}},
+                'n_users': {'type': 'integer', 'description': 'Cohort size (default 180, max 1000)'},
+                'days': {'type': 'integer', 'description': 'Simulation horizon in days (default 60, max 180)'},
+                'sensitivity': {'type': 'string', 'enum': ['conservative', 'base', 'optimistic']},
+                'seed': {'type': 'integer'},
+            },
+            'required': ['topology'],
+        },
+    },
+    {
+        'name': 'compare_policies',
+        'description': 'Compare 2+ behavioral product architectures head-to-head on the exact same cohort (common random numbers) with sensitivity bands, tercile splits (Bottom/Middle/Top 33%), and full empirical assumption anchors.',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'scenarios': {
+                    'type': 'array',
+                    'items': {
+                        'type': 'object',
+                        'properties': {
+                            'name': {'type': 'string'},
+                            'topology': {'type': 'string', 'enum': list(simulator.TOPOLOGIES)},
+                            'policies': {'type': 'array', 'items': {'type': 'string', 'enum': list(simulator.POLICIES)}},
+                        },
+                        'required': ['topology'],
+                    },
+                    'description': 'List of scenarios to compare head-to-head',
+                },
+                'n_users': {'type': 'integer', 'description': 'Cohort size (default 180, max 1000)'},
+                'days': {'type': 'integer', 'description': 'Days to simulate (default 60, max 180)'},
+                'include_sensitivity': {'type': 'boolean', 'description': 'Include conservative/optimistic sensitivity bands (default true)'},
+                'seed': {'type': 'integer'},
+            },
+            'required': ['scenarios'],
+        },
+    },
+    # --- Layer 3: Runnable AI Coach Eval Harness ---
+    {
+        'name': 'get_coach_scenarios',
+        'description': 'Get 12 standardized, evidence-grounded hard user scenarios for testing an AI behavioral coach (post-3-miss shame, busy/distracted barrier, emotional parenting trigger, advice resistance, leaderboard demoralization, etc.).',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'category': {'type': 'string', 'description': 'Optional category filter (e.g. retention, barrier, emotion, coaching, social, cue)'},
+            },
+        },
+    },
+    {
+        'name': 'evaluate_coach_transcript',
+        'description': 'Score an AI coach transcript (or single reply) against AnnoMI-calibrated behavioral guardrails (unsolicited advice rate vs. 11%/33% human MI benchmark, listening & open questions vs. 57% benchmark, autonomy/non-shaming, barrier accuracy, concrete cue/coping plan).',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'transcript': {'description': 'Plain-text transcript ("User: ...\\nCoach: ..."), single coach reply string, or list of {"role": "user"|"helper", "text": "..."} turns'},
+                'scenario_id': {'type': 'string', 'description': 'Optional scenario ID from get_coach_scenarios for barrier-specific checks'},
+            },
+            'required': ['transcript'],
+        },
+    },
+    # --- Layer 4: 53-Study Harmonized Data Foundation ---
+    {
+        'name': 'list_datasets',
+        'description': 'Search and filter all 53 harmonized behavioral datasets by full-text query, domain, Schema v2 event kind, built status, or commercial_ok license status.',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'query': {'type': 'string', 'description': 'Optional full-text keyword filter across name, title, domain, design, and notes'},
                 'commercial_only': {'type': 'boolean', 'description': 'Only return datasets with unambiguous commercial_ok == True'},
                 'built_only': {'type': 'boolean', 'description': 'Only return datasets built locally in data/'},
-                'domain': {'type': 'string', 'description': 'Optional case-insensitive domain filter (e.g. workplace, physical activity, alcohol, counselling)'},
-                'kind': {'type': 'string', 'description': 'Optional Schema v2 event kind filter (e.g. intention, prompt, edge, person, turn, measure)'},
+                'domain': {'type': 'string'},
+                'kind': {'type': 'string'},
             },
         },
     },
@@ -44,7 +189,7 @@ TOOLS = [
         'description': 'Get full metadata card (source URL, citation, license, commercial_ok, design, event kinds, caveats) for one dataset.',
         'inputSchema': {
             'type': 'object',
-            'properties': {'name': {'type': 'string', 'description': 'Dataset name (e.g. lifesnaps, nethealth, illinois_wellness)'}},
+            'properties': {'name': {'type': 'string'}},
             'required': ['name'],
         },
     },
@@ -54,117 +199,117 @@ TOOLS = [
         'inputSchema': {
             'type': 'object',
             'properties': {
-                'name': {'type': 'string', 'description': 'Built dataset name'},
-                'kind': {'type': 'string', 'description': 'Optional Schema v2 kind (intention, behavior, report, prompt, measure, edge, person, turn, etc.)'},
-                'limit': {'type': 'integer', 'description': 'Max rows to return (default 5, max 50)'},
+                'name': {'type': 'string'},
+                'kind': {'type': 'string'},
+                'limit': {'type': 'integer'},
             },
             'required': ['name'],
         },
     },
     {
         'name': 'get_audited_findings',
-        'description': 'Query the machine-audited empirical findings (results/evidence_pack.json) with deterministic confidence tiers, "Does NOT say" caveats, commercial_ok license tags, and optional per-study drill-downs.',
+        'description': 'Query the machine-audited empirical findings from our 53 harmonized studies (results/evidence_pack.json) with deterministic confidence tiers, caveats, commercial_ok license tags, and per-study drill-downs.',
         'inputSchema': {
             'type': 'object',
             'properties': {
                 'compartment': {'type': 'string', 'enum': ['benchmark', 'exploratory']},
                 'confidence': {'type': 'string', 'enum': ['high', 'moderate', 'exploratory', 'inconclusive']},
-                'query': {'type': 'string', 'description': 'Optional case-insensitive keyword filter across id, claim, detail, caveat, and study names (e.g. "streak", "nudge", "workplace", "social")'},
-                'include_studies': {'type': 'boolean', 'description': 'Include per-dataset drill-down tables enriched with license & commercial_ok (default false)'},
+                'query': {'type': 'string'},
+                'include_studies': {'type': 'boolean'},
             },
         },
     },
     {
         'name': 'search_interventions',
-        'description': 'Search all 84 randomized behavioral intervention arms (results/t6.json: goals, planning prompts, cues, commitments, incentives, walking prompts, gym arms) with exact effects, 95% CIs, effect sizes, caveats, and commercial license status.',
+        'description': 'Search all 84 randomized behavioral intervention arms (results/t6.json) with exact effects, 95% CIs, caveats, and commercial license status.',
         'inputSchema': {
             'type': 'object',
             'properties': {
-                'query': {'type': 'string', 'description': 'Optional keyword search across arm, outcome, dataset, and caveats (e.g. "goal", "cue", "planning", "incentive", "prompt")'},
-                'dataset': {'type': 'string', 'description': 'Optional dataset name filter (e.g. college_goals, habitwalk, heartsteps, stepup_gym)'},
-                'design': {'type': 'string', 'description': 'Optional design filter ("between" for RCT or "within" for MRT)'},
-                'significant_only': {'type': 'boolean', 'description': 'Only return arms whose 95% CI excludes 0 (default false)'},
-                'commercial_only': {'type': 'boolean', 'description': 'Only return arms from commercial_ok == True datasets (default false)'},
-                'limit': {'type': 'integer', 'description': 'Max arms to return (default 30, max 100)'},
+                'query': {'type': 'string'},
+                'dataset': {'type': 'string'},
+                'design': {'type': 'string'},
+                'significant_only': {'type': 'boolean'},
+                'commercial_only': {'type': 'boolean'},
+                'limit': {'type': 'integer'},
             },
         },
     },
     {
         'name': 'get_coaching_insights',
-        'description': 'Inspect all 11 coaching & counselling dialogue corpora (6,570 conversations, 208k turns): helper act shares (question, reflection, advice, affirmation), listening vs. advice outcome correlations, and live turn-transition / transcript search on any built dialogue dataset.',
+        'description': 'Inspect all 11 coaching & counselling dialogue corpora (6,570 conversations, 208k turns): helper act shares, listening vs. advice outcome correlations, turn transitions, and transcript keyword search.',
         'inputSchema': {
             'type': 'object',
             'properties': {
-                'dataset': {'type': 'string', 'description': 'Optional dialogue dataset name (e.g. annomi, esconv, mibot, kmi, sam_smoking, uic, persuasion_for_good)'},
-                'role': {'type': 'string', 'enum': ['helper', 'client'], 'description': 'Optional speaker role filter when inspecting a specific dataset'},
-                'act': {'type': 'string', 'description': 'Optional dialogue act filter (e.g. reflection, question, advice_or_information, affirmation)'},
-                'text_query': {'type': 'string', 'description': 'Optional keyword search inside conversation transcripts'},
-                'limit': {'type': 'integer', 'description': 'Max sample turns to return (default 15, max 50)'},
+                'dataset': {'type': 'string'},
+                'role': {'type': 'string', 'enum': ['helper', 'client']},
+                'act': {'type': 'string'},
+                'text_query': {'type': 'string'},
+                'limit': {'type': 'integer'},
             },
         },
     },
     {
         'name': 'query_results',
-        'description': 'Query ANY precomputed benchmark or exploratory JSON artifact in results/ or exploratory/ (pass artifact="list" to list all available artifacts, or pass e.g. "tasks", "synthesis", "validity", "revision", "cross", "physics", "network_coupling", "susceptibility", "predictions", "streaks_calibration").',
+        'description': 'Query ANY precomputed JSON artifact in results/ or exploratory/ (pass artifact="list" to list all available artifacts).',
         'inputSchema': {
             'type': 'object',
             'properties': {
-                'artifact': {'type': 'string', 'description': 'Artifact name without .json (or "list" to enumerate all results/ and exploratory/ artifacts)'},
-                'dataset': {'type': 'string', 'description': 'Optional dataset filter'},
-                'query': {'type': 'string', 'description': 'Optional keyword filter'},
-                'limit': {'type': 'integer', 'description': 'Max items returned for list artifacts (default 40, max 100)'},
+                'artifact': {'type': 'string'},
+                'dataset': {'type': 'string'},
+                'query': {'type': 'string'},
+                'limit': {'type': 'integer'},
             },
             'required': ['artifact'],
         },
     },
     {
         'name': 'analyze_dataset',
-        'description': 'Run safe, ad-hoc analysis directly on any locally built Schema v2 dataset: inspect full schema/fields/behaviors/constructs/traits (mode="schema"), filter rows (mode="filter"), compute grouped statistics over events/enactments/asks by any field including week/day/hour_bin/trait:<k> (mode="aggregate"), or compute person-level Spearman/Pearson correlations with 95% bootstrap CIs (mode="correlate").',
+        'description': 'Run safe ad-hoc analysis directly on any locally built Schema v2 dataset: mode="schema", "filter", "aggregate" (events/enactments/asks grouped by any field including week/day/hour_bin/trait:<k>), or "correlate" (person-level Spearman/Pearson + 95% bootstrap CI).',
         'inputSchema': {
             'type': 'object',
             'properties': {
-                'dataset': {'type': 'string', 'description': 'Locally built dataset name (e.g. lifesnaps, mayhugh_alcohol_ema, illinois_wellness, smartpa, nethealth)'},
-                'mode': {'type': 'string', 'enum': ['schema', 'filter', 'aggregate', 'correlate'], 'description': 'Analysis mode (default "schema")'},
-                'source': {'type': 'string', 'enum': ['events', 'enactments', 'asks'], 'description': 'Row stream to analyze (default "events"; use "enactments" for goal follow-through or "asks" for check-in compliance)'},
-                'kind': {'type': 'string', 'description': 'Optional Schema v2 event kind filter (for source="events")'},
-                'behavior': {'type': 'string', 'description': 'Optional behavior name filter'},
-                'construct': {'type': 'string', 'description': 'Optional psychological construct filter'},
-                'field_filters': {'type': 'object', 'description': 'Optional exact or range filters, e.g. {"condition": "typical", "value": {"min": 1}}'},
-                'text_query': {'type': 'string', 'description': 'Optional full-text filter on serialized rows'},
-                'min_t': {'type': 'number', 'description': 'Minimum study day t (inclusive)'},
-                'max_t': {'type': 'number', 'description': 'Maximum study day t (inclusive)'},
-                'group_by': {'type': 'string', 'description': 'Grouping field for mode="aggregate" (e.g. "arm", "condition", "behavior", "construct", "week", "day", "hour_bin", "set_by", "trait:sex")'},
-                'value_field': {'type': 'string', 'description': 'Numeric or boolean field to summarize in mode="aggregate" (default: value / enacted / answered)'},
-                'metric_x': {'type': 'string', 'description': 'First person-level metric for mode="correlate" (e.g. "measure:stress", "behavior:alcohol.drinking_day", "trait:ace_score", "enactment_rate", "answer_rate")'},
-                'metric_y': {'type': 'string', 'description': 'Second person-level metric for mode="correlate"'},
-                'limit': {'type': 'integer', 'description': 'Max rows or groups returned (default 25)'},
+                'dataset': {'type': 'string'},
+                'mode': {'type': 'string', 'enum': ['schema', 'filter', 'aggregate', 'correlate']},
+                'source': {'type': 'string', 'enum': ['events', 'enactments', 'asks']},
+                'kind': {'type': 'string'},
+                'behavior': {'type': 'string'},
+                'construct': {'type': 'string'},
+                'field_filters': {'type': 'object'},
+                'text_query': {'type': 'string'},
+                'min_t': {'type': 'number'},
+                'max_t': {'type': 'number'},
+                'group_by': {'type': 'string'},
+                'value_field': {'type': 'string'},
+                'metric_x': {'type': 'string'},
+                'metric_y': {'type': 'string'},
+                'limit': {'type': 'integer'},
             },
             'required': ['dataset'],
         },
     },
     {
         'name': 'validate_and_fingerprint',
-        'description': 'Validate any built dataset or external Schema v2 JSONL file and compute its behavioral persistence/stability fingerprint against the public benchmark pool.',
+        'description': 'Validate any built dataset or external Schema v2 app log (.jsonl) and compute plain-English product diagnostics (day-to-day carryover, 3-miss churn cliff, stayer stability, goal predictability, benchmark percentiles).',
         'inputSchema': {
             'type': 'object',
             'properties': {
-                'target': {'type': 'string', 'description': 'Built dataset name (e.g. lifesnaps) or path to an events.jsonl file'},
-                'strict': {'type': 'boolean', 'description': 'Require built-in taxonomy terms (default false)'},
+                'target': {'type': 'string', 'description': 'Built dataset name or path to an events.jsonl file'},
+                'strict': {'type': 'boolean'},
             },
             'required': ['target'],
         },
     },
     {
         'name': 'scaffold_new_adapter',
-        'description': 'Create a ready-to-fill Schema v2 adapter file in scripts/adapters/<name>.py so you can ingest a new longitudinal behavioral dataset.',
+        'description': 'Create a ready-to-fill Schema v2 adapter file in scripts/adapters/<name>.py for ingesting a new dataset.',
         'inputSchema': {
             'type': 'object',
             'properties': {
-                'name': {'type': 'string', 'description': 'Lowercase snake_case adapter name (e.g. dailysense_work)'},
-                'domain': {'type': 'string', 'description': 'Behavioral domain (e.g. workplace, physical activity, alcohol reduction, emotion regulation)'},
-                'title': {'type': 'string', 'description': 'Short human-readable title'},
-                'url': {'type': 'string', 'description': 'Upstream DOI or repository URL'},
-                'license': {'type': 'string', 'description': 'License string (e.g. CC-BY-4.0, CC0-1.0)'},
+                'name': {'type': 'string'},
+                'domain': {'type': 'string'},
+                'title': {'type': 'string'},
+                'url': {'type': 'string'},
+                'license': {'type': 'string'},
             },
             'required': ['name', 'domain'],
         },
@@ -174,6 +319,50 @@ TOOLS = [
 
 def _call_tool(name, args):
     args = args or {}
+
+    if name == 'get_design_evidence':
+        return research.get_design_evidence(args['query'], include_learned=bool(args.get('include_learned', True)))
+    if name == 'compare_mechanisms':
+        return research.compare_mechanisms(args['mechanisms'], context=args.get('context'))
+    if name == 'search_literature':
+        return research.search_literature(
+            args['query'], study_type=args.get('study_type') or 'rct_or_meta',
+            min_year=int(args.get('min_year') or 2010), limit=int(args.get('limit') or 8),
+        )
+    if name == 'search_open_datasets':
+        return research.search_open_datasets(args['query'], limit=int(args.get('limit') or 8))
+    if name == 'record_evidence':
+        return research.record_evidence(
+            entry_id=args['entry_id'], topic=args['topic'], claim=args['claim'],
+            effect_summary=args['effect_summary'], citations=args['citations'],
+            study_type=args.get('study_type') or 'rct', caveats=args['caveats'],
+            product_implication=args.get('product_implication') or '',
+            who_it_helps=args.get('who_it_helps') or '', who_it_hurts=args.get('who_it_hurts') or '',
+            evidence_grade=args.get('evidence_grade') or 'B',
+        )
+
+    if name == 'simulate_cohort':
+        return simulator.simulate_cohort(
+            topology=args['topology'], policies=args.get('policies'),
+            n_users=max(30, min(int(args.get('n_users') or 180), 1000)),
+            days=max(7, min(int(args.get('days') or 60), 180)),
+            sensitivity=args.get('sensitivity') or 'base',
+            seed=int(args.get('seed') or 42),
+        )
+    if name == 'compare_policies':
+        return simulator.compare_policies(
+            scenarios=args['scenarios'],
+            n_users=max(30, min(int(args.get('n_users') or 180), 1000)),
+            days=max(7, min(int(args.get('days') or 60), 180)),
+            seed=int(args.get('seed') or 42),
+            include_sensitivity=bool(args.get('include_sensitivity', True)),
+        )
+
+    if name == 'get_coach_scenarios':
+        return eval_coach.get_scenarios(category=args.get('category'))
+    if name == 'evaluate_coach_transcript':
+        return eval_coach.evaluate_transcript(args['transcript'], scenario_id=args.get('scenario_id'))
+
     if name == 'list_datasets':
         C = load.catalog(commercial_only=bool(args.get('commercial_only')))
         built = set(load.names(commercial_only=bool(args.get('commercial_only'))))
@@ -296,7 +485,7 @@ def _call_tool(name, args):
 
     if name == 'validate_and_fingerprint':
         s = os.path.join(R, 'scripts')
-        for p in (R, s, os.path.join(s, 'benchmark'), os.path.join(s, 'exploratory')):
+        for p in (R, s, os.path.join(s, 'benchmark')):
             if p not in sys.path:
                 sys.path.insert(0, p)
         import fingerprint as fp
@@ -328,7 +517,7 @@ def handle_request(msg):
             'result': {
                 'protocolVersion': PROTOCOL_VERSION,
                 'capabilities': {'tools': {}},
-                'serverInfo': {'name': 'behavior-benchmarks', 'version': '2.2.0'},
+                'serverInfo': {'name': 'behavior-benchmarks', 'version': '3.0.0'},
             },
         }
 

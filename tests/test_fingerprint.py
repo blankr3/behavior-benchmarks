@@ -1,11 +1,13 @@
-"""Plug-in fingerprint layer and phase-diagram visuals. python3 -I tests/test_fingerprint.py"""
+"""Product diagnostics & benchmark placement tests (zero physics jargon). python3 -I tests/test_fingerprint.py"""
 import os, random, sys, unittest
+
 H = os.path.dirname(os.path.abspath(__file__))
 R = os.path.join(H, '..')
 sys.path.insert(0, os.path.join(R, 'scripts'))
 import fingerprint, schema
 
-class Fingerprint(unittest.TestCase):
+
+class DiagnosticsTests(unittest.TestCase):
     def _synthetic(self, n_people=24, n_days=40):
         rng = random.Random(42)
         rows = []
@@ -16,15 +18,15 @@ class Fingerprint(unittest.TestCase):
                                       asked_by='app', answered=rng.random() < lean, within='same day'))
         return rows
 
-    def test_valid_external_study_produces_paramagnetic_fingerprint(self):
+    def test_valid_external_study_produces_clean_product_diagnostics(self):
         res = fingerprint.analyze(self._synthetic(), name='synth')
         self.assertTrue(res['valid'])
-        self.assertIsNotNone(res['spin_chain'])
-        self.assertLess(res['spin_chain']['lam'], 0.25)
-        self.assertIn('weak-memory', res['spin_chain']['regime'])
+        self.assertIsNotNone(res['carryover'])
+        self.assertLess(res['carryover']['carryover'], 0.25)
         self.assertIsNotNone(res['stability_stayers'])
         self.assertGreater(res['stability_stayers']['rho'], 0.3)
-        self.assertGreaterEqual(res['benchmarks']['n_physics_studies'], 15)
+        self.assertGreaterEqual(res['benchmarks']['n_stability_studies'], 10)
+        self.assertTrue(res['product_takeaways'])
 
     def test_custom_behavior_allowed_by_default_and_flagged_in_strict_mode(self):
         rows = [schema.ev('ext', 'work', 'u1', 0, 0, 'behavior', behavior='work.deep_focus_min',
@@ -41,16 +43,11 @@ class Fingerprint(unittest.TestCase):
         self.assertFalse(res['valid'])
         self.assertTrue(res['errors'])
 
-    def test_physics_visuals_exist(self):
-        for rel in ('visuals/physics/phase_diagram.svg', 'visuals/physics/phase_diagram.png',
-                    'visuals/physics/who_vs_when.svg', 'visuals/physics/who_vs_when.png',
-                    'visuals/physics/susceptibility.svg', 'visuals/physics/susceptibility.png',
-                    'visuals/physics/network_coupling.svg', 'visuals/physics/network_coupling.png',
-                    'visuals/physics/index.html', 'visuals/streaks/index.html',
-                    'exploratory/susceptibility_stepup.json', 'exploratory/streaks_calibration.json',
-                    'exploratory/network_coupling.json'):
+    def test_clean_visuals_exist(self):
+        for rel in ('visuals/social_coupling.svg', 'visuals/findings/index.html', 'visuals/index.html'):
             p = os.path.join(R, rel)
             self.assertTrue(os.path.isfile(p) and os.path.getsize(p) > 200, rel)
+
 
 if __name__ == '__main__':
     unittest.main()

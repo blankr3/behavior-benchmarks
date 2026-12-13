@@ -100,10 +100,7 @@ def build_pack():
     T6 = _J('results/t6.json')
     TK = _J('results/tasks.json')
     VL = _J('results/validity.json')
-    PH = _J('exploratory/physics.json')
-    SU = _J('exploratory/susceptibility.json')
-    ST = _J('exploratory/susceptibility_stepup.json')
-    PR = _J('exploratory/predictions.json')
+    CR = _J('results/cross.json')
     NC = _J('exploratory/network_coupling.json')
 
     findings = []
@@ -295,27 +292,41 @@ def build_pack():
     )
 
     # =========================================================================
-    # COMPARTMENT 2: EXPLORATORY (not preregistered; physics & network dynamics)
+    # COMPARTMENT 2: PRODUCT & BEHAVIORAL MECHANISM SIGNALS (cross-study / single-cohort)
     # =========================================================================
-    asks_p = [(d, v['A']) for d, v in sorted(PH.items()) if 'A' in v]
-    en_p = [(d, v['A_enact']) for d, v in sorted(PH.items()) if 'A_enact' in v]
-    weak_a = sum(a['lam'] < 0.25 for _, a in asks_p)
-    med_a = sorted(a['lam'] for _, a in asks_p)[len(asks_p) // 2]
-    med_e = sorted(a['lam'] for _, a in en_p)[len(en_p) // 2]
-    max_e = max(a['lam'] for _, a in en_p)
+    am = CR['listening']['annomi']
+    am_hi = CR['acts']['annomi, high-quality MI']['share']
+    am_lo = CR['acts']['annomi, low-quality MI']['share']
     add(
-        id='persistence-regime', compartment='exploratory', theme='Solo streak dynamics',
+        id='coaching-listening-vs-advice', compartment='exploratory', theme='AI & human coaching dialogues',
         confidence='exploratory',
-        confidence_reason=f'Not preregistered, but highly consistent across {len(asks_p)} check-in studies AND all {len(en_p)} longitudinal self-set goal studies.',
-        claim='Neither yesterday\'s check-in nor yesterday\'s goal completion reliably locks in today.',
-        number=f'{weak_a}/{len(asks_p)} & {len(en_p)}/{len(en_p)}',
-        detail=f"{weak_a} of {len(asks_p)} check-in studies (median λ = {med_a:.3f}) and all {len(en_p)} self-set goal studies (median λ = {med_e:.3f}, max {max_e:.3f}; LifeSnaps drops from 0.396 on check-ins to 0.000 on step goals) sit in the weak-memory regime (λ < 0.25, ξ < 1 step).",
-        caveat='Exploratory two-state Markov model (empirical persistence regimes, not thermodynamic phases). Ignores uneven time gaps between prompts and slow multi-week drift.',
-        source_file='exploratory/PHYSICS.md', source_key='physics.json:A+A_enact',
-        k_datasets=len(asks_p), n_domains=7,
-        studies=[{'dataset': f'{d} (self-set goals)', 'n': a['people'], 'est': a['lam'], 'ci95': a['lam_ci']} for d, a in en_p]
-              + [{'dataset': f'{d} (check-ins)', 'n': a['people'], 'est': a['lam'], 'ci95': a['J_ci']} for d, a in asks_p[:6]],
+        confidence_reason=f"Single expert-coded MI corpus (annomi, n = {am['conversations']} sessions, 4,882 helper turns), but large well-separated correlations.",
+        claim='High-quality coaching sessions listen and reflect far more than they give direct advice.',
+        number=f"rho {am['listening_vs_outcome_rho']:+.2f} vs {am['advice_vs_outcome_rho']:+.2f}",
+        detail=f"In AnnoMI (n = {am['conversations']} expert-coded MI sessions): listening/reflection correlates positively with session quality (rho = {am['listening_vs_outcome_rho']:+.3f}, CI {_ci_str(am['listening_95'], 3)}), while direct advice correlates negatively (rho = {am['advice_vs_outcome_rho']:+.3f}, CI {_ci_str(am['advice_95'], 3)}). High-quality coaches give advice in {am_hi['advice_or_information']*100:.0f}% of turns (vs {am_lo['advice_or_information']*100:.0f}% for low-quality), spending {(am_hi['question']+am_hi['reflection'])*100:.0f}% on questions and reflections.",
+        caveat='Correlational coding of motivational interviewing transcripts; outcome is expert MI quality rating rather than downstream behavioral change.',
+        source_file='results/CROSS.md', source_key='cross.json:listening.annomi+acts',
+        k_datasets=1, n_domains=1,
+        studies=[
+            {'dataset': 'annomi: listening/reflection vs MI quality', 'n': am['conversations'], 'est': am['listening_vs_outcome_rho'], 'ci95': am['listening_95']},
+            {'dataset': 'annomi: advice/info vs MI quality', 'n': am['conversations'], 'est': am['advice_vs_outcome_rho'], 'ci95': am['advice_95']},
+        ],
     )
+
+    cb = [t for t in T6 if t['dataset'] == 'stepup_gym' and 'Returning after Missed Workouts' in str(t.get('arm', ''))]
+    if cb:
+        add(
+            id='stepup-comeback-bonus', compartment='benchmark', theme='Randomized trials & nudges',
+            confidence='moderate',
+            confidence_reason='Large randomized megastudy (StepUp Gym, N = 61,293 members; both comeback-bonus arms clear 95% CI and FDR).',
+            claim='Micro-bonuses for returning immediately after a missed workout raised weekly gym visits.',
+            number=f"+{min(x['effect'] for x in cb):.2f} to +{max(x['effect'] for x in cb):.2f}/wk",
+            detail='; '.join(f"{x['arm']}: {x['effect']:+.3f} visits/wk (CI {_ci_str(x['effect_ci95'], 3)})" for x in cb) + '.',
+            caveat='Uses StepUp original authors\' published regression coefficients; modest financial micro-incentive during 4-week intervention window.',
+            source_file='results/T6.md', source_key='t6.json:stepup_gym.comeback_bonus',
+            k_datasets=1, n_domains=1,
+            studies=[{'dataset': f"stepup_gym: {x['arm']}", 'n': x.get('n_arm'), 'est': x['effect'], 'ci95': x['effect_ci95']} for x in cb],
+        )
 
     br = NC['by_relation']
     bd = NC['by_degree']
@@ -323,7 +334,7 @@ def build_pack():
         id='nethealth-coupling', compartment='exploratory', theme='Social & peer coupling',
         confidence='exploratory',
         confidence_reason=f"Single cohort (NetHealth, {NC['people_with_steps']} students, {br['random_non_friend']['same_day']['pair_days']:,}+ pair-days), observational social network.",
-        claim='Natural social ties couple daily walking with intimacy and degree — yet stay far too weak to lock streaks.',
+        claim='Natural social ties couple daily walking with intimacy and degree — yet stay modest without structured social mechanics.',
         number=f"{br['friend']['same_day']['r']:+.3f} → {br['romantic_partner']['same_day']['r']:+.3f}",
         detail=f"Double-centered Fitbit log-steps (campus non-friend null = {br['random_non_friend']['same_day']['r']:+.3f}): casual friend {br['friend']['same_day']['r']:+.3f}, close friend {br['close_friend']['same_day']['r']:+.3f}, roommate {br['roommate']['same_day']['r']:+.3f}, romantic partner {br['romantic_partner']['same_day']['r']:+.3f}. At 8+ ties, peer-mean is {bd[-1]['peer_mean_r0']:+.3f} same-day and {bd[-1]['peer_mean_r1']:+.3f} next-day (vs solo lag-1 {NC['solo_lag1']['r1']:+.3f}).",
         caveat='Observational network of college undergraduates; homophily and shared local schedules (e.g., walking to class together) contribute to same-day correlation.',
@@ -334,92 +345,28 @@ def build_pack():
                               ('close_friend', br['close_friend']), ('roommate', br['roommate']), ('romantic_partner', br['romantic_partner']))],
     )
 
-    dl = SU['drink_less_mrt']
-    t_lo, t_mid, t_hi = dl['thirds']
-    add(
-        id='drink-less-susceptibility', compartment='exploratory', theme='Randomized trials & nudges',
-        confidence='exploratory',
-        confidence_reason=f"Exploratory subgroup split of 1 MRT (Drink Less, n = {dl['people']}, {dl['decision_points']:,} evenings); flat effect rejected (slope CI {_ci_str(dl['slope_q_ci'], 3)}).",
-        claim='In the one trial with a large prompt lift, notifications added least to people who rarely acted.',
-        number=f"+{t_lo['effect']*100:.1f} vs +{t_hi['effect']*100:.1f} pp",
-        detail=f"Drink Less MRT (n = {dl['people']}): lift rose from +{t_lo['effect']*100:.1f} pp (low third, p={t_lo['p']*100:.0f}%) to +{t_hi['effect']*100:.1f} pp (high third, p={t_hi['p']*100:.0f}%); slope on 4p(1-p) = {dl['slope_q']:.3f} (95% CI {_ci_str(dl['slope_q_ci'], 3)}), decisively rejecting a flat lift.",
-        caveat='Everyone in Drink Less acts under 35% at baseline, so this trial CANNOT distinguish a 4p(1-p) arch from a straight upward line above 50%.',
-        source_file='exploratory/SUSCEPTIBILITY.md', source_key='susceptibility.json:drink_less_mrt',
-        k_datasets=1, n_domains=1,
-        studies=[{'dataset': f"drink_less_mrt: {x['third']} third (p={x['p']*100:.1f}%)", 'n': x['people'], 'est': x['effect'], 'ci95': x['ci']} for x in dl['thirds']],
-    )
-
-    add(
-        id='stepup-arch', compartment='exploratory', theme='Randomized trials & nudges',
-        confidence='inconclusive',
-        confidence_reason=f"52-week ANCOVA across {ST['n_total']:,} StepUp members (all 53 arms): z = {ST['z']:.2f}, p = {ST['p_value']:.2f}; cannot reject a flat lift.",
-        claim='Whether gym-program lifts follow a 4p(1-p) arch across 0–100% baseline remains unproven.',
-        number=f"p = {ST['p_value']:.2f}",
-        detail=f"StepUp 52-week cohort-stratified ANCOVA (n = {ST['n_total']:,}): average lift (+{ST['flat_mean']*100:.1f} pp) is too small to separate an arch from a flat line (slope on 4p(1-p) = {ST['slope_on_4p1mp']:+.4f}, SE {ST['slope_se']:.4f}, z = {ST['z']:.2f}, p = {ST['p_value']:.2f}).",
-        caveat='Published transparently as a null audit after our earlier noisier 8-week slice looked arched. Confirming the >50% flank requires a higher-baseline MRT.',
-        source_file='exploratory/susceptibility_stepup.json', source_key='susceptibility_stepup.json',
-        k_datasets=1, n_domains=1,
-        studies=[{'dataset': f"stepup_gym: baseline {b['bin']}", 'n': b['n_ctrl'] + b['n_trt'], 'est': b['lift'], 'ci95': b['ci']} for b in ST['bins']],
-    )
-
-    wb = [(d, v['C']) for d, v in sorted(PH.items()) if 'C' in v]
-    k_lt1 = sum(c['k'] < 1.0 for _, c in wb)
-    ks_lt1 = sorted(c['k'] for _, c in wb if c['k'] < 1.0)
-    add(
-        id='weibull-survival', compartment='exploratory', theme='Disengagement & dropout',
-        confidence='exploratory',
-        confidence_reason=f'Exploratory Weibull survival fit across {len(wb)} datasets; frailty heterogeneity explains much of the falling hazard.',
-        claim='The daily risk of going silent is highest early and falls the longer someone stays.',
-        number=f'{k_lt1} of {len(wb)} (k < 1)',
-        detail=f"Weibull shape k < 1 in {k_lt1} of {len(wb)} datasets (range {ks_lt1[0]:.2f} to {ks_lt1[-1]:.2f}; LifeSnaps k = {PH['lifesnaps']['C']['k']:.2f}). Stratifying staywell_mrt by week-1 rate pushes k above 1 (1.22–1.30), pointing to frailty selection.",
-        caveat='A falling aggregate hazard (k < 1) is largely a mixture effect (low-engagement users leave first), not proof that individual users become immune to churn.',
-        source_file='exploratory/PHYSICS.md', source_key='physics.json:C',
-        k_datasets=len(wb), n_domains=4,
-        studies=[{'dataset': d, 'n': c['people'], 'est': c['k'], 'ci95': c['k_ci']} for d, c in wb],
-    )
-
-    wd = PH['staywell_mrt']['D']['gone']
-    ws = PH['staywell_mrt']['D']['stay']
-    add(
-        id='pre-dropout-warning', compartment='exploratory', theme='Disengagement & dropout',
-        confidence='inconclusive',
-        confidence_reason=f"Single dataset (staywell_mrt, n = {wd['people']} dropouts); 95% CI ({_ci_str(wd['ci95'], 3, True)}) spans zero widely.",
-        claim='No critical slowing-down warning in rhythm was detected before people went silent.',
-        number=f"Δλ {wd['change']:+.3f}",
-        detail=f"StayWell MRT (n = {wd['people']} going silent vs {ws['people']} stayers): persistence change Δλ = {wd['change']:+.3f} (95% CI {_ci_str(wd['ci95'], 3, True)}). What differed was their baseline level, already low 28 asks earlier ({wd['rate_early']:.2f} vs {ws['rate_early']:.2f}).",
-        caveat='Wide CI does not rule out a subtle dynamic shift; only one dataset had enough pre-dropout asks to run this test.',
-        source_file='exploratory/PHYSICS.md', source_key='physics.json:staywell_mrt.D',
-        k_datasets=1, n_domains=1,
-        studies=[
-            {'dataset': 'staywell_mrt (about to go silent)', 'n': wd['people'], 'est': wd['change'], 'ci95': wd['ci95']},
-            {'dataset': 'staywell_mrt (stayed)', 'n': ws['people'], 'est': ws['change'], 'ci95': ws['ci95']},
-        ],
-    )
-
-    gt_pair = next(x for x in PR['teams'] if x['arm'] == 'team of two')
-    gt_tri = next(x for x in PR['teams'] if x['arm'] == 'team of three')
     t3_dur = next(t for t in T6 if t['dataset'] == 'gym_team' and t['arm'] == 'team of three' and '3 incentive' in t['outcome'])
     t3_aft = next(t for t in T6 if t['dataset'] == 'gym_team' and t['arm'] == 'team of three' and 'after' in t['outcome'])
+    t2_dur = next(t for t in T6 if t['dataset'] == 'gym_team' and t['arm'] == 'team of two' and '3 incentive' in t['outcome'])
     add(
-        id='gym-team-pairs', compartment='exploratory', theme='Social & peer coupling',
+        id='gym-team-fadeout', compartment='exploratory', theme='Social & peer coupling',
         confidence='exploratory',
-        confidence_reason='Single 3-week gym incentive trial (24 pairs, 16 trios); pair correlation p = 0.047 is borderline and trios dropped to r = 0.07.',
-        claim='Jointly paid gym partners moved together (r = 0.34), while 3-person teams boosted visits only while paid (+0.68/wk) and then vanished.',
-        number=f"r {gt_pair['incentive']['r']:.2f} / {t3_dur['effect']:+.2f}/wk",
-        detail=f"gym_team: 2-person joint-payout pairs correlated at r = {gt_pair['incentive']['r']:.2f} (p = {gt_pair['incentive']['p_perm']:.3f}, {gt_pair['teams']} pairs), whereas 3-person teams correlated at r = {gt_tri['incentive']['r']:.2f} ({gt_tri['teams']} teams). Team-of-three visits rose {t3_dur['effect']:+.2f}/wk (CI {_ci_str(t3_dur['effect_ci95'], 2)}) during payouts, then dropped to {t3_aft['effect']:+.2f}/wk (CI {_ci_str(t3_aft['effect_ci95'], 2)}) afterward.",
-        caveat='Single small university trial with a joint financial payout — NOT evidence of organic peer contagion. Contrast with natural NetHealth ties (r = 0.03–0.12).',
-        source_file='exploratory/PREDICTIONS.md', source_key='predictions.json:teams+t6.json:gym_team',
+        confidence_reason='Single 3-week gym incentive RCT (n = 49 per arm); strong lift during payouts (+0.68/wk), complete fade-out immediately after.',
+        claim='Paid 3-person gym teams lifted weekly visits (+0.68/wk) while payouts ran, then vanished completely once payouts stopped.',
+        number=f"{t3_dur['effect']:+.2f} → {t3_aft['effect']:+.2f}/wk",
+        detail=f"gym_team RCT: 3-person paid teams rose {t3_dur['effect']:+.2f} visits/wk (CI {_ci_str(t3_dur['effect_ci95'], 2)}) during the 3 incentive weeks (2-person pairs {t2_dur['effect']:+.2f}, CI {_ci_str(t2_dur['effect_ci95'], 2)}), then dropped to {t3_aft['effect']:+.2f}/wk (CI {_ci_str(t3_aft['effect_ci95'], 2)}) in weeks 4–6 once payouts stopped.",
+        caveat='Single small university financial-incentive trial; illustrates why external payouts without durable intrinsic or social mechanics fade immediately.',
+        source_file='results/T6.md', source_key='t6.json:gym_team',
         k_datasets=1, n_domains=1,
         studies=[
-            {'dataset': 'gym_team: 2-person pair sync (r)', 'n': gt_pair['people'], 'est': gt_pair['incentive']['r'], 'ci95': gt_pair['incentive']['ci']},
-            {'dataset': 'gym_team: 3-person trio sync (r)', 'n': gt_tri['people'], 'est': gt_tri['incentive']['r'], 'ci95': gt_tri['incentive']['ci']},
             {'dataset': 'gym_team: 3-person lift during (visits/wk)', 'n': t3_dur['n_arm'], 'est': t3_dur['effect'], 'ci95': t3_dur['effect_ci95']},
+            {'dataset': 'gym_team: 2-person lift during (visits/wk)', 'n': t2_dur['n_arm'], 'est': t2_dur['effect'], 'ci95': t2_dur['effect_ci95']},
             {'dataset': 'gym_team: 3-person lift after (visits/wk)', 'n': t3_aft['n_arm'], 'est': t3_aft['effect'], 'ci95': t3_aft['effect_ci95']},
         ],
     )
 
     pack = {
-        'schema_version': '2.1',
+        'schema_version': '3.0',
         'corpus': {
             'datasets': len(C),
             'domains': len({c['domain'] for c in C.values()}),

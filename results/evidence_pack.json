@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1",
+  "schema_version": "3.0",
   "corpus": {
     "datasets": 53,
     "domains": 20,
@@ -931,126 +931,71 @@
       ]
     },
     {
-      "id": "persistence-regime",
+      "id": "coaching-listening-vs-advice",
       "compartment": "exploratory",
-      "theme": "Solo streak dynamics",
+      "theme": "AI & human coaching dialogues",
       "confidence": "exploratory",
-      "confidence_reason": "Not preregistered, but highly consistent across 15 check-in studies AND all 6 longitudinal self-set goal studies.",
-      "claim": "Neither yesterday's check-in nor yesterday's goal completion reliably locks in today.",
-      "number": "14/15 & 6/6",
-      "detail": "14 of 15 check-in studies (median λ = 0.107) and all 6 self-set goal studies (median λ = 0.088, max 0.125; LifeSnaps drops from 0.396 on check-ins to 0.000 on step goals) sit in the weak-memory regime (λ < 0.25, ξ < 1 step).",
-      "caveat": "Exploratory two-state Markov model (empirical persistence regimes, not thermodynamic phases). Ignores uneven time gaps between prompts and slow multi-week drift.",
-      "source_file": "exploratory/PHYSICS.md",
-      "source_key": "physics.json:A+A_enact",
-      "k_datasets": 15,
-      "n_domains": 7,
+      "confidence_reason": "Single expert-coded MI corpus (annomi, n = 133 sessions, 4,882 helper turns), but large well-separated correlations.",
+      "claim": "High-quality coaching sessions listen and reflect far more than they give direct advice.",
+      "number": "rho +0.49 vs -0.55",
+      "detail": "In AnnoMI (n = 133 expert-coded MI sessions): listening/reflection correlates positively with session quality (rho = +0.491, CI 0.346 to 0.610), while direct advice correlates negatively (rho = -0.552, CI -0.664 to -0.421). High-quality coaches give advice in 11% of turns (vs 33% for low-quality), spending 56% on questions and reflections.",
+      "caveat": "Correlational coding of motivational interviewing transcripts; outcome is expert MI quality rating rather than downstream behavioral change.",
+      "source_file": "results/CROSS.md",
+      "source_key": "cross.json:listening.annomi+acts",
+      "k_datasets": 1,
+      "n_domains": 1,
       "studies": [
         {
-          "dataset": "habitwalk (self-set goals)",
-          "n": 34,
-          "est": 0.095,
+          "dataset": "annomi: listening/reflection vs MI quality",
+          "n": 133,
+          "est": 0.491,
           "ci95": [
-            0.043,
-            0.175
+            0.346,
+            0.61
           ]
         },
         {
-          "dataset": "leichter_leben (self-set goals)",
-          "n": 26,
-          "est": 0.088,
+          "dataset": "annomi: advice/info vs MI quality",
+          "n": 133,
+          "est": -0.552,
           "ci95": [
-            -0.002,
-            0.163
+            -0.664,
+            -0.421
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stepup-comeback-bonus",
+      "compartment": "benchmark",
+      "theme": "Randomized trials & nudges",
+      "confidence": "moderate",
+      "confidence_reason": "Large randomized megastudy (StepUp Gym, N = 61,293 members; both comeback-bonus arms clear 95% CI and FDR).",
+      "claim": "Micro-bonuses for returning immediately after a missed workout raised weekly gym visits.",
+      "number": "+0.34 to +0.40/wk",
+      "detail": "Bonus for Returning after Missed Workouts b: +0.403 visits/wk (CI 0.211 to 0.595); Bonus for Returning after Missed Workouts a: +0.336 visits/wk (CI 0.177 to 0.495).",
+      "caveat": "Uses StepUp original authors' published regression coefficients; modest financial micro-incentive during 4-week intervention window.",
+      "source_file": "results/T6.md",
+      "source_key": "t6.json:stepup_gym.comeback_bonus",
+      "k_datasets": 1,
+      "n_domains": 1,
+      "studies": [
+        {
+          "dataset": "stepup_gym: Bonus for Returning after Missed Workouts b",
+          "n": 1498,
+          "est": 0.403,
+          "ci95": [
+            0.211,
+            0.595
           ]
         },
         {
-          "dataset": "lifesnaps (self-set goals)",
-          "n": 26,
-          "est": 0.0,
+          "dataset": "stepup_gym: Bonus for Returning after Missed Workouts a",
+          "n": 1567,
+          "est": 0.336,
           "ci95": [
-            -0.039,
-            0.092
-          ]
-        },
-        {
-          "dataset": "planning_studying (self-set goals)",
-          "n": 170,
-          "est": 0.125,
-          "ci95": [
-            0.051,
-            0.152
-          ]
-        },
-        {
-          "dataset": "procrastination_diaries (self-set goals)",
-          "n": 338,
-          "est": 0.077,
-          "ci95": [
-            0.048,
-            0.117
-          ]
-        },
-        {
-          "dataset": "stress_r01 (self-set goals)",
-          "n": 76,
-          "est": 0.071,
-          "ci95": [
-            0.038,
-            0.107
-          ]
-        },
-        {
-          "dataset": "habitwalk (check-ins)",
-          "n": 35,
-          "est": -0.009,
-          "ci95": [
-            -0.084,
-            0.164
-          ]
-        },
-        {
-          "dataset": "heartsteps (check-ins)",
-          "n": 37,
-          "est": 0.044,
-          "ci95": [
-            0.007,
-            0.069
-          ]
-        },
-        {
-          "dataset": "leichter_leben (check-ins)",
-          "n": 17,
-          "est": 0.226,
-          "ci95": [
-            0.133,
-            0.379
-          ]
-        },
-        {
-          "dataset": "lifesnaps (check-ins)",
-          "n": 36,
-          "est": 0.396,
-          "ci95": [
-            0.39,
-            0.777
-          ]
-        },
-        {
-          "dataset": "openesm (check-ins)",
-          "n": 3844,
-          "est": 0.115,
-          "ci95": [
-            0.171,
-            0.199
-          ]
-        },
-        {
-          "dataset": "planning_studying (check-ins)",
-          "n": 229,
-          "est": 0.056,
-          "ci95": [
-            0.071,
-            0.12
+            0.177,
+            0.495
           ]
         }
       ]
@@ -1061,7 +1006,7 @@
       "theme": "Social & peer coupling",
       "confidence": "exploratory",
       "confidence_reason": "Single cohort (NetHealth, 589 students, 475,643+ pair-days), observational social network.",
-      "claim": "Natural social ties couple daily walking with intimacy and degree — yet stay far too weak to lock streaks.",
+      "claim": "Natural social ties couple daily walking with intimacy and degree — yet stay modest without structured social mechanics.",
       "number": "+0.026 → +0.116",
       "detail": "Double-centered Fitbit log-steps (campus non-friend null = -0.003): casual friend +0.026, close friend +0.035, roommate +0.053, romantic partner +0.116. At 8+ ties, peer-mean is +0.075 same-day and +0.047 next-day (vs solo lag-1 +0.294).",
       "caveat": "Observational network of college undergraduates; homophily and shared local schedules (e.g., walking to class together) contribute to same-day correlation.",
@@ -1118,250 +1063,20 @@
       ]
     },
     {
-      "id": "drink-less-susceptibility",
-      "compartment": "exploratory",
-      "theme": "Randomized trials & nudges",
-      "confidence": "exploratory",
-      "confidence_reason": "Exploratory subgroup split of 1 MRT (Drink Less, n = 349, 10,215 evenings); flat effect rejected (slope CI 0.129 to 0.349).",
-      "claim": "In the one trial with a large prompt lift, notifications added least to people who rarely acted.",
-      "number": "+7.4 vs +15.2 pp",
-      "detail": "Drink Less MRT (n = 349): lift rose from +7.4 pp (low third, p=6%) to +15.2 pp (high third, p=22%); slope on 4p(1-p) = 0.242 (95% CI 0.129 to 0.349), decisively rejecting a flat lift.",
-      "caveat": "Everyone in Drink Less acts under 35% at baseline, so this trial CANNOT distinguish a 4p(1-p) arch from a straight upward line above 50%.",
-      "source_file": "exploratory/SUSCEPTIBILITY.md",
-      "source_key": "susceptibility.json:drink_less_mrt",
-      "k_datasets": 1,
-      "n_domains": 1,
-      "studies": [
-        {
-          "dataset": "drink_less_mrt: low third (p=6.2%)",
-          "n": 242,
-          "est": 0.074,
-          "ci95": [
-            0.055,
-            0.096
-          ]
-        },
-        {
-          "dataset": "drink_less_mrt: middle third (p=9.0%)",
-          "n": 166,
-          "est": 0.071,
-          "ci95": [
-            0.047,
-            0.096
-          ]
-        },
-        {
-          "dataset": "drink_less_mrt: high third (p=22.0%)",
-          "n": 121,
-          "est": 0.152,
-          "ci95": [
-            0.109,
-            0.196
-          ]
-        }
-      ]
-    },
-    {
-      "id": "stepup-arch",
-      "compartment": "exploratory",
-      "theme": "Randomized trials & nudges",
-      "confidence": "inconclusive",
-      "confidence_reason": "52-week ANCOVA across 46,334 StepUp members (all 53 arms): z = 0.96, p = 0.34; cannot reject a flat lift.",
-      "claim": "Whether gym-program lifts follow a 4p(1-p) arch across 0–100% baseline remains unproven.",
-      "number": "p = 0.34",
-      "detail": "StepUp 52-week cohort-stratified ANCOVA (n = 46,334): average lift (+2.0 pp) is too small to separate an arch from a flat line (slope on 4p(1-p) = +0.0185, SE 0.0192, z = 0.96, p = 0.34).",
-      "caveat": "Published transparently as a null audit after our earlier noisier 8-week slice looked arched. Confirming the >50% flank requires a higher-baseline MRT.",
-      "source_file": "exploratory/susceptibility_stepup.json",
-      "source_key": "susceptibility_stepup.json",
-      "k_datasets": 1,
-      "n_domains": 1,
-      "studies": [
-        {
-          "dataset": "stepup_gym: baseline 0-15%",
-          "n": 10143,
-          "est": 0.0329,
-          "ci95": [
-            0.013,
-            0.0527
-          ]
-        },
-        {
-          "dataset": "stepup_gym: baseline 15-35%",
-          "n": 8408,
-          "est": 0.0266,
-          "ci95": [
-            -0.0038,
-            0.0571
-          ]
-        },
-        {
-          "dataset": "stepup_gym: baseline 35-55%",
-          "n": 6971,
-          "est": 0.0252,
-          "ci95": [
-            -0.0089,
-            0.0593
-          ]
-        },
-        {
-          "dataset": "stepup_gym: baseline 55-75%",
-          "n": 7428,
-          "est": 0.032,
-          "ci95": [
-            0.0022,
-            0.0618
-          ]
-        },
-        {
-          "dataset": "stepup_gym: baseline 75-90%",
-          "n": 5543,
-          "est": -0.0025,
-          "ci95": [
-            -0.0286,
-            0.0237
-          ]
-        },
-        {
-          "dataset": "stepup_gym: baseline 90-100%",
-          "n": 7841,
-          "est": 0.0139,
-          "ci95": [
-            -0.0024,
-            0.0303
-          ]
-        }
-      ]
-    },
-    {
-      "id": "weibull-survival",
-      "compartment": "exploratory",
-      "theme": "Disengagement & dropout",
-      "confidence": "exploratory",
-      "confidence_reason": "Exploratory Weibull survival fit across 5 datasets; frailty heterogeneity explains much of the falling hazard.",
-      "claim": "The daily risk of going silent is highest early and falls the longer someone stays.",
-      "number": "4 of 5 (k < 1)",
-      "detail": "Weibull shape k < 1 in 4 of 5 datasets (range 0.65 to 0.81; LifeSnaps k = 1.04). Stratifying staywell_mrt by week-1 rate pushes k above 1 (1.22–1.30), pointing to frailty selection.",
-      "caveat": "A falling aggregate hazard (k < 1) is largely a mixture effect (low-engagement users leave first), not proof that individual users become immune to churn.",
-      "source_file": "exploratory/PHYSICS.md",
-      "source_key": "physics.json:C",
-      "k_datasets": 5,
-      "n_domains": 4,
-      "studies": [
-        {
-          "dataset": "college_goals",
-          "n": 2794,
-          "est": 0.749,
-          "ci95": [
-            0.638,
-            0.871
-          ]
-        },
-        {
-          "dataset": "drink_less_mrt",
-          "n": 208,
-          "est": 0.649,
-          "ci95": [
-            0.579,
-            0.726
-          ]
-        },
-        {
-          "dataset": "lifesnaps",
-          "n": 63,
-          "est": 1.038,
-          "ci95": [
-            0.788,
-            1.398
-          ]
-        },
-        {
-          "dataset": "procrastination_diaries",
-          "n": 789,
-          "est": 0.651,
-          "ci95": [
-            0.546,
-            0.758
-          ]
-        },
-        {
-          "dataset": "staywell_mrt",
-          "n": 793,
-          "est": 0.805,
-          "ci95": [
-            0.712,
-            0.903
-          ]
-        }
-      ]
-    },
-    {
-      "id": "pre-dropout-warning",
-      "compartment": "exploratory",
-      "theme": "Disengagement & dropout",
-      "confidence": "inconclusive",
-      "confidence_reason": "Single dataset (staywell_mrt, n = 52 dropouts); 95% CI (-0.116 to +0.161) spans zero widely.",
-      "claim": "No critical slowing-down warning in rhythm was detected before people went silent.",
-      "number": "Δλ +0.023",
-      "detail": "StayWell MRT (n = 52 going silent vs 572 stayers): persistence change Δλ = +0.023 (95% CI -0.116 to +0.161). What differed was their baseline level, already low 28 asks earlier (0.36 vs 0.79).",
-      "caveat": "Wide CI does not rule out a subtle dynamic shift; only one dataset had enough pre-dropout asks to run this test.",
-      "source_file": "exploratory/PHYSICS.md",
-      "source_key": "physics.json:staywell_mrt.D",
-      "k_datasets": 1,
-      "n_domains": 1,
-      "studies": [
-        {
-          "dataset": "staywell_mrt (about to go silent)",
-          "n": 52,
-          "est": 0.023,
-          "ci95": [
-            -0.116,
-            0.161
-          ]
-        },
-        {
-          "dataset": "staywell_mrt (stayed)",
-          "n": 572,
-          "est": 0.037,
-          "ci95": [
-            -0.005,
-            0.067
-          ]
-        }
-      ]
-    },
-    {
-      "id": "gym-team-pairs",
+      "id": "gym-team-fadeout",
       "compartment": "exploratory",
       "theme": "Social & peer coupling",
       "confidence": "exploratory",
-      "confidence_reason": "Single 3-week gym incentive trial (24 pairs, 16 trios); pair correlation p = 0.047 is borderline and trios dropped to r = 0.07.",
-      "claim": "Jointly paid gym partners moved together (r = 0.34), while 3-person teams boosted visits only while paid (+0.68/wk) and then vanished.",
-      "number": "r 0.34 / +0.68/wk",
-      "detail": "gym_team: 2-person joint-payout pairs correlated at r = 0.34 (p = 0.047, 24 pairs), whereas 3-person teams correlated at r = 0.07 (18 teams). Team-of-three visits rose +0.68/wk (CI 0.23 to 1.13) during payouts, then dropped to -0.02/wk (CI -0.45 to 0.39) afterward.",
-      "caveat": "Single small university trial with a joint financial payout — NOT evidence of organic peer contagion. Contrast with natural NetHealth ties (r = 0.03–0.12).",
-      "source_file": "exploratory/PREDICTIONS.md",
-      "source_key": "predictions.json:teams+t6.json:gym_team",
+      "confidence_reason": "Single 3-week gym incentive RCT (n = 49 per arm); strong lift during payouts (+0.68/wk), complete fade-out immediately after.",
+      "claim": "Paid 3-person gym teams lifted weekly visits (+0.68/wk) while payouts ran, then vanished completely once payouts stopped.",
+      "number": "+0.68 → -0.02/wk",
+      "detail": "gym_team RCT: 3-person paid teams rose +0.68 visits/wk (CI 0.23 to 1.13) during the 3 incentive weeks (2-person pairs +0.31, CI -0.11 to 0.76), then dropped to -0.02/wk (CI -0.45 to 0.39) in weeks 4–6 once payouts stopped.",
+      "caveat": "Single small university financial-incentive trial; illustrates why external payouts without durable intrinsic or social mechanics fade immediately.",
+      "source_file": "results/T6.md",
+      "source_key": "t6.json:gym_team",
       "k_datasets": 1,
       "n_domains": 1,
       "studies": [
-        {
-          "dataset": "gym_team: 2-person pair sync (r)",
-          "n": 48,
-          "est": 0.341,
-          "ci95": [
-            0.021,
-            0.685
-          ]
-        },
-        {
-          "dataset": "gym_team: 3-person trio sync (r)",
-          "n": 49,
-          "est": 0.07,
-          "ci95": [
-            -0.232,
-            0.379
-          ]
-        },
         {
           "dataset": "gym_team: 3-person lift during (visits/wk)",
           "n": 49,
@@ -1369,6 +1084,15 @@
           "ci95": [
             0.226,
             1.128
+          ]
+        },
+        {
+          "dataset": "gym_team: 2-person lift during (visits/wk)",
+          "n": 50,
+          "est": 0.312,
+          "ci95": [
+            -0.112,
+            0.764
           ]
         },
         {
@@ -1383,5 +1107,5 @@
       ]
     }
   ],
-  "content_sha256": "ea9ad32a304ece54"
+  "content_sha256": "38d5dcfb22ec2326"
 }

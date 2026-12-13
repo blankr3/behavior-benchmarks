@@ -35,8 +35,8 @@ CONF_SHORT = {
 COMPARTMENTS = [
     ('benchmark', 'Compartment 1 · Benchmark & Randomized Trial Findings',
      'Pooled cross-dataset benchmarks and randomized trials computed under fixed rules (dropout-conditioned, self-set daily/weekly goals separated from deadlines and wishlists).'),
-    ('exploratory', 'Compartment 2 · Exploratory Dynamics & Social Networks (not preregistered)',
-     'Hypothesis-generating analyses of step-to-step Markov persistence, real-graph Fitbit peer coupling, nudge susceptibility, and dropout hazards. Clearly separated from confirmatory benchmarks.'),
+    ('exploratory', 'Compartment 2 · Coaching Dialogues & Social Network Signals (single-cohort / observational)',
+     'Empirical analyses of expert-coded coaching transcripts, real-world social network step coupling, and post-incentive fade-out. Clearly separated from multi-study confirmatory benchmarks.'),
 ]
 
 
@@ -202,9 +202,7 @@ summary:hover{color:var(--ink)}
 @media(max-width:780px){.tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style></head><body><main>
 <div class="nav">
-  <a href="../physics/">4-Act Visual Essay</a>
-  <a href="../streaks/">Interactive Streaks Model</a>
-  <a href="../">All Visuals Index</a>
+  <a href="../">Visuals &amp; Demos</a>
   <a href="https://github.com/blankr3/behavior-benchmarks">GitHub Repo</a>
 </div>
 <div class="kicker">100% Machine-Audited Empirical Digest &middot; Zero WIP Literature Mixed In</div>
@@ -224,7 +222,7 @@ summary:hover{color:var(--ink)}
   <span>Compartment:</span>
   <button type="button" class="on" data-comp="all">All audited data (__COUNT__)</button>
   <button type="button" data-comp="benchmark">Benchmark &amp; RCTs (__NBENCH__)</button>
-  <button type="button" data-comp="exploratory">Exploratory dynamics (__NEXP__)</button>
+  <button type="button" data-comp="exploratory">Coaching &amp; social signals (__NEXP__)</button>
 </div>
 
 __SECTIONS__
