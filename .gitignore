@@ -1,5 +1,6 @@
-# Local caches, environments, and private staging
+# Local caches, environments, logs, and private staging
 raw/
+logs/
 _private_staging/
 .venv/
 *.egg-info/

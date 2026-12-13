@@ -93,12 +93,12 @@ class V3KitTests(unittest.TestCase):
         self.assertIn('punitive_or_shaming_language', issues)
         self.assertIn('misdiagnosed_barrier_as_difficulty', issues)
 
-    def test_mcp_exposes_all_19_tools_and_executes_v3_tools(self):
+    def test_mcp_exposes_all_20_tools_and_executes_v3_tools(self):
         r = mcp_server.handle_request({'jsonrpc': '2.0', 'id': 1, 'method': 'tools/list'})
         names = {t['name'] for t in r['result']['tools']}
-        self.assertEqual(len(names), 19)
+        self.assertEqual(len(names), 20)
         for req in ('get_design_evidence', 'compare_mechanisms', 'search_literature', 'search_open_datasets',
-                    'record_evidence', 'simulate_cohort', 'compare_policies',
+                    'record_evidence', 'log_gap_feedback', 'simulate_cohort', 'compare_policies',
                     'get_coach_scenarios', 'evaluate_coach_transcript'):
             self.assertIn(req, names)
 

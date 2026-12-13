@@ -10,7 +10,7 @@ Built on **53 harmonized public longitudinal behavioral studies** (**692,311 peo
 4. **Runnable AI Coach Eval Harness (`bb eval-coach`):** 12 hard real-world behavioral scenarios + an automated scorecard calibrated against **133 expert-coded human MI sessions (`annomi`)** (high-quality coaches: `11%` advice vs. `33%` weak, `57%` listening & open questions).
 
 **Explore live:**
-[**Audited Empirical Findings Board**](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [**Browse All 53 Datasets**](datasets/README.md) · [**19-Tool MCP Server Guide**](docs/AGENT_MCP.md) · [**Interactive Jupyter Quickstart**](examples/quickstart.ipynb)
+[**Audited Empirical Findings Board**](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [**Browse All 53 Datasets**](datasets/README.md) · [**20-Tool MCP Server Guide**](docs/AGENT_MCP.md) · [**Interactive Jupyter Quickstart**](examples/quickstart.ipynb)
 
 ---
 
@@ -58,17 +58,18 @@ bb eval-coach "Sounds like work really buried you today — completely understan
 
 Scores unsolicited advice restraint (target `<= 15%`, vs. `11%` high-quality / `33%` weak in `annomi`), reflective listening & open questions (`57%` benchmark), autonomy/non-shaming tone, barrier diagnosis accuracy, and evidence alignment.
 
-### 4. Connect any AI agent in 1 command (19 MCP tools — zero manual JSON)
+### 4. Connect any AI agent in 1 command (20 MCP tools — zero manual JSON)
 
 - **Tell your agent:**
   > *"Clone `https://github.com/blankr3/behavior-benchmarks` and run `python3 -m behavior_benchmarks.cli mcp install` to connect its MCP server."*
 - **Or run locally:**
   ```bash
   bb mcp install                 # auto-detects Antigravity, Claude Code, Claude Desktop, Cursor, Windsurf
-  bb mcp status
+  bb mcp stats                   # local telemetry: top tools, coverage gaps & saved vs. declined funnel
+  bb mcp serve --http            # optional Streamable HTTP server (POST /mcp, GET /health)
   ```
 
-*(Opening this repo in Claude Code also auto-discovers [`.mcp.json`](.mcp.json) with zero setup.)* Full 19-tool reference: **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
+*(Opening this repo in Claude Code also auto-discovers [`.mcp.json`](.mcp.json) with zero setup.)* Full 20-tool reference: **[docs/AGENT_MCP.md](docs/AGENT_MCP.md)**.
 
 ### 5. Load harmonized data or diagnose your own app's logs
 

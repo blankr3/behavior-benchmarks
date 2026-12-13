@@ -230,7 +230,33 @@ def cmd_mcp(args):
     from . import mcp_install, mcp_server
     action = getattr(args, 'mcp_action', None) or 'serve'
     if action == 'serve':
+        if getattr(args, 'http', False):
+            return mcp_server.serve_http(host=args.host, port=args.port)
         return mcp_server.main()
+    if action == 'stats':
+        st = mcp_server.summarize_usage_log(log_path=args.log)
+        if args.json:
+            print(json.dumps(st, indent=2, ensure_ascii=False))
+            return 0
+        print(f"MCP Usage Dashboard ({st['log_path']}):")
+        print(f"  Total calls: {st['total_calls']} | Errors: {st['error_count']} | Avg latency: {st['avg_duration_ms']} ms")
+        if st['by_tool']:
+            print('  By tool:')
+            for t, c in list(st['by_tool'].items())[:10]:
+                print(f'    {t:<28} {c}')
+        if st['coverage_counts']:
+            print(f"  Design evidence coverage: {st['coverage_counts']}")
+        rf = st['research_funnel']
+        print(f"  Research flywheel: {rf['literature_searches']} live searches -> {rf['recorded']} saved, {rf['declined']} declined, {rf['deferred']} deferred")
+        if st['top_gaps']:
+            print('  Top coverage gaps:')
+            for g in st['top_gaps'][:8]:
+                print(f'    - {g["query"]} ({g["count"]}x)')
+        if rf['decline_reasons']:
+            print('  Recent declines:')
+            for d in rf['decline_reasons'][-5:]:
+                print(f'    - {d["query"]}: {d.get("reason") or "(no reason)"}')
+        return 0
     if action == 'status':
         rows = mcp_install.status()
         if args.json:
@@ -249,7 +275,7 @@ def cmd_mcp(args):
             prefix = '[dry-run] ' if r['dry_run'] else ''
             print(f'{prefix}{r["client"]}: {r["action"]} -> {r["path"]}')
         if not args.dry_run:
-            print('Reload your MCP client (or start a new chat) to use the 19 behavior-benchmarks tools.')
+            print('Reload your MCP client (or start a new chat) to use the 20 behavior-benchmarks tools.')
         return 0
     if action == 'uninstall':
         res = mcp_install.uninstall(client=args.client, dry_run=args.dry_run)
@@ -346,9 +372,15 @@ def main(argv=None):
     p.add_argument('--check', action='store_true', help='Fail if any generated output has drifted')
     p.set_defaults(func=cmd_refresh)
 
-    p = sub.add_parser('mcp', help='Run or auto-install the zero-dependency stdio MCP server for AI agents')
+    p = sub.add_parser('mcp', help='Run, monitor, or auto-install the zero-dependency MCP server for AI agents')
     mcp_sub = p.add_subparsers(dest='mcp_action')
-    mcp_sub.add_parser('serve', help='Run the stdio MCP server (default when no subcommand is given)')
+    msrv = mcp_sub.add_parser('serve', help='Run the MCP server over stdio (default) or Streamable HTTP (--http)')
+    msrv.add_argument('--http', action='store_true', help='Serve Streamable HTTP (POST /mcp, GET /health) instead of stdio')
+    msrv.add_argument('--host', default='127.0.0.1', help='Bind host for --http (default 127.0.0.1)')
+    msrv.add_argument('--port', type=int, default=8765, help='Bind port for --http (default 8765)')
+    mst = mcp_sub.add_parser('stats', help='Show local MCP usage stats, coverage gaps, and saved-vs-declined funnel')
+    mst.add_argument('--log', default=None, help='Optional custom JSONL log path')
+    mst.add_argument('--json', action='store_true')
     mi = mcp_sub.add_parser('install', help='Auto-configure the MCP server in Antigravity, Claude Code, Claude Desktop, Cursor, or Windsurf')
     mi.add_argument('--client', default='auto', choices=('auto', 'all', 'antigravity', 'claude-code', 'claude-desktop', 'cursor', 'windsurf'),
                     help='Target MCP client (default: auto-detect installed clients)')

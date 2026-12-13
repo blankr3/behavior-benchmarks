@@ -19,13 +19,15 @@ def _call(name, arguments=None, req_id=1):
 
 
 class MCPServerTests(unittest.TestCase):
-    def test_initialize_and_all_19_tools_listed(self):
+    def test_initialize_and_all_20_tools_listed(self):
         r1 = mcp_server.handle_request({'jsonrpc': '2.0', 'id': 1, 'method': 'initialize', 'params': {}})
         self.assertEqual(r1['result']['serverInfo']['name'], 'behavior-benchmarks')
+        self.assertIn('instructions', r1['result'])
         r2 = mcp_server.handle_request({'jsonrpc': '2.0', 'id': 2, 'method': 'tools/list'})
         names = {t['name'] for t in r2['result']['tools']}
         self.assertEqual(names, {
-            'get_design_evidence', 'compare_mechanisms', 'search_literature', 'search_open_datasets', 'record_evidence',
+            'get_design_evidence', 'compare_mechanisms', 'search_literature', 'search_open_datasets',
+            'record_evidence', 'log_gap_feedback',
             'simulate_cohort', 'compare_policies', 'get_coach_scenarios', 'evaluate_coach_transcript',
             'list_datasets', 'get_dataset_card', 'sample_events', 'get_audited_findings',
             'search_interventions', 'get_coaching_insights', 'query_results', 'analyze_dataset',
@@ -140,6 +142,52 @@ class MCPServerTests(unittest.TestCase):
                 after = json.load(f)
             self.assertIn('other-tool', after['mcpServers'])
             self.assertNotIn('behavior-benchmarks', after['mcpServers'])
+
+    def test_usage_logging_refusal_tracking_and_http_transport(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log_file = os.path.join(tmp, 'usage.jsonl')
+            prev_log = os.environ.get('BB_MCP_LOG_PATH')
+            prev_tok = os.environ.get('BB_MCP_STATS_TOKEN')
+            prev_host = os.environ.get('BB_MCP_HOSTED')
+            os.environ['BB_MCP_LOG_PATH'] = log_file
+            os.environ['BB_MCP_STATS_TOKEN'] = 'secret-test-token'
+            os.environ['BB_MCP_HOSTED'] = '1'
+            try:
+                _call('get_design_evidence', {'query': 'underwater basket weaving hypnosis'})
+                _call('log_gap_feedback', {'query': 'underwater basket weaving hypnosis', 'decision': 'declined', 'reason': 'off-topic'})
+                sc = _call('scaffold_new_adapter', {'name': 'blocked_in_hosted', 'domain': 'workplace'})
+                self.assertTrue(sc['disabled_in_hosted_mode'])
+
+                # Pure Streamable HTTP dispatcher tests (works in restricted sandboxes & CI)
+                code, health = mcp_server.handle_http_request('GET', '/health')
+                self.assertEqual(code, 200)
+                self.assertEqual(health['tools'], 20)
+                self.assertTrue(health['hosted_mode'])
+
+                code, body = mcp_server.handle_http_request(
+                    'POST', '/mcp',
+                    body=json.dumps({'jsonrpc': '2.0', 'id': 9, 'method': 'tools/list'}).encode('utf-8'),
+                )
+                self.assertEqual(code, 200)
+                self.assertEqual(len(body['result']['tools']), 20)
+
+                # /stats requires valid Bearer token
+                code_403, _ = mcp_server.handle_http_request('GET', '/stats')
+                self.assertEqual(code_403, 403)
+                code_200, st = mcp_server.handle_http_request(
+                    'GET', '/stats', headers={'Authorization': 'Bearer secret-test-token'}
+                )
+                self.assertEqual(code_200, 200)
+                self.assertEqual(st['total_calls'], 3)
+                self.assertEqual(st['coverage_counts'].get('gap'), 1)
+                self.assertEqual(st['research_funnel']['declined'], 1)
+                self.assertEqual(st['research_funnel']['decline_reasons'][0]['reason'], 'off-topic')
+            finally:
+                for k, v in (('BB_MCP_LOG_PATH', prev_log), ('BB_MCP_STATS_TOKEN', prev_tok), ('BB_MCP_HOSTED', prev_host)):
+                    if v is None:
+                        os.environ.pop(k, None)
+                    else:
+                        os.environ[k] = v
 
 
 if __name__ == '__main__':

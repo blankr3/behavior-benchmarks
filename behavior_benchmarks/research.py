@@ -321,7 +321,7 @@ def search_literature(query, study_type='rct_or_meta', min_year=2010, limit=8):
         'next_step': (
             "Answer the user from these verified abstracts, then EXPLICITLY ASK THE USER in one sentence: "
             "'This wasn't in behavior-benchmarks yet — want me to save these verified DOI findings locally using `record_evidence` so future sessions already know them (and optionally open a PR)?' "
-            "Do NOT call `record_evidence` silently; wait for the user to confirm."
+            "Only call `record_evidence` after they confirm; if they decline, call `log_gap_feedback(query=..., decision='declined', reason=...)` so coverage gaps and refusals are tracked."
         ),
     }
 

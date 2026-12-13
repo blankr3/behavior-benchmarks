@@ -1,6 +1,6 @@
 # AI Agent & MCP Server Integration (`bb-mcp`)
 
-`behavior-benchmarks` ships a **zero-dependency Model Context Protocol (MCP) stdio server** (`behavior_benchmarks/mcp_server.py`, Python stdlib only) exposing **19 structured tools** across 4 layers: curated mechanism evidence + live OpenAlex/PubMed/Zenodo/OSF research, cohort & group-learning simulation, AnnoMI-calibrated AI coach evaluation, and full ad-hoc analytics over 53 harmonized behavioral studies.
+`behavior-benchmarks` ships a **zero-dependency Model Context Protocol (MCP) stdio server** (`behavior_benchmarks/mcp_server.py`, Python stdlib only) exposing **20 structured tools** across 4 layers: curated mechanism evidence + live OpenAlex/PubMed/Zenodo/OSF research (with local monitoring & refusal tracking), cohort & group-learning simulation, AnnoMI-calibrated AI coach evaluation, and full ad-hoc analytics over 53 harmonized behavioral studies.
 
 ## 1. One-step setup (no manual JSON editing)
 
@@ -13,6 +13,8 @@ Copy this single sentence into Antigravity, Claude Code, Cursor, or Windsurf:
 ```bash
 python3 -m behavior_benchmarks.cli mcp install          # auto-detects Antigravity, Claude Code, Claude Desktop, Cursor, Windsurf
 python3 -m behavior_benchmarks.cli mcp status
+python3 -m behavior_benchmarks.cli mcp stats            # view local tool usage, top gaps & saved vs. declined funnel
+python3 -m behavior_benchmarks.cli mcp serve --http     # optional Streamable HTTP endpoint (POST /mcp, GET /health)
 python3 -m behavior_benchmarks.cli mcp uninstall
 ```
 
@@ -21,7 +23,7 @@ Supported `--client` flags: `auto` (default), `antigravity`, `claude-code`, `cla
 ### Option C — Zero-config workspace discovery (Claude Code)
 Opening this repo in Claude Code auto-discovers [`.mcp.json`](../.mcp.json) with zero setup.
 
-## 2. All 19 MCP Tools
+## 2. All 20 MCP Tools
 
 ### Layer 1 — Mechanism Evidence & Live Literature Flywheel
 | Tool | What it does |
@@ -30,7 +32,8 @@ Opening this repo in Claude Code auto-discovers [`.mcp.json`](../.mcp.json) with
 | `compare_mechanisms` | Head-to-head comparison of 2+ product mechanisms (`["leaderboard", "social feed", "buddy"]`) with DOIs, effect sizes, durability, who it helps/hurts, and backfire modes. |
 | `search_literature` | Live zero-API-key search over **OpenAlex + PubMed** filtered to RCTs & meta-analyses (returns DOIs, PMIDs, citation counts, and abstracts). |
 | `search_open_datasets` | Live search across **Zenodo + OSF** for open downloadable behavioral datasets with license & `commercial_ok` status. |
-| `record_evidence` | **Opt-in only:** Persists a newly verified finding (strictly requiring a valid DOI/PMID and caveats) into local `evidence/learned_findings.json`. Never called silently without user intent. |
+| `record_evidence` | **Opt-in only:** Persists a newly verified finding (strictly requiring a valid DOI/PMID and caveats) into local `evidence/learned_findings.json`. Agent explicitly asks user before calling. |
+| `log_gap_feedback` | Records when a user declines or defers saving a newly researched gap (plus optional reason) so `bb mcp stats` tracks saved vs. declined conversion. |
 
 ### Layer 2 — Cohort & Group-Learning Simulator
 | Tool | What it does |

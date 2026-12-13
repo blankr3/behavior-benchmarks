@@ -11,10 +11,11 @@ Exposes 17 structured tools across 4 layers:
      list_datasets, get_dataset_card, sample_events, get_audited_findings, search_interventions,
      get_coaching_insights, query_results, analyze_dataset, validate_and_fingerprint, scaffold_new_adapter
 """
-import json, os, sys
+import collections, datetime, http.server, json, os, sys, time
 from . import analytics, eval_coach, load, research, scaffold, simulator
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_LOG_PATH = os.path.join(R, 'logs', 'mcp_usage.jsonl')
 PROTOCOL_VERSION = '2024-11-05'
 
 TOOLS = [
@@ -100,6 +101,19 @@ TOOLS = [
                 'product_implication': {'type': 'string'},
             },
             'required': ['entry_id', 'topic', 'claim', 'effect_summary', 'caveats', 'citations'],
+        },
+    },
+    {
+        'name': 'log_gap_feedback',
+        'description': 'Record when a user declines or defers saving a newly researched finding (or notes why a gap was not useful). Call this if the user says no to `record_evidence` so `bb mcp stats` can track saved vs. declined gaps.',
+        'inputSchema': {
+            'type': 'object',
+            'properties': {
+                'query': {'type': 'string', 'description': 'Topic or query that had a coverage gap'},
+                'decision': {'type': 'string', 'enum': ['declined', 'deferred', 'saved'], 'description': 'User decision'},
+                'reason': {'type': 'string', 'description': 'Optional brief reason (e.g. "off-topic", "weak studies", "just browsing")'},
+            },
+            'required': ['query', 'decision'],
         },
     },
     # --- Layer 2: Cohort & Group Learning Simulator ---
@@ -317,6 +331,10 @@ TOOLS = [
 ]
 
 
+def _hosted_mode():
+    return os.environ.get('BB_MCP_HOSTED') in ('1', 'true', 'TRUE', 'yes')
+
+
 def _call_tool(name, args):
     args = args or {}
 
@@ -332,6 +350,19 @@ def _call_tool(name, args):
     if name == 'search_open_datasets':
         return research.search_open_datasets(args['query'], limit=int(args.get('limit') or 8))
     if name == 'record_evidence':
+        out_path = os.path.join(R, 'logs', 'submissions.jsonl') if _hosted_mode() else None
+        if _hosted_mode():
+            # Validate via record_evidence into a temp-free isolated review queue file
+            rec = research.record_evidence(
+                entry_id=args['entry_id'], topic=args['topic'], claim=args['claim'],
+                effect_summary=args['effect_summary'], citations=args['citations'],
+                study_type=args.get('study_type') or 'rct', caveats=args['caveats'],
+                product_implication=args.get('product_implication') or '',
+                who_it_helps=args.get('who_it_helps') or '', who_it_hurts=args.get('who_it_hurts') or '',
+                evidence_grade=args.get('evidence_grade') or 'B',
+                out_path=os.path.join(R, 'logs', 'hosted_submissions.json'),
+            )
+            return {**rec, 'hosted_queue': True, 'note': 'Queued for maintainer review (hosted mode).'}
         return research.record_evidence(
             entry_id=args['entry_id'], topic=args['topic'], claim=args['claim'],
             effect_summary=args['effect_summary'], citations=args['citations'],
@@ -340,6 +371,13 @@ def _call_tool(name, args):
             who_it_helps=args.get('who_it_helps') or '', who_it_hurts=args.get('who_it_hurts') or '',
             evidence_grade=args.get('evidence_grade') or 'B',
         )
+    if name == 'log_gap_feedback':
+        return {
+            'logged': True,
+            'query': str(args['query']).strip(),
+            'decision': args['decision'],
+            'reason': str(args.get('reason') or '').strip() or None,
+        }
 
     if name == 'simulate_cohort':
         return simulator.simulate_cohort(
@@ -493,6 +531,8 @@ def _call_tool(name, args):
         return fp.analyze(rows, name=ds_name, strict_taxonomy=bool(args.get('strict')))
 
     if name == 'scaffold_new_adapter':
+        if _hosted_mode():
+            return {'disabled_in_hosted_mode': True, 'message': 'scaffold_new_adapter writes files locally; clone the repo and run `bb new-adapter` locally.'}
         path = scaffold.scaffold_adapter(
             args['name'], domain=args['domain'], title=args.get('title'),
             url=args.get('url') or 'https://doi.org/TODO', license=args.get('license') or 'CC-BY-4.0',
@@ -524,7 +564,7 @@ def handle_request(msg):
                     '(2) If coverage is "partial" or "gap", immediately call `search_literature` (OpenAlex + PubMed) to get real RCTs/meta-analyses. '
                     '(3) After answering from newly fetched literature, ALWAYS explicitly ask the user: '
                     '"This topic wasn\'t in behavior-benchmarks yet — want me to save these verified DOI findings locally with `record_evidence` so future sessions already know them (and optionally prepare a PR)?" '
-                    'Only call `record_evidence` once the user confirms (never silently).'
+                    '(4) Only call `record_evidence` once the user confirms; if they decline, call `log_gap_feedback(query=..., decision="declined", reason=...)`.'
                 ),
             },
         }
@@ -538,19 +578,193 @@ def handle_request(msg):
     if method == 'tools/call':
         tname = params.get('name')
         targs = params.get('arguments') or {}
+        t0 = time.perf_counter()
         try:
             data = _call_tool(tname, targs)
+            ms = round((time.perf_counter() - t0) * 1000, 1)
+            _log_tool_call(tname, targs, data, ms, is_error=False)
             return {
                 'jsonrpc': '2.0', 'id': req_id,
                 'result': {'content': [{'type': 'text', 'text': json.dumps(data, indent=2, ensure_ascii=False)}], 'isError': False},
             }
         except Exception as exc:
+            ms = round((time.perf_counter() - t0) * 1000, 1)
+            _log_tool_call(tname, targs, {'error': str(exc)}, ms, is_error=True)
             return {
                 'jsonrpc': '2.0', 'id': req_id,
                 'result': {'content': [{'type': 'text', 'text': f'Error: {exc}'}], 'isError': True},
             }
 
     return {'jsonrpc': '2.0', 'id': req_id, 'error': {'code': -32601, 'message': f'Method not found: {method}'}}
+
+
+def _log_tool_call(tool, args, result, duration_ms, is_error=False, log_path=None):
+    """Append one compact usage telemetry record locally (gitignored; disable with BB_MCP_NO_LOG=1)."""
+    if os.environ.get('BB_MCP_NO_LOG') in ('1', 'true', 'TRUE', 'yes'):
+        return
+    path = log_path or os.environ.get('BB_MCP_LOG_PATH') or DEFAULT_LOG_PATH
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        rec = {
+            'ts': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'tool': tool,
+            'duration_ms': duration_ms,
+            'is_error': is_error,
+        }
+        if isinstance(args, dict):
+            for k in ('query', 'dataset', 'topology', 'scenario_id', 'decision', 'reason', 'entry_id', 'topic'):
+                if args.get(k) is not None:
+                    rec[k] = args[k]
+            if args.get('mechanisms'):
+                rec['mechanisms'] = args['mechanisms']
+        if isinstance(result, dict):
+            if 'coverage' in result:
+                rec['coverage'] = result['coverage']
+            if 'count' in result and isinstance(result['count'], int):
+                rec['result_count'] = result['count']
+        with open(path, 'a', encoding='utf-8') as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + '\n')
+    except Exception:
+        pass  # Never break tool execution due to logging IO
+
+
+def summarize_usage_log(log_path=None):
+    """Aggregate local MCP usage, coverage gaps, and saved-vs-declined feedback from JSONL log."""
+    path = log_path or os.environ.get('BB_MCP_LOG_PATH') or DEFAULT_LOG_PATH
+    if not os.path.exists(path):
+        return {
+            'log_path': path, 'total_calls': 0, 'error_count': 0, 'avg_duration_ms': 0.0,
+            'by_tool': {}, 'coverage_counts': {}, 'top_gaps': [],
+            'research_funnel': {'literature_searches': 0, 'recorded': 0, 'declined': 0, 'deferred': 0, 'decline_reasons': []},
+        }
+    rows = []
+    with open(path, encoding='utf-8') as f:
+        for ln in f:
+            if ln.strip():
+                try:
+                    rows.append(json.loads(ln))
+                except json.JSONDecodeError:
+                    continue
+    by_tool = collections.Counter()
+    cov = collections.Counter()
+    gap_queries = collections.Counter()
+    lit_searches = 0
+    recorded = 0
+    declined = 0
+    deferred = 0
+    decline_reasons = []
+    errs = 0
+    durs = []
+    for r in rows:
+        t = r.get('tool', 'unknown')
+        by_tool[t] += 1
+        if r.get('is_error'):
+            errs += 1
+        if isinstance(r.get('duration_ms'), (int, float)):
+            durs.append(float(r['duration_ms']))
+        if r.get('coverage'):
+            cov[r['coverage']] += 1
+            if r['coverage'] in ('gap', 'partial') and r.get('query'):
+                gap_queries[r['query']] += 1
+        if t == 'search_literature' and not r.get('is_error'):
+            lit_searches += 1
+        elif t == 'record_evidence' and not r.get('is_error'):
+            recorded += 1
+        elif t == 'log_gap_feedback' and not r.get('is_error'):
+            dec = r.get('decision')
+            if dec == 'declined':
+                declined += 1
+                decline_reasons.append({'query': r.get('query'), 'reason': r.get('reason')})
+            elif dec == 'deferred':
+                deferred += 1
+            elif dec == 'saved':
+                recorded += 1
+    return {
+        'log_path': path,
+        'total_calls': len(rows),
+        'error_count': errs,
+        'avg_duration_ms': round(sum(durs) / len(durs), 1) if durs else 0.0,
+        'by_tool': dict(by_tool.most_common()),
+        'coverage_counts': dict(cov),
+        'top_gaps': [{'query': q, 'count': c} for q, c in gap_queries.most_common(15)],
+        'research_funnel': {
+            'literature_searches': lit_searches,
+            'recorded': recorded,
+            'declined': declined,
+            'deferred': deferred,
+            'decline_reasons': decline_reasons[-20:],
+        },
+    }
+
+
+def handle_http_request(method, path, body=b'', headers=None):
+    """Pure-Python Streamable HTTP MCP dispatcher (testable without sockets). Returns (status_code, payload_or_None)."""
+    p = (path or '/').split('?', 1)[0].rstrip('/') or '/'
+    hdrs = {k.lower(): v for k, v in (headers or {}).items()}
+    if method == 'OPTIONS':
+        return 204, None
+    if method == 'GET' and p in ('/', '/health'):
+        return 200, {
+            'status': 'ok', 'server': 'behavior-benchmarks', 'version': '3.0.0',
+            'tools': len(TOOLS), 'hosted_mode': _hosted_mode(), 'mcp_endpoint': '/mcp',
+        }
+    if method == 'GET' and p == '/stats':
+        token = os.environ.get('BB_MCP_STATS_TOKEN', '').strip()
+        if not token or hdrs.get('authorization') != f'Bearer {token}':
+            return 403, {'error': 'Set BB_MCP_STATS_TOKEN and pass Authorization: Bearer <token>'}
+        return 200, summarize_usage_log()
+    if method == 'POST' and p == '/mcp':
+        if len(body) > 256 * 1024:
+            return 413, {'error': 'Request body too large (max 256 KB)'}
+        try:
+            msg = json.loads(body.decode('utf-8', 'replace'))
+        except json.JSONDecodeError as exc:
+            return 400, {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32700, 'message': f'Parse error: {exc}'}}
+        resp = handle_request(msg)
+        return (202, None) if resp is None else (200, resp)
+    return 404, {'error': 'Use POST /mcp, GET /health, or GET /stats'}
+
+
+def make_http_server(host='127.0.0.1', port=8765):
+    """Create a zero-dependency Streamable HTTP MCP server (`POST /mcp`, `GET /health`, `GET /stats`)."""
+    class _MCPHandler(http.server.BaseHTTPRequestHandler):
+        def _dispatch(self, method):
+            length = int(self.headers.get('Content-Length') or 0)
+            body = self.rfile.read(min(length, 300 * 1024)) if length > 0 else b''
+            code, payload = handle_http_request(method, self.path, body=body, headers=dict(self.headers.items()))
+            self.send_response(code)
+            self.send_header('Access-Control-Allow-Origin', '*')
+            self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+            self.send_header('Access-Control-Allow-Headers', 'Content-Type, Authorization, Mcp-Session-Id')
+            if payload is not None:
+                raw = json.dumps(payload, ensure_ascii=False).encode('utf-8')
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.send_header('Content-Length', str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+            else:
+                self.end_headers()
+
+        def do_OPTIONS(self): self._dispatch('OPTIONS')
+        def do_GET(self): self._dispatch('GET')
+        def do_POST(self): self._dispatch('POST')
+        def log_message(self, fmt, *args): return
+
+    return http.server.ThreadingHTTPServer((host, port), _MCPHandler)
+
+
+def serve_http(host='0.0.0.0', port=None):
+    p = int(port or os.environ.get('PORT') or 8765)
+    srv = make_http_server(host=host, port=p)
+    sys.stderr.write(f'behavior-benchmarks MCP Streamable HTTP listening on http://{host}:{p}/mcp (hosted={_hosted_mode()})\n')
+    sys.stderr.flush()
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+    return 0
 
 
 def main():

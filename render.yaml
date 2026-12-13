@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: behavior-benchmarks-mcp
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: BB_MCP_HOSTED
+        value: "1"
+      - key: PORT
+        value: "8080"
+      - key: BB_MCP_STATS_TOKEN
+        generateValue: true
