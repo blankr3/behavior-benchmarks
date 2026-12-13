@@ -142,10 +142,11 @@ def get_design_evidence(query, include_learned=True):
     }
     if coverage != 'strong':
         out['recommended_next_step'] = (
-            f"Local coverage is '{coverage}'. Call `search_literature(query={query!r}, study_type='rct_or_meta')` "
-            f"to pull live peer-reviewed RCTs/meta-analyses from OpenAlex & PubMed (or `search_open_datasets(query={query!r})` "
-            f"to check Zenodo/OSF for raw datasets). Only call `record_evidence(...)` if the user asks to save newly verified "
-            f"findings into their local evidence store."
+            f"GAP DETECTED (coverage={coverage!r}). "
+            f"1) Call `search_literature(query={query!r}, study_type='rct_or_meta')` now to pull live peer-reviewed RCTs/meta-analyses from OpenAlex & PubMed (and optionally `search_open_datasets(query={query!r})` for Zenodo/OSF data). "
+            f"2) After answering the user, EXPLICITLY ASK THEM: "
+            f"'This topic wasn't in behavior-benchmarks yet — want me to save these verified DOI findings with record_evidence so future sessions already know them (and optionally open a PR)?' "
+            f"Only call `record_evidence(...)` after the user says yes."
         )
     return out
 
@@ -317,7 +318,11 @@ def search_literature(query, study_type='rct_or_meta', min_year=2010, limit=8):
         'count': len(results),
         'results': results[:lim * 2],
         'errors': errors,
-        'next_step': 'Answer the user from these verified abstracts. Only call `record_evidence(...)` if the user explicitly wants to persist findings into their local evidence/learned_findings.json.',
+        'next_step': (
+            "Answer the user from these verified abstracts, then EXPLICITLY ASK THE USER in one sentence: "
+            "'This wasn't in behavior-benchmarks yet — want me to save these verified DOI findings locally using `record_evidence` so future sessions already know them (and optionally open a PR)?' "
+            "Do NOT call `record_evidence` silently; wait for the user to confirm."
+        ),
     }
 
 

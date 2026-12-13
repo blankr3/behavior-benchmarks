@@ -27,6 +27,7 @@ class V3KitTests(unittest.TestCase):
         gap = research.get_design_evidence('underwater basket weaving hypnosis quantum')
         self.assertEqual(gap['coverage'], 'gap')
         self.assertIn('search_literature', gap['recommended_next_step'])
+        self.assertIn('EXPLICITLY ASK THEM', gap['recommended_next_step'])
         self.assertIn('Only call `record_evidence', gap['recommended_next_step'])
 
         with tempfile.TemporaryDirectory() as tmp:

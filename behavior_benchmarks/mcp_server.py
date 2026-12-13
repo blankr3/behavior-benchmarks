@@ -71,7 +71,7 @@ TOOLS = [
     },
     {
         'name': 'record_evidence',
-        'description': 'OPT-IN ONLY: Persist a newly synthesized literature finding into local evidence/learned_findings.json so future sessions inherit it. Requires at least one verified DOI or PMID and explicit caveats. Call ONLY when the user wants to save new findings locally.',
+        'description': 'Persist a newly synthesized literature finding into local evidence/learned_findings.json so future sessions inherit it. Requires at least one verified DOI or PMID and explicit caveats. Whenever search_literature fills a gap, ALWAYS explicitly ask the user if they want to save the findings with this tool (and optionally open a PR), and call it once they confirm.',
         'inputSchema': {
             'type': 'object',
             'properties': {
@@ -518,6 +518,14 @@ def handle_request(msg):
                 'protocolVersion': PROTOCOL_VERSION,
                 'capabilities': {'tools': {}},
                 'serverInfo': {'name': 'behavior-benchmarks', 'version': '3.0.0'},
+                'instructions': (
+                    'Workflow for behavioral product questions: '
+                    '(1) Check `get_design_evidence` or `compare_mechanisms` first. '
+                    '(2) If coverage is "partial" or "gap", immediately call `search_literature` (OpenAlex + PubMed) to get real RCTs/meta-analyses. '
+                    '(3) After answering from newly fetched literature, ALWAYS explicitly ask the user: '
+                    '"This topic wasn\'t in behavior-benchmarks yet — want me to save these verified DOI findings locally with `record_evidence` so future sessions already know them (and optionally prepare a PR)?" '
+                    'Only call `record_evidence` once the user confirms (never silently).'
+                ),
             },
         }
 
