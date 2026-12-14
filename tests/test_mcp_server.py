@@ -163,6 +163,14 @@ class MCPServerTests(unittest.TestCase):
                 self.assertEqual(code_home, 200)
                 self.assertIn('text/html', ctype_home)
                 self.assertIn('behavior-benchmarks MCP', home_html)
+                self.assertIn('/demo', home_html)
+
+                code_demo, demo_html, ctype_demo = mcp_server.handle_http_request('GET', '/demo')
+                self.assertEqual(code_demo, 200)
+                self.assertIn('text/html', ctype_demo)
+                self.assertIn('social_decision', demo_html)
+                self.assertIn('simulate_cohort', demo_html)
+                self.assertIn('evaluate_coach_transcript', demo_html)
 
                 code_dash, dash_html, ctype_dash = mcp_server.handle_http_request('GET', '/dashboard')
                 self.assertEqual(code_dash, 200)

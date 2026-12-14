@@ -10,7 +10,17 @@ Built on **53 harmonized public longitudinal behavioral studies** (**692,311 peo
 4. **Runnable AI Coach Eval Harness (`bb eval-coach`):** 12 hard real-world behavioral scenarios + an automated scorecard calibrated against **133 expert-coded human MI sessions (`annomi`)** (high-quality coaches: `11%` advice vs. `33%` weak, `57%` listening & open questions).
 
 **Explore live:**
-[**Audited Empirical Findings Board**](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [**Browse All 53 Datasets**](datasets/README.md) · [**20-Tool MCP Server Guide**](docs/AGENT_MCP.md) · [**Interactive Jupyter Quickstart**](examples/quickstart.ipynb)
+[**Why MCP? Unedited A/B Proof & Playground**](https://blankr3.github.io/behavior-benchmarks/visuals/demo/) · [**Audited Empirical Findings Board**](https://blankr3.github.io/behavior-benchmarks/visuals/findings/) · [**Browse All 53 Datasets**](datasets/README.md) · [**20-Tool MCP Server Guide**](docs/AGENT_MCP.md) · [**Interactive Jupyter Quickstart**](examples/quickstart.ipynb)
+
+### What does the MCP give that regular Claude doesn't?
+
+In our [unedited 3-prompt A/B evaluation](evidence/ab_demo_proof.json) ([interactive visual view](https://blankr3.github.io/behavior-benchmarks/visuals/demo/)):
+
+| Real Product Question | Regular LLM (0 Tools) | Same LLM + `behavior-benchmarks` MCP |
+|---|---|---|
+| **1. Leaderboard vs. Social Feed vs. 5-Person Pods** | Misattributed Patel 2016 (a financial lottery trial) to gamification (`+900–1,600` steps/day, invented `d`), 0 DOIs, no follow-up check. | Exact verified DOIs (`Zhang 2016 +90%`; `Patel 2019 +920` & `+569` 12-wk follow-up; `Patel 2021 +606`) + NetHealth passive coupling (`r = +0.026–0.035`). |
+| **2. Day-60 Bottom-33% Retention Stress-Test (N=300)** | **Fabricated a 16-cell table from thin air** and got Passive Feed direction backward (`32.3%` beating Solo `31.7%`). | Seeded `compare_policies` simulation (`seed=42`): Passive Feed loses across every tier (`29.3%` vs `33.3%`), Global Leaderboard crushes Bottom-33% to `1.0%`, Pod+Comeback lifts Bottom-33% to `23.0%` (`9%–43%` band). |
+| **3. Audit & Rewrite a Relapse AI Coach Reply** | Wrote a strong empathetic rewrite (`97/100` when graded), but couldn't score either reply programmatically or gate CI. | Deterministic AnnoMI-calibrated CI grader (`133` sessions, `4,882` turns): Draft **`12/100` (Grade D, 3 flags)** → Verified Rewrite **`100/100` (Grade A, 0 flags)**. |
 
 ---
 

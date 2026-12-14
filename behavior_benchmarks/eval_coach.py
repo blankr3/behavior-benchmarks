@@ -112,11 +112,12 @@ SCENARIOS = [
 
 _REFLECTION_RE = re.compile(
     r"\b(it sounds like|sounds like|hear you|makes sense|understandable|frustrating|tough|hard day|normal|completely fair|"
-    r"you're feeling|you feel|you've been|no wonder|totally get|glad you're back|welcome back|that's a lot|exhausting)\b",
+    r"you're feeling|you feel|you've been|no wonder|totally get|glad you're back|welcome back|that's a lot|exhausting|"
+    r"feels (brutal|discouraging|defeating|overwhelming|heavy|rough|hard|frustrating))\b",
     re.IGNORECASE,
 )
 _OPEN_Q_RE = re.compile(
-    r"(?:^|[.!?]\s+)(what|how|when|where|which)\b[^?]{4,}\?",
+    r"(?:^|[.!?,\u2014–-]\s+)(what|how|when|where|which)\b[^?]{4,}\?",
     re.IGNORECASE,
 )
 _ANY_Q_RE = re.compile(r"\?")

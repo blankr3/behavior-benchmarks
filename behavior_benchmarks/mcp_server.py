@@ -721,6 +721,8 @@ def handle_http_request(method, path, body=b'', headers=None):
     if method == 'GET' and p == '/':
         page = web_ui.render_public_home(summarize_usage_log(), hosted=_hosted_mode(), tool_count=len(TOOLS))
         return 200, page, 'text/html; charset=utf-8'
+    if method == 'GET' and p == '/demo':
+        return 200, web_ui.render_demo_page(live_mcp=True), 'text/html; charset=utf-8'
     if method == 'GET' and p == '/dashboard':
         return 200, web_ui.render_dashboard_page(), 'text/html; charset=utf-8'
     if method == 'GET' and p == '/health':
@@ -742,7 +744,7 @@ def handle_http_request(method, path, body=b'', headers=None):
             return 400, {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32700, 'message': f'Parse error: {exc}'}}, 'application/json; charset=utf-8'
         resp = handle_request(msg)
         return (202, None, 'text/plain') if resp is None else (200, resp, 'application/json; charset=utf-8')
-    return 404, {'error': 'Use GET /, GET /dashboard, GET /health, GET /stats, or POST /mcp'}, 'application/json; charset=utf-8'
+    return 404, {'error': 'Use GET /, GET /demo, GET /dashboard, GET /health, GET /stats, or POST /mcp'}, 'application/json; charset=utf-8'
 
 
 def make_http_server(host='127.0.0.1', port=8765):
