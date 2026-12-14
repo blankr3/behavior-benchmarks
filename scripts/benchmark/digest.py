@@ -102,6 +102,7 @@ def build_pack():
     VL = _J('results/validity.json')
     CR = _J('results/cross.json')
     NC = _J('exploratory/network_coupling.json')
+    RP = _J('results/raw_probes.json')
 
     findings = []
 
@@ -363,6 +364,80 @@ def build_pack():
             {'dataset': 'gym_team: 2-person lift during (visits/wk)', 'n': t2_dur['n_arm'], 'est': t2_dur['effect'], 'ci95': t2_dur['effect_ci95']},
             {'dataset': 'gym_team: 3-person lift after (visits/wk)', 'n': t3_aft['n_arm'], 'est': t3_aft['effect'], 'ci95': t3_aft['effect_ci95']},
         ],
+    )
+
+    hs1 = RP['heartsteps_cadence']['week_1_steps_30m']
+    hs36 = RP['heartsteps_cadence']['weeks_3_to_6_steps_30m']
+    dl_all = RP['drink_less_mrt']['push_vs_none_all_weeks']
+    dl_late = RP['drink_less_mrt']['push_vs_none_weeks_4_5']
+    dl_copy = RP['drink_less_mrt']['new_vs_standard_copy']
+    add(
+        id='mrt-cadence-vs-copy', compartment='exploratory', theme='Randomized trials & nudges',
+        confidence='exploratory',
+        confidence_reason='Participant-clustered bootstrap over two randomized micro-randomized trials (heartsteps N=37, 4,820 decision points; drink_less_mrt N=349, 10,470 days).',
+        claim='High-frequency (5x/day) push lift collapses by week 3, whereas 1x/day stays positive—and varied copy adds zero over the default message.',
+        number=f"+{hs1['est']:.0f} → {hs36['est']:+.0f} steps · copy {dl_copy['est']*100:+.1f} pp",
+        detail=(
+            f"heartsteps (5x/day): Week 1 lift is {hs1['est']:+.0f} steps in 30 min (user-clustered 95% CI {_ci_str(hs1['ci95'], 0, signed=True)}), "
+            f"collapsing to {hs36['est']:+.0f} steps in Weeks 3–6 (CI {_ci_str(hs36['ci95'], 0, signed=True)}). "
+            f"drink_less_mrt (1x/day 8pm): overall lift {dl_all['est']*100:+.1f} pp (CI {_ci_str([x*100 for x in dl_all['ci95']], 1, signed=True)}; "
+            f"Weeks 4–5 {dl_late['est']*100:+.1f} pp), while fresh varied copy ('new', {dl_copy['mean_treated']*100:.1f}%, n={dl_copy['n_treated']:,}) "
+            f"vs. identical default copy ('standard', {dl_copy['mean_control']*100:.1f}%, n={dl_copy['n_control']:,}) differs by "
+            f"{dl_copy['est']*100:+.1f} pp (CI {_ci_str([x*100 for x in dl_copy['ci95']], 1, signed=True)})."
+        ),
+        caveat='Two different domains and outcomes (30-min walking steps vs. evening app open); cross-trial cadence contrast is observational across trials, though each within-trial arm effect is randomized.',
+        source_file='results/raw_probes.json', source_key='raw_probes.json:heartsteps_cadence+drink_less_mrt',
+        k_datasets=2, n_domains=2,
+        studies=[
+            {'dataset': 'heartsteps: Week 1 lift (30-min steps)', 'n': hs1['n_users'], 'est': hs1['est'], 'ci95': hs1['ci95']},
+            {'dataset': 'heartsteps: Weeks 3-6 lift (30-min steps)', 'n': hs36['n_users'], 'est': hs36['est'], 'ci95': hs36['ci95']},
+            {'dataset': 'drink_less_mrt: 1x/day push vs none (pp)', 'n': dl_all['n_users'], 'est': dl_all['est'], 'ci95': dl_all['ci95']},
+            {'dataset': 'drink_less_mrt: new vs standard copy (pp)', 'n': dl_copy['n_users'], 'est': dl_copy['est'], 'ci95': dl_copy['ci95']},
+        ],
+    )
+
+    ha0 = RP['habit_automaticity_misses']['0']
+    ha13 = RP['habit_automaticity_misses']['1-3']
+    ha47 = RP['habit_automaticity_misses']['4-7']
+    add(
+        id='habit-automaticity-across-misses', compartment='exploratory', theme='Misses & retention',
+        confidence='exploratory',
+        confidence_reason=f"Single longitudinal habit-formation cohort (habit_automaticity_daily, n = {ha0['n_users']} people, 5,762 return transitions; user-clustered bootstrap).",
+        claim='Missing 1–3 consecutive days does not reduce measured habit automaticity when people return; automaticity only stalls at 4–7 missed days.',
+        number=f"{ha13['est']:+.3f} (1–3 misses) vs {ha47['est']:+.3f} (4–7)",
+        detail=(
+            f"SRBAI automaticity change (1–7 scale) between consecutive enactments in habit_automaticity_daily: "
+            f"0 missed days {ha0['est']:+.3f} (CI {_ci_str(ha0['ci95'], 3, signed=True)}, n={ha0['n_obs']:,}); "
+            f"1–3 missed days {ha13['est']:+.3f} (CI {_ci_str(ha13['ci95'], 3, signed=True)}, n={ha13['n_obs']:,} across {ha13['n_users']} users); "
+            f"4–7 missed days {ha47['est']:+.3f} (CI {_ci_str(ha47['ci95'], 3, signed=True)}, n={ha47['n_obs']:,}). "
+            f"Contrasts sharply with the 40–77% unpaid permanent drop-off after 3 consecutive misses."
+        ),
+        caveat='Conditioned on participants who actually return and report SRBAI after the gap; does not measure automaticity among people who drop out permanently.',
+        source_file='results/raw_probes.json', source_key='raw_probes.json:habit_automaticity_misses',
+        k_datasets=1, n_domains=1,
+        studies=[
+            {'dataset': 'habit_automaticity_daily: 0 missed days', 'n': ha0['n_users'], 'est': ha0['est'], 'ci95': ha0['ci95']},
+            {'dataset': 'habit_automaticity_daily: 1-3 missed days', 'n': ha13['n_users'], 'est': ha13['est'], 'ci95': ha13['ci95']},
+            {'dataset': 'habit_automaticity_daily: 4-7 missed days', 'n': ha47['n_users'], 'est': ha47['est'], 'ci95': ha47['ci95']},
+        ],
+    )
+
+    hw = RP['habitwalk_commitment_mins']
+    add(
+        id='habitwalk-morning-commitment', compartment='benchmark', theme='Randomized trials & nudges',
+        confidence='inconclusive',
+        confidence_reason=f"Single micro-randomized trial (habitwalk, n = {hw['n_users']} users, {hw['n_treated']+hw['n_control']:,} randomized days); user-clustered 95% CI spans zero.",
+        claim='Randomized daily morning commitment prompts showed no detectable lift on sensor-measured brisk walking minutes.',
+        number=f"{hw['est']:+.2f} min/day",
+        detail=(
+            f"habitwalk MRT ({hw['n_users']} adults, {hw['n_treated']:,} prompted vs {hw['n_control']:,} unprompted days): "
+            f"sensor brisk walking was {hw['mean_treated']:.2f} vs {hw['mean_control']:.2f} min/day "
+            f"(difference {hw['est']:+.2f} min/day, user-clustered 95% CI {_ci_str(hw['ci95'], 2, signed=True)})."
+        ),
+        caveat='Single small MRT (n = 40); CI rules out large gains (>+1.0 min/day) but cannot exclude very small effects.',
+        source_file='results/raw_probes.json', source_key='raw_probes.json:habitwalk_commitment_mins',
+        k_datasets=1, n_domains=1,
+        studies=[{'dataset': 'habitwalk: morning commitment prompt (min/day)', 'n': hw['n_users'], 'est': hw['est'], 'ci95': hw['ci95']}],
     )
 
     pack = {

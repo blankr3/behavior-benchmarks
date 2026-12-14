@@ -1,0 +1,135 @@
+{
+  "method": "User-clustered bootstrap (B=2000, seed=42) over harmonized Schema v2 JSONLs.",
+  "heartsteps_cadence": {
+    "week_1_steps_30m": {
+      "est": 106.692,
+      "ci95": [
+        54.101,
+        156.149
+      ],
+      "mean_treated": 319.401,
+      "mean_control": 212.71,
+      "n_users": 37,
+      "n_treated": 583,
+      "n_control": 389
+    },
+    "weeks_3_to_6_steps_30m": {
+      "est": -17.168,
+      "ci95": [
+        -54.306,
+        13.289
+      ],
+      "mean_treated": 225.408,
+      "mean_control": 242.575,
+      "n_users": 37,
+      "n_treated": 2265,
+      "n_control": 1583
+    }
+  },
+  "drink_less_mrt": {
+    "push_vs_none_all_weeks": {
+      "est": 0.043,
+      "ci95": [
+        0.024,
+        0.063
+      ],
+      "mean_treated": 0.342,
+      "mean_control": 0.299,
+      "n_users": 349,
+      "n_treated": 6258,
+      "n_control": 4212
+    },
+    "push_vs_none_weeks_4_5": {
+      "est": 0.03,
+      "ci95": [
+        -0.0,
+        0.06
+      ],
+      "mean_treated": 0.239,
+      "mean_control": 0.209,
+      "n_users": 349,
+      "n_treated": 1845,
+      "n_control": 1296
+    },
+    "new_vs_standard_copy": {
+      "est": -0.003,
+      "ci95": [
+        -0.027,
+        0.022
+      ],
+      "mean_treated": 0.341,
+      "mean_control": 0.344,
+      "n_users": 349,
+      "n_treated": 3146,
+      "n_control": 3112
+    }
+  },
+  "habit_automaticity_misses": {
+    "0": {
+      "est": 0.096,
+      "ci95": [
+        0.082,
+        0.112
+      ],
+      "n_users": 173,
+      "n_obs": 3710
+    },
+    "1": {
+      "est": 0.069,
+      "ci95": [
+        0.037,
+        0.103
+      ],
+      "n_users": 166,
+      "n_obs": 943
+    },
+    "2": {
+      "est": 0.107,
+      "ci95": [
+        0.05,
+        0.17
+      ],
+      "n_users": 153,
+      "n_obs": 442
+    },
+    "3": {
+      "est": 0.072,
+      "ci95": [
+        -0.015,
+        0.159
+      ],
+      "n_users": 144,
+      "n_obs": 328
+    },
+    "1-3": {
+      "est": 0.079,
+      "ci95": [
+        0.054,
+        0.107
+      ],
+      "n_users": 171,
+      "n_obs": 1713
+    },
+    "4-7": {
+      "est": -0.024,
+      "ci95": [
+        -0.096,
+        0.047
+      ],
+      "n_users": 136,
+      "n_obs": 339
+    }
+  },
+  "habitwalk_commitment_mins": {
+    "est": -0.755,
+    "ci95": [
+      -3.508,
+      1.025
+    ],
+    "mean_treated": 8.642,
+    "mean_control": 9.396,
+    "n_users": 40,
+    "n_treated": 1417,
+    "n_control": 1469
+  }
+}

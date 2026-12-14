@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>behavior-benchmarks — Audited Empirical Findings & Visuals</title>
+<title>behavior-benchmarks — Audited Empirical Findings &amp; Visuals</title>
 <style>
 :root { --bg:#F4F1FA; --card:#FFFFFF; --ink:#1F1933; --soft:#5D5578; --line:#DCD5EE; --accent:#188466; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-main { max-width:980px; margin:0 auto; padding:54px 20px 72px; }
+main { max-width:920px; margin:0 auto; padding:54px 20px 72px; }
 .kicker { font-size:12.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
-h1 { font:800 clamp(30px, 5vw, 48px)/1.06 -apple-system,sans-serif; letter-spacing:-.03em; margin:8px 0 14px; }
+h1 { font:800 clamp(30px, 5vw, 46px)/1.06 -apple-system,sans-serif; letter-spacing:-.03em; margin:8px 0 14px; }
 p.lede { max-width:66ch; color:var(--soft); font-size:18px; margin:0 0 34px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; }
 a.card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:24px; transition:border-color .15s, transform .15s; }
@@ -25,20 +25,15 @@ a.card:hover { border-color:var(--accent); transform:translateY(-2px); }
 </head>
 <body>
 <main>
-  <div class="kicker">53 harmonized studies &middot; 692k units &middot; 9.89M events &middot; v3.0</div>
+  <div class="kicker">53 harmonized studies &middot; 692k units &middot; 9.89M events</div>
   <h1>behavior-benchmarks visuals</h1>
-  <p class="lede">Machine-audited empirical findings, real-graph social coupling from 475k+ Fitbit pair-days, and AI-native behavioral product engineering tools (mechanism registry, cohort simulator, AI coach eval harness, and MCP server).</p>
+  <p class="lede">Machine-audited empirical findings computed directly from 53 harmonized longitudinal behavioral datasets, plus real-graph social coupling from 475k+ Fitbit pair-days.</p>
 
   <div class="grid">
-    <a class="card" href="demo/">
-      <div class="tag">Unedited A/B Proof &middot; Interactive</div>
-      <h2>Why MCP? Regular LLM vs. MCP</h2>
-      <p>Side-by-side unedited run on 3 real habit-app product decisions—catching citation hallucinations, replacing fabricated retention tables, and gating AI coach replies against AnnoMI.</p>
-    </a>
     <a class="card" href="findings/">
-      <div class="tag">Machine-Audited &middot; Empirical Board</div>
+      <div class="tag">Machine-Audited &middot; 19 Findings</div>
       <h2>Audited Findings Board</h2>
-      <p>Filter by deterministic confidence tier or compartment, read explicit &ldquo;Does NOT say&rdquo; guardrails, and expand per-study tables behind every number.</p>
+      <p>Filter by deterministic confidence tier or compartment, read explicit &ldquo;Does NOT say&rdquo; caveats, and inspect per-study CIs computed straight from the normalized event logs.</p>
     </a>
     <a class="card" href="social_coupling.svg">
       <div class="tag">Real Social Graph &middot; 475k+ Pair-Days</div>
@@ -49,9 +44,9 @@ a.card:hover { border-color:var(--accent); transform:translateY(-2px); }
 
   <div class="links">
     <a href="https://github.com/blankr3/behavior-benchmarks">GitHub Repository &rarr;</a>
-    <a href="https://github.com/blankr3/behavior-benchmarks/blob/main/docs/AGENT_MCP.md">20-Tool MCP Server</a>
+    <a href="https://github.com/blankr3/behavior-benchmarks/blob/main/datasets/README.md">53 Dataset Cards</a>
+    <a href="https://github.com/blankr3/behavior-benchmarks/blob/main/docs/AGENT_MCP.md">10-Tool Local MCP Server</a>
     <a href="https://github.com/blankr3/behavior-benchmarks/blob/main/examples/quickstart.ipynb">Jupyter Quickstart</a>
-    <a href="https://github.com/blankr3/behavior-benchmarks/blob/main/visuals/README.md">Visuals Provenance Index</a>
   </div>
 </main>
 </body>

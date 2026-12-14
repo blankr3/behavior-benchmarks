@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "behavior-benchmarks"
-version = "3.0.0"
-description = "Open behavioral product engineering kit: 53 harmonized longitudinal studies, verified mechanism registry, cohort & group-learning simulator, AI coach eval harness, and 19-tool MCP server"
+version = "2.2.0"
+description = "53 harmonized public longitudinal behavioral studies in one Schema v2 event format (692k units, 9.89M events, stdlib-only loader, validator, and local MCP server)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

@@ -1,6 +1,6 @@
 """Command-line interface (`bb`) for behavior-benchmarks (stdlib core)."""
 import argparse, collections, json, os, sys
-from . import eval_coach, load, research, scaffold, schema, simulator
+from . import load, scaffold, schema
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -133,130 +133,11 @@ def cmd_refresh(args):
     return subprocess.run(cmd, cwd=R).returncode
 
 
-def cmd_evidence(args):
-    res = research.get_design_evidence(args.query)
-    if args.json:
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0
-    print(f"Design Evidence for {args.query!r} (coverage: {res['coverage'].upper()})\n")
-    for h in res['head_to_head_verdicts']:
-        print(f"[HEAD-TO-HEAD · Grade {h['confidence']}] {h['question']}")
-        print(f"  {h['verdict']}\n")
-    for m in res['curated_mechanisms']:
-        print(f"[Grade {m['grade']}] {m['name']} ({m['id']})")
-        print(f"  {m['headline']}")
-        print(f"  Effect: {m['effect_summary']}")
-        print(f"  Backfires: {m['when_it_backfires']}\n")
-    if res.get('recommended_next_step'):
-        print('Next step:', res['recommended_next_step'])
-    return 0
-
-
-def cmd_compare(args):
-    res = research.compare_mechanisms(args.mechanisms)
-    if args.json:
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0
-    for h in res['head_to_head_verdicts']:
-        print(f"VERDICT ({h['id']} · Grade {h['confidence']}):\n  {h['verdict']}\n")
-    for m in res['comparison']:
-        print(f"=== {m['name']} [Grade {m['grade']}] ===")
-        print(f"  Effect:      {m['effect_summary']}")
-        print(f"  Durability:  {m['durability_after_removal']}")
-        print(f"  Helps:       {m['who_it_helps']}")
-        print(f"  Hurts:       {m['who_it_hurts']}")
-        print(f"  Pattern:     {m['product_pattern']}\n")
-    return 0
-
-
-def cmd_simulate(args):
-    if args.preset == 'social':
-        scenarios = [
-            {'name': 'Solo baseline', 'topology': 'solo', 'policies': []},
-            {'name': 'Passive social feed', 'topology': 'passive_social_feed', 'policies': []},
-            {'name': 'Global leaderboard', 'topology': 'global_leaderboard', 'policies': []},
-            {'name': 'Matched 5-person pod', 'topology': 'competitive_pod', 'policies': []},
-            {'name': '1:1 Buddy + Comeback', 'topology': 'buddy_pair', 'policies': ['comeback_bonus', 'reflective_coach']},
-            {'name': 'Pod + Comeback + Learning', 'topology': 'competitive_pod', 'policies': ['comeback_bonus', 'strategy_learning', 'reflective_coach']},
-        ]
-        res = simulator.compare_policies(scenarios, n_users=args.users, days=args.days, seed=args.seed)
-        if args.json:
-            print(json.dumps(res, indent=2))
-            return 0
-        print(f"Simulated {args.users} heterogeneous users x {args.days} days (common random numbers):\n")
-        print(f'{"SCENARIO":<28} {"COMPL":>6} {"RET":>7} {"BOT33":>7} {"TOP33":>7} {"AUTO":>6} {"SKILL":>6}')
-        for r in res['summary_ranking']:
-            print(f'{r["name"]:<28} {r["mean_completions"]:>6.1f} {r["final_retention"]*100:>6.1f}% {r["bottom_third_retention"]*100:>6.1f}% {r["top_third_retention"]*100:>6.1f}% {r["mean_automaticity"]:>6.2f} {r["mean_learned_skill"]:>6.2f}')
-        print(f"\nNote: {res['caveat']}")
-        return 0
-    res = simulator.simulate_cohort(topology=args.topology, policies=args.policy or [], n_users=args.users, days=args.days, sensitivity=args.sensitivity, seed=args.seed)
-    print(json.dumps(res, indent=2))
-    return 0
-
-
-def cmd_eval_coach(args):
-    if args.list_scenarios:
-        sc = eval_coach.get_scenarios()
-        if args.json:
-            print(json.dumps(sc, indent=2))
-            return 0
-        for s in sc['scenarios']:
-            print(f"{s['id']:<30} [{s['category']}] {s['user_message']}")
-        return 0
-    if not args.transcript:
-        raise SystemExit('Pass a transcript file path, raw text, or --list-scenarios')
-    raw = open(args.transcript, encoding='utf-8').read() if os.path.isfile(args.transcript) else args.transcript
-    try:
-        parsed = json.loads(raw)
-    except json.JSONDecodeError:
-        parsed = raw
-    res = eval_coach.evaluate_transcript(parsed, scenario_id=args.scenario)
-    if args.json:
-        print(json.dumps(res, indent=2))
-        return 0
-    print(f"AI Coach Behavioral Scorecard: {res['overall_score']}/100 (Grade {res['grade']})")
-    print(f"  Turns evaluated: {res['helper_turns_evaluated']}")
-    print(f"  Unsolicited advice rate:     {res['metrics']['unsolicited_advice_rate']*100:.0f}%  (AnnoMI high-quality target <= 15%, weak = 33%)")
-    print(f"  Listening & open questions:  {res['metrics']['listening_or_open_question_rate']*100:.0f}%  (AnnoMI high-quality benchmark = 57%)")
-    print(f"  Subscores: {res['subscores']}")
-    if res['flags']:
-        print('  Flags:')
-        for fl in res['flags']:
-            print(f"    [{fl['severity'].upper()}] turn {fl['turn']}: {fl['issue']} — {fl['snippet']}")
-    return 0
-
-
 def cmd_mcp(args):
     from . import mcp_install, mcp_server
     action = getattr(args, 'mcp_action', None) or 'serve'
     if action == 'serve':
-        if getattr(args, 'http', False):
-            return mcp_server.serve_http(host=args.host, port=args.port)
         return mcp_server.main()
-    if action == 'stats':
-        st = mcp_server.summarize_usage_log(log_path=args.log)
-        if args.json:
-            print(json.dumps(st, indent=2, ensure_ascii=False))
-            return 0
-        print(f"MCP Usage Dashboard ({st['log_path']}):")
-        print(f"  Total calls: {st['total_calls']} | Errors: {st['error_count']} | Avg latency: {st['avg_duration_ms']} ms")
-        if st['by_tool']:
-            print('  By tool:')
-            for t, c in list(st['by_tool'].items())[:10]:
-                print(f'    {t:<28} {c}')
-        if st['coverage_counts']:
-            print(f"  Design evidence coverage: {st['coverage_counts']}")
-        rf = st['research_funnel']
-        print(f"  Research flywheel: {rf['literature_searches']} live searches -> {rf['recorded']} saved, {rf['declined']} declined, {rf['deferred']} deferred")
-        if st['top_gaps']:
-            print('  Top coverage gaps:')
-            for g in st['top_gaps'][:8]:
-                print(f'    - {g["query"]} ({g["count"]}x)')
-        if rf['decline_reasons']:
-            print('  Recent declines:')
-            for d in rf['decline_reasons'][-5:]:
-                print(f'    - {d["query"]}: {d.get("reason") or "(no reason)"}')
-        return 0
     if action == 'status':
         rows = mcp_install.status()
         if args.json:
@@ -269,13 +150,13 @@ def cmd_mcp(args):
     if action == 'install':
         res = mcp_install.install(client=args.client, dry_run=args.dry_run)
         if not res:
-            print('No supported MCP client directories detected. Specify --client antigravity|claude-desktop|cursor|windsurf.')
+            print('No supported MCP client directories detected. Specify --client antigravity|claude-code|claude-desktop|cursor|windsurf.')
             return 1
         for r in res:
             prefix = '[dry-run] ' if r['dry_run'] else ''
             print(f'{prefix}{r["client"]}: {r["action"]} -> {r["path"]}')
         if not args.dry_run:
-            print('Reload your MCP client (or start a new chat) to use the 20 behavior-benchmarks tools.')
+            print('Reload your MCP client (or start a new chat) to query the 53 harmonized datasets via MCP.')
         return 0
     if action == 'uninstall':
         res = mcp_install.uninstall(client=args.client, dry_run=args.dry_run)
@@ -287,7 +168,7 @@ def cmd_mcp(args):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='bb', description='behavior-benchmarks CLI (Schema v2)')
+    ap = argparse.ArgumentParser(prog='bb', description='behavior-benchmarks CLI (53 harmonized datasets, Schema v2)')
     sub = ap.add_subparsers(dest='cmd', required=True)
 
     p = sub.add_parser('list', help='List benchmark datasets with domain and commercial license status')
@@ -313,35 +194,7 @@ def main(argv=None):
     p.add_argument('--strict', action='store_true', help='Require all behavior/construct names in built-in taxonomy')
     p.set_defaults(func=cmd_validate)
 
-    p = sub.add_parser('evidence', help='Query curated RCT/meta-analysis mechanisms + 53-study repo evidence')
-    p.add_argument('query', help='Design question or mechanism keywords (e.g. "leaderboard vs social feed")')
-    p.add_argument('--json', action='store_true')
-    p.set_defaults(func=cmd_evidence)
-
-    p = sub.add_parser('compare', help='Compare 2+ behavioral product mechanisms head-to-head')
-    p.add_argument('mechanisms', nargs='+', help='Mechanism IDs or aliases (e.g. leaderboard "social feed" buddy)')
-    p.add_argument('--json', action='store_true')
-    p.set_defaults(func=cmd_compare)
-
-    p = sub.add_parser('simulate', help='Simulate cohort retention, automaticity & group learning across social topologies')
-    p.add_argument('--preset', choices=('social',), default=None, help='Run head-to-head social & group-learning benchmark preset')
-    p.add_argument('--topology', choices=simulator.TOPOLOGIES, default='competitive_pod')
-    p.add_argument('--policy', action='append', choices=simulator.POLICIES, help='Stackable policy (repeatable)')
-    p.add_argument('--users', type=int, default=180)
-    p.add_argument('--days', type=int, default=60)
-    p.add_argument('--sensitivity', choices=('conservative', 'base', 'optimistic'), default='base')
-    p.add_argument('--seed', type=int, default=42)
-    p.add_argument('--json', action='store_true')
-    p.set_defaults(func=cmd_simulate)
-
-    p = sub.add_parser('eval-coach', help='Score an AI coach transcript against AnnoMI-calibrated behavioral guardrails')
-    p.add_argument('transcript', nargs='?', help='Path to transcript (.txt/.json) or inline coach reply text')
-    p.add_argument('--scenario', default=None, help='Optional scenario ID from --list-scenarios')
-    p.add_argument('--list-scenarios', action='store_true', help='List all 12 hard behavioral test scenarios')
-    p.add_argument('--json', action='store_true')
-    p.set_defaults(func=cmd_eval_coach)
-
-    p = sub.add_parser('fingerprint', help='Validate & run product diagnostics on any Schema v2 study or app log')
+    p = sub.add_parser('fingerprint', help='Validate & benchmark any Schema v2 study or app log against the 53-study pool')
     p.add_argument('target', help='Built dataset name or path to events.jsonl')
     p.add_argument('--json', action='store_true')
     p.add_argument('--strict', action='store_true')
@@ -363,24 +216,18 @@ def main(argv=None):
 
     p = sub.add_parser('fetch', help='Download & build one or more datasets from upstream into data/<name>/events.jsonl')
     p.add_argument('datasets', nargs='*', help='Dataset name(s) from `bb list` (omit when using --all)')
-    p.add_argument('--all', action='store_true', help='Fetch and build all 51 public datasets')
+    p.add_argument('--all', action='store_true', help='Fetch and build all public datasets')
     p.add_argument('--no-fetch', action='store_true', help='Rebuild from existing files in raw/ without downloading')
     p.set_defaults(func=cmd_fetch)
 
-    p = sub.add_parser('refresh', help='Regenerate audited findings (evidence_pack, FINDINGS.md, HTML) and all visuals')
+    p = sub.add_parser('refresh', help='Regenerate audited findings (evidence_pack, FINDINGS.md, HTML) and visuals')
     p.add_argument('--png', action='store_true', help='Also re-render 2x PNGs (requires playwright)')
     p.add_argument('--check', action='store_true', help='Fail if any generated output has drifted')
     p.set_defaults(func=cmd_refresh)
 
-    p = sub.add_parser('mcp', help='Run, monitor, or auto-install the zero-dependency MCP server for AI agents')
+    p = sub.add_parser('mcp', help='Run or auto-install the local 10-tool stdio MCP data server')
     mcp_sub = p.add_subparsers(dest='mcp_action')
-    msrv = mcp_sub.add_parser('serve', help='Run the MCP server over stdio (default) or Streamable HTTP (--http)')
-    msrv.add_argument('--http', action='store_true', help='Serve Streamable HTTP (POST /mcp, GET /health) instead of stdio')
-    msrv.add_argument('--host', default='127.0.0.1', help='Bind host for --http (default 127.0.0.1)')
-    msrv.add_argument('--port', type=int, default=8765, help='Bind port for --http (default 8765)')
-    mst = mcp_sub.add_parser('stats', help='Show local MCP usage stats, coverage gaps, and saved-vs-declined funnel')
-    mst.add_argument('--log', default=None, help='Optional custom JSONL log path')
-    mst.add_argument('--json', action='store_true')
+    mcp_sub.add_parser('serve', help='Run the MCP server over stdio')
     mi = mcp_sub.add_parser('install', help='Auto-configure the MCP server in Antigravity, Claude Code, Claude Desktop, Cursor, or Windsurf')
     mi.add_argument('--client', default='auto', choices=('auto', 'all', 'antigravity', 'claude-code', 'claude-desktop', 'cursor', 'windsurf'),
                     help='Target MCP client (default: auto-detect installed clients)')

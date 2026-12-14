@@ -1,9 +1,10 @@
-"""Live v3.0 MCP Product Audit Demo (JSON-RPC 2.0 over stdio, zero dependencies).
+"""Live Local MCP Data Server Demo (JSON-RPC 2.0 over stdio, zero dependencies).
 
-Demonstrates all 3 AI-native layers via live MCP calls in under a second:
-  1. Head-to-head mechanism evidence (`compare_mechanisms`: Leaderboard vs. Social Feed vs. 1:1 Buddy)
-  2. Cohort & group-learning simulation (`compare_policies`: 60-day retention & Bottom-33% impact)
-  3. AnnoMI-calibrated AI Coach Eval (`evaluate_coach_transcript`: preachy vs. reflective coach)
+Demonstrates querying the 53 harmonized datasets & audited empirical findings over stdio MCP:
+  1. List commercial-cleared datasets (`list_datasets`)
+  2. Query raw-data audited findings (`get_audited_findings`)
+  3. Search randomized behavioral intervention arms (`search_interventions`)
+  4. Run a live person-level correlation on raw Schema v2 JSONL events (`analyze_dataset`)
 
 Run:
   python3 -I examples/demo_mcp_audit.py
@@ -35,40 +36,22 @@ def run_mcp_batch(calls):
 
 def main():
     calls = [
-        ('compare_mechanisms', {'mechanisms': ['leaderboard', 'social feed', 'buddy']}),
-        ('compare_policies', {
-            'n_users': 240, 'days': 60, 'include_sensitivity': False,
-            'scenarios': [
-                {'name': 'Solo baseline', 'topology': 'solo', 'policies': []},
-                {'name': 'Passive social feed', 'topology': 'passive_social_feed', 'policies': []},
-                {'name': 'Global leaderboard', 'topology': 'global_leaderboard', 'policies': []},
-                {'name': 'Pod + Comeback + Learning', 'topology': 'competitive_pod',
-                 'policies': ['comeback_bonus', 'strategy_learning', 'reflective_coach']},
-            ],
-        }),
-        ('evaluate_coach_transcript', {
-            'scenario_id': 'busy_distracted_barrier',
-            'transcript': "You failed again. You should shrink the task — make it smaller because it was too hard. Set an alarm and push through 21 days!",
-        }),
-        ('evaluate_coach_transcript', {
-            'scenario_id': 'busy_distracted_barrier',
-            'transcript': "Sounds like work completely buried you today — totally understandable. When late workdays happen, what feels like a realistic backup window for you? If you'd like, we can brainstorm two quick options.",
+        ('list_datasets', {'commercial_only': True}),
+        ('get_audited_findings', {'query': 'automaticity'}),
+        ('search_interventions', {'query': 'goal', 'commercial_only': True, 'limit': 5}),
+        ('analyze_dataset', {
+            'dataset': 'emolife_ema', 'mode': 'correlate',
+            'metric_x': 'measure:anger_rumination', 'metric_y': 'measure:self_control',
         }),
     ]
     res, ms = run_mcp_batch(calls)
-    print(f'Live v3.0 MCP Demo completed in {ms} ms\n')
-
-    print('1. HEAD-TO-HEAD MECHANISM EVIDENCE (Leaderboard vs. Social Feed vs. 1:1 Buddy):')
-    print('  ', res[1]['head_to_head_verdicts'][0]['verdict'])
-
-    print('\n2. 60-DAY COHORT & GROUP-LEARNING SIMULATION (240 heterogeneous users):')
-    print(f'   {"SCENARIO":<28} {"COMPL":>6} {"RET60":>7} {"BOT33":>7} {"TOP33":>7} {"SKILL":>6}')
-    for r in res[2]['summary_ranking']:
-        print(f'   {r["name"]:<28} {r["mean_completions"]:>6.1f} {r["final_retention"]*100:>6.1f}% {r["bottom_third_retention"]*100:>6.1f}% {r["top_third_retention"]*100:>6.1f}% {r["mean_learned_skill"]:>6.2f}')
-
-    print('\n3. AI COACH BEHAVIORAL EVAL (Scenario: busy_distracted_barrier):')
-    print(f'   Preachy generic coach:    {res[3]["overall_score"]}/100 (Grade {res[3]["grade"]}) — flags: {[f["issue"] for f in res[3]["flags"]]}')
-    print(f'   Reflective MI-style coach:{res[4]["overall_score"]}/100 (Grade {res[4]["grade"]}) — flags: {[f["issue"] for f in res[4]["flags"]]}')
+    print(f'Local stdio MCP query batch completed in {ms} ms\n')
+    print(f"1. Commercial-cleared datasets in catalog: {res[1]['count']}")
+    f0 = res[2]['findings'][0]
+    print(f"2. Raw-data audited finding [{f0['id']}]: {f0['number']} — {f0['claim']}")
+    print(f"3. Commercial-cleared randomized goal arms found: {res[3]['total_matches']}")
+    c = res[4]
+    print(f"4. Live emolife_ema correlation (n={c['n_units']}): anger_rumination vs self_control rho = {c['spearman_rho']:+.3f} (95% CI {c['spearman_ci95']})")
 
 
 if __name__ == '__main__':
